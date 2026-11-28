@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-11-28T15:27:45.230061+00:00",
+    "generated_at_utc": "2026-11-28T23:39:28.607824+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -13,9 +13,9 @@
       "raporlama": "tamamlandi"
     },
     "current_forecasts": 9,
-    "new_predictions": 2,
+    "new_predictions": 0,
     "total_predictions": 47,
-    "new_evaluations": 2,
+    "new_evaluations": 0,
     "total_evaluations": 2,
     "direction_hit_rate": 0.0,
     "direction_hit_sample": 2,
@@ -38,7 +38,7 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-11-28T15:27:45.230061+00:00",
+    "generated_at_utc": "2026-11-28T23:39:28.607824+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
     "news": {
@@ -238,22 +238,6 @@
         "status": "pending"
       },
       {
-        "symbol": "ASELS.IS",
-        "as_of": "2026-11-20",
-        "status": "evaluated",
-        "realized_5d": 0.015291,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "SAP.DE",
-        "as_of": "2026-11-20",
-        "status": "evaluated",
-        "realized_5d": 0.065113,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
         "symbol": "AAPL",
         "as_of": "2026-11-23",
         "status": "pending"
@@ -430,6 +414,16 @@
       },
       {
         "symbol": "USO",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "SAP.DE",
         "as_of": "2026-11-27",
         "status": "pending"
       }
