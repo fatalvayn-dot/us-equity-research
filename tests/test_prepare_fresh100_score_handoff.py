@@ -58,9 +58,9 @@ class Fresh100ScoreHandoffTests(unittest.TestCase):
         self.assertEqual(marker, {"run_id": 123})
 
     def test_mismatched_candidate_is_rejected_before_copy(self):
-        rows = json.loads(self.candidates.read_text())
-        rows[0]["symbol"] = "WRONG"
-        self.candidates.write_text(json.dumps(rows))
+        payload = json.loads(self.candidates.read_text())
+        payload["companies"][0]["symbol"] = "WRONG"
+        self.candidates.write_text(json.dumps(payload))
         out = self.root / "out"
         with self.assertRaisesRegex(ValueError, "aday dosyası"):
             prepare(candidates=self.candidates, financial=self.financial,
