@@ -32,7 +32,7 @@ class Fresh100ScoreHandoffTests(unittest.TestCase):
             path.mkdir(parents=True)
         rows = [{"issuer_id": str(i).zfill(10), "symbol": f"S{i}"}
                 for i in range(1, 101)]
-        self.candidates.write_text(json.dumps(rows))
+        self.candidates.write_text(json.dumps({"companies": rows}))
         (self.financial / "batch.json").write_text(json.dumps({"companies": rows}))
         (self.financial / "metadata.json").write_text(json.dumps({"companies": rows}))
         (self.financial / "companyfacts/0000000001.json").write_text("{}")
