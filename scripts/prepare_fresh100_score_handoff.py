@@ -19,7 +19,9 @@ def prepare(*, candidates: Path, financial: Path, financial_sources: Path,
             valuation: Path, output: Path, run_id: int) -> dict:
     if type(run_id) is not int or run_id <= 0:
         raise ValueError("run ID pozitif olmalıdır")
-    candidate_rows = json.loads(candidates.read_text())
+    from equity_research.mvp import validate_candidates
+
+    candidate_rows = validate_candidates(json.loads(candidates.read_text()))
     batch = json.loads((financial / "batch.json").read_text())
     valuation_report = json.loads((valuation / "report.json").read_text())
     if len(candidate_rows) != 100:

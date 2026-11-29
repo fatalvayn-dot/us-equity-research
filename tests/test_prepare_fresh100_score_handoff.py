@@ -32,7 +32,7 @@ class Fresh100ScoreHandoffTests(unittest.TestCase):
             path.mkdir(parents=True)
         rows = [{"issuer_id": str(i).zfill(10), "symbol": f"S{i}"}
                 for i in range(1, 101)]
-        self.candidates.write_text(json.dumps(rows))
+        self.candidates.write_text(json.dumps({"companies": rows}))
         (self.financial / "batch.json").write_text(json.dumps({"companies": rows}))
         (self.financial / "metadata.json").write_text(json.dumps({"companies": rows}))
         (self.financial / "companyfacts/0000000001.json").write_text("{}")
@@ -58,9 +58,9 @@ class Fresh100ScoreHandoffTests(unittest.TestCase):
         self.assertEqual(marker, {"run_id": 123})
 
     def test_mismatched_candidate_is_rejected_before_copy(self):
-        rows = json.loads(self.candidates.read_text())
-        rows[0]["symbol"] = "WRONG"
-        self.candidates.write_text(json.dumps(rows))
+        payload = json.loads(self.candidates.read_text())
+        payload["companies"][0]["symbol"] = "WRONG"
+        self.candidates.write_text(json.dumps(payload))
         out = self.root / "out"
         with self.assertRaisesRegex(ValueError, "aday dosyası"):
             prepare(candidates=self.candidates, financial=self.financial,
