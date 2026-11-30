@@ -1,6 +1,6 @@
 # Piyasa radarı — zamanlanmış araştırma
 
-- UTC zamanı: 2026-11-30T00:07:21.148599+00:00
+- UTC zamanı: 2026-11-30T08:10:46.035311+00:00
 - Durum: ok; kaynak kipi: live_attempt
 - Bu oturumdaki sinyal: 9
 - Yeni tahmin: 0; toplam: 47
