@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from scripts.select_valuation_resume import (
     AUDITED_RUN, COLLECTION_STEP, REVIEWED_STARTUP_FAILURE, REVIEWED_PUBLISHED_RERUN,
-    main_runs, select,
+    main_runs, select, REVIEWED_PRECOLLECTION_FAILURE,
 )
 
 
@@ -108,6 +108,34 @@ class ValuationResumeSelectionTests(unittest.TestCase):
         self.jobs(2, "skipped")
         with self.assertRaisesRegex(ValueError, "durum paketi eksik"):
             select([run(2), run(0)], AUDITED_RUN + 3, fetch=self.fetch)
+
+    def test_exact_precollection_failure_skips_unchanged_state(self):
+        run_id, head_sha, attempt, artifact_id, digest = REVIEWED_PRECOLLECTION_FAILURE
+        offset = run_id - AUDITED_RUN
+        failed = run(offset, conclusion="failure") | dict(
+            head_sha=head_sha, run_attempt=attempt)
+        state = artifact(id=artifact_id, digest=digest)
+        self.artifacts(offset, state)
+        self.artifacts(1, artifact())
+        self.responses[f"actions/runs/{run_id}/jobs?filter=all&per_page=100"] = {
+            "total_count": 1,
+            "jobs": [{
+                "name": "collect", "status": "completed", "conclusion": "failure",
+                "steps": [
+                    {"name": "İndirilen değerleme durumunu salt okunur doğrula",
+                     "conclusion": "success"},
+                    {"name": "Finansal batch ile 100 adayın aynı kohort olduğunu doğrula",
+                     "conclusion": "failure"},
+                    {"name": COLLECTION_STEP, "conclusion": "skipped"},
+                    {"name": "Değerleme kanıtını ve devam durumunu koru",
+                     "conclusion": "success"},
+                ],
+            }],
+        }
+        self.assertEqual(
+            select([failed, run(1)], run_id + 1, fetch=self.fetch),
+            AUDITED_RUN + 1,
+        )
 
     def test_expired_duplicate_and_failed_artifacts_block_rollback(self):
         for items, conclusion in [
