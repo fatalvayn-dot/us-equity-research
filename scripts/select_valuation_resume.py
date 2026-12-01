@@ -10,6 +10,14 @@ AUDITED_RUN = 42536567400
 # GitHub reported an internal server error before any job existed for this
 # exact attempt. See the reviewed startup failure in DEVELOPMENT_STATUS.md.
 REVIEWED_STARTUP_FAILURE = (42671436322, "a4917167600ed16d04621a2b5f1484a83d788a0f", 1)
+# This exact failed run verified and copied a valid prior checkpoint, then
+# failed cohort validation before any market-source collection. Its state artifact
+# is therefore an unchanged continuation package, not a newer valuation result.
+REVIEWED_PRECOLLECTION_FAILURE = (
+    46053502860, "3b2840cbd1b38acffb97d65c1a5867a72b482962",
+    1, 15226640262,
+    "sha256:dbdc1d29a3515e8db1ef25db9f2b8da758f6f616b8eb7da14a8088ec90d5520c",
+)
 # Attempt 1 published this state successfully. Attempt 2 stopped before
 # collection at the existing rerun guard and changed the run-level conclusion.
 REVIEWED_PUBLISHED_RERUN = (
@@ -50,6 +58,31 @@ def reviewed_publication_survives_rerun(run, state, fetch):
             <= datetime.fromisoformat(state["created_at"])
             <= datetime.fromisoformat(original["completed_at"])
             < datetime.fromisoformat(retry["started_at"]))
+
+
+
+def reviewed_precollection_failure_is_safe(run, state, fetch):
+    if (run.get("id"), run.get("head_sha"), run.get("run_attempt"),
+            state.get("id"), state.get("digest")) != REVIEWED_PRECOLLECTION_FAILURE:
+        return False
+    if run.get("status") != "completed" or run.get("conclusion") != "failure":
+        return False
+    data = fetch(f"actions/runs/{run['id']}/jobs?filter=all&per_page=100")
+    jobs = data.get("jobs", [])
+    if data.get("total_count") != len(jobs) or len(jobs) != 1:
+        return False
+    job = jobs[0]
+    if (job.get("name") != "collect" or job.get("status") != "completed"
+            or job.get("conclusion") != "failure"):
+        return False
+    steps = {step.get("name"): step.get("conclusion")
+             for step in job.get("steps", [])}
+    return (
+        steps.get("İndirilen değerleme durumunu salt okunur doğrula") == "success"
+        and steps.get("Finansal batch ile 100 adayın aynı kohort olduğunu doğrula") == "failure"
+        and steps.get(COLLECTION_STEP) == "skipped"
+        and steps.get("Değerleme kanıtını ve devam durumunu koru") == "success"
+    )
 
 
 def main_runs(fetch=api):
@@ -107,7 +140,10 @@ def select(runs, current_run, requested="", *, fetch=api):
         if (len(states) != 1 or states[0]["expired"]
                 or (run["conclusion"] != "success"
                     and (len(data["artifacts"]) != 1
-                         or not reviewed_publication_survives_rerun(run, states[0], fetch)))):
+                         or not (
+                             reviewed_publication_survives_rerun(run, states[0], fetch)
+                             or reviewed_precollection_failure_is_safe(run, states[0], fetch)
+                         )))):
             raise ValueError(
                 f"Değerleme durum paketi inceleme gerektiriyor ({run_id}); eski duruma dönülmedi"
             )
