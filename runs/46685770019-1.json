@@ -1,0 +1,474 @@
+{
+  "summary": {
+    "generated_at_utc": "2026-12-01T16:00:04.420086+00:00",
+    "status": "ok",
+    "mode": "live_attempt",
+    "agents": {
+      "proje_muduru": "tamamlandi",
+      "veri": "canli_deneme",
+      "tahmin": "referans_sinyal",
+      "haber": "not_configured",
+      "gerceklesme_denetimi": "tamamlandi",
+      "kalite_denetimi": "tamamlandi",
+      "raporlama": "tamamlandi"
+    },
+    "current_forecasts": 9,
+    "new_predictions": 9,
+    "total_predictions": 56,
+    "new_evaluations": 9,
+    "total_evaluations": 11,
+    "direction_hit_rate": 0.0909,
+    "direction_hit_sample": 11,
+    "errors": [],
+    "warnings": [],
+    "coverage": {
+      "forecast_count": 9,
+      "requested": 9,
+      "bist": "sample_only",
+      "europe": "sample_only",
+      "global_equities_and_etfs": "not_implemented",
+      "physical_commodities": "not_implemented"
+    },
+    "restrictions": {
+      "orders": false,
+      "portfolio_access": false,
+      "participation_approval": false,
+      "trading_recommendations": false,
+      "llm_agents_enabled": false
+    }
+  },
+  "research": {
+    "generated_at_utc": "2026-12-01T16:00:04.420086+00:00",
+    "mode": "live_attempt",
+    "forecast_status": "uncalibrated_research_only",
+    "news": {
+      "status": "not_configured",
+      "items": [],
+      "risk_count": null
+    },
+    "forecasts": [
+      {
+        "as_of": "2026-11-30",
+        "close": 354.0,
+        "momentum_5": 0.033396,
+        "momentum_20": 0.027189,
+        "direction": "yukari",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "AAPL",
+        "asset_group": "ABD_HISSE",
+        "source": "yfinance_daily",
+        "source_symbol": "AAPL",
+        "stooq_symbol": "aapl.us"
+      },
+      {
+        "as_of": "2026-11-30",
+        "close": 487.20001220703125,
+        "momentum_5": 0.005531,
+        "momentum_20": -0.066506,
+        "direction": "kararsiz",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "MSFT",
+        "asset_group": "ABD_HISSE",
+        "source": "yfinance_daily",
+        "source_symbol": "MSFT",
+        "stooq_symbol": "msft.us"
+      },
+      {
+        "as_of": "2026-11-30",
+        "close": 732.9199829101562,
+        "momentum_5": 0.062495,
+        "momentum_20": -0.03017,
+        "direction": "kararsiz",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "SPY",
+        "asset_group": "ABD_ETF",
+        "source": "yfinance_daily",
+        "source_symbol": "SPY",
+        "stooq_symbol": "spy.us"
+      },
+      {
+        "as_of": "2026-11-30",
+        "close": 658.1500244140625,
+        "momentum_5": 0.081683,
+        "momentum_20": -0.046836,
+        "direction": "kararsiz",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "QQQ",
+        "asset_group": "ABD_ETF",
+        "source": "yfinance_daily",
+        "source_symbol": "QQQ",
+        "stooq_symbol": "qqq.us"
+      },
+      {
+        "as_of": "2026-11-30",
+        "close": 332.1499938964844,
+        "momentum_5": 0.028742,
+        "momentum_20": -0.066417,
+        "direction": "kararsiz",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "GLD",
+        "asset_group": "EMTIA_VEKIL",
+        "source": "yfinance_daily",
+        "source_symbol": "GLD",
+        "stooq_symbol": "gld.us"
+      },
+      {
+        "as_of": "2026-11-30",
+        "close": 38.79999923706055,
+        "momentum_5": 0.0495,
+        "momentum_20": -0.130045,
+        "direction": "kararsiz",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "SLV",
+        "asset_group": "EMTIA_VEKIL",
+        "source": "yfinance_daily",
+        "source_symbol": "SLV",
+        "stooq_symbol": "slv.us"
+      },
+      {
+        "as_of": "2026-11-30",
+        "close": 137.47000122070312,
+        "momentum_5": -0.015469,
+        "momentum_20": -0.185749,
+        "direction": "asagi",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "USO",
+        "asset_group": "EMTIA_VEKIL",
+        "source": "yfinance_daily",
+        "source_symbol": "USO",
+        "stooq_symbol": "uso.us"
+      },
+      {
+        "as_of": "2026-11-30",
+        "close": 330.5,
+        "momentum_5": 0.015361,
+        "momentum_20": -0.034332,
+        "direction": "kararsiz",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "ASELS.IS",
+        "asset_group": "BIST_HISSE_ORNEK",
+        "source": "yfinance_daily",
+        "source_symbol": "ASELS.IS",
+        "stooq_symbol": null
+      },
+      {
+        "as_of": "2026-11-30",
+        "close": 192.36000061035156,
+        "momentum_5": 0.032307,
+        "momentum_20": -0.086176,
+        "direction": "kararsiz",
+        "horizon_sessions": 5,
+        "method": "5d_20d_momentum_baseline",
+        "confidence": null,
+        "eligibility": "bilinmiyor",
+        "investment_advice": false,
+        "symbol": "SAP.DE",
+        "asset_group": "AVRUPA_HISSE_ORNEK",
+        "source": "yfinance_daily",
+        "source_symbol": "SAP.DE",
+        "stooq_symbol": null
+      }
+    ],
+    "evaluation": [
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-11-20",
+        "status": "evaluated",
+        "realized_5d": 0.033396,
+        "actual": "yukari",
+        "hit": false
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-11-20",
+        "status": "evaluated",
+        "realized_5d": 0.005531,
+        "actual": "yukari",
+        "hit": false
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-11-20",
+        "status": "evaluated",
+        "realized_5d": 0.062495,
+        "actual": "yukari",
+        "hit": false
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-11-20",
+        "status": "evaluated",
+        "realized_5d": 0.081683,
+        "actual": "yukari",
+        "hit": false
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-11-20",
+        "status": "evaluated",
+        "realized_5d": 0.028742,
+        "actual": "yukari",
+        "hit": false
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-11-20",
+        "status": "evaluated",
+        "realized_5d": 0.0495,
+        "actual": "yukari",
+        "hit": false
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-11-20",
+        "status": "evaluated",
+        "realized_5d": -0.015469,
+        "actual": "asagi",
+        "hit": true
+      },
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-11-23",
+        "status": "pending"
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-11-23",
+        "status": "pending"
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-11-23",
+        "status": "pending"
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-11-23",
+        "status": "pending"
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-11-23",
+        "status": "pending"
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-11-23",
+        "status": "pending"
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-11-23",
+        "status": "pending"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-11-23",
+        "status": "evaluated",
+        "realized_5d": 0.015361,
+        "actual": "yukari",
+        "hit": false
+      },
+      {
+        "symbol": "SAP.DE",
+        "as_of": "2026-11-23",
+        "status": "evaluated",
+        "realized_5d": 0.032307,
+        "actual": "yukari",
+        "hit": false
+      },
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "SAP.DE",
+        "as_of": "2026-11-24",
+        "status": "pending"
+      },
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "SAP.DE",
+        "as_of": "2026-11-25",
+        "status": "pending"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-11-26",
+        "status": "pending"
+      },
+      {
+        "symbol": "SAP.DE",
+        "as_of": "2026-11-26",
+        "status": "pending"
+      },
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      },
+      {
+        "symbol": "SAP.DE",
+        "as_of": "2026-11-27",
+        "status": "pending"
+      }
+    ],
+    "errors": [],
+    "coverage": {
+      "forecast_count": 9,
+      "requested": 9,
+      "bist": "sample_only",
+      "europe": "sample_only",
+      "global_equities_and_etfs": "not_implemented",
+      "physical_commodities": "not_implemented"
+    },
+    "restrictions": {
+      "orders": false,
+      "portfolio_access": false,
+      "participation_approval": false,
+      "trading_recommendations": false
+    }
+  }
+}

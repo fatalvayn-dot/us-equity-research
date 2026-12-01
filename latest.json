@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-11-30T22:29:30.701812+00:00",
+    "generated_at_utc": "2026-12-01T16:00:04.420086+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -13,12 +13,12 @@
       "raporlama": "tamamlandi"
     },
     "current_forecasts": 9,
-    "new_predictions": 0,
-    "total_predictions": 47,
-    "new_evaluations": 0,
-    "total_evaluations": 2,
-    "direction_hit_rate": 0.0,
-    "direction_hit_sample": 2,
+    "new_predictions": 9,
+    "total_predictions": 56,
+    "new_evaluations": 9,
+    "total_evaluations": 11,
+    "direction_hit_rate": 0.0909,
+    "direction_hit_sample": 11,
     "errors": [],
     "warnings": [],
     "coverage": {
@@ -38,7 +38,7 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-11-30T22:29:30.701812+00:00",
+    "generated_at_utc": "2026-12-01T16:00:04.420086+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
     "news": {
@@ -48,10 +48,10 @@
     },
     "forecasts": [
       {
-        "as_of": "2026-11-27",
-        "close": 358.5400085449219,
-        "momentum_5": 0.026717,
-        "momentum_20": 0.0276,
+        "as_of": "2026-11-30",
+        "close": 354.0,
+        "momentum_5": 0.033396,
+        "momentum_20": 0.027189,
         "direction": "yukari",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -65,11 +65,11 @@
         "stooq_symbol": "aapl.us"
       },
       {
-        "as_of": "2026-11-27",
-        "close": 492.8500061035156,
-        "momentum_5": -0.010937,
-        "momentum_20": -0.07034,
-        "direction": "asagi",
+        "as_of": "2026-11-30",
+        "close": 487.20001220703125,
+        "momentum_5": 0.005531,
+        "momentum_20": -0.066506,
+        "direction": "kararsiz",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
         "confidence": null,
@@ -82,10 +82,10 @@
         "stooq_symbol": "msft.us"
       },
       {
-        "as_of": "2026-11-27",
-        "close": 728.3200073242188,
-        "momentum_5": 0.017391,
-        "momentum_20": -0.053343,
+        "as_of": "2026-11-30",
+        "close": 732.9199829101562,
+        "momentum_5": 0.062495,
+        "momentum_20": -0.03017,
         "direction": "kararsiz",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -99,10 +99,10 @@
         "stooq_symbol": "spy.us"
       },
       {
-        "as_of": "2026-11-27",
-        "close": 650.989990234375,
-        "momentum_5": 0.009224,
-        "momentum_20": -0.089957,
+        "as_of": "2026-11-30",
+        "close": 658.1500244140625,
+        "momentum_5": 0.081683,
+        "momentum_20": -0.046836,
         "direction": "kararsiz",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -116,11 +116,11 @@
         "stooq_symbol": "qqq.us"
       },
       {
-        "as_of": "2026-11-27",
-        "close": 334.3999938964844,
-        "momentum_5": -0.002327,
-        "momentum_20": -0.09271,
-        "direction": "asagi",
+        "as_of": "2026-11-30",
+        "close": 332.1499938964844,
+        "momentum_5": 0.028742,
+        "momentum_20": -0.066417,
+        "direction": "kararsiz",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
         "confidence": null,
@@ -133,11 +133,11 @@
         "stooq_symbol": "gld.us"
       },
       {
-        "as_of": "2026-11-27",
-        "close": 39.400001525878906,
-        "momentum_5": -0.006054,
-        "momentum_20": -0.166667,
-        "direction": "asagi",
+        "as_of": "2026-11-30",
+        "close": 38.79999923706055,
+        "momentum_5": 0.0495,
+        "momentum_20": -0.130045,
+        "direction": "kararsiz",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
         "confidence": null,
@@ -150,10 +150,10 @@
         "stooq_symbol": "slv.us"
       },
       {
-        "as_of": "2026-11-27",
-        "close": 137.77000427246094,
-        "momentum_5": -0.002317,
-        "momentum_20": -0.180867,
+        "as_of": "2026-11-30",
+        "close": 137.47000122070312,
+        "momentum_5": -0.015469,
+        "momentum_20": -0.185749,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -167,10 +167,10 @@
         "stooq_symbol": "uso.us"
       },
       {
-        "as_of": "2026-11-27",
-        "close": 332.0,
-        "momentum_5": 0.015291,
-        "momentum_20": -0.043228,
+        "as_of": "2026-11-30",
+        "close": 330.5,
+        "momentum_5": 0.015361,
+        "momentum_20": -0.034332,
         "direction": "kararsiz",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -184,10 +184,10 @@
         "stooq_symbol": null
       },
       {
-        "as_of": "2026-11-27",
-        "close": 195.63999938964844,
-        "momentum_5": 0.065113,
-        "momentum_20": -0.073893,
+        "as_of": "2026-11-30",
+        "close": 192.36000061035156,
+        "momentum_5": 0.032307,
+        "momentum_20": -0.086176,
         "direction": "kararsiz",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -205,37 +205,58 @@
       {
         "symbol": "AAPL",
         "as_of": "2026-11-20",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": 0.033396,
+        "actual": "yukari",
+        "hit": false
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-11-20",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": 0.005531,
+        "actual": "yukari",
+        "hit": false
       },
       {
         "symbol": "SPY",
         "as_of": "2026-11-20",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": 0.062495,
+        "actual": "yukari",
+        "hit": false
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-11-20",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": 0.081683,
+        "actual": "yukari",
+        "hit": false
       },
       {
         "symbol": "GLD",
         "as_of": "2026-11-20",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": 0.028742,
+        "actual": "yukari",
+        "hit": false
       },
       {
         "symbol": "SLV",
         "as_of": "2026-11-20",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": 0.0495,
+        "actual": "yukari",
+        "hit": false
       },
       {
         "symbol": "USO",
         "as_of": "2026-11-20",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": -0.015469,
+        "actual": "asagi",
+        "hit": true
       },
       {
         "symbol": "AAPL",
@@ -275,12 +296,18 @@
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-11-23",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": 0.015361,
+        "actual": "yukari",
+        "hit": false
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-11-23",
-        "status": "pending"
+        "status": "evaluated",
+        "realized_5d": 0.032307,
+        "actual": "yukari",
+        "hit": false
       },
       {
         "symbol": "AAPL",
