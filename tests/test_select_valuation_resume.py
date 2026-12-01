@@ -109,7 +109,7 @@ class ValuationResumeSelectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "durum paketi eksik"):
             select([run(2), run(0)], AUDITED_RUN + 3, fetch=self.fetch)
 
-    def test_exact_precollection_failure_skips_unchanged_state(self):
+    def test_exact_precollection_failure_reuses_verified_state(self):
         run_id, head_sha, attempt, artifact_id, digest = REVIEWED_PRECOLLECTION_FAILURE
         offset = run_id - AUDITED_RUN
         failed = run(offset, conclusion="failure") | dict(
@@ -134,7 +134,7 @@ class ValuationResumeSelectionTests(unittest.TestCase):
         }
         self.assertEqual(
             select([failed, run(1)], run_id + 1, fetch=self.fetch),
-            AUDITED_RUN + 1,
+            run_id,
         )
 
     def test_expired_duplicate_and_failed_artifacts_block_rollback(self):
