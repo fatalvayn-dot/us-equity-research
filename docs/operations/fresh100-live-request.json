@@ -7,6 +7,6 @@
   "paid_sources": false,
   "source_discovery_run_id": 44550896092,
   "source_evidence_artifact_id": 14543976278,
-  "notes": "Isolated user-authorized second Fresh100 scan on 2026-11-28 as a distinct Actions run; first attempt only; old SQLite checkpoints not used; same candidate SHA and no investment orders, paid sources, Google Finance scraping, or unlicensed ingestion.",
+  "notes": "User-directed Fresh100 rerun on 2026-12-01 after same-cohort handoff fix; use a fresh isolated Actions run; no old SQLite checkpoint; same pinned 100-candidate SHA; no investment orders, paid sources, Google Finance scraping, or unlicensed ingestion.",
   "request_id": "fresh100-score-handoff-20261123-1"
 }
