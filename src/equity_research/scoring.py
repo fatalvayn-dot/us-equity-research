@@ -90,8 +90,10 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
         raise ValueError('unsupported model version')
     model_registry=LEGACY_MODELS if model_version==MODEL_VERSION else MODELS
     sources = {}
+    sources_by_proof = {}
     for response in responses:
         if response.retrieved_at>as_of:continue
+        sources_by_proof[(response.url,response.sha256)]=response
         old=sources.get(response.url)
         if old is None or response.retrieved_at>old.retrieved_at:sources[response.url]=response
         elif old.retrieved_at==response.retrieved_at and old.sha256!=response.sha256:raise ValueError('conflicting raw observations')
@@ -291,7 +293,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             peer=comparative.get(row['issuer_id'])
             valuation_row=by_valuation.get(row['issuer_id'])
             price_evidence=(valuation_row or {}).get('price_check',{}).get('evidence',{})
-            price_response=sources.get(price_evidence.get('source_url'))
+            price_response=sources_by_proof.get((price_evidence.get('source_url'),price_evidence.get('raw_sha256')))
             partial=preliminary_score(source,peer,valuation_row,price_response)
             row.update(partial)
             if partial['score_type']=='preliminary':
