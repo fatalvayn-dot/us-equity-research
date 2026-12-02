@@ -11,7 +11,7 @@ def render_score_html(report):
                       if report.get('analysis_mode') == 'archived_source_replay_not_current_analysis' else '')
     def number(value,digits=6):return format(Decimal(str(value)),f'.{digits}f')
     ranked_rows=sorted((c for c in report['companies'] if c.get('total_score') is not None),key=lambda c:(-Decimal(str(c['total_score'])),c['symbol']))
-    ranked=''.join('<tr>'+''.join('<td>'+e(v)+'</td>' for v in (i,c['symbol'],c['score_type'],c['total_score'],c['data_coverage_pct'],c['confidence']))+'</tr>' for i,c in enumerate(ranked_rows,1))
+    ranked=''.join('<tr>'+''.join('<td>'+e(v)+'</td>' for v in (i,c['symbol'],c.get('score_type','full'),c['total_score'],c.get('data_coverage_pct','—'),c.get('confidence','medium')))+'</tr>' for i,c in enumerate(ranked_rows,1))
     cards=[]
     for c in report['companies']:
         score='puan yok' if c['total_score'] is None else e(c['total_score'])+' / 100'
@@ -40,10 +40,10 @@ Bu, gerçek hisse sayısı veya istatistiksel güven aralığı değildir. Böl�
 <p><a href="{e(market['source_url'])}" target="_blank" rel="noopener noreferrer">Piyasa geçmişi</a><small>{e(market['raw_sha256'])}</small></p>
 <div class="scroll"><table><thead><tr><th>Alan</th><th>Değer</th><th>Dönem</th><th>İlk kaynak</th><th>Bağımsız kontrol</th></tr></thead><tbody>{''.join(proof)}</tbody></table></div>'''
         elif c['total_score'] is not None:
-            extra='<p>Eksik alanlar: '+e(', '.join(c.get('missing_fields',[])) or 'yok')+'</p><p>Risk bayrakları: '+e(', '.join(c.get('risk_flags',[])) or 'yok')+'</p><p>Kullanılan ağırlıklar (yeniden ölçeklenmiş): '+e(json.dumps(c.get('used_weights',{}),ensure_ascii=False))+'</p>'
+            extra='<p>Eksik alanlar: '+e(', '.join(c.get('missing_fields',[])) or 'yok')+'</p><p>Risk bayrakları: '+e(', '.join(c.get('risk_flags',[])) or 'yok')+'</p><p>Kullanılan ağırlıklar (yeniden ölçeklenmiş): '+e(json.dumps(c.get('used_weights',{}),ensure_ascii=False,default=str))+'</p>'
             for name,component in c['components'].items():
                 if component.get('basis'):
-                    extra += '<p>'+e(name)+': '+e(json.dumps(component['basis'],ensure_ascii=False))+'</p>'
+                    extra += '<p>'+e(name)+': '+e(json.dumps(component['basis'],ensure_ascii=False,default=str))+'</p>'
         coverage='—' if c.get('data_coverage_pct') is None else e(c.get('data_coverage_pct'))+'%'
         components=''.join('<tr><td>'+e(k)+'</td><td>'+('hesaplanmadı' if v['score'] is None else e(v['score']))+'</td><td>'+e(v.get('effective_weight',v['weight']))+'</td></tr>' for k,v in c['components'].items())
         cards.append(f'''<article data-scored="{str(c['total_score'] is not None).lower()}">
