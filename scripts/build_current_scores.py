@@ -1,7 +1,9 @@
 """Bind the exact common100 financial/comparison inputs to a dated market collection."""
 import argparse
+import csv
 import gzip
 import hashlib
+import io
 import json
 import os
 import tempfile
@@ -12,13 +14,13 @@ from pathlib import Path
 from equity_research.cache import encode
 from equity_research.evidence_bundle import read_bundle
 from equity_research.mvp import save_json, save_text
-from equity_research.scoring import build_score_report, ACTIVE_MODEL_VERSION, render_score_markdown
+from equity_research.scoring import build_score_report, PRELIMINARY_MODEL_VERSION, render_score_markdown
 from equity_research.sec_attestation import guard_selected_batch
 from equity_research.score_html import render_score_html
 
 
 def build(*, financial, current, prior, sources, output, as_of, financial_sources=(),
-          sec_stage1=None, sec_raw_dir=None, model_version=ACTIVE_MODEL_VERSION,
+          sec_stage1=None, sec_raw_dir=None, model_version=PRELIMINARY_MODEL_VERSION,
           mode='current_market_sources_with_recorded_financial_inputs'):
     if mode not in ('current_market_sources_with_recorded_financial_inputs',
                     'archived_source_replay_not_current_analysis'):
@@ -59,6 +61,14 @@ def build(*, financial, current, prior, sources, output, as_of, financial_source
         if temporary and os.path.exists(temporary):os.unlink(temporary)
     save_text(output/'report.md',render_score_markdown(report))
     save_text(output/'report.html',render_score_html(report))
+    table=io.StringIO(newline='')
+    columns=('symbol','issuer_id','score_type','total_score','data_coverage_pct','confidence',
+             'model_version','missing_fields','risk_flags','used_weights','hard_exclusion')
+    writer=csv.DictWriter(table,fieldnames=columns,extrasaction='ignore');writer.writeheader()
+    for row in report['companies']:
+        writer.writerow({k:json.dumps(row.get(k),default=encode,ensure_ascii=False) if isinstance(row.get(k),(dict,list)) else row.get(k)
+                         for k in columns})
+    save_text(output/'companies.csv',table.getvalue())
     save_json(output/'manifest.json',dict(as_of=as_of,summary=report['summary'],mvp_accepted=False,
         mode=mode,new_http_requests=0,
         source_bundle_manifest_sha256=hashlib.sha256((inputs[3]/'manifest.json').read_bytes()).hexdigest(),
@@ -67,7 +77,7 @@ def build(*, financial, current, prior, sources, output, as_of, financial_source
         input_provenance=report['input_provenance'],
         supplemental_sec_evidence=corroboration,
         files={name:hashlib.sha256((output/name).read_bytes()).hexdigest()
-               for name in ('report.json.gz','report.md','report.html')}))
+               for name in ('report.json.gz','report.md','report.html','companies.csv')}))
     return report
 
 
