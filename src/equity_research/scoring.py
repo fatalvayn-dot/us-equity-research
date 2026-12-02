@@ -356,7 +356,7 @@ def render_score_markdown(report):
             lines.extend(['','Skor türü: düşük/orta/yüksek güvenli ön puan; veri kapsamı '+cell(c.get('data_coverage_pct'))+'%; güven '+cell(c.get('confidence'))+'.',
                 'Eksik alanlar: '+cell(', '.join(c.get('missing_fields',[])) or 'yok')+'.',
                 'Risk bayrakları: '+cell(', '.join(c.get('risk_flags',[])) or 'yok')+'.',
-                'Yeniden ölçeklenen ağırlıklar: '+cell(json.dumps(c.get('used_weights',{}),ensure_ascii=False))+'.'])
+                'Yeniden ölçeklenen ağırlıklar: '+cell(json.dumps(c.get('used_weights',{}),ensure_ascii=False,default=str))+'.'])
             continue
         lines.extend(['','Değerlemede bildirilen hisse adedine %25 ve bir raporlama hassasiyet birimi eklenir. Bu bir stres varsayımıdır; gözlenen hisse sayısı veya güven aralığı değildir.',
             'Finansal uygunluk, değerleme puanı ve gözlenen piyasa riski ayrı değerlendirilir. Nitel risk, yönetim ve sermaye değişiklikleri onaylanmamıştır; yatırım onayı verilmemiştir.',''])
