@@ -116,11 +116,12 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
         row=dict(issuer_id=cik,symbol=symbol,status='review_required',model_version=model_version,
             model_id=None,components={k:dict(weight=w,score=None) for k,w in SCORE_WEIGHTS.items()},
             total_score=None,rank=None,blockers=[],model_scope_eligible=False,investment_approved=False,
-            score_type='unscored',data_coverage_pct=Decimal(0),confidence='low',missing_fields=[],
-            risk_flags=[],used_weights={},
             financial_review=company['financial_assessment'],valuation=None,market_risk=None,
             limitations=['research_threshold_hypotheses_not_validated_return_prediction',
                 'qualitative_filings_news_governance_and_full_capital_changes_not_cleared'])
+        if model_version==PRELIMINARY_MODEL_VERSION:
+            row.update(score_type='unscored',data_coverage_pct=Decimal(0),confidence='low',
+                missing_fields=[],risk_flags=[],used_weights={})
         companies.append(row)
         # Permanent user policy takes precedence over financial quality and
         # model eligibility. Never publish bank/insurance research scores.
@@ -131,7 +132,9 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             except (ProviderFailure,ValueError,KeyError,TypeError,ArithmeticError):
                 exclusion_snapshot=None
             if exclusion_snapshot is not None and excluded_banking_or_insurance(exclusion_snapshot.sic_label):
-                row.update(status='excluded_sector',score_type='excluded',hard_exclusion='banking_or_insurance_permanently_excluded',blockers=['banking_or_insurance_permanently_excluded'])
+                row.update(status='excluded_sector',blockers=['banking_or_insurance_permanently_excluded'])
+                if model_version==PRELIMINARY_MODEL_VERSION:
+                    row.update(score_type='excluded',hard_exclusion='banking_or_insurance_permanently_excluded')
                 continue
         if gate=='critical_review_required':
             row.update(status='critical_review_required',blockers=['critical_financial_review']);continue
@@ -264,9 +267,6 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     used_definition=SPECS[a].accounting_definition,policy=V3_ALTERNATE_POLICY) for f,a in alternates.items()]
                 row['limitations']=row['limitations']+['alternate_definitions_used_not_equivalent_to_required_concepts']
             row.update(status='scored_research_hypothesis',model_scope_eligible=True,
-                score_type='full',data_coverage_pct=Decimal(100),confidence='high',missing_fields=[],
-                used_weights=dict(SCORE_WEIGHTS),
-                risk_flags=['participation_screen_pending','alcohol_activity_screen_pending'],
                 evidence=dict(financial_confirmations=checks,prior_revenue_confirmation=asdict(check_prior),growth=growth),
                 metrics=dict(liabilities_to_assets=leverage,current_ratio=liquidity,operating_margin=margin,
                     ocf_less_ppe_margin=cash_margin,contract_revenue_growth=growth['value']),
@@ -275,6 +275,10 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     assumption='25% extra shares plus one reported precision quantum; stress scenario, not a confidence interval'),
                 rationale=['all six required components computed from verified inputs','critical financial review checked before totals',
                     'valuation uses explicit dated-share stress assumption','qualitative risk clearance and investment approval remain absent'])
+            if model_version==PRELIMINARY_MODEL_VERSION:
+                row.update(score_type='full',data_coverage_pct=Decimal(100),confidence='high',missing_fields=[],
+                    used_weights=dict(SCORE_WEIGHTS),
+                    risk_flags=['participation_screen_pending','alcohol_activity_screen_pending'])
         except (ProviderFailure,ValueError,KeyError,TypeError,ArithmeticError) as exc:
             row.update(status='evidence_rejected',failed_validation_stage=validation_stage,blockers=['source_period_definition_class_or_market_contract_failed'],
                 provider_status=exc.status.value if isinstance(exc,ProviderFailure) else Status.INVALID_DATA.value,
@@ -300,24 +304,31 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             else:
                 row['status']='unscored_no_observable_core_metrics'
                 row['blockers']=row['blockers'] or ['no_financial_core_component_with_definition_and_period_match']
-    ordered=sorted((c for c in companies if c['score_type']=='full' and c['total_score'] is not None),key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
+    ordered=sorted((c for c in companies if ((c.get('score_type')=='full') if model_version==PRELIMINARY_MODEL_VERSION
+        else c['status']=='scored_research_hypothesis') and c['total_score'] is not None),key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
     ranking=[]
     for i,c in enumerate(ordered,1):
         c['rank']=i;ranking.append(dict(rank=i,symbol=c['symbol'],issuer_id=c['issuer_id'],score=c['total_score'],model_id=c['model_id']))
     market_policy={} if model_version not in BATCH_MODELS else dict(market_evidence_policy=dict(
         mode='dated_batch_research',maximum_response_age_seconds=int(market_ttl.total_seconds()),
         live_price_ttl_seconds=int(PRICE_TTL.total_seconds()),live_price_service=False))
-    preliminary_ordered=sorted((c for c in companies if c['score_type']=='preliminary' and c['total_score'] is not None),key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
+    preliminary_ordered=sorted((c for c in companies if c.get('score_type')=='preliminary' and c['total_score'] is not None),key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
     for i,c in enumerate(preliminary_ordered,1):c['preliminary_rank']=i
-    return dict(**market_policy,schema_version=1,model_version=model_version,as_of=as_of,score_weights=dict(SCORE_WEIGHTS),
-        companies=companies,ranking=ranking,input_provenance=provenance,summary=dict(candidates=len(companies),scored_companies=len(ranking),
-            full_score_companies=sum(c['score_type']=='full' for c in companies),
-            preliminary_score_companies=sum(c['score_type']=='preliminary' for c in companies),
-            scored_with_full_or_preliminary=sum(c['score_type'] in ('full','preliminary') for c in companies),
-            excluded_companies=sum(c['score_type']=='excluded' for c in companies),
-            unscored=sum(c['score_type']=='unscored' for c in companies),
+    if model_version==PRELIMINARY_MODEL_VERSION:
+        summary=dict(candidates=len(companies),scored_companies=len(ranking),
+            full_score_companies=sum(c.get('score_type')=='full' for c in companies),
+            preliminary_score_companies=sum(c.get('score_type')=='preliminary' for c in companies),
+            scored_with_full_or_preliminary=sum(c.get('score_type') in ('full','preliminary') for c in companies),
+            excluded_companies=sum(c.get('score_type')=='excluded' for c in companies),
+            unscored=sum(c.get('score_type')=='unscored' for c in companies),
             critical_review=sum(c['status']=='critical_review_required' for c in companies),
-            preliminary_ranking=[dict(rank=i,symbol=c['symbol'],issuer_id=c['issuer_id'],score=c['total_score'],coverage_pct=c['data_coverage_pct'],confidence=c['confidence']) for i,c in enumerate(preliminary_ordered,1)]),
+            preliminary_ranking=[dict(rank=i,symbol=c['symbol'],issuer_id=c['issuer_id'],score=c['total_score'],coverage_pct=c['data_coverage_pct'],confidence=c['confidence']) for i,c in enumerate(preliminary_ordered,1)])
+    else:
+        summary=dict(candidates=len(companies),scored_companies=len(ranking),
+            critical_review=sum(c['status']=='critical_review_required' for c in companies),
+            unscored=len(companies)-len(ranking))
+    return dict(**market_policy,schema_version=1,model_version=model_version,as_of=as_of,score_weights=dict(SCORE_WEIGHTS),
+        companies=companies,ranking=ranking,input_provenance=provenance,summary=summary,
         mvp_accepted=False,hundred_active_common_shares_accepted=False,new_network_requests=0,
         limitations=[('limited_SIC_model_coverage' if model_version==MODEL_VERSION else 'provisional_SIC_sector_hypotheses'),
                      'no_strategy_performance_validation','not_investment_or_trade_approval'])
