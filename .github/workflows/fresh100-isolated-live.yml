@@ -140,6 +140,30 @@ jobs:
             --financial-sources data/fresh100/financial-sources \
             --output data/fresh100/scoring \
             --as-of "$ASOF"
+      - name: Fresh100 skor kabul olcutlerini dogrula
+        id: acceptance
+        if: steps.score.outcome == 'success'
+        env:
+          PYTHONPATH: src
+        run: |
+          python - <<'PY'
+          import gzip,hashlib,json
+          from pathlib import Path
+          from equity_research.mvp import validate_candidates
+          candidates=Path('docs/evidence/common100/candidates.json').read_bytes()
+          expected=json.loads(Path('docs/operations/fresh100-live-request.json').read_text())['candidate_sha256']
+          if hashlib.sha256(candidates).hexdigest()!=expected:
+              raise SystemExit('Fresh100 aday listesi SHA-256 uyuşmuyor')
+          wanted=validate_candidates(json.loads(candidates))
+          report=json.loads(gzip.decompress(Path('data/fresh100/scoring/report.json.gz').read_bytes()))
+          rows=report['companies']; scored=[r for r in rows if r.get('score_type') in ('full','preliminary') and r.get('total_score') is not None]
+          excluded=[r for r in rows if r.get('score_type')=='excluded']
+          bad=[r for r in excluded if r.get('hard_exclusion')!='banking_or_insurance_permanently_excluded']
+          if len(rows)!=100 or {(r['symbol'],r['issuer_id']) for r in rows}!={(r['symbol'],r['issuer_id']) for r in wanted} or len(scored)!=100 or bad:
+              print(json.dumps({'rows':len(rows),'scored':len(scored),'excluded':len(excluded),'bad_exclusions':[r['symbol'] for r in bad]},ensure_ascii=False))
+              raise SystemExit('Fresh100 100/100 skor veya kesin eleme kabul olcutu saglanmadi')
+          print(json.dumps({'rows':len(rows),'full':sum(r['score_type']=='full' for r in rows),'preliminary':sum(r['score_type']=='preliminary' for r in rows),'excluded':len(excluded),'candidate_sha256':expected},ensure_ascii=False))
+          PY
       - name: Yeni 100 kimlik ve kaynak durumunu raporla
         if: always() && steps.financial.outcome == 'success'
         run: |
@@ -163,7 +187,8 @@ jobs:
           score=Path('data/fresh100/scoring/manifest.json')
           if score.exists():
               x=json.loads(score.read_text())
-              lines.append(f"- Tam puanli arastirma sayisi: {x.get('summary',{}).get('scored_companies')}")
+              s=x.get('summary',{})
+              lines.append(f"- Tam puan: {s.get('full_score_companies',0)}; on puan: {s.get('preliminary_score_companies',0)}; toplam puan: {s.get('scored_with_full_or_preliminary',0)}; puansiz: {s.get('unscored',0)}")
           else:
               lines.append('- Tam puanli skor raporu henuz uretilemedi, engeller devam ediyor.')
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out: out.write('\n'.join(lines)+'\n')
@@ -221,5 +246,6 @@ jobs:
             data/fresh100/valuation/source-bundle
             data/fresh100/score-plans
             data/fresh100/scoring
+            data/fresh100/scoring/companies.csv
           retention-days: 90
           if-no-files-found: warn
