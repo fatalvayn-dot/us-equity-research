@@ -3,7 +3,10 @@
 Missing inputs are omitted and the original component weights are renormalized.
 This module never turns absent data into a zero or a neutral imputation.
 """
+import json
+from datetime import datetime, timezone
 from decimal import Decimal
+from statistics import median
 
 PRELIMINARY_MODEL_VERSION = "fresh100-common-core-preliminary-v1"
 CORE_WEIGHTS = {
@@ -47,7 +50,50 @@ def _inverse_bands(value, thresholds):
                  if value <= Decimal(str(threshold))), Decimal(0))
 
 
-def preliminary_score(company, peer, valuation_row):
+def _short_window_liquidity(company, valuation_row, price_response):
+    """A clearly half-weighted liquidity observation when long history is unavailable."""
+    quote = (valuation_row or {}).get("price_check", {}).get("evidence")
+    if not quote or not price_response or price_response.url != quote.get("source_url"):
+        return None
+    try:
+        payload = json.loads(price_response.body)
+        chart = payload["chart"]
+        if chart.get("error") is not None or len(chart.get("result", [])) != 1:
+            return None
+        item = chart["result"][0]; meta = item["meta"]
+        if (meta.get("symbol") != company["symbol"] or meta.get("currency") != "USD"
+                or meta.get("instrumentType") != "EQUITY" or meta.get("dataGranularity") != "1d"
+                or meta.get("range") != "5d" or quote.get("currency") != "USD"):
+            return None
+        timestamps = item["timestamp"]; quotes = item["indicators"]["quote"]
+        if len(quotes) != 1 or not isinstance(timestamps, list):
+            return None
+        close, volume = quotes[0]["close"], quotes[0]["volume"]
+        if not isinstance(close, list) or not isinstance(volume, list) or len(close) != len(timestamps) or len(volume) != len(timestamps):
+            return None
+        quote_day = datetime.fromisoformat(str(quote["market_at"]).replace("Z", "+00:00")).date()
+        rows = []
+        for stamp, c, v in zip(timestamps, close, volume):
+            if type(stamp) is not int or type(v) is not int or v < 0 or type(c) not in (int, float):
+                continue
+            at = datetime.fromtimestamp(stamp, timezone.utc)
+            if at.date() >= quote_day or at > price_response.retrieved_at:
+                continue
+            close_value = Decimal(str(c))
+            if close_value > 0 and close_value.is_finite():
+                rows.append(close_value * Decimal(v))
+        if len(rows) < 3:
+            return None
+        median_volume = median(rows)
+        score = Decimal(2) if median_volume >= 50000000 else Decimal(1) if median_volume >= 10000000 else Decimal(0)
+        return score, {"formula": "5-session median close*volume; liquidity-only 2-point subcomponent",
+                       "median_daily_dollar_volume": median_volume, "observations": len(rows),
+                       "source_url": price_response.url, "raw_sha256": price_response.sha256}
+    except (KeyError, TypeError, ValueError, ArithmeticError, OverflowError):
+        return None
+
+
+def preliminary_score(company, peer, valuation_row, price_response=None):
     """Return a low/medium/high-confidence score from complete available components."""
     facts = {name: _fact(company, name) for name in (
         "assets", "liabilities", "current_assets", "current_liabilities", "net_income",
@@ -186,6 +232,12 @@ def preliminary_score(company, peer, valuation_row):
                               "source_url": history.get("source_url"), "raw_sha256": history.get("raw_sha256")}
         except (KeyError, ValueError, TypeError, ArithmeticError):
             pass
+    if "risk" not in available:
+        short_liquidity = _short_window_liquidity(company, valuation_row, price_response)
+        if short_liquidity is not None:
+            available["risk"], bases["risk"] = short_liquidity
+            component_weights["risk"] = Decimal(2)
+            missing.add("63_session_market_risk_history")
 
     used = sum((component_weights[name] for name in available), Decimal(0))
     coverage = used
@@ -204,6 +256,8 @@ def preliminary_score(company, peer, valuation_row):
         risk_flags.append("negative_equity_balance_deficit")
     if company.get("scope_status") not in (None, "eligible", "reviewed"):
         risk_flags.append("sector_scope_not_cleared")
+    if "risk" in bases and "5-session" in bases["risk"].get("formula", ""):
+        risk_flags.append("short_history_liquidity_only")
     risk_flags.extend(("participation_screen_pending", "alcohol_activity_screen_pending"))
     components = {name: {"weight": weight, "score": available.get(name),
                          "effective_weight": component_weights.get(name, Decimal(0)),
