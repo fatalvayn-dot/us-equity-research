@@ -1,4 +1,7 @@
 import unittest
+import json
+from datetime import datetime, timezone
+from types import SimpleNamespace
 
 from equity_research.preliminary import preliminary_score
 
@@ -40,6 +43,23 @@ class PreliminaryScoringTests(unittest.TestCase):
         self.assertEqual(score["score_type"], "unscored")
         self.assertIsNone(score["total_score"])
         self.assertEqual(score["data_coverage_pct"], 0)
+
+    def test_short_market_liquidity_is_labeled_and_gets_only_its_observed_weight(self):
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/TEST?interval=1d&range=5d"
+        stamps = [int(datetime(2026, 11, d, 16, tzinfo=timezone.utc).timestamp()) for d in (25, 26, 27, 30, 1)]
+        response = SimpleNamespace(url=url, body=json.dumps({"chart": {"error": None, "result": [{
+            "meta": {"symbol": "TEST", "currency": "USD", "instrumentType": "EQUITY",
+                     "dataGranularity": "1d", "range": "5d"},
+            "timestamp": stamps,
+            "indicators": {"quote": [{"close": [100, 100, 100, 100, 100], "volume": [600000, 600000, 600000, 600000, 600000]}]},
+        }]}}), retrieved_at=datetime(2026, 12, 2, tzinfo=timezone.utc), sha256="abc")
+        valuation = {"price_check": {"evidence": {"source_url": url, "currency": "USD",
+                                                     "market_at": "2026-12-01T21:00:00+00:00"}}}
+        score = preliminary_score(company(), None, valuation, response)
+        self.assertEqual(score["score_type"], "preliminary")
+        self.assertEqual(score["data_coverage_pct"], 2)
+        self.assertEqual(score["components"]["risk"]["score"], 2)
+        self.assertIn("short_history_liquidity_only", score["risk_flags"])
 
     def test_misaligned_periods_do_not_create_a_margin(self):
         fields = [fact("operating_income", 20, "2025-01-01"),
