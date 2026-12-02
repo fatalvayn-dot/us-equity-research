@@ -19,8 +19,10 @@ XBRL tanımları kaydedilir. Finansal güç için toplam ve kısa vadeli bilanç
 oranlarının tamamı; nakit akışı için aynı döneme ait faaliyet nakdi, yatırım
 harcaması ve gelir; büyüme için aynı gelir tanımıyla önceki dönem; değerleme
 için nakit akışı, fiyat ve bildirilen hisse adedi gerekir. Risk bileşeni,
-finansal inceleme tamamlandığında tam; tamamlanmadığında yalnızca geçerli piyasa
-geçmişi varsa piyasa alt bileşeni olarak yarım ağırlıkla kullanılabilir.
+finansal inceleme tamamlandığında tam puanlanır. Yıllık piyasa geçmişi varsa
+oynaklık ve likidite alt bileşenleri 5/10 ağırlıkla kullanılabilir. Bu da
+yoksa doğrulanmış beş seanslık kotasyon yalnızca likiditenin 2/10 ağırlığını
+üretir; bayrakta kısa gözlem penceresi açıkça yazılır.
 
 İki yıllık dönem, para birimi veya tanım uyuşmuyorsa bileşen hesaplanmaz.
 İşlem bazlı Yahoo verisi, SEC verisi yok diye otomatik kabul edilmez; alana
@@ -50,5 +52,7 @@ hisse sınıfı ve tüm sermaye değişiklikleri bu skorda onaylanmış sayılma
 
 - v1 (2026-12-02): sektör dışı ve eksik veri için ağırlıkları yeniden ölçekleyen
   ortak çekirdek ön puan eklendi; `companies.csv` dışa aktarımı ve skor
-  kapsam/güven/risk alanları eklendi. Fresh100 listesindeki XOM CIK eşleşmesi
+  kapsam/güven/risk alanları eklendi. Uzun dönem geçmişi olmayan satırlarda,
+  uygun kotasyon varsa 5 seanslık likidite 2/10 risk ağırlığıyla işaretli
+  olarak kullanılabilir. Fresh100 listesindeki XOM CIK eşleşmesi
   ana şirket CIK'i `0000034088` olarak düzeltildi; aday ticker kümesi değişmedi.
