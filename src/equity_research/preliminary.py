@@ -1,0 +1,224 @@
+"""Sparse, evidence-backed common-core scores for companies without full models.
+
+Missing inputs are omitted and the original component weights are renormalized.
+This module never turns absent data into a zero or a neutral imputation.
+"""
+from decimal import Decimal
+
+PRELIMINARY_MODEL_VERSION = "fresh100-common-core-preliminary-v1"
+CORE_WEIGHTS = {
+    "financial_strength": Decimal("20"),
+    "valuation": Decimal("20"),
+    "growth": Decimal("20"),
+    "profitability": Decimal("15"),
+    "cash_flow": Decimal("15"),
+    "risk": Decimal("10"),
+}
+CORE_FIELDS = {
+    "financial_strength": ("assets", "liabilities", "current_assets", "current_liabilities"),
+    "valuation": ("operating_cash_flow", "capital_expenditure", "price", "shares"),
+    "growth": ("revenue", "prior_revenue"),
+    "profitability": ("operating_income", "revenue"),
+    "cash_flow": ("operating_cash_flow", "capital_expenditure", "revenue"),
+    "risk": ("financial_review",),
+}
+
+
+def _fact(company, name):
+    item = next((x for x in company.get("fields", [])
+                 if x.get("query", {}).get("field") == name and x.get("state") == "collected"), None)
+    if not item or not isinstance(item.get("fact"), dict):
+        return None
+    return item["fact"]
+
+
+def _same_period(*facts):
+    return bool(facts) and len({(f.get("period_start"), f.get("period_end"), f.get("currency"))
+                                 for f in facts}) == 1
+
+
+def _bands(value, thresholds):
+    return next((Decimal(str(points)) for threshold, points in thresholds
+                 if value >= Decimal(str(threshold))), Decimal(0))
+
+
+def _inverse_bands(value, thresholds):
+    return next((Decimal(str(points)) for threshold, points in thresholds
+                 if value <= Decimal(str(threshold))), Decimal(0))
+
+
+def preliminary_score(company, peer, valuation_row):
+    """Return a low/medium/high-confidence score from complete available components."""
+    facts = {name: _fact(company, name) for name in (
+        "assets", "liabilities", "current_assets", "current_liabilities", "net_income",
+        "operating_income", "operating_cash_flow", "capital_expenditure", "revenue")}
+    values = {name: Decimal(item["value"]) for name, item in facts.items() if item is not None}
+    available = {}
+    component_weights = {}
+    bases = {}
+    missing = set()
+
+    balance_fields = ("assets", "liabilities", "current_assets", "current_liabilities")
+    if all(facts.get(k) for k in balance_fields) and _same_period(*(facts[k] for k in balance_fields)):
+        a, l, ca, cl = (values[k] for k in balance_fields)
+        if a > 0 and cl > 0:
+            leverage, current_ratio = l / a, ca / cl
+            available["financial_strength"] = (
+                _inverse_bands(leverage, ((".3", 10), (".5", 7.5), (".7", 5), ("1", 2.5)))
+                + _bands(current_ratio, (("2", 10), ("1.5", 7.5), ("1", 5), (".75", 2.5))))
+            bases["financial_strength"] = {"formula": "liabilities/assets + current_assets/current_liabilities",
+                                           "liabilities_to_assets": leverage, "current_ratio": current_ratio}
+            component_weights["financial_strength"] = CORE_WEIGHTS["financial_strength"]
+    else:
+        missing.update(balance_fields)
+
+    revenue, operating_income = facts.get("revenue"), facts.get("operating_income")
+    if revenue and operating_income and _same_period(revenue, operating_income) and values["revenue"] > 0:
+        margin = values["operating_income"] / values["revenue"]
+        available["profitability"] = _bands(margin, ((".20", 15), (".12", 10), (".05", 5), ("0", 2)))
+        component_weights["profitability"] = CORE_WEIGHTS["profitability"]
+        bases["profitability"] = {"formula": "operating_income/revenue; shared provisional bands", "margin": margin,
+                                  "source_definitions": [operating_income["accounting_definition"], revenue["accounting_definition"]]}
+    elif operating_income:
+        total_revenue = _fact(company, "revenue_total")
+        total_value = Decimal(total_revenue["value"]) if total_revenue else Decimal(0)
+        if total_revenue and _same_period(operating_income, total_revenue) and total_value > 0:
+            margin = Decimal(operating_income["value"]) / total_value
+            available["profitability"] = _bands(margin, ((".20", 15), (".12", 10), (".05", 5), ("0", 2)))
+            component_weights["profitability"] = CORE_WEIGHTS["profitability"]
+            bases["profitability"] = {"formula": "operating_income/revenue_total; exact same-period reported concepts",
+                                      "margin": margin, "source_definitions": [operating_income["accounting_definition"], total_revenue["accounting_definition"]]}
+        else:
+            missing.update(("operating_income", "revenue"))
+    else:
+        net_income = facts.get("net_income") or _fact(company, "profit_loss")
+        net_revenue = revenue or _fact(company, "revenue_total")
+        if net_income and net_revenue and _same_period(net_income, net_revenue) and Decimal(net_revenue["value"]) > 0:
+            net_margin = Decimal(net_income["value"]) / Decimal(net_revenue["value"])
+            available["profitability"] = _bands(net_margin, ((".15", 15), (".10", 10), (".05", 5), ("0", 2)))
+            component_weights["profitability"] = CORE_WEIGHTS["profitability"]
+            bases["profitability"] = {"formula": "net_income/revenue; net-margin bands",
+                                      "margin": net_margin, "source_definitions": [net_income["accounting_definition"], net_revenue["accounting_definition"]]}
+    if "profitability" not in available:
+        gross_profit = _fact(company, "gross_profit")
+        gross_revenue = revenue or _fact(company, "revenue_total")
+        if gross_profit and gross_revenue and _same_period(gross_profit, gross_revenue):
+            gross_margin = Decimal(gross_profit["value"]) / Decimal(gross_revenue["value"])
+            if Decimal(gross_revenue["value"]) > 0:
+                available["profitability"] = _bands(gross_margin, ((".40", 15), (".25", 10), (".10", 5), ("0", 2)))
+                component_weights["profitability"] = CORE_WEIGHTS["profitability"]
+                bases["profitability"] = {"formula": "gross_profit/revenue_total; gross-margin bands",
+                                          "margin": gross_margin, "source_definitions": [gross_profit["accounting_definition"], gross_revenue["accounting_definition"]]}
+            else:
+                missing.update(("gross_profit", "revenue_total"))
+        else:
+            missing.update(("operating_income", "revenue", "gross_profit", "revenue_total"))
+
+    ocf, capex = facts.get("operating_cash_flow"), facts.get("capital_expenditure")
+    if ocf and capex and revenue and _same_period(ocf, capex, revenue) and values["revenue"] > 0:
+        cash_margin = (values["operating_cash_flow"] - values["capital_expenditure"]) / values["revenue"]
+        available["cash_flow"] = _bands(cash_margin, ((".20", 15), (".10", 10), (".05", 5), ("0", 2)))
+        component_weights["cash_flow"] = CORE_WEIGHTS["cash_flow"]
+        bases["cash_flow"] = {"formula": "(operating_cash_flow-capital_expenditure)/revenue", "margin": cash_margin}
+    else:
+        missing.update(("operating_cash_flow", "capital_expenditure", "revenue"))
+
+    prior_revenue = None
+    if peer and peer.get("symbol") == company.get("symbol") and peer.get("status") == "review_required":
+        calc = next((x for x in peer.get("calculations", []) if x.get("field") == "revenue"), None)
+        if calc and calc.get("value") is not None and len(calc.get("inputs", [])) == 2:
+            current, prior = calc["inputs"]
+            current_fact = facts.get("revenue")
+            if current_fact and all(current.get(k) == current_fact.get(k) for k in
+                                    ("issuer_id", "period_start", "period_end", "currency", "accounting_definition", "value")):
+                prior_revenue = Decimal(prior["value"])
+                growth = Decimal(str(calc["value"]))
+                available["growth"] = _bands(growth, ((".20", 20), (".10", 15), (".05", 10), ("0", 5)))
+                component_weights["growth"] = CORE_WEIGHTS["growth"]
+                bases["growth"] = {"formula": "exact comparable annual revenue growth", "growth": growth,
+                                   "current": current, "prior": prior}
+    if "growth" not in available:
+        missing.update(("revenue", "prior_revenue"))
+
+    v = (valuation_row or {}).get("valuation")
+    if v and ocf and capex:
+        try:
+            price = Decimal(str(v["price"]["value"]))
+            shares = Decimal(str(v["disclosed_shares"]["value"]))
+            fcf = values["operating_cash_flow"] - values["capital_expenditure"]
+            market_cap = price * shares * Decimal("1.25")
+            if price > 0 and shares > 0 and market_cap > 0 and _same_period(ocf, capex):
+                fcf_yield = fcf / market_cap
+                available["valuation"] = _bands(fcf_yield, ((".08", 20), (".06", 15), (".04", 10), (".02", 5)))
+                component_weights["valuation"] = CORE_WEIGHTS["valuation"]
+                bases["valuation"] = {"formula": "FCF/(price*disclosed shares*1.25)", "fcf_yield": fcf_yield,
+                                      "price_source": v["price"], "shares_source": v["disclosed_shares"]}
+        except (KeyError, TypeError, ValueError, ArithmeticError):
+            pass
+    if "valuation" not in available:
+        missing.update(("price", "shares", "operating_cash_flow", "capital_expenditure"))
+
+    review = company.get("financial_assessment", {})
+    unresolved = review.get("unresolved_checks", [])
+    if isinstance(unresolved, list) and not unresolved:
+        flags = review.get("watch_flags", [])
+        net_loss = Decimal(2) if values.get("net_income", Decimal(0)) < 0 else Decimal(0)
+        available["risk"] = max(Decimal(0), Decimal(10) - 2 * len(flags) - net_loss)
+        component_weights["risk"] = CORE_WEIGHTS["risk"]
+        bases["risk"] = {"formula": "10 - 2*financial_watch_flags - net_loss_penalty",
+                          "watch_flags": flags, "net_loss_penalty": net_loss}
+    else:
+        missing.add("financial_review")
+
+    history = (valuation_row or {}).get("history_check", {}).get("evidence")
+    if "risk" not in available and isinstance(history, dict) and history.get("status", "valid") == "valid":
+        try:
+            volatility = Decimal(str(history["annualized_sample_volatility"]))
+            dollar_volume = Decimal(str(history["median_63_session_close_times_volume"]))
+            vol_penalty = _bands(volatility, ((".60", 3), (".40", 2), (".25", 1)))
+            liquidity_penalty = Decimal(0) if dollar_volume >= 50000000 else Decimal(1) if dollar_volume >= 10000000 else Decimal(2)
+            available["risk"] = max(Decimal(0), Decimal(5) - vol_penalty - liquidity_penalty)
+            component_weights["risk"] = Decimal(5)
+            bases["risk"] = {"formula": "5 - observed-volatility penalty - observed-dollar-volume penalty; market-only risk half-weight",
+                              "annualized_sample_volatility": volatility,
+                              "median_63_session_close_times_volume": dollar_volume,
+                              "volatility_penalty": vol_penalty, "liquidity_penalty": liquidity_penalty,
+                              "source_url": history.get("source_url"), "raw_sha256": history.get("raw_sha256")}
+        except (KeyError, ValueError, TypeError, ArithmeticError):
+            pass
+
+    used = sum((component_weights[name] for name in available), Decimal(0))
+    coverage = used
+    if used:
+        total = sum(available.values(), Decimal(0)) * Decimal(100) / used
+        confidence = "high" if coverage >= 80 else "medium" if coverage >= 50 else "low"
+        used_weights = {name: component_weights[name] * Decimal(100) / used for name in available}
+    else:
+        total, confidence, used_weights = None, "low", {}
+
+    assessment = company.get("financial_assessment", {})
+    risk_flags = []
+    if assessment.get("unresolved_checks"):
+        risk_flags.extend("unresolved:" + str(x) for x in assessment["unresolved_checks"])
+    if "assets" in values and "liabilities" in values and values["liabilities"] > values["assets"]:
+        risk_flags.append("negative_equity_balance_deficit")
+    if company.get("scope_status") not in (None, "eligible", "reviewed"):
+        risk_flags.append("sector_scope_not_cleared")
+    risk_flags.extend(("participation_screen_pending", "alcohol_activity_screen_pending"))
+    components = {name: {"weight": weight, "score": available.get(name),
+                         "effective_weight": component_weights.get(name, Decimal(0)),
+                         "used_weight_pct": used_weights.get(name),
+                         "basis": bases.get(name)} for name, weight in CORE_WEIGHTS.items()}
+    missing.update(field for name, fields in CORE_FIELDS.items() if name not in available for field in fields)
+    return {
+        "score_type": "preliminary" if used else "unscored",
+        "model_version": PRELIMINARY_MODEL_VERSION,
+        "total_score": total,
+        "data_coverage_pct": coverage,
+        "confidence": confidence,
+        "missing_fields": sorted(missing),
+        "risk_flags": sorted(set(risk_flags)),
+        "used_weights": used_weights,
+        "components": components,
+        "score_status": "scored" if used else "no_observable_core_component",
+    }
