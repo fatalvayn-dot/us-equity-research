@@ -9,3 +9,12 @@
 {"actual": "asagi", "as_of": "2026-11-20", "evaluated_at_utc": "2026-12-01T16:00:04.420086+00:00", "hit": true, "method": "5d_20d_momentum_baseline", "realized_5d": -0.015469, "symbol": "USO"}
 {"actual": "yukari", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-01T16:00:04.420086+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.015361, "symbol": "ASELS.IS"}
 {"actual": "yukari", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-01T16:00:04.420086+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.032307, "symbol": "SAP.DE"}
+{"actual": "yukari", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": null, "method": "5d_20d_momentum_baseline", "realized_5d": 0.006045, "symbol": "AAPL"}
+{"actual": "asagi", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": true, "method": "5d_20d_momentum_baseline", "realized_5d": -0.034599, "symbol": "MSFT"}
+{"actual": "yukari", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.023204, "symbol": "SPY"}
+{"actual": "yukari", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.029154, "symbol": "QQQ"}
+{"actual": "asagi", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": true, "method": "5d_20d_momentum_baseline", "realized_5d": -0.007207, "symbol": "GLD"}
+{"actual": "yukari", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.002827, "symbol": "SLV"}
+{"actual": "yukari", "as_of": "2026-11-23", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.07641, "symbol": "USO"}
+{"actual": "yukari", "as_of": "2026-11-24", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.046512, "symbol": "ASELS.IS"}
+{"actual": "asagi", "as_of": "2026-11-24", "evaluated_at_utc": "2026-12-02T15:05:57.017185+00:00", "hit": true, "method": "5d_20d_momentum_baseline", "realized_5d": -0.001578, "symbol": "SAP.DE"}
