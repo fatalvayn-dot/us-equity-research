@@ -91,7 +91,7 @@ def main():
     report=build(financial=args.financial,current=args.current,prior=args.prior,sources=args.sources,
                  output=args.output,as_of=datetime.fromisoformat(args.as_of),financial_sources=args.financial_sources,
                  sec_stage1=args.sec_stage1,sec_raw_dir=args.sec_raw_dir)
-    print(json.dumps(report['summary']))
+    print(json.dumps(report['summary'], default=str))
 
 
 if __name__=='__main__':main()
