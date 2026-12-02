@@ -285,7 +285,10 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             if row['score_type']=='full' or row['score_type']=='excluded':continue
             source=financial_by_id[row['issuer_id']]
             peer=comparative.get(row['issuer_id'])
-            partial=preliminary_score(source,peer,by_valuation.get(row['issuer_id']))
+            valuation_row=by_valuation.get(row['issuer_id'])
+            price_evidence=(valuation_row or {}).get('price_check',{}).get('evidence',{})
+            price_response=sources.get(price_evidence.get('source_url'))
+            partial=preliminary_score(source,peer,valuation_row,price_response)
             row.update(partial)
             if partial['score_type']=='preliminary':
                 row['status']='preliminary_research_hypothesis'
