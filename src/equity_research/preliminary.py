@@ -53,7 +53,8 @@ def _inverse_bands(value, thresholds):
 def _short_window_liquidity(company, valuation_row, price_response):
     """A clearly half-weighted liquidity observation when long history is unavailable."""
     quote = (valuation_row or {}).get("price_check", {}).get("evidence")
-    if not quote or not price_response or price_response.url != quote.get("source_url"):
+    if (not quote or not price_response or price_response.url != quote.get("source_url")
+            or price_response.sha256 != quote.get("raw_sha256")):
         return None
     try:
         payload = json.loads(price_response.body)
