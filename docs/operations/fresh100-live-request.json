@@ -2,11 +2,11 @@
   "purpose": "single_new_100_us_cohort_live_financial_valuation",
   "requested_on": "2026-11-23",
   "target": 100,
-  "candidate_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+  "candidate_sha256": "1ca2118cfba6c2844c29721f5c3c45222ce054615be6e950b8391d7e887372d3",
   "investment_orders": false,
   "paid_sources": false,
   "source_discovery_run_id": 44550896092,
   "source_evidence_artifact_id": 14543976278,
-  "notes": "User-directed Fresh100 rerun on 2026-12-01 after same-cohort handoff fix; use a fresh isolated Actions run; no old SQLite checkpoint; same pinned 100-candidate SHA; no investment orders, paid sources, Google Finance scraping, or unlicensed ingestion.",
+  "notes": "User-directed Fresh100 rerun on 2026-12-02 with common-core preliminary scoring v1 and corrected XOM parent CIK; ticker cohort remains the pinned 100; no old SQLite checkpoint; no investment orders, paid sources, Google Finance scraping, or unlicensed ingestion.",
   "request_id": "fresh100-score-handoff-20261123-1"
 }

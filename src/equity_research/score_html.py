@@ -2,6 +2,7 @@
 from .turkish import label, calculation_label
 from html import escape
 from decimal import Decimal
+import json
 
 
 def render_score_html(report):
@@ -9,7 +10,8 @@ def render_score_html(report):
     archive_notice = ('<p class="notice">Arşiv doğrulaması: kaynaklar özgün kesim zamanında yeniden hesaplandı. Güncel analiz veya bugüne ait yatırım önerisi değildir.</p>'
                       if report.get('analysis_mode') == 'archived_source_replay_not_current_analysis' else '')
     def number(value,digits=6):return format(Decimal(str(value)),f'.{digits}f')
-    ranked=''.join('<tr>'+''.join('<td>'+e(c[k])+'</td>' for k in ('rank','symbol','score','model_id'))+'</tr>' for c in report['ranking'])
+    ranked_rows=sorted((c for c in report['companies'] if c.get('total_score') is not None),key=lambda c:(-Decimal(str(c['total_score'])),c['symbol']))
+    ranked=''.join('<tr>'+''.join('<td>'+e(v)+'</td>' for v in (i,c['symbol'],c.get('score_type','full'),c['total_score'],c.get('data_coverage_pct','—'),c.get('confidence','medium')))+'</tr>' for i,c in enumerate(ranked_rows,1))
     cards=[]
     for c in report['companies']:
         score='puan yok' if c['total_score'] is None else e(c['total_score'])+' / 100'
@@ -25,7 +27,7 @@ def render_score_html(report):
                 '<a href="'+e(verified['source_url'])+'" target="_blank" rel="noopener noreferrer">'+verification_label+'</a><small>'+e(verified['raw_sha256'])+'</small>'))+'</tr>')
         from .valuation_diagnostics import diagnostic_lines
         extra=''.join('<p>'+e(line)+'</p>' for line in diagnostic_lines(c.get('valuation_diagnostics')))
-        if c['total_score'] is not None:
+        if c['total_score'] is not None and c.get('score_type','full') == 'full':
             metrics=''.join('<li>'+e(k)+': '+e(number(v))+'</li>' for k,v in c['metrics'].items())
             market=c['market_risk'];v=c['valuation'];p=v['indication']['price'];s=v['indication']['disclosed_shares']
             extra=f'''<p>Finansal oranlar:</p><ul>{metrics}</ul>
@@ -37,9 +39,16 @@ Bu, gerçek hisse sayısı veya istatistiksel güven aralığı değildir. Böl�
 63 seanslık medyan kapanış × hacim: {e(number(market['median_63_session_close_times_volume'],2))} USD.</p>
 <p><a href="{e(market['source_url'])}" target="_blank" rel="noopener noreferrer">Piyasa geçmişi</a><small>{e(market['raw_sha256'])}</small></p>
 <div class="scroll"><table><thead><tr><th>Alan</th><th>Değer</th><th>Dönem</th><th>İlk kaynak</th><th>Bağımsız kontrol</th></tr></thead><tbody>{''.join(proof)}</tbody></table></div>'''
+        elif c['total_score'] is not None:
+            extra='<p>Eksik alanlar: '+e(', '.join(c.get('missing_fields',[])) or 'yok')+'</p><p>Risk bayrakları: '+e(', '.join(c.get('risk_flags',[])) or 'yok')+'</p><p>Kullanılan ağırlıklar (yeniden ölçeklenmiş): '+e(json.dumps(c.get('used_weights',{}),ensure_ascii=False,default=str))+'</p>'
+            for name,component in c['components'].items():
+                if component.get('basis'):
+                    extra += '<p>'+e(name)+': '+e(json.dumps(component['basis'],ensure_ascii=False,default=str))+'</p>'
+        coverage='—' if c.get('data_coverage_pct') is None else e(c.get('data_coverage_pct'))+'%'
+        components=''.join('<tr><td>'+e(k)+'</td><td>'+('hesaplanmadı' if v['score'] is None else e(v['score']))+'</td><td>'+e(v.get('effective_weight',v['weight']))+'</td></tr>' for k,v in c['components'].items())
         cards.append(f'''<article data-scored="{str(c['total_score'] is not None).lower()}">
 <h2>{e(c['symbol'])} <small>CIK {e(c['issuer_id'])}</small></h2><p class="score">{score}</p>
-<p>Durum: {e(c['status'])}. Engeller: {e('; '.join(c['blockers']+([c['failed_validation_stage']] if c.get('failed_validation_stage') else [])) or 'sayısal araştırma modeli için yok')}.</p>
+<p>Skor türü: {e(c.get('score_type','unscored'))}; kapsam: {coverage}; güven: {e(c.get('confidence','low'))}. Durum: {e(c['status'])}. Engeller: {e('; '.join(c['blockers']+([c['failed_validation_stage']] if c.get('failed_validation_stage') else [])) or 'sayısal araştırma modeli için yok')}.</p>
 <details><summary>Bileşenler, gerekçe ve kaynaklar</summary><div class="scroll"><table><thead><tr><th>Bileşen</th><th>Puan</th><th>Ağırlık</th></tr></thead><tbody>{components}</tbody></table></div>{extra}
 <p>Nitel riskler, yönetim ve tüm sermaye değişiklikleri onaylanmış değildir. Yatırım onayı: verilmedi.</p></details></article>''')
     summary=report['summary']
@@ -61,10 +70,11 @@ table{{border-collapse:collapse;width:100%;margin:12px 0}}td,th{{text-align:left
 summary{{cursor:pointer;font-weight:600}}label{{display:inline-block;margin:10px 16px 10px 0}}input,select{{padding:7px;font:inherit;max-width:100%}}
 [hidden]{{display:none!important}}a{{color:#075b9e}}
 </style></head><body><header><h1>ABD Hisse Araştırması</h1><p>Araştırma puanlama prototipi · Kaynak verilerinin kesim zamanı: {e(report['as_of'])}</p>
-{archive_notice}{provenance}{market_policy}<p>{summary['candidates']} aday · {summary['scored_companies']} araştırma puanı · {summary['unscored']} puansız · {summary['critical_review']} kritik inceleme</p>
-<p class="notice">100 aktif adi hisselik MVP henüz kabul edilmedi. Puanlar sınırlı sektör modelinin başlangıç hipotezidir;
+{archive_notice}{provenance}{market_policy}<p>{summary['candidates']} aday · {summary.get('scored_with_full_or_preliminary',summary['scored_companies'])} araştırma puanı · {summary['unscored']} puansız · {summary['critical_review']} kritik inceleme</p>
+<p>{summary.get('full_score_companies',summary.get('scored_companies',0))} tam puan · {summary.get('preliminary_score_companies',0)} ön puan · {summary.get('excluded_companies',0)} kesin kural nedeniyle elendi · {summary.get('unscored',0)} puansız.</p>
+<p class="notice">100 aktif adi hisselik MVP henüz kabul edilmedi. Puanlar araştırma hipotezidir;
 getiri başarısı, alım önerisi veya yatırım onayı değildir. Kayıtlı veriler canlı fiyat hizmeti olarak sunulmaz.</p>
-<h2>Puanlanabilen örnek şirketler</h2><div class="scroll"><table><thead><tr><th>Sıra</th><th>Sembol</th><th>Puan / 100</th><th>Model</th></tr></thead><tbody>{ranked}</tbody></table></div>
+<h2>Puanlanan şirketler</h2><div class="scroll"><table><thead><tr><th>Sıra</th><th>Sembol</th><th>Skor türü</th><th>Puan / 100</th><th>Kapsam %</th><th>Güven</th></tr></thead><tbody>{ranked}</tbody></table></div>
 <label>Sembol / CIK ara <input id="search" type="search"></label><label>Görünüm <select id="mode"><option value="">Tüm adaylar</option><option value="true">Puanlananlar</option><option value="false">Puansızlar</option></select></label>
 <p id="count" aria-live="polite">{summary['candidates']} aday gösteriliyor</p></header><main>{''.join(cards)}</main><script>
 const search=document.getElementById('search'),mode=document.getElementById('mode');
