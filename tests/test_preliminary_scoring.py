@@ -53,7 +53,7 @@ class PreliminaryScoringTests(unittest.TestCase):
             "timestamp": stamps,
             "indicators": {"quote": [{"close": [100, 100, 100, 100, 100], "volume": [600000, 600000, 600000, 600000, 600000]}]},
         }]}}), retrieved_at=datetime(2026, 12, 2, tzinfo=timezone.utc), sha256="abc")
-        valuation = {"price_check": {"evidence": {"source_url": url, "currency": "USD",
+        valuation = {"price_check": {"evidence": {"source_url": url, "raw_sha256": "abc", "currency": "USD",
                                                      "market_at": "2026-12-01T21:00:00+00:00"}}}
         score = preliminary_score(company(), None, valuation, response)
         self.assertEqual(score["score_type"], "preliminary")
