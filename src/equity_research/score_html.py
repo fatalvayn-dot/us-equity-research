@@ -27,7 +27,7 @@ def render_score_html(report):
                 '<a href="'+e(verified['source_url'])+'" target="_blank" rel="noopener noreferrer">'+verification_label+'</a><small>'+e(verified['raw_sha256'])+'</small>'))+'</tr>')
         from .valuation_diagnostics import diagnostic_lines
         extra=''.join('<p>'+e(line)+'</p>' for line in diagnostic_lines(c.get('valuation_diagnostics')))
-        if c['total_score'] is not None and c.get('score_type') == 'full':
+        if c['total_score'] is not None and c.get('score_type','full') == 'full':
             metrics=''.join('<li>'+e(k)+': '+e(number(v))+'</li>' for k,v in c['metrics'].items())
             market=c['market_risk'];v=c['valuation'];p=v['indication']['price'];s=v['indication']['disclosed_shares']
             extra=f'''<p>Finansal oranlar:</p><ul>{metrics}</ul>
