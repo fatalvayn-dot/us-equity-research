@@ -1,5623 +1,208 @@
-## 1 AralÄ±k 2026 â€” Fresh100 run 6 handoff ve skor zinciri baÅŸarÄ±lÄ±
-
-Yeni Fresh100 [run 46611758147](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46611758147), main `0224372ce812d465ae4319d5b666514eace0150f` Ã¼zerinde 01.12.2026 08:57â€“09:43 UTC arasÄ±nda tamamlandÄ±. Bu koÅŸu eski run'Ä±n Re-run iÅŸlemi deÄŸildir; ayrÄ± push tetiklemeli run'dÄ±r. Finansal, deÄŸerleme, karÅŸÄ±laÅŸtÄ±rma, skor, aynÄ±-kohort handoff ve dÃ¶rt artifact yÃ¼kleme adÄ±mÄ±nÄ±n tamamÄ± baÅŸarÄ±lÄ±dÄ±r.
-
-- CanlÄ± finansal/deÄŸerleme: 100 aday; 98 ÅŸirkette finansal fact; 987 kabul edilmiÅŸ fact; 100/100 CIK-sembol eÅŸleÅŸmesi; 100 geÃ§erli fiyat. Pay sÄ±nÄ±fÄ± 78 ÅŸirkette tarihli doÄŸrulandÄ±, 19 geÃ§ersiz veri ve 3 aÃ§Ä±klanmÄ±ÅŸ pay adedi eksiÄŸi kaldÄ±. GeÃ§miÅŸ fiyat 78 geÃ§erli, 22 baÅŸlamadÄ±.
-- AynÄ±-run handoff makbuzu: `companies=100`, `cohort_match=true`; aday SHA-256 `da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34`; finansal batch `c045653c8f02a41be72da073f13a5f0b42ff503f461317c13eb0f52f2b57146c`; finansal kaynak manifesti `54da8d42d4ee82bb3c3c1c8da5e672dfd6a0ab3593fd79973d3ad2a82bf9f002`; deÄŸerleme raporu `6f7f326f500a3fdaeaf85fb6e9ef6fefe1f6c8dec43521ddf9f948f8f75dea3b`; deÄŸerleme kaynak manifesti `5b27d9da1721d85e30a4e1f611f9297d62c43c07d39a12967d81b410f62f205d`.
-- Artifact'ler: canlÄ± kanÄ±t **15472310365** (`sha256:c0478e93ef56ef030f5222159583e012ad923a34d70fb9db646143492a872238`); finansal state **15472056294**; finansal evidence **15471877852**; deÄŸerleme state **15471737256**. Bunlar run 46611758147'ye baÄŸlÄ± ve sÃ¼resi dolmamÄ±ÅŸtÄ±r.
-- ArdÄ±ÅŸÄ±k skor [run 46619292684](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46619292684) aynÄ± finansal ve deÄŸerleme run kimliÄŸi **46611758147** ile baÅŸarÄ±lÄ± oldu. Skor artifact'i **15470629341**, digest `sha256:717b093f710a9c503c5ebf5de743f487f6004657601f76ce303bb262ea96cd23`. Skor Ã¼retiminde yeni HTTP isteÄŸi 0'dÄ±r.
-- Puanlanan 8 araÅŸtÄ±rma hipotezi: EW 69; ALGM 54,5; ACLS 51; VIAV 50; LSCC 49; DOCU 48; ECL 45; MPC 28,5. Puanlar yatÄ±rÄ±m onayÄ± deÄŸildir.
-- Puanlanmayan 92: 51 desteklenmeyen/Ã¶zel sektÃ¶r modeli, 22 tamamlanmamÄ±ÅŸ finansal inceleme, 14 deÄŸerleme/pay kanÄ±tÄ±, 5 kritik finansal inceleme. Kritik 5: LOW, OTIS, SBUX, YUM, DPZ. DeÄŸerleme/pay engelli 14: IBM, XOM, AEP, D, APD, EIX, ES, REGN, INDI, CNP, PTC, FE, CAVA, ZM. INDI ve ZM'de aÃ§Ä±klanmÄ±ÅŸ pay adedi yok; diÄŸer 12'de pay kanÄ±tÄ± geÃ§ersiz. Bu kategoriler skor raporundaki son blocker sÄ±nÄ±flarÄ±dÄ±r ve toplamÄ± 100 ÅŸirketi kapsar.
-- Kabul: `mvp_accepted=false`, `hundred_active_common_shares_accepted=false`, yatÄ±rÄ±m onayÄ± yok. #136 kalite kapÄ±sÄ± kapanmadÄ± ve #137'ye geÃ§ilmedi. Banka/sigorta veya katÄ±lÄ±m sÄ±nÄ±rÄ± deÄŸiÅŸtirilmedi.
-- CanlÄ±/yerel ayrÄ±mÄ±: 46611758147 ve 46619292684 gerÃ§ek GitHub Actions Ã§alÄ±ÅŸmalarÄ±dÄ±r. Bu oturumda yeni saÄŸlayÄ±cÄ± taramasÄ± Ã§alÄ±ÅŸtÄ±rÄ±lmadÄ±; yalnÄ±z Actions loglarÄ± ve artifact iÃ§eriÄŸi indirildi/okundu.
-- Tek sonraki iÅŸ: 14 deÄŸerleme/pay engelini ÅŸirket bazÄ±nda ilk-geÃ§erli kaynak sÄ±rasÄ±yla Ã§Ã¶z; 12 geÃ§ersiz pay kanÄ±tÄ±nÄ± hata tÃ¼rÃ¼ne gÃ¶re, INDI/ZM eksik pay bildirimini ayrÄ± ele al. Yeniden tÃ¼m 100 ÅŸirketi tarama.
-
-## 30 KasÄ±m 2026 â€” Fresh100 handoff artifact'i aÄŸsÄ±z kurtarÄ±ldÄ±
-
-#136 kaynak run [46145748107](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46145748107), artifact **15265385581**, SHA-256 `203c0d4a192de35c8b718be54a8c315a8820b64d051a359ef270f1e43f35aca2`. PR #220 dÃ¼zeltmesi main'de; PR head CI [46264670535](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46264670535), merge sonrasÄ± main CI [46264887830](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46264887830) geÃ§ti. Durum dosyasÄ± PR #221 [46265192970](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46265192970) ve merge sonrasÄ± [46265441817](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46265441817) testlerinden geÃ§ti; main HEAD `230e6fc6d4e49d2c26e6029ed38239e203b26434`.
-
-Bu oturumda 15265385581 artifact'i indirildi ve main'deki `recover_fresh100_score_handoff.py` ile yerel/aÄŸsÄ±z olarak kurtarÄ±ldÄ±. Kaynak pinine yalnÄ±z geÃ§ici yerel manifestte run/artifact kimlikleri, artifact digest'i ve kaynak manifest SHA deÄŸerleri verildi.
-
-- 100 aday, finansal batch, metadata ve valuation raporunun CIK-sembol kÃ¼meleri aynÄ±.
-- Finansal kaynak manifesti: 398 gÃ¶zlem; `bfa71711d3c900788802b25826b594b4d6c2ef76cc566afd6c69705dbc57ac7d`. Valuation kaynak manifesti: 657 gÃ¶zlem; `f478fd692fadc67be736a6297cde3134fe3a14c4bd5d60d1041da2feb3376837`.
-- 99 CompanyFacts gÃ¶zleminden 97 geÃ§erli tekil snapshot, 2 geÃ§ersiz gÃ¶zlem bulundu. Batch SHA-256 `e53bd5b4dcaeaccfebc63482e6646a1b5b139960a04daae587dd42e67f2dee04`. Recovery makbuzunda aÄŸ isteÄŸi 0, yeni skor 0, yatÄ±rÄ±m onayÄ± yok.
-- Bu kurtarma yerel testtir; Ã¼retilen yerel dosyalar Actions artifact'ine yÃ¼klenmedi. Puan kanÄ±tÄ± Ã¶nceki artifact'ten 8/100; 92 puansÄ±z. `mvp_accepted=false`, `hundred_active_common_shares_accepted=false`; #136 aÃ§Ä±k ve sonraki aÅŸama kabul edilmedi.
-- BaÅŸarÄ±sÄ±z valuation run [46292155240](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46292155240), eski durum run [46053502860](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46053502860) inceleme istediÄŸi iÃ§in eski duruma dÃ¶nmeden durdu; artifact Ã¼retmedi. Bu mevcut handoff kurtarmasÄ±ndan ayrÄ± bir koÅŸudur.
-- Sonraki tek iÅŸ: `.github/workflows/fresh100-handoff-recovery.yml` ve recovery pinini 46145748107 / 15265385581'e geÃ§irerek aynÄ± aÄŸsÄ±z kurtarmayÄ± Actions artifact'i olarak yayÄ±mla; yeniden SEC/Yahoo taramasÄ± baÅŸlatma.
-
-## 26 KasÄ±m 2026 â€” beÅŸ bilanÃ§o aÃ§Ä±ÄŸÄ± uyarÄ±sÄ±nÄ±n resmÃ® SEC dosyalarÄ±yla incelenmesi
-
-Kapsam, canlÄ± tam-model run [45691125903](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/45691125903) artifact'i **15058947030** iÃ§indeki beÅŸ `critical_financial_review` bayraÄŸÄ±dÄ±r: LOW, OTIS, SBUX, YUM, DPZ. BeÅŸi de yalnÄ±z `balance_deficit` kontrolÃ¼nden geliyordu. Her ÅŸirketin daha gÃ¼ncel en son eriÅŸilebilir resmÃ® SEC raporundaki kimlik, dÃ¶nem, nakit, kÄ±sa vadeli varlÄ±k/yÃ¼kÃ¼mlÃ¼lÃ¼k, kÃ¢r ve faaliyet nakdi incelendi. Bu salt-okunur Ã§alÄ±ÅŸma yeni canlÄ± tarama, yeni puan, model girdisi veya yatÄ±rÄ±m kararÄ± deÄŸildir; rapor dosyalarÄ±nÄ±n SHA-256 arÅŸiv doÄŸrulamasÄ± yapÄ±lmadÄ±ÄŸÄ±ndan tutarlar finansal batch'e aktarÄ±lmadÄ±.
-
-- **LOW** â€” CIK 0000060667; 10-Q accession `0000060667-26-000130`, dÃ¶nem 30.10.2026. (Milyon USD) toplam varlÄ±k 56.635, yÃ¼kÃ¼mlÃ¼lÃ¼k 63.043, Ã¶zkaynak aÃ§Ä±ÄŸÄ± 6.408; Ã¶nceki 30.01.2026 aÃ§Ä±ÄŸÄ± 9.917 idi. DÃ¶nen varlÄ±k 24.228 / kÄ±sa vadeli yÃ¼kÃ¼mlÃ¼lÃ¼k 21.688 (cari oran yaklaÅŸÄ±k 1,12); 9 aylÄ±k net kÃ¢r 5.699, faaliyet nakdi 8.690. Bu rapor bilanÃ§o aÃ§Ä±ÄŸÄ±nÄ±n kÃ¼Ã§Ã¼ldÃ¼ÄŸÃ¼nÃ¼ ve pozitif faaliyet nakdini gÃ¶steriyor; tek baÅŸÄ±na aÄŸÄ±r sÄ±kÄ±ntÄ± kanÄ±tÄ± deÄŸil.
-- **OTIS** â€” CIK 0001781335; 10-Q accession `0001781335-26-000127`, dÃ¶nem 30.09.2026. (Milyon USD) varlÄ±k 11.310, yÃ¼kÃ¼mlÃ¼lÃ¼k 16.468, Ã¶zkaynak aÃ§Ä±ÄŸÄ± 5.430; dÃ¶nen varlÄ±k 6.918 / kÄ±sa vadeli yÃ¼kÃ¼mlÃ¼lÃ¼k 8.052 (yaklaÅŸÄ±k 0,86). 9 aylÄ±k ana ortaklÄ±ÄŸa ait net kÃ¢r 1.182, faaliyet nakdi 1.017. 2026 MayÄ±s'ta ihraÃ§ edilen 700 milyon USD borÃ§, AralÄ±k 2026 vadeli euro tahvillerin geri Ã¶demesini finanse etmeye yÃ¶neliktir. Likidite ve vade izlemi gerekir; zarar/negatif nakit akÄ±ÅŸÄ± gÃ¶rÃ¼nmÃ¼yor.
-- **SBUX** â€” CIK 0000829224; 10-K accession `0000829224-26-000162`, mali yÄ±l sonu 27.09.2026. (Milyon USD) varlÄ±k 28.389,9, yÃ¼kÃ¼mlÃ¼lÃ¼k 36.051,7, Ã¶zkaynak aÃ§Ä±ÄŸÄ± 7.669,1; dÃ¶nen varlÄ±k 7.671,4 / kÄ±sa vadeli yÃ¼kÃ¼mlÃ¼lÃ¼k 10.113,8 (yaklaÅŸÄ±k 0,76). 2026 mali yÄ±lÄ±nda faaliyet nakdi 4.988,4 ve net kÃ¢r 2.526,1. BilanÃ§o yÃ¼kÃ¼mlÃ¼lÃ¼klerinde faaliyet kiralarÄ± 7.792,4 ve ertelenmiÅŸ gelir 5.582,6 ayrÄ± kalemlerdir; aÃ§Ä±ÄŸÄ±n tarihsel geri alÄ±mlardan etkilendiÄŸi gÃ¶rÃ¼ÅŸÃ¼ tek baÅŸÄ±na bu dosyadan Ã§Ä±karÄ±lamaz. Kafe kapatma/yeniden yapÄ±landÄ±rma maliyetleri ve iÅŸletme dÃ¶nÃ¼ÅŸÃ¼mÃ¼ derin risk analizinde izlenmeli.
-- **YUM** â€” CIK 0001041061; 10-Q accession `0001041061-26-000210`, dÃ¶nem 30.09.2026. (Milyon USD) varlÄ±k 8.769, yÃ¼kÃ¼mlÃ¼lÃ¼k 14.933, Ã¶zkaynak aÃ§Ä±ÄŸÄ± 6.165; dÃ¶nen varlÄ±k 3.305 / kÄ±sa vadeli yÃ¼kÃ¼mlÃ¼lÃ¼k 3.431 (yaklaÅŸÄ±k 0,96), nakit 2.108. 9 aylÄ±k faaliyet nakdi 1.398. Net kÃ¢r 2.908, Pizza Hut satÄ±ÅŸÄ±ndan kaynaklÄ± 1.683 vergi Ã¶ncesi kazanÃ§ iÃ§erir; bu tutar tekrarlayan kÃ¢r gibi okunmamalÄ±. Toplam borÃ§ yaklaÅŸÄ±k 11,5 milyar, ÅŸirketin bildirilen orta vadeli hedefi yaklaÅŸÄ±k 4x net kaldÄ±raÃ§tÄ±r. YÃ¼ksek borÃ§ ve satÄ±ÅŸ-kazancÄ± ayrÄ±ÅŸtÄ±rmasÄ± risk takibidir, tek baÅŸÄ±na aÄŸÄ±r sÄ±kÄ±ntÄ± kanÄ±tÄ± deÄŸildir.
-- **DPZ** â€” CIK 0001286681; 10-Q accession `0001286681-26-000040`, dÃ¶nem 06.09.2026. (Bin USD) varlÄ±k 1.766.373, Ã¶zkaynak aÃ§Ä±ÄŸÄ± 3.955.098; dÃ¶nen varlÄ±k 916.775 / kÄ±sa vadeli yÃ¼kÃ¼mlÃ¼lÃ¼k 1.879.450. 229.035 nakit serbest nakit; ayrÄ±ca 167.958 kÄ±sÄ±tlÄ± nakit ve 97.983 reklam fonu kÄ±sÄ±tlÄ± varlÄ±ÄŸÄ± vardÄ±r. Dokuz aylÄ±k net kÃ¢r 427.740. BorÃ§ notlarÄ± yaklaÅŸÄ±k 4,89 milyar USD borcun 1,33 milyarÄ±nÄ±n 2027 beklenen Ã¶deme tarihi nedeniyle kÄ±sa vadeli sÄ±nÄ±flandÄ±ÄŸÄ±nÄ±; ilgili not serileri iÃ§in dÃ¶nemde anapara Ã¶demesini erteleme testlerinin saÄŸlandÄ±ÄŸÄ±nÄ± bildiriyor. Åžirket 2027 beklenen Ã¶deme tarihinden Ã¶nce refinansman bekliyor; yapamazsa en az 5 yÃ¼zde puan ek faiz ve menkul kÄ±ymetleÅŸtirilmiÅŸ nakit akÄ±ÅŸÄ±nÄ±n borca yÃ¶nlendirilmesi riski belirtilmiÅŸ. Bu **gerÃ§ek bir refinansman/likidite izlemi** gerektirir; mevcut rapor tek baÅŸÄ±na temerrÃ¼t/aÄŸÄ±r sÄ±kÄ±ntÄ± sonucunu kanÄ±tlamaz.
-
-**Ã–n puanlama kararÄ±:** Bu beÅŸ ÅŸirketin hiÃ§biri yalnÄ±z negatif Ã¶zkaynak bayraÄŸÄ±yla otomatik reddedilmemeli. BeÅŸi de eldeki verilerle 3. aÅŸama Ã¶n deÄŸerlendirmesinde kalabilir; DPZ daha yÃ¼ksek refinansman riskiyle, OTIS/SBUX/YUM ise 1'in altÄ±ndaki cari oranlarÄ±yla aÃ§Ä±k risk notu taÅŸÄ±malÄ±. KatÄ±lÄ±m uygunluÄŸu ayrÄ± bir eksendir ve bu denetim onu deÄŸiÅŸtirmedi. Bu sonuÃ§ yeni bir skor deÄŸildir ve eksik/stale hisse-sÄ±nÄ±fÄ±, deÄŸerleme veya sektÃ¶r modeli engellerini Ã§Ã¶zmez.
-
-**CanlÄ±/yerel ayrÄ±mÄ± ve kabul:** SEC'nin Ã¶zgÃ¼n rapor HTML'leri salt okunur araÅŸtÄ±rma iÃ§in aÃ§Ä±ldÄ±; yerel test, yeni Actions, canlÄ± saÄŸlayÄ±cÄ± sorgusu, finansal import ve SHA eÅŸlemesi yapÄ±lmadÄ±. DolayÄ±sÄ±yla **yeni puan 0**, mevcut tam-model sonucu **0/100**, kullanÄ±cÄ±ya ait ayrÄ± Ã¶n puan/katÄ±lÄ±m ekranÄ± **60 kabul / 37 ret / 3 bekle** olarak kalÄ±r; 100/100 ayrÄ±ntÄ±lÄ± puanlama yoktur. #136 aÃ§Ä±k ve kabul edilmedi.
-
-**Tek sonraki iÅŸ:** 3. aÅŸamadaki mevcut 100 satÄ±rlÄ±k Ã¶n puan/katÄ±lÄ±m Ã§Ä±ktÄ±sÄ±nÄ± ÅŸirket bazÄ±nda 4. aÅŸama derin araÅŸtÄ±rma kuyruÄŸuna baÄŸla; mevcut artifact'teki kritik eksikleri Ã§Ã¶zÃ¼lemeyen ÅŸirketleri yalnÄ±z derin analiz dÄ±ÅŸÄ±nda bÄ±rakÄ±p kalanlarÄ± ilerlet. Yeni tam-model Ã§alÄ±ÅŸtÄ±rmasÄ±, kaynak hash'li gÃ¼ncel veriler hazÄ±r olana kadar baÅŸlatÄ±lmasÄ±n.
-
-## 26 KasÄ±m 2026 â€” kullanÄ±cÄ± tanÄ±mlÄ± 8 aÅŸamalÄ± akÄ±ÅŸ ve mevcut artefakt denetimi
-
-KullanÄ±cÄ±, Ã¼rÃ¼n iÅŸleyiÅŸini 8 aÅŸama olarak gÃ¼ncelledi: mÃ¼mkÃ¼n olduÄŸunca geniÅŸ ÅŸirket keÅŸfi; katÄ±lÄ±m uygun/ret/belirsiz ve Ã§Ã¶zÃ¼lemeyene ÅŸartlÄ± kabul; mevcut finansal veri/haberle eksik kritik olmayan girdileri tolere eden Ã¶n puan; kalanlar iÃ§in ayrÄ± derin %0â€“%100 puan; tarihsel backtest yok; eriÅŸilebilir tÃ¼m ÅŸirket/fon/haber/hedef kaynaklarÄ±yla Ã¶zetli araÅŸtÄ±rma; raporlu ÅŸirkete AL/TUT/SAT/BEKLE Ã§Ä±ktÄ±sÄ±; bu kararlarÄ±n tarihlenmiÅŸ kÄ±sa/orta/uzun vadeli ileriye dÃ¶nÃ¼k takibi. Ã–n puan ile derin puan farklÄ± Ã¼rÃ¼n alanlarÄ±dÄ±r. Eksik veri sÄ±fÄ±ra Ã§evrilmez. KatÄ±lÄ±m ve gÃ¼venlik sÄ±nÄ±rlarÄ± korunur.
-
-GitHub yÃ¶netimi: #134'e bu Ã¼rÃ¼n akÄ±ÅŸÄ± eklendi. Tarihsel Deepnote backtest isteÄŸi olan #138, kullanÄ±cÄ± kararÄ±yla `not_planned` kapatÄ±ldÄ±; bu test baÅŸarÄ±sÄ± veya aÅŸama kabulÃ¼ sayÄ±lmÄ±yor. #136 aÃ§Ä±k kaldÄ± ve 3. aÅŸama Ã¶n puanÄ± ile 4. aÅŸama derin puanÄ±nÄ± ayÄ±racak ÅŸekilde gÃ¼ncellendi. #137 ve sonraki iÅŸler iÃ§in kabul iddiasÄ± yok.
-
-Mevcut gerÃ§ek artefakt denetimi: canlÄ± skor run [45691125903](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/45691125903), artifact 15058947030, digest `sha256:72d32d2da1a49f8515a2d70db5f8e2c048ef82dd1e9f6dbee8d61d6be8bc7193`, veri kesimi 2026-11-25T20:03:24.483528Z. 100 aday, 0 derin model puanÄ±, 100 puansÄ±z. Engeller Ã¶rtÃ¼ÅŸÃ¼yor: 51 desteklenmeyen sektÃ¶r modeli, 44 deÄŸerleme kaynak engeli (42 eski CompanyFacts pay verisi + 2 diÄŸer kanÄ±t), 5 kritik finansal inceleme. Bu mevcut tam-model sonucu, Ã¶n puanlamanÄ±n durmasÄ± gerektiÄŸi anlamÄ±na gelmez.
-
-ArÅŸiv replay run [45693968872](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/45693968872), artifact 15059409362, digest `sha256:8e1df81eb3c8a729bc26da0a9bb57c90e07189fb1c070148e3f8fe5651914af5`, yalnÄ±zca 2026-11-23T14:13:54Z tarihli arÅŸiv iÃ§in aÄŸsÄ±z tekrar Ã¼retimidir: 9/100 arÅŸiv puanÄ±, 91 puansÄ±z; gÃ¼ncel tarama/karar deÄŸildir. KullanÄ±cÄ±nÄ±n ayrÄ± 100 ÅŸirket Ã¶n puan/katÄ±lÄ±m raporunda 60 kabul, 37 ret, 3 bekle gÃ¶rÃ¼nÃ¼r; bu sayÄ± canlÄ± derin model sonucundan ayrÄ±dÄ±r.
-
-Bu oturumda yeni SEC/finansal canlÄ± tarama, yeni skor, yeni yatÄ±rÄ±m kararÄ± veya kod deÄŸiÅŸikliÄŸi yapÄ±lmadÄ±. Ã‡alÄ±ÅŸma mevcut GitHub Actions artefaktÄ±nÄ± salt okunur inceledi; test Ã§alÄ±ÅŸtÄ±rÄ±lmadÄ±. YapÄ±lan deÄŸiÅŸiklikler dokÃ¼mantasyon/issue kapsamÄ±nÄ± kullanÄ±cÄ± tanÄ±mÄ±na uydurur.
-
-Tek sonraki iÅŸ: mevcut 100 ÅŸirket Ã¶n puan/katÄ±lÄ±m Ã§Ä±ktÄ±sÄ±ndan derin araÅŸtÄ±rma sÄ±rasÄ±nÄ± kullan; ÅŸirket bazÄ±nda kritik engelleri Ã§Ã¶zÃ¼lemiyorsa yalnÄ±z o adayÄ± Ã§Ä±kar ve diÄŸerleri iÃ§in eriÅŸilebilir verilerle detaylÄ± puan/rapor Ã¼retimini ilerlet. Backtest baÅŸlatma.
-
-# Development status
-
-## 25 KasÄ±m 2026 â€” fresh100 arÅŸiv kesim zamanÄ± ve gÃ¼ncel analiz ayrÄ±ldÄ±
-
-PR #213 (merge 5a74abdc686c07bf286f535b0e075ae4cfbcb9f8) sonrasÄ± recovery run 45690963105 baÅŸarÄ±lÄ±dÄ±r; dÃ¶rt artifact yayÄ±mlandÄ±, 100 kimlik kohortu doÄŸrulandÄ±. Otomatik first-live-score run 45691125903 teknik olarak baÅŸarÄ±lÄ± fakat 0/100 tam puan Ã¼retmiÅŸtir. Nihai ilk engeller: 42 stale_share_companyfacts, 2 diÄŸer deÄŸerleme kanÄ±tÄ±, 51 sektÃ¶r modeli, 5 kritik finansal inceleme. Ã–n elemedeki dokuz ÅŸirketin tamamÄ± 23 KasÄ±m snapshot'lerinin 25 KasÄ±m kesiminde altÄ± saat sÄ±nÄ±rÄ±nÄ± aÅŸmasÄ± nedeniyle durmuÅŸtur.
-
-DÃ¼zeltme: recovery artÄ±k Ã¶zgÃ¼n skor manifestinin SHA ile baÄŸlÄ± 2026-11-23T14:13:54.074758+00:00 kesiminde ayrÄ±, saÄŸlayÄ±cÄ± eriÅŸimsiz arÅŸiv replay raporu Ã¼retir. Ã–zgÃ¼n Yahooâ†’SEC Ã¶nceliÄŸi, gÃ¶zlem tarihleri, ÅŸirket kimlikleri ve bÃ¼tÃ¼nlÃ¼k kapÄ±larÄ± korunur. GÃ¼ncel skor akÄ±ÅŸÄ± recovery olayÄ±ndan tetiklenmez; manuel recovery paketi de gÃ¼ncel skor girdisi olarak reddedilir. AltÄ± saat sÄ±nÄ±rÄ± gevÅŸetilmedi. HTML/Markdown/JSON ve makbuz arÅŸiv niteliÄŸini aÃ§Ä±kÃ§a gÃ¶sterir.
-
-GerÃ§ek arÅŸiv ZIP SHA-256 deÄŸeri sabit digest ile eÅŸleÅŸti: 42db775244bcefb4d0056f48769330a9d0633fd01528fa029520f771714d8db1. Yerel gerÃ§ek-artifact yeniden hesaplamasÄ±nda 9/100 puan, tÃ¼m sÄ±ralama ve ÅŸirket/puan eÅŸleÅŸmeleri Ã¶zgÃ¼n raporla aynÄ±dÄ±r; 91 puansÄ±z kaldÄ±. Ä°lk eÅŸitlik kontrolÃ¼nde Decimal/JSON metin temsil farkÄ± yakalandÄ±; deÄŸerler deÄŸiÅŸtirilmeden standart JSON kodlamasÄ±yla karÅŸÄ±laÅŸtÄ±rma dÃ¼zeltildi. 23 odaklÄ± regresyon/bÃ¼tÃ¼nlÃ¼k/ayrÄ±m testi geÃ§ti. Fixture testleri canlÄ± kabul deÄŸildir. GitHub CI ve yeni recovery workflow sonucu henÃ¼z doÄŸrulanmadÄ±; gÃ¼ncel yatÄ±rÄ±m Ã§Ä±ktÄ±sÄ± veya #136 kabulÃ¼ yoktur.
-
-SÄ±radaki tek iÅŸ: PR CI sonrasÄ± doÄŸrulanmÄ±ÅŸ dÃ¼zeltmeyi main'e almak ve tek yeni recovery workflow_dispatch ile fresh100-archived-score-replay artifact'ini doÄŸrulamak. Daha sonraki gÃ¼ncel analiz, gerekli piyasa ve SEC kaynaklarÄ±nÄ±n yeni gÃ¶zlemlerini gerektirir.
-
-
-## 25 KasÄ±m 2026 â€” kurtarma workflow adÄ±m Ã§Ä±ktÄ±sÄ± dÃ¼zeltmesi
-
-CanlÄ± run 45690183876 main Ã¼zerinde baÅŸarÄ±sÄ±z: source adÄ±mÄ± kendi GITHUB_OUTPUT deÄŸerini aynÄ± adÄ±mda tÃ¼kettiÄŸi iÃ§in artifact kimliÄŸi boÅŸ kaldÄ± ve gh api HTTP 404 dÃ¶ndÃ¼rdÃ¼. Uzak artifact doÄŸrulamasÄ± sonraki adÄ±ma taÅŸÄ±ndÄ±; boÅŸ ARTIFACT_ID aÃ§Ä±k hatayla reddedilir. Kimlik/digest/SHA kapÄ±larÄ± korundu. DÃ¶rt odaklÄ± workflow testi yerelde geÃ§ti; canlÄ± kurtarma ve yeni skor henÃ¼z doÄŸrulanmadÄ±. Sonraki iÅŸ: PR CI doÄŸrulamasÄ± ardÄ±ndan main Ã¼zerinde tek yeni workflow_dispatch ve artifact/skor kontrolÃ¼.
-
-
-## 25 KasÄ±m 2026 â€” #136 mevcut fresh100 artifactâ€™inden aÄŸsÄ±z devir kurtarmasÄ±
-
-PR [#211](https://github.com/fatalvayn-dot/us-equity-research/pull/211), fresh100 run [45187005935](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/45187005935) tarafÄ±ndan Ã¼retilmiÅŸ mevcut artifactâ€™i yeni SEC/deÄŸerleme isteÄŸi yapmadan doÄŸrulayan kurtarma yolunu ekledi. Kaynak artifact kimliÄŸi `14825474340`, GitHub digestâ€™i `sha256:42db775244bcefb4d0056f48769330a9d0633fd01528fa029520f771714d8db1` ve kaynak head `ac056f50b53c0f83c6f8802d333600525ea027f7` sabitlendi.
-
-Yerel gerÃ§ek-artifact doÄŸrulamasÄ±nda 100 ÅŸirket kimliÄŸi, 398 finansal ve 661 deÄŸerleme gÃ¶zlemi ile tÃ¼m parÃ§a/body SHA zinciri geÃ§ti. Ã–zgÃ¼n arÅŸiv byteâ€™larÄ±ndan 97 geÃ§erli CompanyFacts Ã¶nbelleÄŸi yeniden kuruldu. SEC ÅŸemasÄ±na uymayan iki CompanyFacts gÃ¶zlemi otomatik fact/skor girdisi yapÄ±lmadÄ±. Kurtarma makbuzu `network_requests=0`, `scores_generated=0`, `investment_approved=false` kaydetti. OdaklÄ± regresyon paketi 20/20 baÅŸarÄ±lÄ±dÄ±r.
-
-PR head `453976005abdfd3a78d8a28d21855b3878374783` iÃ§in Foundation run `45619840897`, Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±dÄ±r. Squash merge `37dc285d391549c09063f07983ab8d52c3517a8a`. Eski run Re-run edilmedi, ikinci toplayÄ±cÄ± ve yeni SEC taramasÄ± baÅŸlatÄ±lmadÄ±.
-
-CanlÄ±/yerel ayrÄ±mÄ± ve engel: kurtarma kodu gerÃ§ek artifact Ã¼zerinde yerelde ve PR CIâ€™da doÄŸrulandÄ±; yeni `Fresh100 aynÄ±-kohort artifact kurtarma` Actions koÅŸusu henÃ¼z baÅŸlamadÄ±. BaÄŸlÄ± GitHub eriÅŸimi workflow dispatch iÅŸlemi sunmuyor ve bulut tarayÄ±cÄ± GitHub oturumu giriÅŸsizdir. GÃ¼venlik kapÄ±sÄ±nÄ± gevÅŸetmek veya push ile dolaylÄ± tetikleme eklemek yerine canlÄ± kalite kapÄ±sÄ± aÃ§Ä±k bÄ±rakÄ±ldÄ±. Son gÃ¶zlenen gerÃ§ek sonuÃ§ deÄŸiÅŸmedi: 9/100 puanlÄ±, 91/100 puansÄ±z; yeni skor yoktur ve #136 kabul edilmedi.
-
-SÄ±radaki tek iÅŸ: mainâ€™de `Fresh100 aynÄ±-kohort artifact kurtarma` workflowâ€™unu bir kez `run_attempt=1` olarak Ã§alÄ±ÅŸtÄ±rmak; Ã¼Ã§ standart artifactâ€™in aynÄ± 100 kimlik/SHA zincirini taÅŸÄ±dÄ±ÄŸÄ±nÄ± ve otomatik tek `first-live-score` sonucunu doÄŸrulamak.
-
-
-## 24 KasÄ±m 2026 â€” #136 fresh100 skor devir giriÅŸ noktasÄ± dÃ¼zeltildi
-
-CanlÄ± fresh100 run [45187005935](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/45187005935) tamamlandÄ± fakat genel sonuÃ§ baÅŸarÄ±sÄ±zdÄ±r. GerÃ§ek toplama adÄ±mlarÄ± 100 yeni CIK+sembol iÃ§in Ã§alÄ±ÅŸtÄ±: 98 ÅŸirkette SEC finansal fact, 100/100 geÃ§erli fiyat, 79/100 doÄŸrulanmÄ±ÅŸ tarihli pay sÄ±nÄ±fÄ± ve 9/100 tam araÅŸtÄ±rma puanÄ± gÃ¶zlendi. PuansÄ±z 91 ÅŸirketin ana nedenleri: 59 finansal inceleme, 23 desteklenmeyen sektÃ¶r/varlÄ±k tÃ¼rÃ¼, 8 dokuz-model finansal fact eksikliÄŸi ve 1 piyasa/pay kanÄ±tÄ± eksikliÄŸi. Bu 9/100 sonucu Ã¶nceki kabul sayÄ±sÄ±nÄ± artÄ±rmaz.
-
-Devir adÄ±mÄ± canlÄ± veriden sonra `ModuleNotFoundError: No module named 'scripts'` ile durdu. Bu nedenle `live-acceptance-state`, `live-acceptance-evidence` ve `valuation-source-state` artifact'leri yayÄ±mlanmadÄ±; baÄŸlÄ± `first-live-score` baÅŸlamadÄ±. Korunan kanÄ±t artifact'i `14825474340`, ZIP digest'i `sha256:42db775244bcefb4d0056f48769330a9d0633fd01528fa029520f771714d8db1`.
-
-PR [#204](https://github.com/fatalvayn-dot/us-equity-research/pull/204), doÄŸrudan Ã§alÄ±ÅŸtÄ±rÄ±lan devir betiÄŸinin kardeÅŸ modÃ¼l iÃ§e aktarÄ±mÄ±nÄ± dÃ¼zeltti ve aynÄ± Ã§aÄŸrÄ±yÄ± kapsayan regresyon testi ekledi. Yerel odaklÄ± testler 6/6 baÅŸarÄ±lÄ±. Kesin head `78ef46bc89499a99760c996d9eb7765a4051a92f` iÃ§in Foundation run `45393527971`, Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±dÄ±r. Squash merge `bc34a9e36d3cb7ccae42ad38f4e0934596ce7b7c`; main Foundation run `45394018289` aynÄ± Ã¼Ã§ sÃ¼rÃ¼mde baÅŸarÄ±lÄ±dÄ±r.
-
-CanlÄ±/yerel ayrÄ±mÄ±: bug dÃ¼zeltmesi CI ve yerel testle doÄŸrulandÄ±; dÃ¼zeltme sonrasÄ± yeni canlÄ± SEC taramasÄ± veya yeni skor Ã¼retilmedi. Eski koÅŸu Re-run edilmedi, ikinci toplayÄ±cÄ± baÅŸlatÄ±lmadÄ±. #136 kalite kapÄ±sÄ± henÃ¼z kabul edilmedi.
-
-SÄ±radaki tek iÅŸ: mevcut run `45187005935` kanÄ±tÄ±nÄ± yeniden indirmeden kurtarabilen, aÄŸ isteÄŸi yapmayan kontrollÃ¼ bir artifact-recovery yolu tasarlayÄ±p test etmek; aynÄ± 100 kimlik ve SHA zincirinden Ã¼Ã§ standart devir artifact'ini Ã¼retip yalnÄ±z ardÄ±ndan tek `first-live-score` sonucunu doÄŸrulamak.
-
-
-## 23 KasÄ±m 2026 â€” #136 aynÄ±-kohort canlÄ± doÄŸrulamasÄ± baÅŸlatÄ±ldÄ±
-
-PR #198, `fresh100-live-request.json` dosyasÄ±nÄ±
-`fresh100-score-handoff-20261123-1` tek-seferlik istek kimliÄŸiyle
-gÃ¼ncelledi. Ä°ÅŸ akÄ±ÅŸÄ± yalnÄ±z `github.run_attempt == 1` olduÄŸunda
-toplama yapar; eski koÅŸularÄ±n Re-run iÅŸlemi veri toplamayÄ± baÅŸlatamaz.
-Eski finansal checkpoint, sequence sÄ±nÄ±rÄ±, kaynak sÄ±rasÄ±, skor modeli,
-katÄ±lÄ±m durumu ve yatÄ±rÄ±m kararÄ± deÄŸiÅŸtirilmedi.
-
-Ä°lk PR CI run `45186252848`, test dosyasÄ±na gerÃ§ek satÄ±r sonu yerine
-`\\n` metni yazÄ±ldÄ±ÄŸÄ± iÃ§in Python sÃ¶zdiziminde baÅŸarÄ±sÄ±z oldu; canlÄ±
-SEC adÄ±mÄ±na geÃ§ilmedi. AynÄ± dalda dosyalar main tabanÄ±ndan yeniden
-Ã¼retildi. Kesin head
-`90fa08ab18181457c5348b180bb30ff7a62e807f` iÃ§in Foundation run
-`45186600025` Python 3.11/3.12/3.13 baÅŸarÄ±lÄ± oldu. Squash merge
-`ac056f50b53c0f83c6f8802d333600525ea027f7`; main Foundation run
-`45187005795` aynÄ± Ã¼Ã§ sÃ¼rÃ¼mde baÅŸarÄ±lÄ±dÄ±r.
-
-CanlÄ±/yerel ayrÄ±mÄ±: canlÄ± fresh100 run `45187005935` baÅŸlatÄ±ldÄ±.
-100 yeni kimlik/0 eski kimlik kapÄ±sÄ± geÃ§ti; bu kayÄ±t yazÄ±lÄ±rken SEC
-finansal toplama adÄ±mÄ± Ã§alÄ±ÅŸÄ±yordu. HenÃ¼z Ã¼Ã§ standart skor-devir
-artifact'i, baÄŸlÄ± `first-live-score` sonucu veya yeni skor
-gÃ¶zlenmedi. Son kabul edilen sonuÃ§ 9/100 puanlÄ±, 91/100 puansÄ±zdÄ±r;
-#136 kabul edilmedi.
-
-SÄ±radaki tek iÅŸ: run `45187005935` tamamlanÄ±nca
-`live-acceptance-state`, `live-acceptance-evidence` ve
-`valuation-source-state` artifact'lerinin aynÄ± run ve tam 100
-CIK+sembol kohortunu taÅŸÄ±dÄ±ÄŸÄ±nÄ± doÄŸrulamak; ardÄ±ndan yalnÄ±z otomatik
-tetiklenen tek `first-live-score` koÅŸusunun sonucunu ve ÅŸirket bazlÄ±
-engelleri kaydetmek.
-
-
-## 23 KasÄ±m 2026 â€” #136 fresh100 aynÄ±-kohort skor devri hazÄ±r
-
-PR #196, aktif `common100` listesinin finansal batch, deÄŸerleme raporu ve
-aday dosyasÄ±ndaki 100 CIK+sembolÃ¼ birebir doÄŸrulayan
-`prepare_fresh100_score_handoff.py` aracÄ±nÄ± ekledi. AynÄ± fresh100 koÅŸusu
-artÄ±k yalnÄ±z skor iÃ§in gereken Ã¼Ã§ sÄ±nÄ±rlÄ± artifact'i yayÄ±mlayabilir:
-`live-acceptance-state`, `live-acceptance-evidence` ve
-`valuation-source-state`. Finansal run iÅŸareti aynÄ± `GITHUB_RUN_ID`
-deÄŸeridir; eski sequence-11 checkpoint'i yeni kohorta taÅŸÄ±nmaz.
-
-`first-live-score.yml`, yalnÄ±z main'deki fresh100 iÅŸ akÄ±ÅŸÄ±nÄ±n ilk
-`run_attempt=1` sonucunu kabul eder. Eski commit Re-run iÅŸlemleri ve farklÄ±
-kohortlar fail-closed kalÄ±r. Kaynak sÄ±rasÄ±, mali deÄŸerler, skor aÄŸÄ±rlÄ±klarÄ±,
-`MAX_REVIEWED_SEQUENCE`, katÄ±lÄ±m durumu ve yatÄ±rÄ±m kararÄ± deÄŸiÅŸmedi.
-
-Yerel dar test: 5/5 baÅŸarÄ±lÄ±. PR head
-`e1e6832b1f42d9cd955d11621eca2b6a827c9dae`; Foundation run
-`45178566556` Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±. Merge
-`594e08b6e76bee56bb20ba3b6647dcd0d43794a2`; main Foundation run
-`45179212522` aynÄ± Ã¼Ã§ sÃ¼rÃ¼mde baÅŸarÄ±lÄ±.
-
-CanlÄ±/yerel ayrÄ±mÄ±: bu oturumda yeni 100 ÅŸirket SEC/deÄŸerleme taramasÄ±
-baÅŸlatÄ±lmadÄ± ve yeni artifact/skor Ã¼retilmedi. Son geÃ§erli canlÄ± sonuÃ§
-9/100 puanlÄ±, 91/100 puansÄ±zdÄ±r. #136 kabul edilmedi. AynÄ± gÃ¼nkÃ¼
-`US five issuer evidence expansion` run `45178797946` baÅŸarÄ±sÄ±zlÄ±ÄŸÄ±,
-PR #195'in 2/5 kabulÃ¼ yeÅŸil gÃ¶stermeme amaÃ§lÄ± fail-closed sonucudur ve bu
-100 ÅŸirket devir hattÄ±nÄ±n CI sonucu deÄŸildir.
-
-SÄ±radaki tek iÅŸ: `fresh100-live-request.json` deÄŸerini yeni, aÃ§Ä±k bir
-tek-seferlik talep olarak gÃ¼ncelleyip ilk deneme fresh100 koÅŸusunu baÅŸlatmak;
-Ã¼Ã§ artifact'in aynÄ± run/100 kimlik zincirini ve ardÄ±ndan tek skorlama
-sonucunu doÄŸrulamak.
-
-
-## 23 KasÄ±m 2026 â€” BeÅŸ ÅŸirket canlÄ± tam zincir kabulÃ¼ iÃ§in yanlÄ±ÅŸ-pozitif giderme
-
-`scripts/audit_us_five_live_run.py` beÅŸ ÅŸirketin gerÃ§ek SEC batch, skorlu rapor, eksik GAAP ve son kabul arÅŸivlerinin aynÄ± GitHub Actions Ã§alÄ±ÅŸmasÄ±nda Ã¼retilmesini aÃ§Ä±kÃ§a kontrol eder. Eksik dosya, 5/5 dÄ±ÅŸÄ±nda puan, tamamlanmamÄ±ÅŸ karÅŸÄ±laÅŸtÄ±rma veya aÃ§Ä±k kaynak boÅŸluÄŸu iÃ§in makine okunabilir `us-five-stage-audit.json` dosyasÄ± Ã¼retir ve iÅŸ akÄ±ÅŸÄ±nÄ± baÅŸarÄ±sÄ±z sonlandÄ±rÄ±r. Ã–nceki iÅŸ akÄ±ÅŸÄ±ndaki eksik SEC_USER_AGENT gizlisinin baÅŸarÄ±yla atlanmasÄ± engellenir. GeÃ§miÅŸten gelen ve beÅŸli pilot iÃ§in geÃ§erli olmayan canlÄ± test sayÄ±larÄ± yeni puan diye gÃ¶sterilmez.
-
-**Test/kabul kanÄ±tÄ±:** PR CI, ana dal canlÄ± koÅŸum ve bunlarÄ±n arÅŸivleri ayrÄ± ayrÄ± raporlanacak. Bu deÄŸiÅŸiklik tek baÅŸÄ±na NVDA/AMZN/GOOGL finansal kapsam / GOOGL Ã§oklu hisse sÄ±nÄ±fÄ± modelini Ã§Ã¶zmez. AraÅŸtÄ±rma geniÅŸlemesiyle yatÄ±rÄ±m uygunluk onayÄ± aynÄ± ÅŸey deÄŸildir; hiÃ§bir otomatik emir/katÄ±lÄ±m onayÄ± eklenmedi.
-
-**Sonraki Ã¶ncelik:** CanlÄ± run artefaktlarÄ±ndan en dar gerÃ§ek engeli dÃ¼zelt; gereksiz 14 alan toplama/karÅŸÄ±laÅŸtÄ±rma tekrarlarÄ±nÄ± Ã¶nle; beÅŸlik kritik kaynak ve skor zinciri kanÄ±tlanmadan 25'in kabulÃ¼nÃ¼ ilan etme.
-
-# Development status
-
-## 23 KasÄ±m 2026 â€” genel SEC eksik-veri iÅŸÃ§isi, araÅŸtÄ±rma kanÄ±tÄ± (PR / CI doÄŸrulamasÄ± bekleniyor)
-
-Genel `plan_missing_financial_data.py` Ã§Ä±ktÄ±sÄ±ndaki ABD/SEC eksiklerini sÄ±nÄ±rlÄ± CIK gruplarÄ± halinde araÅŸtÄ±ran `run_sec_gap_recovery.py` eklendi. Mevcut `SecCompanyFacts` ve kÄ±sÄ±tlÄ± HTTP taÅŸÄ±yÄ±cÄ±sÄ± kullanÄ±lÄ±r; ÅŸirket baÅŸÄ±na bir CompanyFacts snapshot'Ä±, eski gÃ¶zlemleri tekrar indirmemek iÃ§in SQLite kayÄ±tlarÄ±, Ã¶zgÃ¼n yanÄ±t SHA-256'sÄ±, accession/filing tarihleri ve exact/scope/missing durumlarÄ± bulunur. Bu ilk iÅŸÃ§i SEC kaynaklarÄ±nÄ± sorgular, fakat deÄŸerleri skor motoruna yazmaz; BIST/EU iÅŸÃ§ileri henÃ¼z yoktur. `unified_us_five_source_gaps.py` kayÄ±p alanÄ±n dÃ¶nem baÅŸlangÄ±Ã§/bitiÅŸini yeniden taÅŸÄ±r. `unified-us-five-proof.yml` ana dal canlÄ± raporundan sonra araÅŸtÄ±rma kanÄ±tÄ±nÄ±/artifact'ini saklayacak.
-
-**Kabul durumu:** Bu commit iÃ§in PR CI ve gerÃ§ek ana dal SEC Ã§alÄ±ÅŸtÄ±rmasÄ± henÃ¼z doÄŸrulanmamÄ±ÅŸtÄ±r; canlÄ± 5/5, 100 ÅŸirket veya otomatik tamamlama iddiasÄ± yok. GitHub Actions geÃ§ici Ã§alÄ±ÅŸma diskindeki SQLite, sonraki Actions oturumuna otomatik geri yÃ¼klenmiyor; iÅŸ akÄ±ÅŸlarÄ± arasÄ± kalÄ±cÄ± checkpoint iÃ§in ayrÄ± restore+kanÄ±t veya onaylÄ± kalÄ±cÄ± depo zorunlu. Testlerde aÄŸsÄ±z sahte CompanyFacts yanÄ±tÄ± kullanÄ±ldÄ±; bu canlÄ± kaynak doÄŸrulamasÄ± deÄŸildir.
-
-**Tek sonraki Ã¶ncelik:** PR CI baÅŸarÄ±, merge sonrasÄ± canlÄ± SEC evidence artifact; sonra kontrollÃ¼ checkpoint restore ve kaynaklÄ± exact fact'lerin sÃ¼rÃ¼mlÃ¼ doÄŸrulama sÃ¶zleÅŸmesi. KatÄ±lÄ±m ve gerÃ§ek emir kapalÄ±.
-
-## 22 KasÄ±m 2026 â€” #136 kohort kapÄ±sÄ± canlÄ± zincirde doÄŸrulandÄ±
-
-21 KasÄ±m zamanlanmÄ±ÅŸ [deÄŸerleme run 44926547883](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/44926547883)
-baÅŸarÄ±yla tamamlandÄ± ve `valuation-source-state` artifact `14716514284`
-Ã¼retildi; GitHub digest'i
-`sha256:53c07e8eadd39ebf423347c575bf8d6cfe1a693890872c70949d8b1119167693`.
-Bu paket finansal kaynak olarak run `44526775886` kimliÄŸini taÅŸÄ±dÄ±.
-
-BaÄŸlÄ± [skor run 44928723229](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/44928723229)
-gerÃ§ek artifact'leri indirdi. PR #162 ile eklenen kohort kapÄ±sÄ±,
-`finansal=100`, `deÄŸerleme=100`, `deÄŸerlemede_eksik=100`,
-`deÄŸerlemede_fazla=100` sonucuyla fail-closed durdu. SEC staging,
-dÃ¶nem planÄ±, karÅŸÄ±laÅŸtÄ±rma, skorlama ve deÄŸerleme boÅŸluk denetimi adÄ±mlarÄ±nÄ±n
-tamamÄ± atlandÄ±. Yeni skor veya geÃ§ersiz 0/100 raporu Ã¼retilmedi; skor artifact'i
-yok. Bu, yerel fixture deÄŸil gerÃ§ek GitHub Actions/artifact zinciri
-doÄŸrulamasÄ±dÄ±r.
-
-Son geÃ§erli canlÄ± sonuÃ§ deÄŸiÅŸmedi: aktif yeni kohortta 9/100 puanlÄ±,
-91/100 puansÄ±z; 51 model dÄ±ÅŸÄ± sektÃ¶r, 22 finansal inceleme,
-13 deÄŸerleme kanÄ±tÄ± ve 5 kritik finansal inceleme engeli. #136 kabul edilmedi.
-Bu oturumda yeni SEC isteÄŸi, toplayÄ±cÄ±, MotherDuck yazÄ±mÄ±, Ã¼cretli servis
-ve yatÄ±rÄ±m iÅŸlemi yoktur.
-
-SÄ±radaki tek iÅŸ: aktif `common100` CIK+sembol kÃ¼mesiyle birebir eÅŸleÅŸen
-yeni finansal state/evidence Ã¼retim yolunu, sequence sÄ±nÄ±rÄ±nÄ± veya eski
-checkpoint'i gevÅŸetmeden tasarlayÄ±p test etmek; ancak bundan sonra aynÄ±
-kohorta ait deÄŸerleme ve tek canlÄ± skorlama Ã§alÄ±ÅŸtÄ±rÄ±labilir.
-
-
-## 21 KasÄ±m 2026 â€” #136 eski finansal kohort fail-closed kapÄ±sÄ±
-
-#136 iÃ§in Ã¶nceki canlÄ± hatanÄ±n kÃ¶k nedeni skor Ã¶ncesinde kapatÄ±ldÄ±. Yeni
-`scripts/verify_score_input_cohort.py`, finansal batch ile deÄŸerleme raporunun
-tam CIK + sembol kÃ¼mesini karÅŸÄ±laÅŸtÄ±rÄ±r; boÅŸ, yinelenen, geÃ§ersiz veya farklÄ±
-kohortta skor baÅŸlamadan hata verir. `first-live-score.yml` bu denetimi
-finansal ve deÄŸerleme artifact'leri indirildikten hemen sonra Ã§alÄ±ÅŸtÄ±rÄ±r.
-Kaynak sÄ±rasÄ±, finansal fact eÅŸlemesi, skor aÄŸÄ±rlÄ±klarÄ± ve yatÄ±rÄ±m kararÄ±
-deÄŸiÅŸmedi.
-
-Yerel: `python -m unittest -v tests/test_verify_score_input_cohort.py`, 3/3
-baÅŸarÄ±lÄ±. GitHub: PR #162'nin kod head'i `96fbfbc742d950d17bc61980119e1f3e58ed64d1`,
-Foundation run `44903708568`; Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±. Bu oturumda
-canlÄ± SEC/deÄŸerleme taramasÄ±, MotherDuck yazÄ±mÄ± veya yeni skor yapÄ±lmadÄ±.
-Son doÄŸrulanmÄ±ÅŸ canlÄ± sonuÃ§ deÄŸiÅŸmedi: yeni aktif kohortta 9/100 puanlÄ±,
-91 puansÄ±z; 51 model dÄ±ÅŸÄ± sektÃ¶r, 22 finansal inceleme, 13 deÄŸerleme kanÄ±tÄ±,
-5 kritik finansal inceleme engeli.
-
-SÄ±radaki tek iÅŸ: aynÄ± aktif 100 ÅŸirket kÃ¼mesine ait finansal ve deÄŸerleme
-artifact'lerini ortak kaynak zincirinde Ã¼retip bu kapÄ±dan geÃ§irmek; ardÄ±ndan
-tek canlÄ± skorlama ile ÅŸirket bazlÄ± kalan #136 engellerini doÄŸrulamak.
-
-
-## 20 KasÄ±m 2026 â€” #135 canlÄ± skorlama kaynak kapÄ±sÄ± kabul edildi
-
-En dÃ¼ÅŸÃ¼k aÃ§Ä±k zincir kapÄ±sÄ± #135'in son koÅŸulu gerÃ§ek `first-live-score.yml`
-Ã§alÄ±ÅŸmasÄ±nda doÄŸrulandÄ±. [Run 44589474319](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/44589474319)
-genel sonuÃ§ta baÅŸarÄ±sÄ±z olsa da Ã¶nce sabitlenmiÅŸ
-`sec-stage1-original-raw-evidence` arÅŸivini indirdi; artifact kimliÄŸi, ZIP
-digest'i, iki CIK/accession ve Ã¶zgÃ¼n SEC CompanyConcept SHA-256 deÄŸeri
-baÅŸarÄ±yla doÄŸrulandÄ±. Skor manifestindeki `supplemental_sec_evidence`:
-2 Ã¶zgÃ¼n kaynak doÄŸrulandÄ±, SWKS iÃ§in 1 seÃ§ilmiÅŸ finansal fact eÅŸleÅŸti,
-NVDA seÃ§ilmiÅŸ dÃ¶nemle uyuÅŸmadÄ±ÄŸÄ± iÃ§in deÄŸiÅŸtirilmedi; `financial_facts_substituted=0`,
-`provider_order_changed=false`, `scoring_weights_changed=false`,
-`investment_approved=false`. KanÄ±t artifact `14563731611`, ZIP SHA-256
-`677806fb65935289b996ea1aa8a844fea2affe5d6f2a6da18ec32706e99b3673`.
-
-CanlÄ±/yerel ayrÄ±mÄ±: bu sonuÃ§ gerÃ§ek GitHub Actions ve gerÃ§ek arÅŸiv indirme
-kanÄ±tÄ±dÄ±r; bu oturumda yeni yerel fixture testi veya MotherDuck yazÄ±mÄ± yoktur.
-#135'in ham SEC â†’ kontrollÃ¼ staging â†’ finansal batch replay â†’ canlÄ± skor
-SHA kapÄ±sÄ± zinciri kabul edilmiÅŸtir.
-
-AynÄ± run'Ä±n sonraki `audit_score_valuation_gaps.py` adÄ±mÄ±
-`skor ve deÄŸerleme ÅŸirket kimlikleri uyuÅŸmuyor` hatasÄ±yla durdu. Nedeni,
-aktif 100 ÅŸirket deÄŸiÅŸtirildikten sonra yeni deÄŸerleme kohortunun eski
-100 ÅŸirketlik finansal batch ile eÅŸleÅŸtirilmesidir. Rapor 0/100 Ã¼retmiÅŸtir;
-bu yeni skor veya veri kalitesi sonucu deÄŸildir ve kabul edilmez.
-Yeni baÄŸÄ±msÄ±z kohort run `44554274252` ise artifact
-`14548736470` iÃ§inde 9/100 puan Ã¼retmiÅŸtir; bu ayrÄ± test #136/#137
-kabulÃ¼ deÄŸildir.
-
-SÄ±radaki tek iÅŸ: #136 kapsamÄ±nda aktif yeni 100 kohort iÃ§in finansal ve
-deÄŸerleme artifact kimliklerini aynÄ± kaynak zincirine baÄŸlamak; eski
-checkpoint'i yeni kohorta taÅŸÄ±madan kimlik eÅŸleÅŸmesini test etmek ve sonra
-tek canlÄ± skorlama Ã§alÄ±ÅŸtÄ±rmak.
-
-
-## 19 KasÄ±m 2026 â€” 1. aÅŸama SEC gerÃ§ek ham SHA ve puanlama kaynak korumasÄ±
-
-**GerÃ§ek kaynak kanÄ±tÄ±:** PR #150 CI Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±,
-main commit `4d93cab29b7e221d6c3e21cfc1976225d2167db5`.
-Ana dalÄ±n aÃ§Ä±k istek dosyasÄ± ile SEC CompanyConcept'den iki doÄŸrudan
-orijinal JSON indirmesi [GitHub run 44543645240]
-(https://github.com/fatalvayn-dot/us-equity-research/actions/runs/44543645240)
-**success**. `sec-stage1-original-raw-evidence` artifact ID
-`14539511083`, zip digest
-`sha256:9e9221a0f4cd98faaa02508b28538f25f83d4baa9fe1982b58bfb9eaf3234576`.
-CIK 0001045810, 10-K `0001045810-26-000021`, 2026-01-25,
-Liabilities 49.510.000.000 USD: SEC ham yanÄ±t 11924 bayt,
-SHA-256 `640d99b08c00320f488a48cd60c75258d57ddf7d6fea86a6490b8cd718551c03`.
-CIK 0000004127, 10-K `0000004127-26-000055`, 2026-10-02,
-Liabilities 3.721.100.000 USD: 18180 bayt,
-SHA-256 `999be6a1a9188eb8d085f48f1a1b25976926ca318384d0db2b0d79001cbba379`.
-SEC kaynak gÃ¶vdelerinin kimlik/accn/dÃ¶nem/filing/tutar eÅŸleÅŸmesi
-**iki kez aynÄ± arÅŸivden** baÅŸarÄ±yla doÄŸrulandÄ±. Bu, SEC
-CompanyConcept HTTP yanÄ±tÄ± hash'idir, tÃ¼m 10-K HTML hash'i deÄŸildir.
-
-**VeritabanÄ±:** KullanÄ±cÄ± onayÄ±yla, yalnÄ±z bu 2 kamusal kayÄ±t
-`my_db.main.sec_evidence_staging` iÃ§inde `source_verified`
-ve Ã¶zgÃ¼n SHA-256 ile gÃ¼ncellendi; SELECT iki kaydÄ± doÄŸruladÄ±.
-KiÅŸisel portfÃ¶y/anahtar ve gerÃ§ek emir yok.
-
-**Puanlama korumasÄ±:** PR #150 ile `sec_attestation.py` ve
-`build_current_scores.py` isteÄŸe baÄŸlÄ± resmÃ® SEC ham kaynak
-eÅŸleÅŸtirmesini ekledi; seÃ§ilmiÅŸ `liabilities` mevcut fact'i
-tam accession/dÃ¶nem/tutar eÅŸleÅŸirse kontrol eder, Ã§eliÅŸirse
-baÅŸlamadan durur. HiÃ§bir yeni mali fact ikame edilmez,
-Yahoo > SEC > Nasdaq > Finnhub sÄ±rasÄ± ve aÄŸÄ±rlÄ±klar deÄŸiÅŸmez.
-PR #151 (bu dal), doÄŸrulanmÄ±ÅŸ arÅŸiv ID/digest'i mevcut
-`first-live-score.yml` akÄ±ÅŸÄ±na baÄŸlar ve eski gerÃ§ek 100 ÅŸirket
-finansal paketinde iki kez aÄŸsÄ±z replay iÃ§in ayrÄ± onaylÄ± iÅŸ akÄ±ÅŸÄ±nÄ±
-oluÅŸturur. **CI ve gerÃ§ek finansal batch replay sonucu henÃ¼z
-doÄŸrulanmadan kabul edilmiÅŸ sayma.** 100/100 puan veya katÄ±lÄ±m
-uygunluÄŸu otomatik onay deÄŸildir.
-
-Sonraki tek iÅŸ: PR #151 CI; baÅŸarÄ±lÄ±ysa merge ve kullanÄ±cÄ± yetkili
-bir defalÄ±k `sec-stage1-financial-replay-request.json`
-Ã§alÄ±ÅŸtÄ±rmasÄ±; orijinal finansal seÃ§ili satÄ±rlar eÅŸleÅŸtiÄŸinde
-kanÄ±t/engelleri issue #135'e kaydet.
-
-
-## 19 KasÄ±m 2026 â€” 7. aÅŸama TÃ¼rkÃ§e karar destek gÃ¶rÃ¼nÃ¼mÃ¼ (CI bekliyor)
-
-#141 araÅŸtÄ±rma Ã¶n hazÄ±rlÄ±ÄŸÄ±: mevcut `scoring`, `score_html`
-ve TÃ¼rkÃ§e rapor Ã§Ä±ktÄ±larÄ± korunarak ayrÄ± bir kanÄ±t-koruyucu
-`decision_report.py` eklendi. Finansal/bÃ¼yÃ¼me/kÃ¢rlÄ±lÄ±k/nakit
-bileÅŸenleri, deÄŸerleme, risk, katÄ±lÄ±m denetimi ve gerÃ§ek uzman
-kararÄ± ayrÄ± alanlara yazÄ±lÄ±r. KatÄ±lÄ±m araÅŸtÄ±rma kapÄ±sÄ±
-onaylanmadÄ±ysa `bilinmiyor`, koÅŸullu geÃ§miÅŸse sertifika
-deÄŸil. Karar alanÄ± `null`, yatÄ±rÄ±m ve otomatik emir `false`.
-VerilmemiÅŸ komisyon, EUR getirisi ve endeks verisi sÄ±fÄ±r
-sayÄ±lmaz. PuansÄ±zlarÄ±n engelleri ve Ã¶zgÃ¼n kaynak referanslarÄ±
-korunur; yeni skor, piyasa isteÄŸi veya emir yok.
-
-`scripts/export_decision_report.py` verilen yerel zaman damgalÄ±
-rapordan salt-okunur TÃ¼rkÃ§e Markdown Ã¼retir, kaynak SHA-256'sÄ±nÄ±
-makbuza koyar. `tests/test_decision_report.py` sentetik karar
-sÃ¶zleÅŸmesini ve daha eski tarihte kaydedilmiÅŸ 100 ÅŸirket
-skor arÅŸivinin gÃ¶rÃ¼nÃ¼mÃ¼nÃ¼ sÄ±nar. Eski arÅŸivin 18 puanÄ± ile
-19 KasÄ±m canlÄ± 23/100 sonucu karÄ±ÅŸtÄ±rÄ±lmamalÄ±.
-#135â€“#140 Ã¼retim kabulÃ¼ aÃ§Ä±k, #141 kapanmadÄ±.
-PR ve CI durumu ayrÄ± doÄŸrulanacak.
-
-
-## 19 KasÄ±m 2026 â€” AÅŸama 6 katÄ±lÄ±m araÅŸtÄ±rma filtresi (CI bekliyor)
-
-#140 kapsamÄ±nda banka/sigorta kalÄ±cÄ± dÄ±ÅŸlama korunurken faaliyet,
-hisse tÃ¼rÃ¼ ve borÃ§/faiz getirili nakit/uygunsuz gelir oranlarÄ± iÃ§in
-**Ã¼Ã§ durumlu** kaynak denetim prototipi geliÅŸtirildi.
-`src/equity_research/participation_screen.py` farklÄ± piyasalarda
-tam kaynak kimliÄŸi, rapor dÃ¶nemi, SEC/KAP/LEI isim alanÄ±, timestamp,
-tam finansal pay/payda tanÄ±mÄ± ve SHA-256 referansÄ±nÄ± kontrol eder.
-Kaynak kimliÄŸi veya standart/kriter eksikse `bilinmiyor`, kanÄ±tlÄ±
-yasak iÅŸ/finansal eÅŸik aÅŸÄ±mÄ± varsa `uygunsuz`, tÃ¼m kullanÄ±cÄ±ca
-saÄŸlanan deÄŸerlendirme kurallarÄ± geÃ§erse yalnÄ±z
-`kosullu_esik_gecisi` sonucu verir. Bu, katÄ±lÄ±m uygunluÄŸu sertifikasÄ±,
-endeks Ã¼yeliÄŸi veya yeni AL izni deÄŸildir. Ãœretim skoru
-ve gerÃ§ek alÄ±m-satÄ±m devresi deÄŸiÅŸmedi.
-
-Sabit yatÄ±rÄ±m standardÄ± oranÄ± **yoktur**; `tests/test_participation_screen.py`
-iÃ§indeki numerik Ã¶rnekler tÃ¼mÃ¼yle sentetiktir. 0 gerÃ§ek ÅŸirket
-uygunluk onayÄ±. Veri saÄŸlayÄ±cÄ± API'sine aÄŸ Ã§aÄŸrÄ±sÄ± yapÄ±lmadÄ±.
-`docs/reviews/PARTICIPATION_GATE_STAGE6_2026_11_19.md`
-aÃ§Ä±k kabul kapÄ±larÄ±nÄ± ve yÃ¶ntem gereksinimlerini listeler.
-
-Ã–n koÅŸul #135â€“#139 aÃ§Ä±k, #140 Ã¼retim iÃ§in kapatÄ±lamaz.
-Bu PR'nin CI/merge kaydÄ± ayrÄ±ca doÄŸrulanmalÄ±dÄ±r.
-Sonraki tek iÅŸ: tanÄ±mlÄ± yayÄ±nlanmÄ±ÅŸ bir katÄ±lÄ±m standardÄ±nÄ± ve
-Ã¶rnek ÅŸirket orijinal faaliyet/finansal raporlarÄ±nÄ± kanÄ±tlayarak
-araÅŸtÄ±rma filtresini gerÃ§ek kaynaÄŸa baÄŸlamak.
-
-
-## 19 KasÄ±m 2026 â€” AÅŸama 5 BIST/Avrupa kaynak ve dÃ¶viz denetimi (CI bekliyor)
-
-#139 hazÄ±rlÄ±ÄŸÄ±, Ã¶n koÅŸullar aÃ§Ä±kken araÅŸtÄ±rma seviyesinde yapÄ±ldÄ±.
-KAP resmÃ® ÅŸirket Ã¶zetlerinde ASELS, TUPRS, BIMAS kimlik baÄŸlantÄ±larÄ±;
-Avrupa resmÃ® ÅŸirket kaynaklarÄ±nda SAP, IFX, DTE yatÄ±rÄ±mcÄ± iliÅŸkileri;
-ESMA ESEF ve ECB EXR kur sÃ¶zleÅŸmesi incelendi.
-Borsa Ä°stanbul fiyatlarÄ± lisanslÄ± daÄŸÄ±tÄ±cÄ± ve DataStore ÅŸartlarÄ±na tabidir.
-`src/equity_research/regional_evidence.py`, altÄ± kamusal kaynak
-sayfasÄ±nÄ±n tam adres kimliÄŸini ve ECB referans CSV'sinin USD/TRY-EUR
-seri kimliÄŸini, tarihini, tutarÄ±nÄ± ve ham bayt Ã¶zetini Ã§evrimdÄ±ÅŸÄ±
-denetler. Bu kaynaklar yatÄ±rÄ±m puanÄ±, uygunluk veya tarihsel getiri
-Ã¼retmez; resmÃ® tekil bilanÃ§o/Ã¶zgÃ¼n iXBRL kanÄ±tÄ± ayrÄ±ca gerekir.
-Regresyon testleri `tests/test_regional_evidence.py`; kapsam notu
-`docs/reviews/REGIONAL_SOURCES_STAGE5_2026_11_19.md`.
-Bu kod iÃ§in henÃ¼z gerÃ§ek ECB dÃ¶viz yanÄ±tÄ± ya da ÅŸirket finansal
-kalemi canlÄ± doÄŸrulanmadÄ±. PR, CI ve merge ayrÄ± doÄŸrulanmalÄ±dÄ±r.
-
-AÅŸama 3 SEC yenileme run `44526775886` 19 KasÄ±m 13.00 UTC'de
-henÃ¼z sÃ¼rÃ¼yordu. #135â€“#138 kabulÃ¼ tamamlanmadÄ±ÄŸÄ±ndan #139
-**Ã¼retim iÃ§in geÃ§erli** sayÄ±lmaz. Tek sonraki iÅŸ: ilk KAP ve ESEF
-Ã¶zgÃ¼n bildirimlerine kaynak-yayÄ±n anÄ± doÄŸrulamasÄ±, kota ve lisans
-politikasÄ± iÃ§inde salt okunur tanÄ±lama; sonra finansal sÄ±nÄ±flandÄ±rma.
-
-
-## 19 KasÄ±m 2026 â€” Finansal toplama sequence-11 kontrollÃ¼ yeniden aÃ§ma (PR/CI bekliyor)
-
-Ana iÅŸ: #136 finansal ve deÄŸerleme kaynaklarÄ±nÄ±n 8 KasÄ±m'dan yeni SEC bildirimlerine gÃ¼ncellenebilmesi.
-#135'teki ham SEC ve MotherDuck uÃ§tan uca kabulÃ¼ henÃ¼z aÃ§Ä±k; aÅŸama 3 Ã¼retim kabulÃ¼ yok.
-
-Finansal state lineage: root run `42223465006`, sequence-10 son doÄŸrulanmÄ±ÅŸ
-run `42455760184`, immutable `live-acceptance-state` artifact
-`13608291162`, GitHub SHA-256
-`425b11a0eb6143e34a7cb937317b5e41814b0b8a3297483b8db7ff6e2baa0dfd`.
-19 KasÄ±m'da GitHub artifact **expired=false** olarak doÄŸrulandÄ±. Bu,
-orijinal finansal kaynaklarÄ±n *yeni* olduÄŸu anlamÄ±na gelmez;
-finansal veri kesimi 8 KasÄ±m. 19 KasÄ±m puan run `44455019457`: 100
-adaydan 23 araÅŸtÄ±rma puanÄ± (77 puansÄ±z). SWKS 10-K 10 KasÄ±m tarihli,
-eski financial state'de yok.
-
-Kod: `MAX_REVIEWED_SEQUENCE` deÄŸerini **11** ile sÄ±nÄ±rla; sÄ±ra-10
-devamÄ±nÄ± yalnÄ±zca yukarÄ±daki Ã¶zgÃ¼n run ve artifact hash'i ile doÄŸrula;
-yeni birleÅŸtirme sonrasÄ± `docs/operations/financial-collection-request.json`
-ana dala kaydedilirse bir defalÄ±k `push` Ã§alÄ±ÅŸmasÄ± baÅŸlasÄ±n. Rate-limit,
-SEC User-Agent, SHA-256, SQLite bÃ¼tÃ¼nlÃ¼ÄŸÃ¼, kira kontrolÃ¼ ve kayÄ±p/bozuk
-artifact'ten geriye dÃ¶nÃ¼ÅŸ yasaÄŸÄ± deÄŸiÅŸmez. Ä°ÅŸ akÄ±ÅŸÄ± sonucu ve CI
-doÄŸrulanmadan bu geliÅŸtirme bitmiÅŸ sayÄ±lmaz. Sequence-11 sonrasÄ±
-yeni veri toplama yine bloke olacaktÄ±r; Ã¶nce yeni paketi denetle.
-
-SÄ±radaki tek iÅŸ: CI ve inceleme baÅŸarÄ±lÄ±ysa ana dala merge, aÃ§Ä±k
-finansal Ã§alÄ±ÅŸtÄ±rma isteÄŸi; gerÃ§ek 100 ÅŸirket raporundaki yeni kanÄ±t
-paketleri ve puansÄ±z gerekÃ§elerini incele, sonra #137 aÅŸama 3 geÃ§iÅŸini deÄŸerlendir.
-
-
-## 19 KasÄ±m 2026 â€” Sekiz aÅŸamalÄ± gÃ¶rev zinciri ve SEC veri kÃ¶prÃ¼sÃ¼
-
-GitHub #134 ana gÃ¶rev ve #135â€“#142 sÄ±ralÄ± alt gÃ¶revler aÃ§Ä±ldÄ±. Etkin gÃ¼nlÃ¼k
-araÅŸtÄ±rma otomasyonu aynÄ± zincire yÃ¶nlendirildi; yeni paralel otomasyon eklenmedi.
-
-#143 deÄŸiÅŸikliÄŸi: salt okunur Firecrawl Alexandria denetÃ§isini kullanarak SEC
-staging CSV'si ve SHA-256 manifesti Ã¼retme, Ã§eliÅŸki/kimlik/DECIMAL hassasiyeti
-kontrolÃ¼. ÃœÃ§ Python sÃ¼rÃ¼mÃ¼nde CI geÃ§ti ve main'e birleÅŸti (`8b6337c9`).
-MotherDuck `my_db.main.sec_evidence_staging` 15 sÃ¼tunlu ÅŸemasÄ± doÄŸrulandÄ±;
-salt okunur sorguda 0 kayÄ±t vardÄ±. CSV hazÄ±r olmasÄ± veritabanÄ±na aktarÄ±m
-veya yatÄ±rÄ±m skoru anlamÄ±na gelmez.
-
-Firecrawl Alexandria SEC CompanyConcept Ã¼zerinden NVDA `Liabilities`
-(2026-01-25, 49.510 milyon USD, accession 0001045810-26-000021) ve
-SWKS `Liabilities` (2026-10-02, 3.721,1 milyon USD,
-0000004127-26-000055) canlÄ± okundu. Bunlar Ã¼Ã§Ã¼ncÃ¼ taraf saÄŸlayÄ±cÄ±nÄ±n
-SEC-kaynaklÄ± yapÄ±landÄ±rÄ±lmÄ±ÅŸ sonuÃ§larÄ±dÄ±r; Ã¶zgÃ¼n SEC HTTP gÃ¶vdesi/hash
-kontrol edilmedi. AynÄ± Ã¶rnekler 29 finansal engelin Ã§Ã¶zÃ¼ldÃ¼ÄŸÃ¼nÃ¼ kanÄ±tlamaz.
-
-Bu dalda #144 Ã¶zgÃ¼n SEC companyconcept JSON baytlarÄ±nÄ± hash'leyip kavram,
-dÃ¶nem, birim, accession ve tutarÄ± birebir karÅŸÄ±laÅŸtÄ±ran salt okunur bir
-araÃ§ ve aÄŸsÄ±z negatif testler hazÄ±rlandÄ±. CI ve main merge sonucu ayrÄ±ca
-doÄŸrulanmadan tamamlandÄ± denmeyecek. GerÃ§ek MotherDuck INSERT iÃ§in aÃ§Ä±k
-veritabanÄ± yazma onayÄ± gerekli. Son doÄŸrulanmÄ±ÅŸ Ã¼retim skoru hÃ¢lÃ¢ 20/100;
-100 uygun ÅŸirketlik kabul ve sonraki aÅŸamalar aÃ§Ä±k.
-
-Sonraki Ã¶ncelik #135'in gerÃ§ek ham SEC verisi doÄŸrulamasÄ±nÄ± Ã§alÄ±ÅŸtÄ±rmak,
-izinli MotherDuck yÃ¼klemesi ve tekrar-gÃ¶zlem denetimini yapmak; #136'ya
-ancak kabul kapÄ±sÄ±ndan sonra geÃ§mek.
-
-
-## 18 KasÄ±m 2026 â€” 100 aday iÃ§in tam piyasa toplama bÃ¼tÃ§esi
-
-PR #127 sonrasÄ±nda ana dal `ac921dfa3ff81e46583c9c37150c3ab7a6792116`.
-GerÃ§ek kaynak tekrarÄ±nda 20 skor ve 35 deÄŸerleme engeli var; 20 adayÄ±n fiyat
-yanÄ±tÄ± eski kaldÄ±. GÃ¼nlÃ¼k 250 GET sÄ±nÄ±rÄ±, boÅŸ Ã¶nbellekte 100 aday iÃ§in gereken
-1 kimlik + 100 Ã— 5 kaynak isteÄŸinin tamamÄ±nÄ± karÅŸÄ±lamÄ±yordu.
-
-GÃ¼nlÃ¼k ve elle varsayÄ±lan bÃ¼tÃ§e, mevcut toplayÄ±cÄ±nÄ±n zaten izin verdiÄŸi
-501 GET Ã¼st sÄ±nÄ±rÄ±na alÄ±ndÄ±. KÃ¼Ã§Ã¼k ve sÄ±fÄ±r bÃ¼tÃ§eli aÃ§Ä±k seÃ§imler korunur.
-SÄ±radan kod/workflow deÄŸiÅŸikliÄŸi veri toplamayÄ± baÅŸlatmaz. YalnÄ±z main'deki
-`docs/operations/valuation-collection-request.json` deÄŸiÅŸikliÄŸi, kullanÄ±cÄ±nÄ±n
-istediÄŸi hemen Ã§alÄ±ÅŸtÄ±rma yoludur. GÃ¼nlÃ¼k program, tek Ã§alÄ±ÅŸma kilidi,
-kaynak seÃ§icileri, devam bÃ¼tÃ¼nlÃ¼ÄŸÃ¼ ve 15 dakikalÄ±k canlÄ± Ã¶nbellek korunur.
-Yeni izin, Ã¼cretli servis veya para iÅŸlemi yoktur.
-
-23 hedefli test geÃ§ti. Ä°ki yeni sentetik entegrasyon, gerÃ§ek kimlik/hisse/fiyat/
-geÃ§miÅŸ ayrÄ±ÅŸtÄ±rÄ±cÄ±larÄ±yla 100 adayÄ± sÄ±nadÄ±: 501 GET bÃ¼tÃ¼n kaynak basamaklarÄ±nÄ±
-tamamladÄ±; 250 GET bazÄ± adaylarÄ± bekletti. Bu canlÄ± veri baÅŸarÄ±sÄ± deÄŸildir.
-CI ve gerÃ§ek toplama sonucu henÃ¼z bekleniyor; 100 skor/MVP kabulÃ¼ verilmedi.
-Sonraki iÅŸ, bu istekle baÅŸlayan gerÃ§ek deÄŸerleme ve baÄŸlÄ± skor sonucunu incelemek.
-
-## 18 KasÄ±m 2026 â€” Toplu puanlamada fiyat kanÄ±tÄ±nÄ±n aktarÄ±mda eskimesi
-
-Son gerÃ§ek skor `44369799600`, deÄŸerleme `44366041370` ve finansal
-`42455760184` kayÄ±tlarÄ± incelendi. Skor ZIP SHA-256 deÄŸeri Actions
-makbuzuyla eÅŸleÅŸti. 77 adayda deÄŸerleme fiyat aÅŸamasÄ± `stale_response`:
-AAPL yanÄ±tÄ± 18.13.03 UTC, puan kesimi 18.32.03 UTC. CanlÄ± toplayÄ±cÄ±nÄ±n
-15 dakikalÄ±k yanÄ±t Ã¶nbelleÄŸi, toplu araÅŸtÄ±rma raporu iÃ§in de kullanÄ±lÄ±yordu.
-
-Yeni `operating-sector-research-batch-v2`, fiyat ve piyasa geÃ§miÅŸi iÃ§in
-60 dakikalÄ±k aÃ§Ä±k yanÄ±t yaÅŸÄ± politikasÄ± kullanÄ±r. CanlÄ± toplayÄ±cÄ± ve
-eski iki model 15 dakikada kalÄ±r. Ã–zgÃ¼n fiyat/eriÅŸim tarihleri ve hash'ler,
-4 gÃ¼nlÃ¼k seans fiyatÄ± yaÅŸÄ±, ÅŸirket/dÃ¶viz/sektÃ¶r/finansal kontroller korunur.
-HTML, Markdown ve JSON bu toplu araÅŸtÄ±rma politikasÄ±nÄ± aÃ§Ä±kÃ§a gÃ¶sterir.
-
-914/914 yerel test ve kesin kod head `a742e71233752881b52e5bfe90f67df3797e2b8e`
-iÃ§in CI `44387951579` Ã¼Ã§ Python sÃ¼rÃ¼mÃ¼nde geÃ§ti. Ä°lk tam testte gÃ¶rÃ¼len
-Markdown kaynak tarihi gÃ¶sterim hatasÄ± dÃ¼zeltildi. PR #127 gerÃ§ek kaynak
-denemesi `44387418509`, aynÄ± 18 KasÄ±m 18.32 UTC kesiminde 100 adayÄ±
-sÄ±fÄ±rdan 20 puana Ã§Ä±kardÄ±. Girdi makbuzlarÄ± ve kaynak paketi Ã¶zetleri eÅŸleÅŸti.
-Bu tarihli yeniden hesaplamadÄ±r; yeni finansal veri veya canlÄ± fiyat yenilemesi deÄŸildir.
-
-Kalan 80: 35 deÄŸerleme kanÄ±tÄ±, 29 tam finansal inceleme/eksik alan,
-11 kalÄ±cÄ± finans sektÃ¶rÃ¼ dÄ±ÅŸlamasÄ±, 2 kritik finansal inceleme,
-2 desteklenmeyen sektÃ¶r ve 1 son yÄ±llÄ±k dÃ¶nem teyidi. 35 deÄŸerleme
-engelinin 20'sinde eski yanÄ±t sÃ¼resi hÃ¢lÃ¢ aÅŸÄ±lmÄ±ÅŸtÄ±r; yeni kaynak toplama
-bÃ¼tÃ§esinin kapsamasÄ± ayrÄ±ca Ã§Ã¶zÃ¼lmelidir. 29 finansal engelin Ã¶nemli
-bÃ¶lÃ¼mÃ¼nde eksik yÃ¼kÃ¼mlÃ¼lÃ¼k etiketi vardÄ±r. Banka/sigorta adaylarÄ± kabul
-hedefine sayÄ±lmaz. Tam MVP kabulÃ¼ aÃ§Ä±k.
-
-KanÄ±t: `docs/evidence/batch-market-freshness-2026-11-18.json`.
-Sonraki Ã¶ncelik: 35 deÄŸerleme adayÄ±nÄ±n eksik/eski kaynaklarÄ±nÄ± tamamlamak;
-ardÄ±ndan 29 finansal eksik iÃ§in Ã¶zgÃ¼n yÄ±llÄ±k belgedeki kesin kavramlarÄ± iÅŸlemek.
-
-
-## 18 KasÄ±m 2026 â€” DeÄŸerleme devamÄ±nÄ± baÅŸarÄ±sÄ±z yeniden denemeden kurtarma
-
-Main `ee31816b7043d87d170a8db117b5bb85af313bdc` (#125).
-Son skor `44239340024`, 18 KasÄ±m 04.45 UTC kesiminde 0 puan,
-100 puansÄ±z: 85 deÄŸerleme, 11 kalÄ±cÄ± finans sektÃ¶rÃ¼ dÄ±ÅŸlamasÄ±,
-2 kritik finans incelemesi ve 2 sektÃ¶r modeli engeli. Finansal kaynak
-`42455760184`. ZIP ve rapor dosya Ã¶zetleri doÄŸrulandÄ±.
-
-`44237805936` deneme 1 baÅŸarÄ±lÄ±, toplama, kaynak devamlÄ±lÄ±ÄŸÄ±
-ve artifact yayÄ±nÄ± geÃ§ti. Deneme 2 mevcut yeniden-deneme korumasÄ±nda
-toplama baÅŸlamadan durdu ve run sonucunu baÅŸarÄ±sÄ±za Ã§evirdi.
-`44281295470` bu nedenle devam paketini reddetti. DÃ¼zeltme yalnÄ±z
-incelenen run/commit/artifact/digest bileÅŸimini, ilk denemenin
-baÅŸarÄ±sÄ±nÄ±, tam iÅŸ listesini ve sonraki denemede toplamanÄ±n atlandÄ±ÄŸÄ±nÄ±
-doÄŸrular. AynÄ± yeni toplayÄ±cÄ±yÄ± tekrar Ã§alÄ±ÅŸtÄ±rma korumasÄ± sÃ¼rer.
-
-GerÃ§ek GitHub metadata'sÄ±yla aÄŸsÄ±z seÃ§ici entegrasyonu son paketi
-`44237805936` olarak seÃ§ti. BÃ¼yÃ¼k deÄŸerleme ZIP'i 512 MiB indirme
-aracÄ± sÄ±nÄ±rÄ±na takÄ±ldÄ±. Bu oturumda SQLite/source gÃ¶vdeleri tekrar
-doÄŸrulanamadÄ±. Normal Actions indirmesinden sonraki bÃ¼tÃ¼nlÃ¼k adÄ±mÄ±
-Ã§alÄ±ÅŸmadan yeni Ã¼retim kabulÃ¼ verilmez. 68 Crible adayÄ± iÃ§in mevcut
-finansal arÅŸiv ve depo kaynaklarÄ± ayrÄ± denetim kuyruÄŸuna alÄ±ndÄ±.
-
-## 17 KasÄ±m 2026 â€” 100 aday karÅŸÄ±laÅŸtÄ±rma bÃ¼tÃ§esi iÃ§in PR (CI bekliyor)
-
-Ä°lk gerÃ§ek skor iÅŸ akÄ±ÅŸÄ±ndaki `--maximum 14` sÄ±nÄ±rÄ±, mevcut 14 ÅŸirketlik
-deÄŸerleme inceleme grubuna gÃ¶re sabitlenmiÅŸti. Aday evreni 100 olsa da
-karÅŸÄ±laÅŸtÄ±rma planlayÄ±cÄ±sÄ± daha fazla uygun ÅŸirketi alamÄ±yordu. AyrÄ± dalda
-iÅŸ akÄ±ÅŸÄ± sÄ±nÄ±rÄ± 100'e Ã§Ä±karÄ±ldÄ± ve 14'Ã¼ aÅŸan uygun adaylarla regresyon
-testi eklendi. Var olan SEC kaynak hash'i, tam dÃ¶nem, SIC/finans dÄ±ÅŸlama,
-piyasa kanÄ±tÄ± ve 9 finansal alan kapÄ±larÄ± **deÄŸiÅŸtirilmedi**.
-
-Bu deÄŸiÅŸiklik mevcut 13 puanÄ± artÄ±rdÄ±ÄŸÄ± veya eksik alanlarÄ± tamamladÄ±ÄŸÄ±
-anlamÄ±na gelmez. PR/CI ve yeni gerÃ§ek skor Ã§alÄ±ÅŸmasÄ± tamamlanmadan
-100 ÅŸirketlik MVP kabul edilmez. DÄ±ÅŸ Crible deÄŸerleri kaynak kanÄ±tÄ±
-yerine geÃ§mez. Sonraki tek iÅŸ: baÅŸarÄ±lÄ± CI sonrasÄ± aynÄ± 100 adayÄ±n
-kaynaklÄ± yeniden puanlamasÄ± ve puansÄ±zlarÄ±n nedenlerini raporlama.
-
-## 17 KasÄ±m 2026 â€” SWKS mali yÄ±l kanÄ±tÄ±
-
-BaÅŸlangÄ±Ã§ main `1a58ef3a2d4f2ffaeb0eecab81786d7645570c94` (#122).
-Son Foundation `44064150138` baÅŸarÄ±lÄ±. AÃ§Ä±k Crible #121 ve
-saÄŸlayÄ±cÄ±/deÄŸerleme PR'larÄ± bu SEC araÅŸtÄ±rmasÄ±yla Ã§akÄ±ÅŸmadÄ±.
-
-SWKS CIK `0000004127`, 10-K accession `0000004127-26-000055`.
-SEC kabulÃ¼ 10 KasÄ±m 21.17.18 UTC. Ã–zgÃ¼n iXBRL ve CompanyFacts,
-aynÄ± accession, USD ve baÄŸlamda 2025-10-04â€“2026-10-02 ve
-2024-09-28â€“2025-10-03 dÃ¶nemlerinde 12/14 alanÄ± birebir doÄŸruladÄ±.
-Ä°ki dÃ¶nem sÄ±rasÄ±yla 52 ve 53 hafta. `ProfitLoss` ve
-`PaymentsToAcquireProductiveAssets` iki dÃ¶nemin de tam baÄŸlamÄ±nda
-yok. `NetIncomeLoss` ve maddi duran varlÄ±k alÄ±m Ã¶demeleri ayrÄ±
-kavramlardÄ±r. HasÄ±lat %3,11, faaliyet nakit akÄ±ÅŸÄ± %57,73 azaldÄ±.
-Hafta farkÄ± nedeniyle bunlar bildirilen yÄ±llÄ±k tutarlarÄ±n ham
-karÅŸÄ±laÅŸtÄ±rmasÄ±dÄ±r. Yerel karÅŸÄ±laÅŸtÄ±rma planÄ± kabulÃ¼ ve tam
-etiket eÅŸleÅŸtirmesi geÃ§ti. Ãœretim arÅŸivi ve skorlar deÄŸiÅŸmedi.
-
-Sonraki Ã¶ncelik SWKS iÃ§in kaynak sÄ±rasÄ± korunarak tek adaylÄ±
-aday veri paketi oluÅŸturmak ve tamamlama Ã¶ncesi puan girdileriyle
-uyumunu doÄŸrulamak. KatÄ±lÄ±m uygunluÄŸu ve kota Ã¶lÃ§Ã¼mÃ¼ mevcut deÄŸil.
-
-[Ã–zgÃ¼n SEC belgesi](https://www.sec.gov/Archives/edgar/data/4127/000000412726000055/swks-20261002.htm)
-
-## 16 KasÄ±m 2026 â€” SEC bildirimleri ve finansal yenileme kapsamÄ±
-
-BaÅŸlangÄ±Ã§ main `17e13de418a052fd673db530c8b6c574e6ce5535`.
-16 KasÄ±m skor koÅŸusu `43861287516`, 100 aday ve 13 skor iÃ§eriyor.
-Skor arÅŸivi SHA-256 ve iÃ§ dosya Ã¶zetleri doÄŸrulandÄ±. Kaynak
-makbuzundaki finansal batch Ã¶zeti, `42455760184` arÅŸivindeki
-8 KasÄ±m 07.01 UTC kesimiyle eÅŸleÅŸti. `43859075620` koÅŸusu
-toplama adÄ±mÄ±nÄ± atladÄ± ve yeni finansal paket Ã¼retmedi.
-
-8 KasÄ±m kesiminden sonra, EDGAR'Ä±n 9, 10, 12 ve 13 KasÄ±m
-gÃ¼nlÃ¼k endeksleri eski evrendeki sektÃ¶r filtresinden geÃ§en
-89 CIK ile eÅŸleÅŸtirildi. 11 KasÄ±m EDGAR tatili. 16 KasÄ±m
-endeksi deneme sÄ±rasÄ±nda HTTP 503 dÃ¶ndÃ¼rdÃ¼ ve kapsama alÄ±nmadÄ±.
-13 ÅŸirkette 16 seÃ§ili form bulundu. Bunlardan tek dÃ¶nemsel
-bildirim SWKS'nin `0000004127-26-000055` sayÄ±lÄ± 10-K'sÄ±.
-SEC kabulÃ¼ 10 KasÄ±m 21.17.18 UTC, dÃ¶nem sonu 2 Ekim 2026.
-KayÄ±tlÄ± yÄ±llÄ±k girdilerin dÃ¶nem sonu 3 Ekim 2025. DiÄŸer 15
-form 8-K veya 8-K/A ve olay incelemesi iÃ§in ayrÄ± tutuldu.
-
-Uygulama kodu, skor ve Ã¼retim arÅŸivi deÄŸiÅŸmedi. Sonraki tek iÅŸ,
-SWKS'nin 10-K'sÄ±nÄ± kullanarak 14 finansal alanÄ± ve yÄ±llÄ±k
-karÅŸÄ±laÅŸtÄ±rma dÃ¶nemini ayrÄ± bir aday Ã§alÄ±ÅŸmasÄ±nda doÄŸrulamak.
-KullanÄ±m oranÄ± Ã¶lÃ§Ã¼lemedi.
-
-## 15 KasÄ±m 2026 â€” GÃ¼nlÃ¼k Ã¶zet ile araÅŸtÄ±rma paketini doÄŸrulama
-
-Main baÅŸlangÄ±cÄ± `9ddcc809e72ae5f566fdad38b08a35555e50d177`.
-GÃ¼nlÃ¼k Ã¶zet `43710167029` baÅŸarÄ±lÄ±. ArÅŸiv Ã¶zet ve CRC
-doÄŸrulamasÄ±ndan geÃ§ti. 23 fiyatÄ±n tamamÄ± 13 KasÄ±m seansÄ±na ait
-(ABD 13, BIST 6, Avrupa 4). 4 hareket araÅŸtÄ±rma kuyruÄŸunda.
-Son iki gÃ¼nlÃ¼k Ã¶zet hatasÄ± eski geliÅŸtirme dalÄ±na ait ve iÅŸ adÄ±mÄ±
-kayÄ±tlarÄ± dÃ¶nmedi. GÃ¼ncel main'de aynÄ± baÅŸarÄ±sÄ±zlÄ±k gÃ¶zlenmedi.
-
-AraÅŸtÄ±rma paketindeki fiyat veya araÅŸtÄ±rma kuyruÄŸu, aynÄ± kaynak
-zamanÄ±nÄ± taÅŸÄ±sa dahi deÄŸiÅŸtirilebiliyordu. Analist devri artÄ±k gÃ¼nlÃ¼k
-Ã¶zetten mevcut yÃ¶ntemle yeniden Ã¼retilen paketle tam eÅŸleÅŸme arar.
-22 yerel test geÃ§ti. GerÃ§ek arÅŸivle gÃ¼nlÃ¼k giriÅŸ komutu Ã¶zgÃ¼n JSON
-ve Markdown Ã§Ä±ktÄ±sÄ±nÄ± birebir Ã¼retti. Dal `fix/bind-analyst-handoff-source`.
-
-Skor koÅŸusu `43708399717` arÅŸivinde 100 aday ve 13 puan var.
-Finansal paket `42455760184`, veri kesimi 8 KasÄ±m 2026 07.01 UTC.
-GÃ¼nlÃ¼k fiyat Ã¶zetinin baÅŸarÄ±lÄ± olmasÄ± finansal yenileme veya katÄ±lÄ±m
-uygunluÄŸu kanÄ±tÄ± deÄŸildir. YatÄ±rÄ±m kararÄ± ve performans Ã¼retilmedi.
-Kota Ã¶lÃ§Ã¼mÃ¼ eriÅŸilebilir deÄŸil. Sonraki Ã¶ncelik, gÃ¼ncel finansal
-bildirimleri kayÄ±tlÄ± finansal kesimle karÅŸÄ±laÅŸtÄ±rarak yenileme kapsamÄ±nÄ± belirlemek.
-
-## 14 KasÄ±m 2026 â€” AraÅŸtÄ±rma/geliÅŸtirme gÃ¶rev paylaÅŸÄ±mÄ±
-Ana iÅŸ yeni Ã§alÄ±ÅŸma politikasÄ±nÄ± kalÄ±cÄ±laÅŸtÄ±rmaktÄ±r. BaÅŸlangÄ±Ã§ main:
-f4aa6c4151465ac8f15689c7f4114d72205db69b. AÃ§Ä±k PR: #106, #111, #112.
-Son sekiz Actions Ã§alÄ±ÅŸmasÄ± baÅŸarÄ±lÄ±; bu metadata veri kabulÃ¼ deÄŸildir.
-Son skor koÅŸusu: 43568226404 (2026-11-14T06:49:52Z).
-Son baÅŸarÄ±sÄ±z Ã¶rnekler: 43263530449 ve 43263458957 (gÃ¼nlÃ¼k Ã¶zet),
-43219432548 (#106 Foundation). KÃ¶k nedenleri bu oturumda doÄŸrulanmadÄ±.
-
-Yeni politika ABD/BIST/Avrupa araÅŸtÄ±rmasÄ±nÄ±, banka/sigorta dÄ±ÅŸlamasÄ±nÄ±,
-yatÄ±rÄ±m uzmanÄ±na karar devrini ve oturum baÅŸÄ±na tek ana iÅŸi belirler.
-Eski PROJECT_BRIEF kapsamÄ±na gÃ¼ncel politika baÄŸlantÄ±sÄ± eklendi.
-Kod ve finansal sonuÃ§ deÄŸiÅŸtirilmedi; yeni veri veya geÃ§miÅŸ performans
-Ã¼retilmedi. Dal: docs/research-operating-policy-20261114.
-PR/CI/birleÅŸtirme sonucu Ã¶zel oturum raporunda kaydedilecektir.
-Kota Ã¶lÃ§Ã¼mÃ¼ eriÅŸilebilir deÄŸil. Sonraki tek gÃ¶rev: gÃ¼nlÃ¼k veri Ã¶zeti
-iÅŸ akÄ±ÅŸÄ±nÄ±n son baÅŸarÄ±sÄ±zlÄ±ÄŸÄ±nÄ±n gÃ¼ncel main Ã¼zerinde sÃ¼rÃ¼p sÃ¼rmediÄŸini
-ve en yeni veri paketinin gÃ¼ncelliÄŸini doÄŸrulamak.
-
-## 10 KasÄ±m 2026 â€” Eksik skor girdilerini Ã¶zgÃ¼n yÄ±llÄ±k belgeden ayÄ±rma
-
-BaÅŸlangÄ±Ã§ main `6bf77f3c9ed6a21db4a8a7b3081951d7f3f8023e` (PR #92),
-ana dal CI `42768523803` baÅŸarÄ±lÄ±. Son finansal Ã¼retim `42455760184`,
-kÃ¶k `42223465006`, sequence 10. 100 metadata, 100 adi hisse adayÄ±,
-98 finansal ÅŸirket, 961 kabul edilen deÄŸer ve 704 hesaplama.
-SEC `42766552291` veri toplamayÄ± atladÄ±. Son denetimli deÄŸerleme
-`42766626020`, skor `42767003664`: 5 puan, 72 sektÃ¶r modeli,
-19 deÄŸerleme, 2 tam ve 2 kritik finansal inceleme engeli.
-
-Bekleyen skor girdisi denetimi, gelir ve maddi duran varlÄ±k harcamasÄ±
-eksikse Ã¶zgÃ¼n 10-K iÃ§indeki istenen ve iliÅŸkili etiketleri ayrÄ± raporlar.
-DÃ¶nem, kaynak URL'si, alÄ±nma tarihi ve SHA-256 Ã§Ä±ktÄ±da yer alÄ±r.
-Ä°liÅŸkili kavramlar skor girdisi veya saÄŸlayÄ±cÄ± kazananÄ± yapÄ±lmaz.
-
-67 hedefli test geÃ§ti. GerÃ§ek Ã¼retim durumunun ZIP SHA-256 deÄŸeri
-GitHub'daki `425b11a0eb6143e34a7cb937317b5e41814b0b8a3297483b8db7ff6e2baa0dfd`
-deÄŸeriyle eÅŸleÅŸti. ZIP CRC, manifest ve SQLite bÃ¼tÃ¼nlÃ¼k kontrolleri geÃ§ti.
-AÄŸsÄ±z NVDA denetiminde 7 mevcut skor girdisi doÄŸrulandÄ±. Ã–zgÃ¼n 10-K
-`0001045810-26-000021` (`5f16e34c2c3e8f9f8aa8ee4237226dd50d6b40f1b75bbcdee01573d3ae30bf8e`)
-2025-01-27â€“2026-01-25 kesiminde iki dar etiketi bildirmiyor.
-Ä°liÅŸkili `Revenues` 215.938.000.000 USD, `PaymentsToAcquireProductiveAssets`
-6.042.000.000 USD. Yeni skor veya finansal deÄŸer Ã¼retilmedi.
-
-Tekrar: `PYTHONPATH=src python scripts/verify_pending_score_inputs.py --state-dir <Ã§Ä±karÄ±lmÄ±ÅŸ-durum> --run-id 42455760184 NVDA`.
-Sonraki iÅŸ, dar harcama tanÄ±mÄ± iÃ§in ayrÄ± yÄ±llÄ±k kanÄ±t aramak ve toplam
-gelirle iki dÃ¶nemli model seÃ§eneÄŸini ayrÄ± bir model incelemesinde deÄŸerlendirmek.
-Tam MVP kabulÃ¼ aÃ§Ä±k.
-
-## 10 KasÄ±m 2026 â€” DeÄŸerleme yayÄ±nÄ± Ã¶ncesi kaynak devamlÄ±lÄ±ÄŸÄ±
-
-BaÅŸlangÄ±Ã§ main `f016d658971e216c655501679781549d987aad69` (PR #91), main CI
-`42759463335` baÅŸarÄ±lÄ±. SEC `42766552291` toplama adÄ±mÄ±nÄ± atladÄ±.
-Son finansal Ã¼retim `42455760184`, sequence 10. 100 metadata,
-100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 deÄŸer ve 704 hesaplama.
-
-DeÄŸerleme `42766626020` 51 kaynak isteÄŸi, 100 kimlik eÅŸleÅŸmesi,
-34 tarihli hisse sÄ±nÄ±fÄ±, 12 geÃ§erli fiyat ve 9 geÃ§erli geÃ§miÅŸ
-raporladÄ±. Ã–ncelik dilimi MRVL, CRM, INTU, NOW ve SNPS oldu.
-DeÄŸerleme artifact'i `13740765312`, skor `42767003664`, skor
-artifact'i `13740126653`. ZIP SHA-256 ve CRC geÃ§ti. BeÅŸ skor var.
-95 puansÄ±z adayÄ±n 72'si sektÃ¶r modeli, 19'u deÄŸerleme, ikisi tam,
-ikisi kritik finansal inceleme bekliyor.
-
-DeÄŸerleme Ã¶nceden doÄŸrulanmÄ±ÅŸ kaynak gÃ¶zlemlerinin URL, SHA-256
-ve zaman Ã¼Ã§lÃ¼lerini toplama Ã¶ncesinde kaydeder. YayÄ±n Ã¶ncesinde
-yeni SQLite, kaynak paketi ve bu gÃ¶zlemlerin tamamÄ± doÄŸrulanÄ±r.
-BaÅŸarÄ±sÄ±z doÄŸrulama skor zincirine geÃ§iÅŸi durdurur, inceleme iÃ§in
-durum paketi korunur. 22 yerel test ve Bash sÃ¶zdizimi geÃ§ti.
-
-NVDA Ã¶zgÃ¼n 10-K accession `0001045810-26-000021`, kaynak SHA-256
-`5f16e34c2c3e8f9f8aa8ee4237226dd50d6b40f1b75bbcdee01573d3ae30bf8e`.
-DÃ¶nem 2025-01-27â€“2026-01-25, USD. Gelir `us-gaap:Revenues`
-215.938 milyon USD. `us-gaap:PaymentsToAcquireProductiveAssets`
-6.042 milyon USD tutarÄ±nda ve maddi olmayan varlÄ±klarÄ± da iÃ§eriyor.
-Dar maddi duran varlÄ±k harcamasÄ± alanÄ±na alÄ±nmadÄ±. Sonraki iÅŸ gelir
-tanÄ±mÄ±nÄ±n kaynaÄŸa sadÄ±k biÃ§imde modelde ele alÄ±nmasÄ±nÄ± deÄŸerlendirmek
-ve dar sermaye harcamasÄ± iÃ§in baÄŸÄ±msÄ±z yÄ±llÄ±k kanÄ±t aramak.
-Tam MVP kabulÃ¼ aÃ§Ä±k.
-
-## 10 KasÄ±m 2026 â€” Skor iÃ§in en gÃ¼ncel deÄŸerleme paketini doÄŸrulama
-
-BaÅŸlangÄ±Ã§ main `8439496987bfa763166f35e594e250326e63f1c5` (PR #90), main CI
-`42754214563` baÅŸarÄ±lÄ±. SEC `42753893586` sequence sÄ±nÄ±rÄ±nda veri
-toplamadÄ±. Son finansal Ã¼retim `42455760184`, sequence 10.
-100 metadata, 100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul
-edilen deÄŸer ve 704 hesaplama.
-
-DeÄŸerleme `42753997785` 51 kaynak GET yaptÄ±. 100 kimlik eÅŸleÅŸmesi,
-26 tarihli hisse sÄ±nÄ±fÄ±, 10 geÃ§erli fiyat ve 10 geÃ§erli geÃ§miÅŸ
-kayÄ±tlÄ±. Artifact `13734722220`; skor `42754328726`, artifact
-`13735470576`. Ä°ki ZIP'in SHA-256 ve CRC denetimi geÃ§ti. Skor makbuzu
-deÄŸerleme raporu ve kaynak manifestiyle eÅŸleÅŸti. AltÄ± skor Ã¼retildi.
-94 puansÄ±z adayÄ±n 72'si sektÃ¶r modeli, 19'u deÄŸerleme kanÄ±tÄ±, biri
-tam finansal inceleme ve ikisi kritik finansal inceleme bekliyor.
-DeÄŸerleme PR #90 Ã¶ncesi commit'te Ã§alÄ±ÅŸtÄ±; yeni Ã¶ncelik imlecinin
-canlÄ± etkisi bu koÅŸuyla doÄŸrulanmadÄ±.
-
-Skor iÅŸ akÄ±ÅŸÄ± indirmeden Ã¶nce ortak deÄŸerleme seÃ§icisiyle kaynak
-kimliÄŸini gÃ¼ncel ve gÃ¼venli ana dal Ã¼retimine karÅŸÄ± doÄŸrular.
-19 hedefli test ve Bash sÃ¶zdizimi denetimi baÅŸarÄ±lÄ±. GerÃ§ek Actions
-metadata entegrasyonu yeni deÄŸerleme run kimliÄŸini kabul etti ve
-Ã¶nceki kimliÄŸi reddetti. SÄ±radaki iÅŸ olaÄŸan deÄŸerleme koÅŸusunda
-Ã¶ncelik imlecini doÄŸrulamak ve NVDA'nÄ±n eksik yÄ±llÄ±k gelir ile
-sermaye harcamasÄ± kanÄ±tÄ±nÄ± incelemek. Tam MVP kabulÃ¼ aÃ§Ä±k.
-
-## 10 KasÄ±m 2026 â€” CanlÄ± deÄŸerleme devri ve Ã¶ncelik sÄ±rasÄ±
-
-BaÅŸlangÄ±Ã§ main `4068ab399e5df1471c37028864fea6758dd33325` (PR #89), main CI
-`42746002684` baÅŸarÄ±lÄ±. SEC `42746934662` sequence sÄ±nÄ±rÄ±nda
-toplamayÄ± atladÄ±. DeÄŸerleme `42747015607` doÄŸrulanmÄ±ÅŸ SEC
-`42455760184` kanÄ±tÄ±nÄ± ve Ã¶nceki deÄŸerleme durumunu kullandÄ±.
-51 yeni kaynak GET Ã§aÄŸrÄ±sÄ± yaptÄ±. 100 kimlik eÅŸleÅŸmesi, 27 tarihli
-hisse sÄ±nÄ±fÄ±, 14 geÃ§erli fiyat ve 13 geÃ§erli geÃ§miÅŸ kaydÄ± raporlandÄ±.
-Bunlar 100 gÃ¼ncel aktif adi hisse kabulÃ¼ deÄŸildir.
-
-Yeni deÄŸerleme artifact'i `13731856624`, yeni skor `42747454922`,
-skor artifact'i `13732371007`. Ä°ki ZIP'in SHA-256 ve CRC denetimi
-geÃ§ti. Skor arÅŸivi 100 aday ve beÅŸ puan iÃ§eriyor. 95 puansÄ±z adayÄ±n
-72'si sektÃ¶r modeli, 17'si deÄŸerleme kanÄ±tÄ±, dÃ¶rdÃ¼ tam finansal
-inceleme ve ikisi kritik finansal inceleme bekliyor. Piyasa kanÄ±tÄ±
-bekleyen 10 karÅŸÄ±laÅŸtÄ±rma adayÄ±nÄ±n tamamÄ± bu koÅŸuda sorgulanmadÄ±.
-Finansal Ã¼retim sequence 10, 100 metadata, 100 adi hisse adayÄ±,
-98 finansal ÅŸirket, 961 deÄŸer ve 704 hesaplama.
-
-51 GET bÃ¼tÃ§esiyle 14 adaylÄ±k Ã¶ncelik listesinin beÅŸi seÃ§iliyordu.
-Ã–ncelik sÄ±rasÄ± artÄ±k normal tarama imlecinden baÄŸÄ±msÄ±z kaydedilir.
-AynÄ± aday listesiyle sÄ±nÄ±rlÄ± dilimler sÄ±rayla ilerler. SÄ±fÄ±r
-bÃ¼tÃ§eli tekrar imleci deÄŸiÅŸtirmez. 72 hedefli test geÃ§ti.
-SÄ±radaki iÅŸ yeni canlÄ± koÅŸularda Ã¶ncelik diliminin deÄŸiÅŸtiÄŸini ve
-10 aday iÃ§in piyasa kanÄ±tÄ± kapsamÄ±nÄ±n arttÄ±ÄŸÄ±nÄ± doÄŸrulamak. Tam
-MVP kabulÃ¼ aÃ§Ä±k.
-
-## 10 KasÄ±m 2026 â€” DeÄŸerlemede gÃ¼ncel SEC devam paketini seÃ§me
-
-BaÅŸlangÄ±Ã§ main `f9415e20d5d0d09921a39e6c7dc7fa77b20afd0c` (PR #88).
-PR head CI `42742523257` ve ana dal CI `42742949039` baÅŸarÄ±lÄ±.
-`42735472737` ve `42723992877` yeni SEC kanÄ±tÄ± Ã¼retmedi. GÃ¶zlenen
-son gerÃ§ek finansal Ã¼retim `42455760184`, sequence 10. Durum artifact'i
-`13608291162`, kanÄ±t artifact'i `13607408956`. 100 metadata, 100 adi hisse
-adayÄ±, 98 finansal ÅŸirket, 961 deÄŸer ve 704 hesaplama kayÄ±tlÄ±.
-Son skor `42717115072` beÅŸ puan, 21 deÄŸerleme, 72 sektÃ¶r modeli ve
-iki kritik finansal inceleme engeli iÃ§eriyor.
-
-DeÄŸerleme her giriÅŸte mevcut SEC durum seÃ§icisinin bulduÄŸu en yeni
-baÅŸarÄ±lÄ± koÅŸunun tek, sÃ¼resi dolmamÄ±ÅŸ kanÄ±t paketini kullanÄ±r. KayÄ±p
-veya kurtarma gerektiren yeni durum eski pakete dÃ¶nÃ¼ÅŸÃ¼ engeller.
-Manuel kaynak kimliÄŸi aynÄ± en yeni koÅŸuyu doÄŸrular. Kaynak toplamasÄ±
-ve bÃ¼tÃ§e ayarlarÄ± korunur.
-
-42 hedefli test ve Bash sÃ¶zdizimi kontrolÃ¼ geÃ§ti. Ä°ki atlanan SEC
-koÅŸusunun ve son doÄŸrulanmÄ±ÅŸ Ã¼retimin gerÃ§ek Actions metadata'sÄ±yla
-aÄŸsÄ±z entegrasyon `42455760184` ve eÅŸleÅŸen iki paketi seÃ§ti.
-SÄ±radaki iÅŸ ana dalda normal deÄŸerleme ve skor zincirinin yeni
-Ã¼retim kanÄ±tÄ±nÄ± incelemek. Bu deneme yeni veri toplama sayÄ±lmaz.
-
-## 10 KasÄ±m 2026 â€” Atlanan deÄŸerleme iÅŸinden gÃ¼venli devam
-
-BaÅŸlangÄ±Ã§ main `aedec67a9e2487eb48565b1f4e78f01407232021` (PR #87).
-Kesin head Foundation `42724187961` Ã¼Ã§ Python sÃ¼rÃ¼mÃ¼nde baÅŸarÄ±lÄ±.
-GerÃ§ek arÅŸivlerle 100 aday ve beÅŸ puan Ã§evrimdÄ±ÅŸÄ± yeniden Ã¼retildi.
-BoÅŸ karÅŸÄ±laÅŸtÄ±rma entegrasyonu tÃ¼m 100 adayÄ± gerekÃ§eleriyle raporladÄ±.
-
-PlanlÄ± SEC `42735472737` sequence sÄ±nÄ±rÄ±ndaki arÅŸivi tekrar
-indirmedi ve veri toplamadÄ±. DeÄŸerleme `42724077491` ile
-`42735560168` kaynak seÃ§erken durdu. GitHub, `42720500779` iÃ§in
-tek ve tamamen atlanan collect iÅŸini adÄ±m listesi olmadan dÃ¶ndÃ¼rdÃ¼.
-Yeni seÃ§ici bu durumu, yalnÄ±z koÅŸu ve iÅŸ birlikte atlanmÄ±ÅŸsa ve
-artifact listesi eksiksiz ve boÅŸsa geÃ§er. Eksik veya belirsiz
-durum paketi ve kurtarma arÅŸivi hÃ¢lÃ¢ inceleme gerektirir.
-
-11 hedefli test baÅŸarÄ±lÄ±. GerÃ§ek Actions metadata entegrasyonunda
-eski seÃ§ici hatayÄ± yeniden Ã¼retti. DÃ¼zeltme son doÄŸrulanmÄ±ÅŸ deÄŸerleme
-`42716717481` ve artifact `13718147549` kaydÄ±nÄ± seÃ§ti.
-Finansal Ã¼retim `42455760184`, sequence 10, 100 metadata, 100 adi hisse
-adayÄ±, 98 finansal ÅŸirket, 961 deÄŸer ve 704 hesaplama. Son gerÃ§ek skor
-`42717115072` beÅŸ skor, 21 deÄŸerleme, 72 sektÃ¶r modeli ve iki kritik
-finansal inceleme engeli iÃ§eriyor. SÄ±radaki iÅŸ olaÄŸan ana dal deÄŸerleme
-koÅŸusunda devam paketinin kullanÄ±ldÄ±ÄŸÄ±nÄ± ve gerÃ§ek toplama sonucunu
-doÄŸrulamak. Tam MVP kabulÃ¼ aÃ§Ä±k.
-
-## 10 KasÄ±m 2026 â€” 100 adayÄ±n prototip radar Ã§Ä±ktÄ±sÄ±
-
-BaÅŸlangÄ±Ã§ main `fcbfc4aa34e98214a99097ae21324c4bfb0ce8f1` (PR #86).
-Main Foundation koÅŸusu `42720886983` baÅŸarÄ±lÄ±. GerÃ§ek skor koÅŸusu
-`42717115072`, deÄŸerleme koÅŸusu `42716717481` ve sequence 10 finansal
-koÅŸusu `42455760184` ile eÅŸleÅŸiyor. Skor, deÄŸerleme ve finansal arÅŸivlerin
-indirilen dosya SHA-256 deÄŸerleri Actions kayÄ±tlarÄ±yla karÅŸÄ±laÅŸtÄ±rÄ±ldÄ±.
-100 metadata, 100 adi hisse adayÄ±, 98 ÅŸirketten 961 finansal deÄŸer ve
-704 hesaplama var. Plan 100 adayÄ± deÄŸerlendirdi, beÅŸini karÅŸÄ±laÅŸtÄ±rmaya
-aldÄ± ve 14 ÅŸirketlik Ã¼st sÄ±nÄ±ra ulaÅŸmadÄ±. INTU 78, MPWR 78, NOW 62,
-SNPS 53, ON 51,5 puan aldÄ±. DiÄŸer 95 adayÄ±n 72'sinde sektÃ¶r modeli,
-21'inde deÄŸerleme kanÄ±tÄ± eksik, ikisi kritik finansal incelemede.
-
-KarÅŸÄ±laÅŸtÄ±rmaya uygun aday bulunmadÄ±ÄŸÄ±nda Ã¼retim akÄ±ÅŸÄ± artÄ±k boÅŸ
-karÅŸÄ±laÅŸtÄ±rmalarÄ± aÃ§Ä±kÃ§a kaydedip tÃ¼m adaylarÄ±n gerekÃ§eli radar raporunu
-yayÄ±mlar. Ä°ki dÃ¶nemden yalnÄ±z biri eksikse giriÅŸ reddedilir. Ä°lk tam
-yerel yeniden hesaplama bellek sÄ±nÄ±rÄ±nda durdu. Kaynak paketinin
-doÄŸrulanmÄ±ÅŸ geÃ§ici kopyasÄ± dosyada tutuluyor ve puanlayÄ±cÄ± her URL'nin
-yalnÄ±z son geÃ§erli yanÄ±tÄ±nÄ± bellekte saklÄ±yor. 37 hedefli test baÅŸarÄ±lÄ±.
-Ä°ÅŸ akÄ±ÅŸÄ±nÄ±n YAML ve Bash sÃ¶zdizimi de doÄŸrulandÄ±.
-
-Sonraki adÄ±m, piyasa veya Ã¶zgÃ¼n hisse kanÄ±tÄ± bekleyen AAPL, MSFT, MU,
-PLTR, AMAT, TXN, MRVL, CRM, SWKS ve TYL'yi olaÄŸan deÄŸerleme hattÄ±nda
-yeniden deÄŸerlendirmek. Bu oturumda yeni toplayÄ±cÄ± baÅŸlatÄ±lmadÄ±.
-100 puanlÄ± hisse ve tam MVP kabulÃ¼ aÃ§Ä±k.
-
-## 10 KasÄ±m 2026 â€” Sequence sÄ±nÄ±rÄ±ndaki aynÄ± paketi tekrar indirmeme
-
-BaÅŸlangÄ±Ã§ main `14ac90960d1d5bac680d9fb2c1742c6b0e728e2d` (PR #85).
-Kesin PR CI `42719699558` Ã¼Ã§ sÃ¼rÃ¼mde baÅŸarÄ±lÄ±. Yerelde tam 829
-ve uyumluluk 794 testi geÃ§ti.
-
-PlanlÄ± SEC koÅŸusu, en yeni durumu mevcut seÃ§iciyle bulur. YalnÄ±z
-Ã¶nceden baÄŸÄ±msÄ±z denetlenmiÅŸ run `42455760184` ve artifact
-`13608291162` kayÄ±tlÄ± SHA-256 ve sequence 10 ile eÅŸleÅŸirse
-paketi tekrar indirmeden durur. Manuel Ã§alÄ±ÅŸmada veya eÅŸleÅŸme
-deÄŸiÅŸtiÄŸinde tam SQLite ve kaynak denetimi Ã§alÄ±ÅŸÄ±r. Kurtarma
-paketi veya eksik artifact listesi seÃ§imi durdurur. Schedule ve
-manuel giriÅŸler sÃ¼rer, push ek Ã¼retim koÅŸusu baÅŸlatmaz.
-
-38 hedefli test baÅŸarÄ±lÄ±. GerÃ§ek Actions paket metadata'sÄ±yla
-aÄŸsÄ±z seÃ§ici denemesi, planlÄ± koÅŸuda indirmeyi atladÄ± ve aynÄ±
-paketi manuel koÅŸuda tam denetime bÄ±raktÄ±. Son finansal durum
-100 metadata, 100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 deÄŸer
-ve 704 hesaplama. Son doÄŸrulanmÄ±ÅŸ prototip `42717115072` 5 skor,
-21 deÄŸerleme, 72 sektÃ¶r modeli ve 2 kritik finans incelemesi
-engeli iÃ§eriyor. SÄ±radaki adÄ±m, olaÄŸan ana dal koÅŸusunda seÃ§ici
-Ã§Ä±ktÄ±sÄ±nÄ± ve baÄŸlÄ± deÄŸerleme paketini doÄŸrulamak.
-
-## 10 KasÄ±m 2026 â€” AÄŸÄ±r arÅŸiv testlerinin tekrarÄ±nÄ± azaltma
-
-BaÅŸlangÄ±Ã§ main `667c1e806d7517a90377472f39cb4399dda62161` (PR #84).
-Kesin PR CI `42719052538` Python 3.11, 3.12 ve 3.13'te baÅŸarÄ±lÄ±.
-Yerelde 829 test geÃ§ti. DoÄŸrulanmÄ±ÅŸ Ã¼retim skor ZIP'inden Ã§Ä±karÄ±lan
-TÃ¼rkÃ§e HTML, manifest Ã¶zetiyle eÅŸleÅŸti ve 100 aday ile 5 skor iÃ§eriyor.
-
-CI tam testi Python 3.12'de sÃ¼rdÃ¼rÃ¼r. Python 3.11 ve 3.13'te
-arÅŸiv tekrarÄ±na ayrÄ±lmÄ±ÅŸ dokuz dosya hariÃ§ aynÄ± keÅŸif kapsamÄ±
-Ã§alÄ±ÅŸÄ±r. BÃ¼tÃ¼n sÃ¼rÃ¼mlerde durum komutu Ã§alÄ±ÅŸÄ±r. Testler silinmedi.
-
-Son prototip kesimi `42717115072`: 5 skor, 21 deÄŸerleme,
-72 sektÃ¶r modeli ve 2 kritik finans incelemesi engeli. Son
-finansal Ã¼retim `42455760184`, sequence 10. 100 metadata,
-100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul edilen deÄŸer
-ve 704 hesaplama. SÄ±radaki sadeleÅŸtirme, doÄŸrulanmÄ±ÅŸ aynÄ± paketin
-sequence sÄ±nÄ±rÄ±nda yinelenen indirme ve taramasÄ±nÄ± azaltmaktÄ±r.
-
-## 10 KasÄ±m 2026 â€” Ã‡alÄ±ÅŸan prototipin teslimi ve deÄŸerleme akÄ±ÅŸÄ±nÄ±n sadeleÅŸmesi
-
-BaÅŸlangÄ±Ã§ main `3f7ff6ed9316737a1dd9257bf5cdf6c42c461b67` (PR #83).
-Kesin PR CI `42712244989` ve main CI `42712768609` baÅŸarÄ±lÄ±.
-Skor `42717115072` (artifact `13717629947`) ve deÄŸerleme
-`42716717481` baÄŸlÄ±. Skor ZIP Ã¶zeti doÄŸrulandÄ±. 10 KasÄ±m 02.03
-kesiminde INTU, MPWR, NOW, SNPS ve ON puanlandÄ±. 21 deÄŸerleme,
-72 sektÃ¶r modeli ve 2 kritik finans incelemesi engeli kaydedildi.
-SEC `42716600541` paket Ã¼retmedi. Son finansal Ã¼retim `42455760184`,
-kÃ¶k `42223465006`, sequence 10. 100 metadata, 100 adi hisse adayÄ±,
-98 finansal ÅŸirket, 961 kabul edilmiÅŸ deÄŸer ve 704 hesaplama.
-
-README'deki tek komut doÄŸrulanmÄ±ÅŸ Ã¼retim ZIP'inden TÃ¼rkÃ§e HTML
-Ã§Ä±karÄ±r. GerÃ§ek skor paketiyle aÄŸsÄ±z denendi. YanlÄ±ÅŸ Ã¶zet ve
-var olan Ã§Ä±ktÄ± dosyasÄ± reddedilir. Prototip teslimi tam MVP
-kabulÃ¼nden ayrÄ± tutuldu.
-
-TÃ¼retilmiÅŸ ÅŸirket engel Ã¶zeti otomatik deÄŸerleme akÄ±ÅŸÄ±ndan ayrÄ±ldÄ±.
-GerektiÄŸinde mevcut denetim komutuyla Ã¼retilebilir. GÃ¼nlÃ¼k, SEC
-sonrasÄ± ve manuel toplama yollarÄ± sÃ¼rer. AkÄ±ÅŸ dosyasÄ± deÄŸiÅŸikliÄŸi
-tek baÅŸÄ±na yeni bir toplayÄ±cÄ± baÅŸlatmaz. Kaynak ve durum
-bÃ¼tÃ¼nlÃ¼ÄŸÃ¼, kira, sequence ve istek bÃ¼tÃ§esi kontrolleri korunur.
-
-Finansal plandaki 14 alanÄ±n tÃ¼mÃ¼ mevcut rapor, hesap veya risk
-akÄ±ÅŸÄ±nda kullanÄ±lÄ±r. Yahoo geÃ§miÅŸ isteÄŸinin dÃ¶ndÃ¼rdÃ¼ÄŸÃ¼ ayrÄ±
-temettÃ¼ olaylarÄ± okunmaz. AynÄ± isteÄŸin dÃ¼zeltilmiÅŸ kapanÄ±ÅŸÄ±,
-fiyatÄ±, hacmi ve bÃ¶lÃ¼nmeleri kullanÄ±lÄ±r. TemettÃ¼ olaylarÄ± ayrÄ±
-bir aÄŸ Ã§aÄŸrÄ±sÄ± yaratmaz. SÄ±radaki sadeleÅŸtirme, aÄŸÄ±r arÅŸiv
-testlerini hÄ±zlÄ± PR kontrollerinden ayÄ±rmaktÄ±r.
-
-## 10 KasÄ±m 2026 â€” DeÄŸerleme kaynak engelinin nedenini koruma
-
-BaÅŸlangÄ±Ã§ main `3c2405f903ca6398814dc0d6d9e1ed012ed6dc82` (PR #82).
-Kesin PR CI `42701468832` ve main CI `42702044421` baÅŸarÄ±lÄ±.
-Son deÄŸerleme `42707935093` (artifact `13713904102`) 51 GET,
-1.260 kaynak gÃ¶zlemi, 100 kimlik eÅŸleÅŸmesi, 26 tarihli hisse sÄ±nÄ±fÄ±,
-15 geÃ§erli fiyat ve 11 geÃ§erli piyasa geÃ§miÅŸi kaydetti. Ä°mleÃ§
-PFE'den ETN'ye ilerledi. DeÄŸerleme ve skor ZIP SHA-256 Ã¶zetleri eÅŸleÅŸti.
-
-Kaynak toplama raporu, mevcut hisse ve fiyat ret nedenlerini
-`failure_detail` alanÄ±nda korur. GeÃ§erli fiyat bulunmadÄ±ÄŸÄ±nda
-geÃ§miÅŸin neden baÅŸlamadÄ±ÄŸÄ±nÄ± ayrÄ±ca kaydeder. Skor engeli izleme
-raporu bu nedeni taÅŸÄ±r. 35 hedefli test geÃ§ti. Son paketin Ã¶zgÃ¼n
-SQLite yanÄ±tlarÄ±yla yapÄ±lan sÄ±fÄ±r aÄŸ entegrasyonunda CRWD'nin
-sÄ±nÄ±fa Ã¶zgÃ¼ model gereksinimi ve ADI'nin doÄŸrulanmÄ±ÅŸ hisse sÄ±nÄ±fÄ±
-yeniden Ã¼retildi. Ä°ki ÅŸirketin son kesiminde fiyat bÃ¼tÃ§e bekledi.
-Eski skor engeli Ã§Ä±ktÄ±sÄ± kendi doÄŸrulanmÄ±ÅŸ paketiyle birebir eÅŸleÅŸti.
-
-Son skor `42708442946` (artifact `13714806730`), 10 KasÄ±m 01.05
-kesiminde INTU, MPWR, NOW, SNPS ve ON'u puanladÄ±. 21 deÄŸerleme,
-72 sektÃ¶r modeli ve 2 kritik finans incelemesi engeli var.
-SEC `42707792097` yeni paket Ã¼retmedi. Son finansal Ã¼retim
-`42455760184`, kÃ¶k `42223465006`, sequence 10. 100 metadata,
-100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul edilen deÄŸer
-ve 704 hesaplama. SÄ±radaki iÅŸ, olaÄŸan koÅŸuda ADI iÃ§in fiyat ve
-geÃ§miÅŸi aynÄ± kesimde doÄŸrulamak ve CRWD'nin sÄ±nÄ±f/bÃ¶lÃ¼nme
-kanÄ±tlarÄ±nÄ± model koÅŸullarÄ±yla karÅŸÄ±laÅŸtÄ±rmak.
-
-## 10 KasÄ±m 2026 â€” DeÄŸerleme devamÄ±nÄ±n Ã¼retim kanÄ±tÄ± ve kaynak sÃ¼rekliliÄŸi
-
-BaÅŸlangÄ±Ã§ main `a6c4fe51a008f49dafb9ff778ac3802b2a012757` (PR #81).
-Kesin PR CI `42686337861` ve main CI `42686951113` baÅŸarÄ±lÄ±.
-PR #81 sonrasÄ±nda deÄŸerleme `42690490711` ve `42699671898`
-gerÃ§ekten toplama yaptÄ±. Her koÅŸu 51 yeni GET kaydetti.
-Son koÅŸunun doÄŸrudan Ã¼st paketi `42690490711`, Actions iÅŸ kaydÄ±nda
-doÄŸrulandÄ±. Paketler `13705949205` ve `13710533407` GitHub
-SHA-256 Ã¶zetleriyle eÅŸleÅŸti. Son pakette Ã¼st koÅŸunun 1.158
-SQLite gÃ¶zlemi korundu, 51 gÃ¶zlem eklendi.
-
-Salt okunur durum denetimine `--previous-state` eklendi.
-Ä°ki paketin SQLite ve kaynak manifestleri baÄŸÄ±msÄ±z doÄŸrulanÄ±r.
-Bir gÃ¶zlemin URL, SHA-256 veya alÄ±nma zamanÄ± deÄŸiÅŸtirilirse
-toplam kayÄ±t sayÄ±sÄ± eÅŸit olsa bile devam doÄŸrulamasÄ± durur.
-8 durum ve 12 deÄŸerleme iÅŸ akÄ±ÅŸÄ± testi geÃ§ti.
-
-ADI'nin 9 KasÄ±m 20:13 UTC kesiminde sÄ±nÄ±fÄ±, fiyatÄ± ve geÃ§miÅŸi
-doÄŸrulandÄ±. Son kesimde CompanyFacts gÃ¶zlemi Ã¶zgÃ¼n tarihiyle korundu,
-fiyat yenilemesi ve geÃ§miÅŸ bÃ¼tÃ§e bekledi. CRWD'nin sÄ±nÄ±f engeli sÃ¼rÃ¼yor.
-Son skor `42700215861` (artifact `13711975323`), 9 KasÄ±m 21:12 UTC
-kesiminde INTU, MPWR, NOW, SNPS ve ON'u puanladÄ±. Engeller 21
-deÄŸerleme, 72 sektÃ¶r modeli ve 2 kritik finans incelemesi. Skor
-manifesti ve baÄŸlÄ± deÄŸerleme raporu doÄŸrulandÄ±, engel Ã§Ä±ktÄ±sÄ± eÅŸleÅŸti.
-
-Son finansal Ã¼retim `42455760184`, kÃ¶k `42223465006`, sequence 10.
-100 metadata, 100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul
-edilmiÅŸ deÄŸer ve 704 hesaplama. SEC `42699527807` toplama adÄ±mÄ±nÄ±
-atladÄ±. SÄ±radaki iÅŸ, ADI iÃ§in aynÄ± skor kesiminde piyasa kanÄ±tÄ±nÄ±
-tamamlamak ve CRWD'nin sÄ±nÄ±f ile bÃ¶lÃ¼nme uyumunu incelemek.
-
-## 9 KasÄ±m 2026 â€” DeÄŸerleme devamÄ±nÄ± iÅŸ baÅŸlamadan kapanan koÅŸudan kurtarma
-
-BaÅŸlangÄ±Ã§ main `81706031005c4d69b56c1f4b0138bb8abbcbe221` (PR #80).
-Kesin PR CI `42676584894` ve main CI `42677174968` baÅŸarÄ±lÄ±.
-SEC `42681395872` sequence sÄ±nÄ±rÄ±nda toplamayÄ± atladÄ±. DeÄŸerleme
-`42681519876` seÃ§im adÄ±mÄ±nda durdu ve paket Ã¼retmedi. Skor
-`42681567436` atlandÄ±.
-
-KÃ¶k neden: `42671436322` ilk denemede GitHub iÃ§ sunucu hatasÄ±yla
-kapandÄ±. GitHub hata kimliÄŸi `8ab1cd58-e8d4-427a-8c01-11e7e85d880c`.
-TÃ¼m denemeler iÃ§in iÅŸ listesi boÅŸtu, artifact sayÄ±sÄ± sÄ±fÄ±rdÄ±.
-SeÃ§ici yalnÄ±z bu run, commit ve deneme numarasÄ± eÅŸleÅŸtiÄŸinde ve
-paket ile iÅŸ bulunmadÄ±ÄŸÄ±nda koÅŸuyu geÃ§er. BaÅŸlamÄ±ÅŸ veya belirsiz
-koÅŸular ile kurtarma paketi iÃ§eren paket kayÄ±plarÄ± durdurulur.
-GerÃ§ek Actions yanÄ±tlarÄ±nÄ±n aÄŸsÄ±z tekrarÄ±nda son Ã¼retim deÄŸerleme
-koÅŸusu `42654072673` (artifact `13691815112`) seÃ§ildi.
-21 hedefli test baÅŸarÄ±lÄ±.
-
-Son finansal Ã¼retim `42455760184`, kÃ¶k `42223465006`, sequence 10.
-100 metadata, 100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul
-edilmiÅŸ deÄŸer ve 704 hesaplama. Son doÄŸrulanmÄ±ÅŸ skor `42654693840`,
-5 puan, 21 deÄŸerleme engeli, 72 sektÃ¶r modeli engeli ve 2 kritik
-finans incelemesi iÃ§eriyor. Sequence sÄ±nÄ±rÄ± deÄŸiÅŸmedi.
-SÄ±radaki adÄ±m, olaÄŸan Actions koÅŸusunun devam paketini ve yeni
-paket oluÅŸursa ADI ile CRWD kanÄ±tlarÄ±nÄ± doÄŸrulamak.
-
-## 9 KasÄ±m 2026 â€” CRWD bilanÃ§o hisse sÄ±nÄ±flarÄ±nÄ± Ã¶zgÃ¼n belgeden denetleme
-
-BaÅŸlangÄ±Ã§ main `1607232406ee13234b5ce19729d3680aa699e2f0` (PR #79).
-Kesin PR CI `42675256689` Python 3.11, 3.12 ve 3.13'te baÅŸarÄ±lÄ±.
-Son finansal Ã¼retim `42455760184`, kÃ¶k `42223465006`, sequence 10.
-100 metadata kaydÄ±, 100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961
-kabul edilmiÅŸ deÄŸer ve 704 hesaplama. Son saÄŸlam deÄŸerleme
-`42654072673` ile skor `42654693840` kesiminde 5 skor,
-21 deÄŸerleme, 72 sektÃ¶r modeli ve 2 kritik finans incelemesi engeli var.
-
-DeÄŸerleme ZIP SHA-256 ve SQLite/kaynak paketi 1.107 gÃ¶zlemde doÄŸrulandÄ±.
-CRWD'nin Ã¶zgÃ¼n 10-Q belgesi 31 Temmuz 2026 bilanÃ§osunda, bin hisse
-hassasiyetinde, Class A iÃ§in 1.023.845.000 adet ve Class B iÃ§in aÃ§Ä±kÃ§a
-sÄ±fÄ±r bildiriyor. Nasdaq'ta Class A kayÄ±tlÄ±. 20 AÄŸustos tarihli
-boyutsuz kapak sayÄ±mÄ± farklÄ± tarihlidir. Yeni Ã§evrimdÄ±ÅŸÄ± denetim modu
-bilanÃ§o kesimini, hisse birimini, sÄ±nÄ±f eksenini ve aÃ§Ä±k sÄ±fÄ±r dÃ¶nÃ¼ÅŸÃ¼mÃ¼nÃ¼
-doÄŸrular. Kaynak baÄŸlantÄ±sÄ±, belge Ã¶zeti ve baÄŸlam kimlikleri
-`docs/evidence/crwd-balance-sheet-share-classes-2026-11-09.json` iÃ§inde.
-30 hedefli test ve doÄŸrulanmÄ±ÅŸ Ã¼retim belgesiyle entegrasyon baÅŸarÄ±lÄ±.
-CRWD iÃ§in Ã¼retim deÄŸerleme ve skor kapÄ±larÄ± kapalÄ±. ADI'nin
-CompanyFacts ve fiyat denemeleri son saÄŸlam pakette bÃ¼tÃ§e bekliyor.
-
-Sonraki iÅŸ, yeni doÄŸrulanmÄ±ÅŸ pakette ADI girdilerini denetlemek ve
-CRWD iÃ§in Class B'nin statÃ¼sÃ¼, deÄŸerleme tarihindeki pay adedi ve
-Temmuz bÃ¶lÃ¼nmesinin fiyat/geÃ§miÅŸ uyumunu birlikte incelemek.
-
-## 9 KasÄ±m 2026 â€” Skor engellerini Ã¼retim paketine baÄŸlama
-
-BaÅŸlangÄ±Ã§ main `a4917167600ed16d04621a2b5f1484a83d788a0f` (PR #78).
-Kesin PR CI `42657768372` ve main CI `42658385783` baÅŸarÄ±lÄ±.
-SEC `42671106542` toplama adÄ±mÄ±nÄ± atladÄ±. DeÄŸerleme `42671436322`
-baÅŸarÄ±sÄ±z sonuÃ§landÄ± ve Actions API'de iÅŸ veya artifact gÃ¶rÃ¼nmedi.
-Skor `42671602101` atlandÄ±. Bu koÅŸular yeni veri sayÄ±lmadÄ±.
-
-Son finansal Ã¼retim `42455760184`, kÃ¶k `42223465006`, sequence 10.
-100 metadata, 100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul
-edilen deÄŸer ve 704 hesaplama kayÄ±tlÄ±. Sequence 7 koÅŸusu `42309920856`
-baÅŸarÄ±lÄ± ve iki Ã¼retim paketi mevcut. Ã–nceki baÄŸÄ±msÄ±z denetimde 39
-sorgunun 13'Ã¼ denenmiÅŸ, 26'sÄ± eksik kalmÄ±ÅŸtÄ±.
-
-Skor engelleri denetimi artÄ±k beklenen iki run kimliÄŸini, skor
-manifestinin Ã¶zetini, sÄ±kÄ±ÅŸtÄ±rÄ±lmÄ±ÅŸ skor raporunu ve deÄŸerleme raporunun
-Ã¶zgÃ¼n SHA-256 Ã¶zetini doÄŸrular. YanlÄ±ÅŸ run veya deÄŸiÅŸtirilmiÅŸ dosya
-denetim Ã§Ä±ktÄ±sÄ± Ã¼retemez. 12 hedefli test geÃ§ti.
-GitHub ZIP Ã¶zetleri ve CRC doÄŸrulanan `42654072673` (artifact
-`13691815112`) ile `42654693840` (artifact `13691940548`) Ã¼zerinde
-aÄŸsÄ±z entegrasyon Ã¶nceki engel raporunu yeniden Ã¼retti. 5 skor, 21
-deÄŸerleme engeli, 72 sektÃ¶r modeli engeli ve 2 kritik finans incelemesi
-kayÄ±tlÄ±. Bir bayt eklenen deÄŸerleme raporu reddedildi.
-
-SÄ±radaki iÅŸ, deÄŸerleme koÅŸusu iÅŸ Ã¼retmediÄŸinde GitHub baÅŸlatma
-sonucunu incelemek ve yeni doÄŸrulanmÄ±ÅŸ pakette ADI fiyatÄ±/CompanyFacts
-ile CRWD sÄ±nÄ±f kanÄ±tÄ±nÄ± kontrol etmek. MVP kabulÃ¼ aÃ§Ä±k.
-
-## 9 KasÄ±m 2026 â€” Hisse tazeliÄŸi ve sÄ±nÄ±f modeli engellerini ayÄ±rma
-
-BaÅŸlangÄ±Ã§ `main` `f4512a4370d49dd5960dc0b4b254ced74fb81cb3` (PR #77).
-Kesin PR CI `42650956481`, ana dal CI `42651577472` baÅŸarÄ±lÄ±.
-SEC `42653907196` yeni finansal paket Ã¼retmedi. Ãœretim finansal durumu
-`42455760184`, kÃ¶k `42223465006`, sequence 10. Kapsam 100 metadata,
-100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul edilmiÅŸ deÄŸer ve
-704 hesaplama. Sequence bÃ¼tÃ§esi deÄŸiÅŸmedi.
-
-Son deÄŸerleme `42654072673` (artifact `13691815112`) 51 GET,
-100 kimlik eÅŸleÅŸmesi, 55 tarihli hisse sÄ±nÄ±fÄ±, 13 fiyat ve 9 fiyat
-geÃ§miÅŸi Ã¼retti. Ä°mleÃ§ GS'den ANET'e ilerledi. Son skor
-`42654693840` (artifact `13691940548`), 9 KasÄ±m 16:26:53 UTC
-kesiminde INTU, CRM, MRVL, NOW ve SNPS'yi puanladÄ±.
-95 puansÄ±z adayda 72 sektÃ¶r modeli, 21 deÄŸerleme ve 2 kritik finans
-incelemesi engeli var. Ã–nceki 14 skor ayrÄ± kesimde duruyor.
-
-Hisse deÄŸerleme denetimi artÄ±k SEC CompanyFacts tazelik sÃ¼resini,
-bildirilen hisse adedinin yaÅŸÄ±nÄ± ve sÄ±nÄ±fa Ã¶zgÃ¼ model gereksinimini
-ayrÄ± nedenler olarak JSON, TÃ¼rkÃ§e Markdown ve HTML raporlarÄ±na taÅŸÄ±r.
-Bu nedenler Ã¶nceki ret kapÄ±larÄ±nÄ± gevÅŸetmez ve eski fiyatÄ±
-gÃ¼ncellemez. ADI'nin son skor kesimindeki arÅŸiv CompanyFacts
-gÃ¶zlemi 16 saatten eski. CRWD'nin fiyatÄ± toplandÄ±, ancak Ã¶zgÃ¼n
-hisse sÄ±nÄ±fÄ± kanÄ±tÄ± model kapÄ±sÄ±nda durdu. Dokuz tanÄ± regresyonu
-geÃ§ti. ZIP ve kaynak Ã¶zetleri doÄŸrulanan Ã¼retim arÅŸivinden
-iki ÅŸirketin Ã¶zgÃ¼n gÃ¶zlemleriyle ret nedenleri yeniden Ã¼retildi.
-SQLite ve kaynak paketi 1.107 gÃ¶zlemde eÅŸleÅŸti, Ã¶nceki 1.056
-gÃ¶zlemin tamamÄ± korundu. SÄ±radaki iÅŸ, ADI'nin taze CompanyFacts ve fiyatÄ±nÄ± mevcut
-sÄ±rada doÄŸrulamak ve CRWD iÃ§in sÄ±nÄ±f modelinin koÅŸullarÄ±nÄ± incelemek.
-MVP kabulÃ¼ aÃ§Ä±k.
-
-## 9 KasÄ±m 2026 â€” PLTR'nin Ã¼Ã§ hisse sÄ±nÄ±fÄ±nÄ± Ã¶zgÃ¼n SEC kapaÄŸÄ±ndan denetleme
-
-BaÅŸlangÄ±Ã§ `main` `9c2f51d1306aae95e5ac3ef487aeec3d1cec218f` (PR #76).
-PR CI `42641485814`, ana dal CI `42642016889` baÅŸarÄ±lÄ±. Finansal
-Ã¼retim `42455760184`, kÃ¶k `42223465006`, sequence 10. Son kapsam
-100 metadata kaydÄ±, 100 adi hisse adayÄ±, 98 finansal ÅŸirket,
-961 kabul edilmiÅŸ deÄŸer ve 704 hesaplama. SEC `42642332638`
-yeni finansal paket Ã¼retmedi.
-
-Son deÄŸerleme `42642486729` (artifact `13685334426`) 51 GET,
-100 kimlik eÅŸleÅŸmesi, 62 tarihli hisse sÄ±nÄ±fÄ±, 15 fiyat ve 10
-piyasa geÃ§miÅŸi Ã¼retti. Ã–ncelikli grupta 5 aday seÃ§ildi.
-SQLite ve kaynak paketi 1.056 gÃ¶zlemde eÅŸleÅŸti, Ã¶nceki 1.005 gÃ¶zlemin
-tamamÄ± korundu. Normal imleÃ§ BAC'tan GS'ye geÃ§ti. Son skor
-`42643108173` (artifact `13685433643`), 9 KasÄ±m 15:17:41 UTC kesiminde
-5 skor Ã¼retti. Skor ve deÄŸerleme ZIP'leri ile skor dosya manifesti,
-deÄŸerleme kaynak manifesti ve karÅŸÄ±laÅŸtÄ±rma dosyasÄ± Ã¶zetleri eÅŸleÅŸti.
-Ã–nceki 14 skor, 250 GET'lik ayrÄ± kesime aittir. Son 95 puansÄ±z adayda
-72 sektÃ¶r modeli, 21 deÄŸerleme ve 2 kritik finans incelemesi engeli var.
-
-PLTR'nin 3 KasÄ±m'da yayÄ±mlanan Ã¶zgÃ¼n 10-Q kapaÄŸÄ±, Nasdaq'ta kayÄ±tlÄ±
-Class A'yÄ± ve 26 Ekim tarihli Ã¼Ã§ ayrÄ± sayÄ±mÄ± doÄŸruluyor. Class A
-2.306.705.341, B 101.787.133 ve F 1.005.000 hisse. SEC CompanyFacts
-eksikliÄŸi bu boyutlu sayÄ±mlarÄ±n yerine sÄ±fÄ±r veya ÅŸirket toplamÄ±
-yazma gerekÃ§esi deÄŸildir. Yeni Ã§evrimdÄ±ÅŸÄ± komut, SHA-256, SEC CIK,
-belge tÃ¼rÃ¼/dÃ¶nemi, kayÄ±tlÄ± sÄ±nÄ±f, hisse birimi ve tekil sÄ±nÄ±f
-baÄŸlamlarÄ±nÄ± kontrol eder. Kaynak baÄŸlantÄ±sÄ± ve Ã¶zet
-`docs/evidence/pltr-dimensioned-share-cover-2026-11-09.json`
-dosyasÄ±na kaydedildi. PLTR deÄŸerlemesi ve skoru kapalÄ± kalÄ±r.
-ÃœÃ§ regresyon testi ve Ã¶zgÃ¼n SEC HTML entegrasyonu baÅŸarÄ±lÄ±.
-
-Sonraki iÅŸ, kaynak bÃ¼tÃ§esini kÃ¶rlemesine bÃ¼yÃ¼tmeden 51 GET kesitinde
-bekleyen CRWD/ADI ve diÄŸer piyasa kanÄ±tlarÄ±nÄ± mevcut rotasyonda
-izlemek, PLTR iÃ§in sÄ±nÄ±f ekonomilerini ayrÄ± incelemek. MVP kabulÃ¼ aÃ§Ä±k.
-
-## 9 KasÄ±m 2026 â€” AynÄ± piyasa kesiminde 14 skor ve koÅŸu zinciri doÄŸrulamasÄ±
-
-BaÅŸlangÄ±Ã§ `main` `82cdbc3d106a829881b4939009a9238c249738bd` (PR #75).
-PR CI `42637272166` ve ana dal CI `42637808220` baÅŸarÄ±lÄ±.
-Son finansal Ã¼retim `42455760184` (sequence 10, kÃ¶k `42223465006`).
-100 metadata, 100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul
-edilmiÅŸ deÄŸer ve 704 hesaplama. Finansal kesit yeniden tarihlenmedi.
-
-DeÄŸerleme koÅŸusu `42637808449` (artifact `13683848263`) 250 GET,
-14 Ã¶ncelikli adaya 49 GET yaptÄ±. Ã–ncelikli 14 adayÄ±n tamamÄ±nda piyasa
-kanÄ±tÄ± hazÄ±r. 100 kimlik eÅŸleÅŸmesi, 57 tarihli hisse sÄ±nÄ±fÄ±, 58 fiyat,
-50 piyasa geÃ§miÅŸi ve 50 tam piyasa kanÄ±tÄ± var. Normal sÄ±ra TJX'ten
-BAC'a ilerledi. Skor `42638657110` (artifact `13683324745`),
-9 KasÄ±m 14:51:36 UTC kesiminde 100 adayÄ±n 14'Ã¼nÃ¼ puanladÄ±.
-Kalan 86 adayda 72 sektÃ¶r modeli, 9 tamamlanmamÄ±ÅŸ finans incelemesi,
-2 kritik inceleme ve 3 deÄŸerleme engeli var. PLTR'de yayÄ±mlanmÄ±ÅŸ
-hisse sayÄ±sÄ± doÄŸrulanamadÄ±. CRWD ve ADI bu kesimde toplama bekliyor.
-MVP kabulÃ¼ aÃ§Ä±k.
-
-Ã‡evrimdÄ±ÅŸÄ± skor denetimi artÄ±k yeni Ã¼retim paketindeki
-`run-provenance.json` kaydÄ±nÄ±, dÄ±ÅŸarÄ±dan doÄŸrulanmÄ±ÅŸ skor/deÄŸerleme
-koÅŸu kimlikleri, commit ve girdi dosyalarÄ±nÄ±n SHA-256 Ã¶zetleriyle
-birebir yeniden kurar. Eski kayÄ±tsÄ±z paketler eski Ã§aÄŸrÄ±yla
-denetlenebilir, sonuÃ§ta kaynak zinciri doÄŸrulandÄ± diye iÅŸaretlenmez.
-Yeni koÅŸu kimliÄŸi verilmiÅŸse eksik kayÄ±t hata Ã¼retir. AltÄ± odaklÄ± test
-geÃ§ti. AÅŸaÄŸÄ±daki komut yalnÄ±z yerel, SHA-256 doÄŸrulanmÄ±ÅŸ paketleri okur.
-
-```sh
-PYTHONPATH=src python scripts/verify_production_score_replay.py \
-  --financial /path/to/financial-state --financial-run 42455760184 \
-  --financial-sources /path/to/financial-evidence/live-sources \
-  --valuation /path/to/valuation-state --valuation-run 42637808449 \
-  --score /path/to/score-evidence --score-run 42638657110 \
-  --commit 82cdbc3d106a829881b4939009a9238c249738bd
-```
-
-SÄ±radaki iÅŸ, PLTR hisse sÄ±nÄ±fÄ± kanÄ±tÄ±nÄ± Ã¶zgÃ¼n SEC belgesinden
-Ã§Ã¶zÃ¼mlemek ve CRWD/ADI'yi mevcut rotasyonda izlemek.
-
-## 9 KasÄ±m 2026 â€” Ä°ÅŸ akÄ±ÅŸÄ± gÃ¼ncellemesinde kontrollÃ¼ canlÄ± deÄŸerleme tetikleyicisi (PR testinde)
-
-BaÅŸlangÄ±Ã§ main `5c4fdd40f06e67117517512bbb10debfd51025c3`,
-PR #74; `42635133922` Foundation CI Python 3.11/3.12/3.13
-baÅŸarÄ±lÄ±; aÃ§Ä±k PR yok. Son gÃ¼ncel kaynaklÄ± zincir
-`42455760184` SEC, `42598993077` deÄŸerleme,
-`42599479886` skor. Son rapor 7 puanlÄ±, 19
-deÄŸerleme kaynaÄŸÄ± engelli, 72 model dÄ±ÅŸÄ± ve 2
-kritik finansal incelemeli ÅŸirket iÃ§eriyor.
-Sonraki koÅŸularda yeni Ã¼retim artifact'i gÃ¶rÃ¼lmedi;
-MVP kabul edilmedi.
-
-`.github/workflows/valuation-live.yml` yalnÄ±z
-**kendi dosyasÄ± main'e gÃ¶nderildiÄŸinde** bir kez
-`push` Ã¼zerinden kontrollÃ¼ kaynak toplamasÄ±
-baÅŸlatacak biÃ§imde deÄŸiÅŸtirildi. Normal kod,
-belge veya baÅŸka workflow gÃ¼ncellemeleri GET
-baÅŸlatmaz. Yeni `push` tetikinde finansal kaynak
-run ID otomatik seÃ§ilir: Ã¶nce geÃ§miÅŸte doÄŸrulanmÄ±ÅŸ
-ve mevcut canlÄ± artifact'i olan en yeni SEC koÅŸusu,
-o yoksa Ã¶nceden denetlenmiÅŸ SEC run kimliÄŸi.
-Eksik kaynak, sÃ¼resi dolmuÅŸ artifact veya birden
-Ã§ok eÅŸleÅŸme onaylanmaz. `schedule` ve `push`
-250 GET sÄ±nÄ±rÄ±nÄ±; SEC `workflow_run` devri
-51 GET sÄ±nÄ±rÄ±nÄ± kullanÄ±r. Hepsi mevcut 0â€“501
-korumalÄ± istek aralÄ±ÄŸÄ±ndadÄ±r. Eski finansal
-alanlar yeni tarihli sayÄ±lmaz. Mevcut 14 ÅŸirket
-Ã¶nceliÄŸi, adil rotasyon, orijinal hisse sÄ±nÄ±fÄ±,
-15 dakika fiyat TTL, SHA-256 kaynak bÃ¼tÃ¼nÃ¼
-ve yatÄ±rÄ±m/onay engelleri deÄŸiÅŸmez.
-
-Workflow ve kaynak seÃ§im sÃ¶zleÅŸmesi iÃ§in
-regresyonlar eklendi. PR CI ve main birleÅŸim
-testleri temiz olmadan canlÄ± Ã§alÄ±ÅŸma baÅŸarÄ±lÄ±
-sayÄ±lamaz. Yeni tetik sonrasÄ± gerÃ§ekten
-`valuation-source-state` ve baÄŸlÄ±
-`first-live-score-evidence` Ã¼retilirse,
-ilk kez 14 adayÄ±n aynÄ± piyasa kesiminde
-kaÃ§ tanesinin puanlandÄ±ÄŸÄ± Ã¶lÃ§Ã¼lecek.
-Altman Z prototip sonrasÄ±na bÄ±rakÄ±ldÄ±.
-
-
-## 9 KasÄ±m 2026 â€” SEC boÅŸ kanÄ±t koÅŸularÄ±nda deÄŸerleme devrini sÃ¼rdÃ¼rme (PR testinde)
-
-BaÅŸlangÄ±Ã§ main `d16fd266c3f7c1da02c4ae35c34bf62307b287b9`,
-PR #73, Ã¼Ã§ Python Foundation CI `42627209025` baÅŸarÄ±lÄ±.
-AÃ§Ä±k PR yok. Son SEC `42627107617`, deÄŸerleme
-`42627214144`, skor `42627251097` baÅŸarÄ±lÄ± gÃ¶rÃ¼ndÃ¼
-ancak **hiÃ§biri yeni Ã¼retim kanÄ±tÄ± oluÅŸturmadÄ±**.
-Son gerÃ§ek Ã¼retim `42455760184` (100 SEC ÅŸirket),
-`42598993077` (100 deÄŸerleme GET) ve `42599479886`
-(7 gÃ¼ncel skor). Ã–zgÃ¼n raporda 19 deÄŸerleme kaynak
-engeli, 72 sektÃ¶r modeli dÄ±ÅŸÄ± ÅŸirket, 2 kritik inceleme var.
-
-`valuation-live.yml` iÃ§indeki `workflow_run` devri,
-baÅŸarÄ±lÄ± SEC Ã§alÄ±ÅŸmasÄ± yeni `live-acceptance-evidence`
-paketi Ã¼retmediyse tÃ¼m deÄŸerleme toplamayÄ± atlÄ±yordu.
-Ä°ncelenmiÅŸ SEC koÅŸusu `42455760184` GitHub Actions
-artefact olarak kayÄ±tlÄ± olduÄŸu hÃ¢lde, gÃ¼nlÃ¼k baÄŸÄ±msÄ±z
-09:17 UTC taramasÄ± dÄ±ÅŸÄ±ndaki SEC tetiklerinde
-piyasa kanÄ±tÄ± yenilenemiyordu.
-
-ArtÄ±k yalnÄ±z **main dalÄ±nda baÅŸarÄ±yla bitmiÅŸ SEC
-Ã§alÄ±ÅŸmasÄ±ndan** gelen otomatik `workflow_run` devrinde
-exact sÄ±fÄ±r finansal kanÄ±t paketi bulunursa, mevcut
-`docs/evidence/first-live-score-2026-11-08.json`
-iÃ§indeki baÄŸÄ±msÄ±z denetlenmiÅŸ finansal run ID kullanÄ±lÄ±r.
-Ä°kinci kaynak artifact aramasÄ± tam **bir** geÃ§erli,
-sÃ¼resi dolmamÄ±ÅŸ paket bulmazsa fail-closed hata verir.
-Manuel olarak seÃ§ilen eksik veya Ã§ifte kaynak paketleri
-eskiye dÃ¼ÅŸÃ¼rÃ¼lmez. Daha Ã¶nceki SEC arÅŸivi yeni
-finansal veri gibi tarih damgalanmaz. Ã–nceki
-deÄŸerleme durumunun salt okunur doÄŸrulamasÄ±,
-kÃ¶k/plan SHA-256, 15 dk fiyat TTL ve aynÄ± alan
-kontrolleri devam eder. BaÄŸlÄ± SEC otomatik
-devrinde yalnÄ±z 51 yeni GET sÄ±nÄ±rÄ±; gÃ¼nlÃ¼k
-schedule tetikinde mevcut 250 GET sÄ±nÄ±rÄ± korunur,
-manuel izinli seÃ§imler deÄŸiÅŸmez.
-
-Yeni workflow sÃ¶zleÅŸme regresyonlarÄ± eklendi.
-Ãœretim GET veya canlÄ± puan bu PR testinin
-sonucu olarak varsayÄ±lmaz. Ä°lk yeni kanÄ±tlÄ±
-deÄŸerleme ZIP'indeki gerÃ§ek HTTP GET, 14 adayÄ±n
-hisse/fiyat/geÃ§miÅŸ bacaklarÄ± ve takip eden
-skor kesimi tekrar doÄŸrulanmalÄ±dÄ±r. Altman Z
-kapsam dÄ±ÅŸÄ±ndadÄ±r; MVP kabul edilmedi.
-
-
-## 9 KasÄ±m 2026 â€” Skordaki deÄŸerleme engelini kaynak basamaÄŸÄ±na baÄŸlama (PR testinde)
-
-BaÅŸlangÄ±Ã§ ana dal `48204845030cbfc14d80ff71c283eb27b9354cc8`
-(PR #72), Foundation CI `42619795772` baÅŸarÄ±lÄ±, aÃ§Ä±k PR
-yoktu. En gÃ¼ncel gerÃ§ek zincir SEC `42455760184`,
-deÄŸerleme `42598993077`, skor `42599479886`.
-Yeni 14 ÅŸirketlik bir Ã¼retim paketinin oluÅŸtuÄŸu
-henÃ¼z gÃ¶zlenmedi. Son gerÃ§ek skorda 7 gÃ¼ncel
-puanlÄ± ÅŸirket, 19 `valuation_source_evidence_required`,
-72 model dÄ±ÅŸÄ± ÅŸirket ve 2 kritik finansal inceleme
-kaydÄ± bulunuyor. Sonraki otomatik koÅŸularÄ±n baÅŸarÄ±lÄ±
-bitmesi yeni veri Ã¼retildiÄŸi anlamÄ±na gelmiyor.
-
-`scripts/audit_score_valuation_gaps.py`, skor
-`report.json.gz` ve aynÄ± Ã§alÄ±ÅŸmanÄ±n deÄŸerleme
-`report.json` dosyalarÄ±nÄ± karÅŸÄ±laÅŸtÄ±rÄ±r. Her iki
-raporun 100 ÅŸirket kimliÄŸi birebir eÅŸleÅŸmeli,
-deÄŸerleme kesim tarihi skor kesiminden ileri
-olmamalÄ±dÄ±r. Skorda `valuation_source_evidence_required`
-engeli olan her ÅŸirketin gerÃ§ek `share_check`,
-`price_check`, `history_check` durumlarÄ±nÄ±
-ve yapÄ±lan HTTP GET giriÅŸimlerini Ã¶zgÃ¼n
-dosyalardan alÄ±r. Eksik finans veya yanlÄ±ÅŸ
-sektÃ¶r bilgisi iÃ§in piyasa puanÄ± uydurmaz;
-engelli ÅŸirketlere puan vermez. Ã‡Ä±ktÄ±
-`score-valuation-gaps.json` olarak aynÄ±
-`first-live-score-evidence` paketine eklenir
-ve TÃ¼rkÃ§e Actions Ã¶zetinde gÃ¶sterilir.
-
-Sentetik regresyonlar 100 kimlik bÃ¼tÃ¼nlÃ¼ÄŸÃ¼nÃ¼,
-tarih sÄ±rasÄ±nÄ±, Ã¶zgÃ¼n eksik alanlarÄ±, baÅŸarÄ±sÄ±z
-aÄŸ giriÅŸimlerini ve skor Ã¼retilmemiÅŸ bir ÅŸirketin
-kabul edilmemesini denetler. Yeni raporun
-Ã¼retilmesi yatÄ±rÄ±m, MVP kabulÃ¼ veya 14
-gÃ¼ncel skor anlamÄ±na gelmez. Sonraki iÅŸ:
-gerÃ§ek 250 GET kaynak paketinde bu dosyanÄ±n
-durumlarÄ±nÄ± ve yeni skor sayÄ±sÄ±nÄ± denetle;
-finansal eksiklerin sektÃ¶r bazÄ±nda ayrÄ±mÄ±nÄ±
-koruyarak nihai MVP testine ilerle.
-Altman Z prototip sonrasÄ±na bÄ±rakÄ±ldÄ±.
-
-
-## 9 KasÄ±m 2026 â€” Planlanan ve uygulanan deÄŸerleme Ã¶nceliÄŸi ayrÄ±ldÄ±
-
-BaÅŸlangÄ±Ã§ `main` `3414a3023133e00e3eb1292837ae9857bee26c92` (PR #71).
-PR CI `42615511078` ve ana dal CI `42615993750` baÅŸarÄ±lÄ±.
-`42615437541`, `42615530804`, `42615563033` Ã¼retim paketi vermedi.
-Son finansal paket `42455760184`, kÃ¶k `42223465006`, sequence 10.
-Kapsam 100 metadata, 100 adi hisse adayÄ±, 98 finansal ÅŸirket,
-961 kabul edilmiÅŸ deÄŸer ve 704 hesaplama. Son gerÃ§ek deÄŸerleme ve
-skor `42598993077` â†’ `42599479886`: 7 skor, 19 deÄŸerleme engeli,
-72 sektÃ¶r modeli engeli, 2 kritik finans incelemesi.
-
-Denetim Ã¶ncelik planÄ±ndaki ÅŸirketlere normal sÄ±rada yapÄ±lan GET'leri
-Ã¶ncelikli sayabiliyordu. PlanÄ±n 14+86 ÅŸirketlik ayrÄ±mÄ± korunarak,
-`prioritized` ve Ã¶ncelikli GET sayÄ±sÄ± Ã§alÄ±ÅŸmanÄ±n kendi
-`priority_symbols` alanÄ±na baÄŸlandÄ±. Kimlik uyuÅŸmazlÄ±ÄŸÄ± ayrÄ± engel
-olarak gÃ¶sterilir. Bilinmeyen veya tekrarlÄ± Ã¶ncelik sembolleri
-denetimde reddedilir. Skor ve toplama bÃ¼tÃ§esi etkilenmez.
-
-7 denetim birim ve 10 workflow testi baÅŸarÄ±lÄ±. SHA-256 doÄŸrulanan
-artifact `13664443650` ile Ã§evrimdÄ±ÅŸÄ± entegrasyon, planlanan 14
-ÅŸirketten 7'sinin bu Ã§alÄ±ÅŸmada Ã¶ne alÄ±ndÄ±ÄŸÄ±nÄ± ve Ã¶ncelik zincirindeki
-35 GET ile tam eÅŸleÅŸmeyi gÃ¶sterdi. Bu eski kesitte planlanan grupta
-7/14 ve bÃ¼tÃ¼n adaylarda 14/100 piyasa kanÄ±tÄ± hazÄ±r. Bu Ã¶lÃ§Ã¼ler
-finansal kabul ya da gÃ¼ncel skor anlamÄ±na gelmez. Sonraki iÅŸ, yeni
-14 adaylÄ±k Ã¼retim koÅŸusunun denetim ve skor dosyalarÄ±nÄ± doÄŸrulamak.
-MVP kabulÃ¼ aÃ§Ä±k.
-
-## 9 KasÄ±m 2026 â€” 14 Ã¶ncelikli ÅŸirketin canlÄ± kaynak engellerini ÅŸirket bazÄ±nda raporlama (PR testinde)
-
-BaÅŸlangÄ±Ã§ main `60f5415ce9928564fbfddb58638157a0d928f1b6`
-(PR #70), Foundation CI `42612666281` Python 3.11/3.12/3.13
-baÅŸarÄ±lÄ±; aÃ§Ä±k PR yoktu. PR #70, 14 ÅŸirketlik
-Ã¶ncelik planÄ±nÄ± son gerÃ§ek kaynak devamÄ±
-`42598993077` raporunun SHA-256 Ã¶zetiyle
-eÅŸleÅŸtirdi; skor karÅŸÄ±laÅŸtÄ±rma kapasitesini 14'e
-Ã§Ä±kardÄ±. Son doÄŸrulanmÄ±ÅŸ gÃ¼ncel skor paketi
-`42599479886` 7 ÅŸirketi puanladÄ±; iki kesitte
-14 farklÄ± ÅŸirket puanlanmÄ±ÅŸ olsa da bugÃ¼nkÃ¼ tek
-raporda 14 gÃ¼ncel skor yok. 19 deÄŸerleme engeli,
-72 sektÃ¶r uygunluk engeli, iki kritik finansal
-inceleme kaydÄ± Ã¶nceki Ã¼retim kesimindendir.
-
-Yeni `scripts/audit_valuation_blockers.py`,
-tamamlanmÄ±ÅŸ 100 ÅŸirketlik deÄŸerleme raporundaki
-her ÅŸirketin `share_check`, `price_check`,
-`history_check`, `identity_status` deÄŸerlerini,
-kendi `attempts[].http_requested` gerÃ§ek
-kaynak isteklerini ve engel nedenlerini ayrÄ±
-satÄ±rlarda tutar. Ä°ncelenmiÅŸ 14 benzersiz
-sembol/CIK Ã§ifti Ã¶ncelikli gÃ¶sterilir;
-diÄŸer 86 ÅŸirketin durumlarÄ± kaybolmaz. Bozuk
-kimlik, hatalÄ± 100 aday sayÄ±sÄ± veya eksik
-durum kontrolÃ¼ sessizce kabul edilmez.
-Yeni `blocker-audit.json` deÄŸerleme
-`valuation-source-state` artifact'Ä±nda
-saklanÄ±r; GitHub Actions Ã¶zetinde 14 ÅŸirket
-iÃ§in TÃ¼rkÃ§e engel aÃ§Ä±klamalarÄ± gÃ¶sterilir.
-Tam piyasa kanÄ±tÄ±, yatÄ±rÄ±m puanÄ± veya
-finansal kabul anlamÄ±na gelmez.
-
-Sentetik birim sÄ±nÄ±rlarÄ± ve workflow sÃ¶zleÅŸme
-testleri eklendi. HenÃ¼z bu kodla bir canlÄ±
-Ã¼retim artifact'Ä± oluÅŸturulmadÄ±. CI geÃ§meden
-merge yapÄ±lmayacak. Sonraki iÅŸ: gerÃ§ek
-250 GET deÄŸerleme taramasÄ±nÄ± yeni dosya
-Ã¼reterek tamamlayan ilk koÅŸuda 14 ÅŸirketin
-piyasa kanÄ±tÄ±/engellerini ve takip eden tam
-skor raporunu doÄŸrula; ardÄ±ndan MVP kabul
-kontrollerini Ã§alÄ±ÅŸtÄ±r. Altman Z'ye
-dokunulmadÄ±.
-
-
-## 9 KasÄ±m 2026 â€” On dÃ¶rt adayÄ±n Ã¼retim devri ve karÅŸÄ±laÅŸtÄ±rma kapasitesi
-
-BaÅŸlangÄ±Ã§ `main` `58e76dcb4b897a4fd00365d9fd3bbf5fa028d17b` (PR #69).
-PR CI `42608326853`, ana dal CI `42608733099` baÅŸarÄ±lÄ±. PR #68
-birleÅŸmeden kapandÄ±. Son SEC Ã¼retimi `42455760184`, sequence 10,
-kÃ¶k `42223465006`. 100 metadata kaydÄ±, 100 adi hisse adayÄ±, 98 finansal
-ÅŸirket, 961 kabul edilmiÅŸ deÄŸer, 704 hesaplama. Son deÄŸerleme ve skor
-`42598993077` â†’ `42599479886`. Son gÃ¼ncel kesitte 7 skor ve 19 deÄŸerleme
-engeli var. Sonraki atlanan koÅŸular yeni Ã¼retim paketi oluÅŸturmadÄ±.
-
-PR #69'daki 14 adaylÄ±k planÄ±n SHA-256 Ã¶zeti son Ã¼retim paketinde yazÄ±lÄ±
-eski 7 adaylÄ±k plan Ã¶zetinden farklÄ±ydÄ±. Bu nedenle seÃ§ici yeni planÄ±
-uygulamÄ±yordu. PlanÄ± son doÄŸrulanmÄ±ÅŸ `13664443650` ZIP'indeki
-`42598993077` raporunun SHA-256 Ã¶zetine baÄŸladÄ±k. Ã–nceki engel
-gÃ¶zlemleri Ã¶zgÃ¼n `42536567400` kimliÄŸiyle saklandÄ±. Salt okunur
-entegrasyon, eski seÃ§imin boÅŸ dÃ¶ndÃ¼ÄŸÃ¼nÃ¼ ve yeni seÃ§imin aynÄ± Ã¼retim
-raporunda 14 adaylÄ±k planÄ± etkinleÅŸtirdiÄŸini doÄŸruladÄ±.
-
-Skor karÅŸÄ±laÅŸtÄ±rma sÄ±nÄ±rÄ± 10'dan 14'e alÄ±ndÄ±. DeÄŸerleme raporundaki
-Ã¶ncelikli adaylar, diÄŸer adaylarÄ±n kendi sÄ±rasÄ± korunarak Ã¶nce
-deÄŸerlendirilir. Kimlik, hisse sÄ±nÄ±fÄ±, fiyat, geÃ§miÅŸ, finans ve dÃ¶nem
-kontrolleri aynÄ± ÅŸekilde uygulanÄ±r. Sentetik regresyon 14 uygun adayÄ±n
-sÄ±ÄŸdÄ±ÄŸÄ±nÄ±, eksik piyasa kanÄ±tÄ± olan Ã¶ncelikli adayÄ±n dÄ±ÅŸarÄ±da kaldÄ±ÄŸÄ±nÄ±
-doÄŸruladÄ±. SHA-256 Ã¶zeti eÅŸleÅŸen SEC ve deÄŸerleme ZIP'leriyle yerel
-planlama mevcut yedi adayÄ± yeniden Ã¼retti.
-
-Yeni canlÄ± sonuÃ§ yok. Sonraki adÄ±m ilk yeni 14 adaylÄ±k deÄŸerleme
-paketini ve ona baÄŸlÄ± skor paketini aynÄ± kesimde denetlemek.
-MVP kabulÃ¼ aÃ§Ä±k.
-
-## 9 KasÄ±m 2026 â€” On dÃ¶rt geÃ§miÅŸte puanlanmÄ±ÅŸ ÅŸirket iÃ§in tek kesimli piyasa yenileme planÄ± (PR testinde)
-
-BaÅŸlangÄ±Ã§ main `93969549ed7c3691e1ff37f0152c75f6a16ee32f`
-(PR #66); tarihli skorlar gÃ¼venli biÃ§imde ayrÄ± tutuldu.
-Tam Python 3.11/3.12/3.13 PR CI `42606727196` baÅŸarÄ±lÄ±,
-birleÅŸim sonrasÄ± testleri ayrÄ±ca kontrol edilecek.
-Ä°lk gerÃ§ek 7 ÅŸirket `42536926634`, sonraki farklÄ± 7 ÅŸirket
-`42599479886` tarafÄ±ndan baÄŸÄ±msÄ±z kanÄ±tla puanlandÄ±;
-son tarihli raporda hÃ¢lÃ¢ 7 gÃ¼ncel skor var.
-Eski puanlarÄ±n ikincisine kopyalanmasÄ± kabul edilmedi.
-
-Her iki skorun gerÃ§ek SEC kimlikleri doÄŸrulanmÄ±ÅŸ
-14 aday (INTU, NOW, SNPS, MPWR, ON, SWKS, TYL,
-MU, AAPL, MSFT, CRM, MRVL, TXN, AMAT) incelenmiÅŸ
-Ã¶ncelik planÄ±na alÄ±ndÄ±. GÃ¼nlÃ¼k deÄŸerleme GET sÄ±nÄ±rÄ±
-100'den 250'ye Ã§Ä±karÄ±ldÄ±; bu proje iÃ§indeki mevcut,
-izin verilen 0â€“501 sÄ±nÄ±rÄ±nÄ±n iÃ§indedir.
-Her aday azami 5 GET iÃ§in ayrÄ±lan 14Ã—5=70 istek,
-en az yarÄ±m bÃ¼tÃ§e olan 125 GET Ã¶ncelik tavanÄ±nÄ±
-aÅŸmaz; normal sÄ±raya kapasite korunur.
-Bu, 14 ÅŸirketin aynÄ± gÃ¼n puanlanma garantisi deÄŸildir:
-SEC Ã¶zgÃ¼n hisse sÄ±nÄ±fÄ±, fiyat, piyasa geÃ§miÅŸi ve
-finansal dÃ¶nem kaynaklarÄ± gÃ¼ncel kesimde doÄŸrulanÄ±r.
-Skor formÃ¼lÃ¼ deÄŸiÅŸmedi. Ä°lk geÃ§erli kaynak sÄ±rasÄ±,
-ÅŸirket kimliÄŸi, maliyet ve kabul kurallarÄ± korunur.
-
-`tests/test_valuation_live_workflow.py` 14 benzersiz
-sembol/CIK Ã§iftini, korunmuÅŸ kÃ¶k kaynak run kimliklerini
-ve 250 GET/yarÄ±m bÃ¼tÃ§e koÅŸulunu denetler.
-Tam CI ve ilk gerÃ§ek gÃ¼nlÃ¼k artifact sonucu olmadan
-14 gÃ¼ncel skorlu MVP veya deÄŸerleme kabulÃ¼ iddia edilmez.
-Sonraki iÅŸ: yeni artifact'te 14 sembolÃ¼n
-`share_check`, `price_check`, `history_check`
-durumlarÄ±nÄ± ve resmÃ® skor raporunu aynÄ± `as_of`
-kesiminde doÄŸrula. Altman Z prototip sonrasÄ±na bÄ±rakÄ±ldÄ±.
-
-
-
-
-## 9 KasÄ±m 2026 â€” Ãœretim deÄŸerleme devamÄ± ve skor kaynak zinciri
-
-BaÅŸlangÄ±Ã§ `main` `93969549ed7c3691e1ff37f0152c75f6a16ee32f` (PR #66),
-kesin PR CI `42606727196` baÅŸarÄ±lÄ±. SEC Ã¼retim koÅŸusu `42455760184`
-sequence 10 ve kÃ¶k `42223465006`. Kapsam 100 metadata, 100 adi hisse
-adayÄ±, 98 finansal ÅŸirket, 961 kabul edilmiÅŸ deÄŸer ve 704 hesaplama.
-SEC `42599393338` yeni paket Ã¼retmedi.
-
-DeÄŸerleme `42598993077` (artifact `13664443650`) 100 GET yaptÄ±,
-35'i INTU, NOW, SNPS, MPWR, ON, SWKS ve TYL iÃ§in. Yedisinde tarihli
-hisse sÄ±nÄ±fÄ±, fiyat ve geÃ§miÅŸ kanÄ±tÄ± ham SQLite kaydÄ±na kadar eÅŸleÅŸti.
-ZIP ve kaynak paketinin SHA-256 kontrolleri geÃ§ti. Ã–nceki 655 gÃ¶zlem
-korundu, toplam 755. Normal sÄ±ra BLK'dan baÅŸladÄ± ve SQLite imleci
-TJX'e (indeks 72) geÃ§ti. Skor `42599479886` 100 adayÄ±n yedisini
-puanladÄ±. Kalan 19 deÄŸerleme engeli, 72 sektÃ¶r modeli engeli ve
-2 kritik finans incelemesi var. Tarihli skor kÄ±yasÄ± PR #66'da,
-ham kaynak referanslarÄ± `docs/evidence/priority-production-42598993077.json`
-dosyasÄ±nda. MVP kabulÃ¼ aÃ§Ä±k.
-
-BaÅŸarÄ±lÄ± skor iÅŸine koÅŸu kimliklerini, kod commit'ini ve tam dosya
-SHA-256 Ã¶zetlerini iÃ§eren `run-provenance.json` eklendi. Kaynak
-manifestleri veya finansal run kimliÄŸi eÅŸleÅŸmezse skor iÅŸi hata verir.
-Kod birleÅŸiminde ek skor iÅŸi baÅŸlamamasÄ± iÃ§in eski push tetikleyicisi
-kaldÄ±rÄ±ldÄ±. DeÄŸerleme sonrasÄ± ve manuel tetikleme korundu.
-Yeni kayÄ±t doÄŸrulanmÄ±ÅŸ Ã¼retim ZIP'lerinden alÄ±nan girdilerle Ã¼retildi.
-SÄ±radaki iÅŸ 19 deÄŸerleme engelini ÅŸirket ve kaynak bazÄ±nda ayÄ±rmak
-ve kalan kanÄ±tÄ± normal sÄ±ra ile mevcut bÃ¼tÃ§ede toplamak.
-
-## 9 KasÄ±m 2026 â€” Ä°ki tarihte 14 farklÄ± ÅŸirketin gerÃ§ek skor kanÄ±tÄ± (PR deÄŸerlendirmesinde)
-
-BaÅŸlangÄ±Ã§ ana dal `08d2a4d9e068a4b1f12fb9154d7a5674ac91dffe`
-(PR #65), son Foundation CI `42598593798` baÅŸarÄ±lÄ±,
-aÃ§Ä±k PR yok. Yeni deÄŸerleme `42598993077` 100 yeni GET
-(21 www.sec.gov, 43 data.sec.gov, 36 Yahoo) Ã¼retti:
-15 tarihlenmiÅŸ hisse sÄ±nÄ±fÄ±, 22 geÃ§erli fiyat ve 14 piyasa
-geÃ§miÅŸi gÃ¶rÃ¼ldÃ¼. Bu sayÄ±lar **bu run kesitinin** kapsamÄ±dÄ±r,
-Ã¶nceki koÅŸunun toplam doÄŸrulamalarÄ±nÄ± silmez veya
-bugÃ¼ne taÅŸÄ±maz.
-
-Ä°lk gerÃ§ek skor artifact'i `42536926634` (7 puan:
-MU, AAPL, MSFT, CRM, MRVL, TXN, AMAT) ile yeni
-`42599479886` artifact'i (7 puan: INTU 78, MPWR 78,
-SWKS 68, NOW 62, TYL 55.5, SNPS 53, ON 51.5)
-ZIP CRC ve Ã¼Ã§ rapor dosyasÄ±nÄ±n SHA-256 manifest
-Ã¶zetleriyle doÄŸrulandÄ±. Kesimler sÄ±rasÄ±yla
-`2026-11-08T23:48:52Z` ve `2026-11-09T10:17:39Z`.
-SÄ±ralamalar kesiÅŸmiyor: **iki tarihte farklÄ± 14 ÅŸirket
-skorlandÄ±; tek gÃ¼ncel raporda 7 skor var**.
-Ã–nceki 7 ÅŸirket yeni kesitte `valuation_source_evidence_required`
-nedeniyle skorsuz; eski puanlar gÃ¼ncel deÄŸer
-gibi birleÅŸtirilemez. Yeni kesitte 72 model dÄ±ÅŸÄ± sektÃ¶r,
-19 deÄŸerleme engeli, iki kritik finansal inceleme var.
-KanÄ±t: `docs/evidence/double-snapshot-score-coverage-2026-11-09.json`.
-
-Bu ayrÄ±mÄ± makinece denetlemek iÃ§in
-`scripts/audit_dated_score_coverage.py` eklendi:
-iki GitHub Actions ZIP artifact'Ä±nÄ±, SHA-256 rapor
-manifestlerini, tarihleri, model sÃ¼rÃ¼mÃ¼nÃ¼,
-rank/puan/kimlik uyumunu ve dokuz finansal teyidi
-kontrol eder. Ã‡Ä±ktÄ± ayrÄ± tarih kesimli kaynaklarÄ±,
-yalnÄ±z Ã¶nceki/yeni/iki kesitte gÃ¶rÃ¼len ÅŸirketleri
-gÃ¶sterir; birleÅŸik gÃ¼ncel portfÃ¶y veya sahte
-14 puanlÄ± sÄ±ralama Ã¼retmez. Sentetik testler
-kesim Ã§akÄ±ÅŸmasÄ±, eski skor, bozulmuÅŸ dosya Ã¶zeti,
-sahte kabul ve model deÄŸiÅŸimi sÄ±nÄ±rlarÄ±nÄ± kapsar.
-
-HenÃ¼z MVP kabul edilmedi; doÄŸrulanmamÄ±ÅŸ fiyat
-gÃ¼ncellenmiÅŸ sayÄ±lmaz. Sonraki iÅŸ: iki kesimde
-skor alan ÅŸirketlerin fiyat ve hisse kanÄ±tÄ±nÄ±
-**aynÄ± yeni kesitte** toplayacak makul GET planÄ±nÄ±
-test etmek; 100 aday/kaynak koruma kurallarÄ±nÄ±
-ve mevcut tekil veri doÄŸrulamalarÄ±nÄ± korumak.
-Altman Z prototip sonrasÄ±na ertelidir.
-
-
-## 9 KasÄ±m 2026 â€” DeÄŸerleme devamÄ± iÃ§in eskiye dÃ¶nÃ¼ÅŸ engeli
-
-BaÅŸlangÄ±Ã§ `main` commit'i `afb946a4c3af9bcb111047ae5257e4de786762f7`
-(PR #64), birleÅŸim sonrasÄ± Foundation CI `42589979086` baÅŸarÄ±lÄ±.
-Son doÄŸrulanan Ã¼retim zinciri `42455760184` (SEC sequence 10)
-â†’ `42536567400` â†’ `42536926634`. Kapsam 100 metadata kaydÄ±, 100
-adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul edilmiÅŸ deÄŸer, 704 hesaplama
-ve 7 araÅŸtÄ±rma skoru. Ã‡evrimdÄ±ÅŸÄ± tekrarda 13 deÄŸerleme engeli kaldÄ±.
-SEC devam bÃ¼tÃ§esi incelenmiÅŸ sequence 10 sÄ±nÄ±rÄ±nda.
-
-DeÄŸerleme devam aramasÄ± artÄ±k yalnÄ±z ilk 30 baÅŸarÄ±lÄ± koÅŸuya baÄŸlÄ± deÄŸil.
-Daha yeni koÅŸu ancak bÃ¼tÃ¼n denemelerde toplama adÄ±mÄ±nÄ±n atlandÄ±ÄŸÄ±
-doÄŸrulanÄ±rsa geÃ§ilir. Ã‡alÄ±ÅŸan toplayÄ±cÄ±, kayÄ±p veya sÃ¼resi dolmuÅŸ paket,
-baÅŸarÄ±sÄ±z koÅŸunun paketi ve birden Ã§ok eÅŸleÅŸme aÃ§Ä±k hata Ã¼retir.
-Ä°lk denetlenmiÅŸ taban `42536567400` bulunamazsa boÅŸ durum aÃ§Ä±lmaz.
-Elle girilen run ID yalnÄ±z en yeni gÃ¼venli seÃ§imi doÄŸrular.
-AynÄ± run ID ile Re-run iÅŸlemi veri yazan yol iÃ§in reddedilir.
-SeÃ§ilen paket mevcut salt okunur bÃ¼tÃ¼nlÃ¼k kontrolÃ¼nden geÃ§er.
-
-Yedi yeni seÃ§im testi ve sekiz workflow sÃ¶zleÅŸme testi geÃ§ti.
-GitHub Actions API ile salt okunur entegrasyonda altÄ± atlanmÄ±ÅŸ koÅŸunun
-toplama adÄ±mlarÄ± ayrÄ± ayrÄ± kontrol edildi. SeÃ§im `42536567400` ve
-artifact `13640160185` Ã¼zerinde kaldÄ±. Yeni canlÄ± veri gÃ¶zlenmedi.
-Sonraki iÅŸ, gerÃ§ek yeni deÄŸerleme paketinde Ã¶ncelikli ÅŸirketlerin kaynak
-isteklerini, fiyat, hisse sÄ±nÄ±fÄ±, geÃ§miÅŸ ve imleÃ§ kanÄ±tÄ±nÄ± denetlemek.
-Eksik veya kurtarma gerektiren paket varsa durup o run ID Ã¼zerinden
-kanÄ±tlarÄ± incele. MVP kabulÃ¼ bekliyor.
-
-## 9 KasÄ±m 2026 â€” DeÄŸerleme devam paketinin salt okunur bÃ¼tÃ¼nlÃ¼k kontrolÃ¼
-
-BaÅŸlangÄ±Ã§ `main` commit'i `d8a218ea338af14c6b014e6d4a8e9d3793821db3`
-(PR #63), birleÅŸim sonrasÄ± Foundation CI `42580356333` baÅŸarÄ±lÄ±.
-SEC `42587467926`, deÄŸerleme `42587539552` ve skor `42587569361`
-koÅŸularÄ± artifact Ã¼retmedi. SEC sequence 10 incelenmiÅŸ sÄ±nÄ±rÄ±nda.
-Son Ã¼retim zinciri `42455760184` â†’ `42536567400` â†’ `42536926634`.
-Son kapsam 100 metadata kaydÄ±, 100 adi hisse adayÄ±, 98 finansal ÅŸirket,
-961 kabul edilmiÅŸ deÄŸer, 704 hesaplama ve 7 araÅŸtÄ±rma skoru.
-Ãœretim arÅŸivinin Ã§evrimdÄ±ÅŸÄ± tekrarÄ±nda 13 deÄŸerleme engeli kaldÄ±.
-
-DeÄŸerleme iÅŸinde indirilen devam paketi artÄ±k kaynak run iÅŸareti
-yazÄ±lmadan ve toplayÄ±cÄ± aÃ§Ä±lmadan doÄŸrulanÄ±r. Gerekli SQLite dosyalarÄ±,
-tablo ÅŸemalarÄ±, etkin kira, SQLite bÃ¼tÃ¼nlÃ¼ÄŸÃ¼, kayÄ±t ve ham kaynak
-SHA-256 Ã¶zetleri ile rapor ve paket manifestinin eÅŸliÄŸi kontrol edilir.
-Kaynak paketindeki gÃ¶zlemler SQLite ile URL, SHA-256 ve zaman bazÄ±nda
-birebir eÅŸleÅŸmelidir. BaÅŸarÄ±sÄ±z doÄŸrulama yeni toplama ve bozuk devam
-paketinin tekrar yayÄ±mlanmasÄ±nÄ± engeller.
-
-ZIP SHA-256 deÄŸeri doÄŸrulanan Ã¼retim artifact'i `13640160185` Ã¼zerinde
-salt okunur entegrasyon kontrolÃ¼ 527 gÃ¶vde, 655 eÅŸleÅŸen gÃ¶zlem ve bir
-imleÃ§ kaydÄ± doÄŸruladÄ±. TÃ¼m dosya SHA-256 Ã¶zetleri korundu. Tam yerel
-regresyon 779/779 geÃ§ti. Ä°lk PR CI `42588830439` Python 3.11 ve 3.13'te
-geÃ§ti, Python 3.12 mevcut beÅŸ dakikalÄ±k sÄ±nÄ±rda testler bitmeden iptal
-edildi. Foundation test iÅŸi iÃ§in sÄ±nÄ±r 10 dakikaya Ã§Ä±karÄ±ldÄ±. Bu sÃ¼re
-deÄŸiÅŸikliÄŸi canlÄ± veri iÅŸlerini etkilemez. Sonraki iÅŸ, veri Ã¼reten ilk yeni deÄŸerleme
-artifact'Ä±nda Ã¶ncelikli ÅŸirketlerin GET, fiyat, sÄ±nÄ±f, geÃ§miÅŸ ve imleÃ§
-kanÄ±tÄ±nÄ± incelemek. MVP kabulÃ¼ bekliyor.
-
-## 9 KasÄ±m 2026 â€” Ã–ncelikli GET kanÄ±tÄ± olmadan devam kaydÄ± oluÅŸturma hatasÄ± (PR testinde)
-
-BaÅŸlangÄ±Ã§ ana dal `13b50f0d4d44cf4d130670a168f3de7e4899f372` (PR #62),
-Python 3.11/3.12/3.13 birleÅŸim sonrasÄ± Foundation CI `42576692100` baÅŸarÄ±lÄ±,
-aÃ§Ä±k PR yok. Son saatlik SEC/deÄŸerleme/skor koÅŸusu `42572730219`,
-`42572787846`, `42572812354` yeni artifact Ã¼retmedi.
-Son kanÄ±tlÄ± Ã¼retim zinciri `42455760184` â†’
-`42536567400` â†’ `42536926634`, yedi skor.
-Yedi incelenmiÅŸ Ã¶ncelik ÅŸirketi INTU, NOW, SNPS,
-MPWR, ON, SWKS, TYL; bu oturumda henÃ¼z yeni piyasa
-kanÄ±tÄ± veya toplam skor yok.
-
-PR #62, bir kaynak toplama komutu baÅŸarÄ±lÄ± olduÄŸunda
-Ã¶ncelik planÄ± seÃ§iliyse yeni `priority-lineage.json`
-oluÅŸturabiliyordu. Ancak komut yalnÄ±z kaynak Ã¶nbelleÄŸine
-bakmÄ±ÅŸ veya tÃ¼m GET bÃ¼tÃ§esi normal rotasyona gitmiÅŸ
-olabilir; seÃ§ili Ã¶ncelik tek baÅŸÄ±na gerÃ§ek yeni kaynak
-isteÄŸi kanÄ±tÄ± deÄŸildir. Yeni kayÄ±t, Ã¶ncelikli sembollerden
-en az birinin `attempts[].http_requested=true`
-olmasÄ± halinde yapÄ±lÄ±r. DeÄŸerleme raporu deÄŸiÅŸmiÅŸ,
-Ã¶ncelik adÄ±na yeni GET yapÄ±lmamÄ±ÅŸsa eski zincir
-silinir; gelecek run eski SHA ile bozuk eÅŸleÅŸmeye
-zorlanmaz. Bir GET yalnÄ±z normal taramaya aitse
-Ã¶ncelik ilerlemesi sayÄ±lmaz. KayÄ±t ÅŸemasÄ±nda
-`priority_http_gets` gerÃ§ek sayÄ±sÄ± taÅŸÄ±nÄ±r.
-
-Ä°ki ek test (sÄ±fÄ±r Ã¶ncelikli GET ve yalnÄ±z normal
-rotasyon GET) eklendi; tam regresyon ve PR CI
-sonucu doÄŸrulanmadan ana dala alÄ±nmayacak.
-Bu deÄŸiÅŸiklik score, sektÃ¶r modeli, SEC kaynak
-tazeliÄŸi veya GET Ã¼st sÄ±nÄ±rÄ±nÄ± deÄŸiÅŸtirmez.
-MVP henÃ¼z kabul edilmedi. Sonraki iÅŸ: ilk gerÃ§ek
-zamanlanmÄ±ÅŸ Ã¶ncelikli deÄŸerleme artifact'Ä±nda
-kaynak isteklerini, hisse sÄ±nÄ±fÄ±, fiyat ve piyasa
-geÃ§miÅŸini sembol bazÄ±nda doÄŸrula. Altman Z
-geliÅŸtirmesi prototip sonrasÄ±na ertelendi.
-
-
-## 9 KasÄ±m 2026 â€” Yedi Ã¶ncelikli ÅŸirketin SHA-256 zinciriyle devamÄ± (PR testinde)
-
-BaÅŸlangÄ±Ã§ main `eaf140dc501f249b7f66ea124b818ff868c03386`
-(PR #61), Foundation CI `42574770141` baÅŸarÄ±lÄ±, aÃ§Ä±k PR
-yoktu. Son Ã¼Ã§ saatlik finansal/deÄŸerleme/skor iÅŸi yeni artifact
-Ã¼retmedi. Son gerÃ§ek skor `42536926634`: yedi ÅŸirket; MVP
-kabul edilmedi. PR #61, Ã¶nceliÄŸi yalnÄ±z incelenmiÅŸ finansal
-`42455760184` ve deÄŸerleme `42536567400` koÅŸularÄ±nÄ±n
-rapor Ã¶zeti eÅŸleÅŸince devreye sokuyordu. Bu tek seferlik
-koruma yeni deÄŸerleme run ID'sinde Ã¶nceliÄŸin kaybolmasÄ±na
-neden olacaktÄ±.
-
-`scripts/select_reviewed_valuation_priority.py` artÄ±k doÄŸrulanmÄ±ÅŸ
-**ilk** raporun SHA-256 deÄŸerini sabit kÃ¶k kabul eder. Ä°lk
-Ã¶ncelikli kaynak toplamasÄ± baÅŸarÄ±lÄ±ysa yeni
-`priority-lineage.json`, mevcut rapor SHA-256, Ã§alÄ±ÅŸan
-run ID, finansal run ID, kÃ¶k run ID ve Ã¶zgÃ¼n aday planÄ±
-Ã¶zetiyle oluÅŸturulur. Sonraki bir workflow yalnÄ±z
-indirilen **o Ã§alÄ±ÅŸma** artifact'Ä±ndaki devam kimliÄŸi,
-plan ve rapor Ã¶zetleri birebir uyuÅŸursa aynÄ± yedi
-adayÄ± tekrar Ã¶ne alÄ±r. EÅŸleÅŸmeyen veya eksik zincir
-normal rotasyona dÃ¶ner. MÃ¼dahale edilmiÅŸ rapor Ã¶zeti
-hata Ã¼retir. KayÄ±t yalnÄ±z baÅŸarÄ±lÄ± collector Ã§aÄŸrÄ±sÄ±nÄ±n
-ardÄ±ndan, Ã¶ncelik gerÃ§ekten seÃ§ilmiÅŸse yazÄ±lÄ±r.
-
-Normal dÃ¶nen ÅŸirket imleci, bÃ¼tÃ§e sÄ±nÄ±rÄ±, ilk geÃ§erli
-kaynak seÃ§imi, 15 dakikalÄ±k fiyat TTL, Ã¶zgÃ¼n SEC belge
-ve hisse sÄ±nÄ±fÄ± ÅŸartlarÄ± korunur. 5 Ã¶zel lineage
-testi ve bir workflow sÃ¶zleÅŸme testi eklendi.
-CI ve gerÃ§ek yeni artifact doÄŸrulanmadan yeni canlÄ±
-skor iddia edilmez. SÄ±radaki iÅŸ: tam regresyon,
-gÃ¼venli merge, ilk gÃ¼nlÃ¼k kanÄ±tlÄ± deÄŸerleme
-Ã§alÄ±ÅŸmasÄ±nda yedi Ã¶ncelikli adayÄ± ve devam zincirini
-incelemek. Altman Z entegrasyonu MVP sonrasÄ±
-listeye bÄ±rakÄ±ldÄ±; ÅŸimdilik yapÄ±lmayacak.
-
-
-## 9 KasÄ±m 2026 â€” DeÄŸerleme Ã¶nceliÄŸi doÄŸrulanmÄ±ÅŸ devam paketine baÄŸlandÄ±
-
-BaÅŸlangÄ±Ã§ main `349ef9eea5c8e535da6a3270a8a3f8835f90e421` (PR #60),
-Foundation CI `42572485963` baÅŸarÄ±lÄ±, aÃ§Ä±k PR yoktu.
-`42572730219`, `42572787846` ve `42572812354` artifact Ã¼retmedi.
-Son Ã¼retim zinciri `42455760184` â†’ `42536567400` â†’ `42536926634`.
-
-Mevcut deÄŸerleme iÅŸi, yedi Ã¶ncelikli adayÄ± ancak finansal koÅŸu
-`42455760184`, devam koÅŸusu `42536567400` ve Ã¶nceki
-`report.json` SHA-256 deÄŸeri birlikte eÅŸleÅŸirse kullanÄ±r.
-ZIP Ã¶zeti doÄŸrulanan Ã¼retim arÅŸivindeki rapor Ã¶zeti kanÄ±t
-dosyasÄ±na eklendi. FarklÄ± veya daha yeni koÅŸuda normal sÄ±ra
-kullanÄ±lÄ±r. Beklenen Ã§iftte rapor eksik veya bozuksa toplama
-baÅŸlamadan hata verir. Ã–ncelik GET sÄ±nÄ±rÄ± ve normal imleÃ§
-korundu. BirleÅŸimin yeni toplama baÅŸlatmamasÄ± iÃ§in ilk yayÄ±na
-ait push tetikleyicisi kaldÄ±rÄ±ldÄ±. Mevcut zamanlama, SEC
-devri, manuel giriÅŸ, concurrency ve 100 GET varsayÄ±lanÄ± korundu.
-
-AltÄ± odaklÄ± test, shell sÃ¶zdizimi ve 100 gerÃ§ek adayla sÄ±fÄ±r
-GET CLI entegrasyonu geÃ§ti. Ãœretim arÅŸiviyle doÄŸru Ã§ift
-planÄ± seÃ§ti, farklÄ± devam koÅŸusu seÃ§medi. Tam regresyon ve
-kesin PR head CI birleÅŸim Ã¶ncesi denetlenir.
-Son canlÄ± kapsam 100 metadata, 100 adi hisse adayÄ±, 98
-finansal ÅŸirket, 961 kabul edilmiÅŸ deÄŸer, 704 hesaplama,
-yedi skor. Son arÅŸiv tekrarÄ±nda 13 deÄŸerleme engeli var.
-Sequence 10 korundu. Yeni canlÄ± sonuÃ§ veya MVP kabulÃ¼ yok.
-Sonraki iÅŸ: mevcut toplayÄ±cÄ±nÄ±n yeni artifact'inde yedi
-aday iÃ§in seÃ§ilen Ã¶nceliÄŸi, fiyat/sÄ±nÄ±f/geÃ§miÅŸ kanÄ±tÄ±nÄ±
-ve normal devam imlecini denetle.
-
-## 9 KasÄ±m 2026 â€” Yedi aday iÃ§in sÄ±nÄ±rlÄ± deÄŸerleme Ã¶nceliÄŸi
-
-BaÅŸlangÄ±Ã§ main `da03a564b34547e2d6e9f2a63a2871cd9c8f013d` (PR #59),
-Foundation CI `42571557031` baÅŸarÄ±lÄ±, aÃ§Ä±k PR yoktu.
-Son Ã¼retim zinciri `42455760184` â†’ `42536567400` â†’ `42536926634`.
-Son saatlik koÅŸular yeni artifact Ã¼retmedi.
-
-DeÄŸerleme ve skor ZIP SHA-256 deÄŸerleri ve skorun deÄŸerleme kaynak
-manifestine baÄŸlantÄ±sÄ± doÄŸrulandÄ±. 13 adaydan 11'inde hisse ve fiyat
-sorgusu bÃ¼tÃ§e bekliyor. PLTR'de aÃ§Ä±klanan adet yok, CRWD'de
-hisse sÄ±nÄ±fÄ± kanÄ±tÄ± geÃ§ersiz. HiÃ§birinin piyasa geÃ§miÅŸi baÅŸlamamÄ±ÅŸ.
-INTU, NOW, SNPS, MPWR, ON, SWKS ve TYL, dokuz arÅŸiv SEC alanÄ±
-ve yÄ±llÄ±k gelir Ã§ifti kanÄ±tlÄ± bÃ¼tÃ§e adaylarÄ± olarak CIK ile eÅŸlendi.
-KanÄ±t ve isteÄŸe baÄŸlÄ± aday listesi:
-`docs/evidence/valuation-priority-candidates-2026-11-09.json`.
-
-`collect-valuation-sources --priority-candidates <plan.json>`
-aynÄ± ana aday planÄ±ndaki sembol/CIK Ã§iftlerine Ã¶ncelik verebilir.
-Ã–ncelikli ÅŸirketlerin azami GET sayÄ±sÄ± toplam bÃ¼tÃ§enin yarÄ±sÄ±nÄ±
-aÅŸmaz. Ortak kimlik GET'i toplam limite dahildir. Normal sÄ±ra
-ve rapor sÄ±rasÄ± korunur. Ã–ncelikli sorgular normal devam
-imlecini ilerletmez. Ä°steÄŸe baÄŸlÄ± giriÅŸ kullanÄ±lmadÄ±ÄŸÄ±nda
-mevcut sÄ±ra devam eder. GitHub Actions akÄ±ÅŸÄ± deÄŸiÅŸtirilmedi.
-
-AltÄ± odaklÄ± test, Ã¼retim adaylarÄ±yla sÄ±fÄ±r GET CLI entegrasyonu
-ve kaynak baÄŸlantÄ±sÄ± denetimi baÅŸarÄ±lÄ±. Tam regresyon ve kesin
-PR head CI birleÅŸim Ã¶ncesi denetlenir. Son canlÄ± kapsam 100
-metadata, 100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul
-edilmiÅŸ deÄŸer, 704 hesaplama ve yedi skor. Sequence 10 korundu.
-MVP kabul edilmedi. Sonraki iÅŸ: yeni Ã¼retim paketi geldiÄŸinde
-13 adayÄ±n durumunu yeniden karÅŸÄ±laÅŸtÄ±r, gerekiyorsa Ã¶ncelik
-giriÅŸini o pakete baÄŸlayarak mevcut tek toplayÄ±cÄ±da etkinleÅŸtir.
-
-## 9 KasÄ±m 2026 â€” Ãœretim skoru tekrarÄ±nda 13 deÄŸerleme engeli kaldÄ±
-
-BaÅŸlangÄ±Ã§ main `f5b0f766d89555a50e5c81a58eb550deb3876693` (PR #58).
-Foundation CI `42570048641` baÅŸarÄ±lÄ±, aÃ§Ä±k PR yoktu. En yeni
-saatlik finansal/deÄŸerleme/skor iÅŸleri yeni artifact Ã¼retmedi.
-Ãœretim zinciri `42455760184` â†’ `42536567400` â†’ `42536926634`.
-
-`scripts/verify_production_score_replay.py`, arÅŸivlenmiÅŸ
-finansal state'i ve deÄŸerleme koÅŸusuyla baÄŸlantÄ±sÄ±nÄ±, skor
-raporu dosya Ã¶zetlerini, ham kaynak paketlerini ve finansal
-girdi Ã¶zetlerini doÄŸrular. Ã–zgÃ¼n kesim tarihinde aÄŸÄ± kullanmadan
-skoru tekrar hesaplar. Kimlik, sÄ±ralama veya puanlÄ± ÅŸirketin
-kanÄ±tÄ± deÄŸiÅŸirse denetim hata verir.
-
-DÃ¶rt Ã¼retim ZIP SHA-256 deÄŸeri Actions Ã¶zetleriyle eÅŸleÅŸti.
-Sequence 10 state, manifest ve SQLite bÃ¼tÃ¼nlÃ¼k denetimi geÃ§ti.
-Ã–zgÃ¼n skor kesiminde yedi puanlÄ± ÅŸirketin tÃ¼m kayÄ±tlarÄ± ve
-sÄ±ralamasÄ± birebir korundu. 48 ÅŸirket deÄŸerleme engelinden
-model dÄ±ÅŸÄ± sektÃ¶re ayrÄ±ldÄ±. AynÄ± kesimde 13 deÄŸerleme engeli,
-72 model dÄ±ÅŸÄ±, altÄ± finansal inceleme ve iki kritik inceleme
-kaldÄ±. Bu ayrÄ±m, yeni fiyat veya yeni skor deÄŸildir.
-KanÄ±t: `docs/evidence/production-score-replay-2026-11-09.json`.
-
-19 odaklÄ± skor testi ve Ã¼retim entegrasyon tekrarÄ± baÅŸarÄ±lÄ±.
-Tam regresyon ve kesin PR head CI birleÅŸimden Ã¶nce denetlenir.
-Son canlÄ± kapsam 100 metadata, 100 adi hisse adayÄ±, 98 finansal
-ÅŸirket, 961 kabul edilmiÅŸ deÄŸer, 704 hesaplama ve yedi skor.
-100 aktif adi hisse MVP kabulÃ¼ tamamlanmadÄ±. Sequence 10 korundu.
-
-SÄ±radaki iÅŸ: yeni deÄŸerleme artifact'inde PLTR, CRWD, ADBE,
-INTU, NOW, SNPS, CDNS, ADSK, MCHP, MPWR, ON, SWKS ve TYL
-iÃ§in hisse/fiyat/geÃ§miÅŸ kapÄ±larÄ±nÄ± denetle. Eksik alan veya
-model dÄ±ÅŸÄ± durum varsa skora geÃ§meden ayrÄ± kaydet.
-
-## 9 KasÄ±m 2026 â€” SektÃ¶r modelini deÄŸerleme engelinden Ã¶nce ayÄ±rma (PR testinde)
-
-BaÅŸlangÄ±Ã§ main `5dd81a24f3d8a25da22d90a930b9f66a51042a9e`,
-PR #57 sonrasÄ± Python 3.11/3.12/3.13 Foundation CI
-`42564462782` baÅŸarÄ±lÄ±; aÃ§Ä±k PR yok. Son Ã¼Ã§ saatlik
-SEC/deÄŸerleme/skor koÅŸusu yeni artifact Ã¼retmedi.
-Son kanÄ±tlÄ± skor `42536926634`: 100 aday, 7 puanlÄ±,
-93 puansÄ±z; 61 deÄŸerleme kaynak engeli son puanlama
-raporundaki sayÄ±dÄ±r, bÃ¼tÃ¼nÃ¼nÃ¼n teknoloji modeliyle
-puanlanabilir olduÄŸu anlamÄ±na gelmez.
-
-Skor motoru Ã¶nce piyasa deÄŸerleme kanÄ±tÄ±na bakÄ±p,
-sektÃ¶r SIC kapsamÄ±na ancak sonrasÄ±nda geÃ§iyordu.
-Bu, modelin desteklemediÄŸi bankacÄ±lÄ±k, GYO ve diÄŸer
-sektÃ¶rlerin de `valuation_source_evidence_required`
-engeli altÄ±nda gÃ¶rÃ¼nmesine yol aÃ§abiliyordu. ArtÄ±k
-orijinal SEC submissions gÃ¶zlemi mevcut ve ayrÄ±ÅŸtÄ±rÄ±labilir
-ise, `operating` ve desteklenen `3571/3674/7372`
-kapsamÄ±na girmeyen ÅŸirketler deÄŸerleme kuyruÄŸundan
-Ã¶nce `specialized_or_unmodeled_sector` olarak raporlanÄ±r.
-Metadata yok veya bozuksa sektÃ¶r tahmin edilmez;
-Ã¶nceki kanÄ±t kontrolÃ¼ devam eder. Puan, model kapsamÄ±,
-sermaye iÅŸlemleri ve yatÄ±rÄ±m kabulÃ¼ gevÅŸetilmedi.
-
-ÃœÃ§ ek sentetik regresyon sÄ±namasÄ±; eksik piyasa verisi
-olan desteklenen sektÃ¶r, doÄŸrulanmÄ±ÅŸ model dÄ±ÅŸÄ± SIC,
-metadata yokluÄŸu ayrÄ±mÄ±nÄ± korur. Tam CI ve gerÃ§ek
-Ã¼retim arÅŸivinde yeniden skor hesaplamasÄ± yapÄ±lmadan
-yeni engel toplamÄ± veya yeni puan duyurulmaz.
-Sonraki iÅŸ: Python CI doÄŸrula ve gÃ¼venli merge;
-sonraki tam skor artifact dosyasÄ±ndaki sektÃ¶r ve
-gerÃ§ek deÄŸerleme engellerinin daÄŸÄ±lÄ±mÄ±nÄ± yeniden say.
-MVP henÃ¼z kabul edilmedi.
-
-
-## 9 KasÄ±m 2026 â€” Bekleyen adaylarÄ±n dokuz SEC finansal alanÄ± teyit edildi
-
-BaÅŸlangÄ±Ã§ main `8c8c01ecfc3a59816f01e1aa7994a66923a57650` (PR #56),
-Foundation CI `42558331181` baÅŸarÄ±lÄ±, aÃ§Ä±k PR yoktu.
-Son finansal, deÄŸerleme ve skor iÅŸleri `42560951048`, `42561017926`
-ve `42561048845` yeni artifact Ã¼retmedi. Ãœretim zinciri
-`42455760184` â†’ `42536567400` â†’ `42536926634` olarak kaldÄ±.
-
-Skor motorunun SEC alan teyidi ayrÄ± bir iÅŸlevde birleÅŸtirildi.
-`scripts/verify_pending_score_inputs.py` aynÄ± teyidi piyasa
-kapÄ±larÄ±na girmeden, salt okunur ve aÄŸsÄ±z Ã§alÄ±ÅŸtÄ±rÄ±r.
-Ãœretim state ZIP SHA-256, manifest dosya Ã¶zetleri, SQLite
-bÃ¼tÃ¼nlÃ¼ÄŸÃ¼ ve ham kaynak Ã¶zetleri doÄŸrulandÄ±. Denetim arÅŸivin
-Ã¶zgÃ¼n kesim tarihini kullanÄ±r. DeÄŸerler, dÃ¶nem, USD ve muhasebe
-tanÄ±mÄ± Ã¼zerinden eÅŸleÅŸtirildi. Teyit, sÄ±ralama veya skor Ã¼retmez.
-
-INTU, NOW, SNPS, MPWR, ON, SWKS, TYL ve PLTR'de dokuzar
-alan eÅŸleÅŸti. ADBE'de sekiz alan eÅŸleÅŸti, sÃ¶zleÅŸme geliri eksik.
-ADBE SEC Company Facts arÅŸivinde aynÄ± dÃ¶neme ait genel
-`us-gaap:Revenues` var, modelin sÃ¶zleÅŸme geliri tanÄ±mÄ±nÄ±n
-yerine kullanÄ±lmadÄ±. KanÄ±t:
-`docs/evidence/pending-score-sec-confirmations-2026-11-09.json`.
-Ä°lk geÃ§ici denetim betiÄŸi ham JSON sayÄ± tÃ¼rÃ¼ nedeniyle durdu.
-KaydedilmiÅŸ batch, Ã¼retimdeki `build_report` ile ayrÄ±ÅŸtÄ±rÄ±ldÄ±.
-KalÄ±cÄ± komut ile aynÄ± 80/81 sonuÃ§ tekrarlandÄ±:
-
-```sh
-PYTHONPATH=src python scripts/verify_pending_score_inputs.py --state-dir /path/to/verified-state --run-id 42455760184 INTU NOW SNPS MPWR ON SWKS TYL PLTR ADBE
-```
-
-16 odaklÄ± skor testi baÅŸarÄ±lÄ±. Tam regresyon ve kesin head CI
-birleÅŸim Ã¶ncesi denetlenir. Son canlÄ± kapsam 100 metadata,
-100 adi hisse adayÄ±, 98 finansal ÅŸirket, 961 kabul edilmiÅŸ deÄŸer,
-704 hesaplama ve yedi araÅŸtÄ±rma skoru. Piyasa ve hisse kanÄ±tÄ±
-bekleyen adaylar puanlanmadÄ±. Sequence 10 sÄ±nÄ±rÄ± korundu.
-Sonraki iÅŸ: en yeni Ã¼retim deÄŸerleme paketinde yedi adayÄ±n
-piyasa kapÄ±larÄ±nÄ± ve SEC teyitlerini Ã¶zgÃ¼n zamanlarÄ±yla yeniden
-denetle. MVP kabul edilmedi.
-
-## 9 KasÄ±m 2026 â€” Piyasa kanÄ±tÄ± bekleyen adaylarda SEC gelir dÃ¶nemleri
-
-BaÅŸlangÄ±Ã§ main `33e73bc7110b08ddf642c528020b8835517a822e` (PR #55),
-Foundation CI `42555851658` baÅŸarÄ±lÄ±, aÃ§Ä±k PR yoktu.
-Son Ã¼retim finansal paketi `42455760184` (sequence 10),
-deÄŸerleme paketi `42536567400` ve skor paketi `42536926634`.
-Son saatlik iÅŸler yeni artifact Ã¼retmedi.
-
-KarÅŸÄ±laÅŸtÄ±rma planlayÄ±cÄ±sÄ± dokuz alanÄ±n varlÄ±ÄŸÄ±nÄ± ve aynÄ± SEC
-bildirimindeki ardÄ±ÅŸÄ±k yÄ±llÄ±k gelir dÃ¶nemlerini piyasa kontrollerinden
-Ã¶nce inceliyor. URL, kaynak SHA-256, CIK, bildirim kimliÄŸi, USD ve
-seÃ§ili gelir deÄŸeri eÅŸleÅŸiyor. Belirsiz, geÃ§ersiz veya sayÄ±sal
-olmayan gelir kanÄ±tÄ± plan oluÅŸturmaz. Piyasa kanÄ±tÄ± eksikse iki
-dÃ¶nem, accession ve kaynak SHA ayrÄ± olarak raporlanÄ±r. Piyasa ve
-hisse kapÄ±larÄ± tamamlanana kadar karÅŸÄ±laÅŸtÄ±rma planÄ±na girmez.
-
-Ãœretim arÅŸivlerinin ZIP SHA-256 deÄŸerleri ve kullanÄ±lan finansal
-dosyalarÄ±n manifest SHA-256 deÄŸerleri doÄŸrulandÄ±. AÄŸsÄ±z tekrar
-yedi Ã¶nceki plan adayÄ±nÄ± korudu. BLK sonrasÄ± bekleyen sekiz
-adaydan INTU, NOW, SNPS, MPWR, ON, SWKS ve TYL'de arÅŸivdeki
-yÄ±llÄ±k gelir Ã§ifti doÄŸrulandÄ±. ADBE'de gelir alanÄ± eksik.
-AyrÄ±ca PLTR'nin gelir dÃ¶nemleri doÄŸrulandÄ±, hisse kanÄ±tÄ± bekleniyor.
-Dokuz alanÄ±n varlÄ±ÄŸÄ± baÄŸÄ±msÄ±z dokuz SEC deÄŸer teyidi deÄŸildir.
-KanÄ±t: `docs/evidence/comparison-readiness-2026-11-09.json`.
-
-AltÄ± odaklÄ± test ve Ã¼retim arÅŸivi entegrasyon tekrarÄ± baÅŸarÄ±lÄ±.
-Tam regresyon ve PR'Ä±n son commit CI sonucu birleÅŸim Ã¶ncesi
-denetlenir. Son canlÄ± kapsam 100 metadata, 100 adi hisse
-adayÄ±, 98 finansal ÅŸirket, 961 kabul edilmiÅŸ deÄŸer, 704
-hesaplama ve yedi araÅŸtÄ±rma skoru. 61 deÄŸerleme engeli son
-canlÄ± skor raporuna ait. Yeni canlÄ± skor ve MVP kabulÃ¼ yok.
-Sequence 10 ve mevcut kaynak sÄ±rasÄ± korundu. SÄ±radaki iÅŸ,
-yeni Ã¼retim deÄŸerleme paketinde yedi bÃ¼tÃ§e adayÄ±nÄ±n piyasa
-kapÄ±larÄ±nÄ± ve puana girecek dokuz baÄŸÄ±msÄ±z SEC teyidini denetlemek.
-
-## 9 KasÄ±m 2026 â€” Ä°stek bÃ¼tÃ§esi yarÄ±da kesilen ÅŸirket bir kez yeniden Ã¶ne alÄ±nÄ±yor
-
-BaÅŸlangÄ±Ã§ main `cf279e963817fd53ac3aeeafc8ea4b1e5a84b0ee` (PR #54),
-Foundation CI `42547792295` baÅŸarÄ±lÄ±, aÃ§Ä±k PR yoktu.
-Son saatlik finansal, deÄŸerleme ve skor koÅŸularÄ± `42554343471`,
-`42554407399`, `42554433007` yeni artifact Ã¼retmedi.
-
-Finansal state `42455760184` ve deÄŸerleme state `42536567400`
-ZIP SHA-256 ve CRC denetlendi. Finansal manifestte kÃ¶k
-`42223465006`, Ã¼st koÅŸu `42453626663`, sequence 10 doÄŸrulandÄ±.
-`live_checkpoint.verify` 110 dosya, beÅŸ SQLite veritabanÄ±,
-1191 kaynak gÃ¶zlemi, 1400 finansal sorgu kaydÄ± ve 100 yÄ±llÄ±k
-belgeyi doÄŸruladÄ±. DeÄŸerleme imleci SQLite checksum ve aday
-sÄ±rasÄ± parmak iziyle eÅŸleÅŸti. 57 ÅŸirkette GET gÃ¶rÃ¼lmÃ¼ÅŸ,
-sonu PEP ve kayÄ±tlÄ± devamÄ± BLK. Bekleyen sekiz aday,
-BLK'dan 26â€“42 konum sonra. ADBE'de gelir kaydÄ± eksik,
-diÄŸer yedisinde dokuz girdi var. DÃ¶nem ve baÄŸÄ±msÄ±z SEC
-deÄŸer teyidi ayrÄ±ca yapÄ±lacak.
-KanÄ±t: `docs/evidence/valuation-cursor-continuation-2026-11-09.json`.
-
-BÃ¼tÃ§e bir ÅŸirketin sorgularÄ±nÄ± yarÄ±da keserse o ÅŸirket,
-bir sonraki koÅŸuda bir kez yeniden ilk sÄ±raya alÄ±nÄ±r.
-Sonraki koÅŸu da aynÄ± ÅŸirkette kesilirse sÄ±ra ilerler.
-Ã–nceki imleÃ§ biÃ§imi okunabilir. SÄ±fÄ±r GET tekrarÄ±nda
-imleÃ§ yazÄ±lmaz ve raporun aday sÄ±rasÄ± korunur.
-Rapor baÅŸlangÄ±Ã§ ve kaydedilen devam sembolÃ¼nÃ¼ gÃ¶sterir.
-Bu davranÄ±ÅŸ dÃ¶rt odaklÄ± testle doÄŸrulandÄ±. Tam regresyon
-ve PR'Ä±n son commit CI sonucu birleÅŸimden Ã¶nce denetlenir.
-
-Son canlÄ± kapsam 100 metadata, 100 kayÄ±tlÄ± adi hisse adayÄ±,
-98 finansal ÅŸirket, 961 kabul edilmiÅŸ deÄŸer ve 704 hesaplama.
-`42536926634` yedi araÅŸtÄ±rma skoru ve 61 deÄŸerleme engeli
-gÃ¶steriyor. 100 aktif adi hisse MVP kabulÃ¼ tamamlanmadÄ±.
-Sequence 10 ve mevcut istek Ã¼st sÄ±nÄ±rÄ± korundu.
-Sonraki iÅŸ: yeni Ã¼retim raporunda BLK sonrasÄ± sekiz
-adayÄ±n hangi aÅŸamaya ulaÅŸtÄ±ÄŸÄ±nÄ± gÃ¶zle ve finansal dÃ¶nemi
-yeterli olanlarda karÅŸÄ±laÅŸtÄ±rma kanÄ±tÄ±nÄ± doÄŸrula.
-
-## 9 KasÄ±m 2026 â€” DeÄŸerleme engelleri ve Ã¶zgÃ¼n SEC borÃ§ baÅŸlÄ±klarÄ±
-
-BaÅŸlangÄ±Ã§ main `8d47797252af357e046eade6b65367d18990988c` (PR #53),
-Foundation CI `42537481638` baÅŸarÄ±lÄ±, aÃ§Ä±k PR yok. Son saatlik
-finansal, deÄŸerleme ve skor iÅŸleri `42545785776`, `42545841489`,
-`42545859200` yeni artifact Ã¼retmedi. Son Ã¼retim zinciri
-`42455760184` (sequence 10) â†’ `42536567400` â†’ `42536926634`.
-DeÄŸerleme ve skor ZIP SHA-256/CRC, rapor dosyalarÄ± SHA-256 ve
-deÄŸerleme SQLite bÃ¼tÃ¼nlÃ¼ÄŸÃ¼ denetlendi. Skor manifestindeki
-kaynak Ã¶zeti Ã¼retim deÄŸerleme manifestiyle eÅŸleÅŸti.
-
-Skor raporundaki 61 deÄŸerleme engeli CIK ve sembolle eÅŸlendi.
-43 adayda hisse kaynaÄŸÄ± ve fiyat istek bÃ¼tÃ§esini bekliyordu.
-DiÄŸer 18 adayÄ±n fiyatÄ± geÃ§erliydi, 14 hisse kaydÄ± geÃ§ersizdi,
-dÃ¶rdÃ¼nde aÃ§Ä±klanan hisse adedi eksikti. 61 adayÄ±n geÃ§miÅŸi
-baÅŸlamamÄ±ÅŸtÄ±. AynÄ± kesimde skor planlayÄ±cÄ±sÄ± 32 adayÄ± finansal
-inceleme, 19 adayÄ± sektÃ¶r veya ÅŸirket tipi nedeniyle ayÄ±rdÄ±.
-Piyasa/hisse kanÄ±tÄ± aÅŸamasÄ±na gelen 10 adayÄ±n sekizinde bÃ¼tÃ§e
-bekleniyor. PLTR'de aÃ§Ä±klanan adet eksik, CRWD'de sÄ±nÄ±f
-incelemesi gerekli. Bu 10 adayÄ±n tam finansal veya skor
-uygunluÄŸu henÃ¼z doÄŸrulanmadÄ±.
-
-Ã–zgÃ¼n SEC bildirim kapaÄŸÄ±ndaki Ã¼Ã§ aÃ§Ä±k borÃ§ baÅŸlÄ±ÄŸÄ± biÃ§imi
-desteklendi: kesirli kuponlu garantili tahvil, deÄŸiÅŸken faizli
-tahvil ve tarihlenmiÅŸ sabitten deÄŸiÅŸkene faizli tahvil. Tam
-baÅŸlÄ±k eÅŸleÅŸmesi gerekir. Belirsiz veya dÃ¶nÃ¼ÅŸtÃ¼rÃ¼lebilir baÅŸlÄ±k,
-adi hisse sÄ±nÄ±fÄ± ve eÅŸleÅŸmeyen metadata sembolÃ¼ iÃ§in eski
-inceleme koÅŸullarÄ± korunur. Ã–zgÃ¼n tahvil sembolÃ¼ ve borsa
-bilgisi saklanÄ±r, hisse adedinde kullanÄ±lmaz.
-
-Ã–zgÃ¼n kesim tarihinde sÄ±fÄ±r GET arÅŸiv tekrarÄ±nda 38 mevcut
-tarihli hisse kanÄ±tÄ± birebir korundu. AXP, GE, PEP ve TMO
-iÃ§in sayÄ± SEC Ã¶zgÃ¼n kapakla eÅŸleÅŸti. Toplam 42 tarihli hisse
-kanÄ±tÄ± ve 57 geÃ§erli fiyat gÃ¶rÃ¼ldÃ¼. DÃ¶rt yeni kanÄ±tta piyasa
-geÃ§miÅŸi beklemede, mevcut 38 geÃ§erli geÃ§miÅŸ sayÄ±sÄ± korundu.
-KanÄ±t: `docs/evidence/valuation-debt-cover-replay-2026-11-09.json`.
-
-26 odaklÄ± test baÅŸarÄ±lÄ±. Tam regresyon ve kesin PR head CI
-birleÅŸim Ã¶ncesinde denetlenir. Son canlÄ± finansal kapsam 100
-metadata ve 100 kayÄ±tlÄ± adi hisse adayÄ±, 98 ÅŸirkette 961
-kabul edilmiÅŸ deÄŸer ve 704 hesaplama. Son canlÄ± skor yedi
-ÅŸirkette. Sequence 10 ve Ã¼retim state korundu, yeni toplayÄ±cÄ±
-baÅŸlatÄ±lmadÄ±. SÄ±radaki iÅŸ: devam imlecinin sekiz bÃ¼tÃ§e bekleyen
-adaya eriÅŸimini yeni Ã¼retim artifact'iyle denetle ve dokuz
-finansal girdi ile kÄ±yas dÃ¶nemini ayrÄ± ayrÄ± doÄŸrula.
-
-## 9 KasÄ±m 2026 â€” Yedi gerÃ§ek 100 puanlÄ±k skor ve 61 deÄŸerleme engeli
-
-PR #50 eski SEC DEI tarih sÄ±rasÄ± anomalilerini gÃ¼venli karantinaya
-aldÄ± (`c8807e1`). PR #51 sÄ±nÄ±rlÄ± GET bÃ¼tÃ§esini ÅŸirket imlecinden
-devam ettirdi (`35b5819`). PR #52 yeni SEC artifact gelmese
-de gÃ¼nlÃ¼k deÄŸerleme taramasÄ± ve ilk yayÄ±n otomasyonunu devreye aldÄ±
-(`217dd6d`). Son Ã¼Ã§ PR CI'Ä± ve ana dal Python 3.11/3.12/3.13
-Foundation testleri baÅŸarÄ±lÄ±; gerÃ§ek kaynak sÄ±nÄ±rlarÄ± gevÅŸetilmedi.
-
-Ä°lk 250-GET gerÃ§ek deÄŸerleme iÅŸi `42536567400` baÅŸarÄ±yla tamamlandÄ±.
-100/100 kaynak kimliÄŸi, 38/100 tarihli hisse sÄ±nÄ±fÄ±, 57 fiyat ve
-38 piyasa geÃ§miÅŸi doÄŸrulandÄ±. Ã–zellikle Ã¶nceki 51-GET Ã§alÄ±ÅŸma
-sÄ±nÄ±rÄ±nÄ± aÅŸan yeni ÅŸirketlere ulaÅŸÄ±ldÄ±; artifact `13640160185`.
-
-Bu kaynak paketini tÃ¼keten skor iÅŸi `42536926634` baÅŸarÄ±yla
-tamamlandÄ±. 100 ÅŸirketten **7 gerÃ§ek 100 puanlÄ±k araÅŸtÄ±rma skoru**
-oluÅŸtu: MU 92; AAPL 67,5; MSFT 66,5; CRM 66;
-MRVL 64,5; TXN 63; AMAT 59,5. 7 ÅŸirketin her birinde dokuz
-SEC finansal teyidi mevcut. 93 puansÄ±z: **61 deÄŸerleme kanÄ±tÄ±
-eksik**, 24 model dÄ±ÅŸÄ± sektÃ¶r, 6 eksik model finansal girdisi,
-2 kritik finansal inceleme. Kaynak artifact `13639024015`.
-ZIP CRC ve manifest SHA-256 bÃ¼tÃ¼nlÃ¼ÄŸÃ¼ doÄŸrulandÄ±; arÅŸiv
-`docs/evidence/live-seven-score-audit-2026-11-09.json`.
-
-Ã–nceki 84 engel kayÄ±tlÄ± eski kesime aittir; yeni **61**
-aynÄ± eski listenin birebir gÃ¼ncel kalan kiÅŸileri anlamÄ±na gelmez,
-gÃ¼ncel resmÃ® skor raporundaki durum sayÄ±sÄ±dÄ±r.
-`mvp_accepted=false`, yatÄ±rÄ±m onayÄ± yok; gelecek getiri
-modeli kanÄ±tlanmadÄ±. Eksik veri sÄ±fÄ±r kabul edilmedi.
-
-Sonraki iÅŸ: 61 deÄŸerleme kanÄ±tÄ± engelinin kaynak saÄŸlayÄ±cÄ±,
-tarih, hisse sÄ±nÄ±fÄ± ve piyasa geÃ§miÅŸi daÄŸÄ±lÄ±mÄ±nÄ± gÃ¼ncel artifact
-Ã¼zerinde ayÄ±r; yeni SEC mali tablo dÃ¶nemi gelirse tazelik ve
-kÄ±yas dÃ¶nemlerini yeniden doÄŸrula. Desteklenen sektÃ¶r ve yeterli
-finansal girdisi bulunanlar Ã¶nceliklendirilecek. YalnÄ±z
-canlÄ± kaynaklÄ± tam skora geÃ§miÅŸ ÅŸirketler sÄ±ralamada yer alacak.
-
-
-## 9 KasÄ±m 2026 â€” Veri Ã¼retmeyen SEC koÅŸusundan baÄŸÄ±msÄ±z gÃ¼nlÃ¼k deÄŸerleme devamÄ± (PR deÄŸerlendirmesinde)
-
-BaÅŸlangÄ±Ã§ main `35b58194c972d7fb4bcdd812a1d6bcd81e88a8dd`,
-PR #51 kodu tam Python 3.11/3.12/3.13 CI Ã¼zerinden geÃ§ti,
-baÅŸka aÃ§Ä±k PR yok. DeÄŸerleme arÅŸivinde 84 skorsuz ÅŸirketin
-22'sinde dokuz temel finansal kalem dolu; 75 fiyat isteÄŸi
-beklemede (tarihsel paket `42465060347`). Son canlÄ± Ã¼Ã§
-tam puanlÄ± ÅŸirket MU, AAPL ve MSFT.
-
-Saatlik SEC koÅŸusu son doÄŸrulanmÄ±ÅŸ paket sÄ±nÄ±rÄ±nda veri
-Ã¼retmeden atlandÄ±ÄŸÄ± iÃ§in `workflow_run` tetiklenmesine raÄŸmen
-deÄŸerleme devamÄ± yeni artifact oluÅŸturmuyor. Buna Ã§are olarak
-`valuation-live.yml` gÃ¼nlÃ¼k 09:17 UTC zamanlayÄ±cÄ±sÄ±yla son
-**kanÄ±t Ã¼reten** SEC arÅŸivini yeniden referans alacak. ArÅŸiv
-kimliÄŸi ve SHA korunur; 6 saat Ã¼zeri tohum gÃ¶vdeleri taze
-gibi kabul edilmez, gerÃ§ek kamu GET isteÄŸi gerekebilir.
-Yeni daÄŸÄ±tÄ±m `push` iÃ§in 250, gÃ¼nlÃ¼k Ã§alÄ±ÅŸma iÃ§in 100,
-manuel istek iÃ§in seÃ§ilen 0â€“501 GET Ã¼st sÄ±nÄ±rÄ± uygulanÄ±r.
-Ã–nceki baÅŸarÄ±lÄ± deÄŸerleme durumundan checksum/lease
-korumalÄ± ÅŸirket rotasyonu sÃ¼rdÃ¼rÃ¼lÃ¼r. ZamanlayÄ±cÄ± yeni
-fiyat, skor veya MVP kabulÃ¼ garantisi deÄŸildir; Ã¼cretli
-kaynak/gerÃ§ek alÄ±m satÄ±m yok.
-
-Testler `test_valuation_live_workflow.py` ve Foundation
-CI ile doÄŸrulanmalÄ±. PR baÅŸarÄ±yla birleÅŸtiÄŸinde ilk
-otomatik deÄŸerleme sonuÃ§larÄ±nÄ± ayrÄ±ca denetle; yalnÄ±z
-artifact raporundaki yeni kanÄ±tÄ± ilerleme say.
-
-
-## 9 KasÄ±m 2026 â€” 84 deÄŸerleme engeli iÃ§in adil GET bÃ¼tÃ§esi ve devam imleci (PR testinde)
-
-BaÅŸlangÄ±Ã§ main `c8807e1ff33bb4bee2f120cc6bb95a46c9564ae6`
-(PR #50), son sÃ¼rÃ¼m Python 3.11, 3.12 ve 3.13
-Foundation CI `42535358371` baÅŸarÄ±lÄ±. Eski SEC hisse tarih
-anomali dÃ¼zeltmesi ana dalda. Mevcut canlÄ± SEC akÄ±ÅŸÄ±nda hÃ¢lÃ¢ veri
-Ã¼retmeyen yeÅŸil koÅŸular bulunuyor; gÃ¼ncel ve doÄŸrulanmÄ±ÅŸ skor Ã¼Ã§ ÅŸirkette.
-
-KayÄ±tlÄ± `42465060347` fiyat paketi ve `42466864670` skor paketi
-eÅŸleÅŸtirilerek 84 deÄŸerleme engeli ÅŸirket bazÄ±nda ayrÄ±ldÄ±:
-22 ÅŸirketin dokuz temel finansal girdisi mevcut, 75'inde fiyat
-aÅŸamasÄ± beklemede, 64'Ã¼nde hisse kanÄ±tÄ± hÃ¢lÃ¢ kaynak bekliyor.
-Bu sayÄ±lar geÃ§miÅŸ paket kesimine aittir; yeni canlÄ± puan Ã¼retildi
-anlamÄ±na gelmez. CSV Ã§alÄ±ÅŸma listesi oturum Ã§Ä±ktÄ±sÄ±dÄ±r, yeni
-finansal verinin yerini tutmaz.
-
-`ValuationSourceCollector` daha Ã¶nce her Ã§alÄ±ÅŸmada aday sÄ±rasÄ±nÄ±n
-baÅŸÄ±ndan yeniden tarÄ±yordu. 15 dakikalÄ±k fiyat TTL ve sÄ±nÄ±rlÄ± GET
-bÃ¼tÃ§esiyle daha sonraki ÅŸirketlere hiÃ§ ulaÅŸÄ±lamama riski var.
-Yeni dar deÄŸiÅŸiklik, son gerÃ§ekten GET yapÄ±lan ÅŸirketin hemen
-sonrasÄ±nÄ± kilit/checksum kontrollÃ¼ SQLite devam imlecine kaydeder.
-Sonraki Ã§alÄ±ÅŸmada buradan baÅŸlar; ancak rapor ÅŸirket sÄ±rasÄ±nÄ±
-Ã¶zgÃ¼n aday listesindeki gibi gÃ¶sterir. Aday listesi/order
-deÄŸiÅŸirse imleÃ§ eski kimliÄŸe uygulanmaz. SÄ±fÄ±r istek bÃ¼tÃ§esinde
-imleÃ§ ve kaynaklar deÄŸiÅŸmez; bozuk imleÃ§ baÅŸtan gÃ¼venle baÅŸlar.
-Fiyat, hisse sÄ±nÄ±fÄ±, SEC Ã¶zgÃ¼n belge, kaynak tazeliÄŸi ve skor
-kabul koÅŸullarÄ± gevÅŸetilmedi.
-
-`tests/test_valuation_cursor.py` bÃ¼tÃ§e devri, sÄ±ra, sÄ±fÄ±r istek
-ve bozuk checksum durumlarÄ±nÄ± sÄ±nar. Tam CI geÃ§meden merge
-yapÄ±lmayacak. DeÄŸiÅŸiklik PR ve test aÅŸamasÄ±ndayken yeni ÅŸirket
-fiyatÄ± veya nihai skoru doÄŸrulanmÄ±ÅŸ sayÄ±lmaz.
-
-Sonraki iÅŸ: CI ve gÃ¼venli merge; eski state/kanÄ±t dosyalarÄ±nÄ±
-koruyarak gerÃ§ek devam Ã§alÄ±ÅŸmasÄ± ve taramanÄ±n Ã¶nceki 51 GET
-bÃ¼tÃ§esinin Ã¶tesine geÃ§tiÄŸinin kanÄ±tÄ±; sonra fiyat/Ã¶zgÃ¼n hisse
-belgesi/geÃ§miÅŸi beraber geÃ§ebilen ÅŸirketleri skorlama zincirine al.
-
-
-## 9 KasÄ±m 2026 â€” Eski SEC hisse tarihi anomalilerini sÄ±nÄ±rlÄ± karantinaya alma (PR deÄŸerlendirmesinde)
-
-BaÅŸlangÄ±Ã§ main `9a2a614d619a285b248c450204c6213b038e5eed`,
-aÃ§Ä±k PR yok, Foundation CI `42530908316` baÅŸarÄ±lÄ±.
-Sonraki saatlik SEC/valuation/score `42532334024`, `42532384108`,
-`42532403913` iÅŸlerinin Ã¼Ã§Ã¼ de baÅŸarÄ±yla kapanmasÄ±na karÅŸÄ±n
-hiÃ§biri yeni artifact Ã¼retmedi; bu yeÅŸil durum yeni veri veya skor
-anlamÄ±na gelmiyor. Son Ã¼retim skor koÅŸusu `42466864670` Ã¼Ã§
-ÅŸirket iÃ§in gerÃ§ek 100 puanlÄ±k araÅŸtÄ±rma skoru verdi.
-
-`valuation-share-cover-audit-2026-11-09.json` dÃ¶rt ÅŸirkette
-(GS, SCCO, ADBE, ON) `disclosed_shares: invalid share observation`
-hatasÄ± kaydetti. SEC Companyfacts'teki tarih sÄ±rasÄ± ters olan
-**eski ve seÃ§ilmeyen** DEI hisse adedi gÃ¶zlemleri karantinaya alÄ±nÄ±p
-kaynaÄŸÄ±n Ã¶zgÃ¼n tarihi ve accession bilgisi korunacak ÅŸekilde
-`disclosed_shares` ayrÄ±ÅŸtÄ±rmasÄ± daraltÄ±ldÄ±. GÃ¼ncel/en son tarihli
-gÃ¶zlemde `end > filed`, negatif/kesirli sayÄ±, belge kimliÄŸi
-uyuÅŸmazlÄ±ÄŸÄ±, gelecek filing veya Ã§eliÅŸen son kayÄ±t kabul edilmiyor.
-AynÄ± kaynaÄŸÄ±n yeniden tarihlenmesi ya da sayÄ±sal operandÄ± deÄŸiÅŸtirme
-iÅŸlemi yok. `tests/test_historical_share_chronology.py` altÄ±
-sÄ±nÄ±r senaryosu iÃ§erir; tÃ¼m sonuÃ§lar CI ile doÄŸrulanmadan
-birleÅŸtirme yapÄ±lmaz.
-
-Bu dÃ¼zeltmenin dÃ¶rt gerÃ§ek ÅŸirkette kaÃ§Ä±nÄ± kurtardÄ±ÄŸÄ± **henÃ¼z
-canlÄ± ham kaynak tekrarÄ± ile doÄŸrulanmadÄ±**. DiÄŸer deÄŸerleme ve
-finansal engeller mevcut; MVP hÃ¢lÃ¢ kabul edilmedi. Sonraki iÅŸ:
-tam regresyon, ayrÄ± PR ve merge; ardÄ±ndan Ã¶zgÃ¼n tarihli
-kaynak tekrarÄ±nda ilgili dÃ¶rt ÅŸirketin share/price/history
-statÃ¼lerini denetleme. Puan veya yatÄ±rÄ±m onayÄ± tahmin edilmeyecek.
-
-
-## 9 KasÄ±m 2026 â€” SEC kapaÄŸÄ±ndaki sabit kuponlu borÃ§lar hisse adedinden ayrÄ±lÄ±yor
-
-BaÅŸlangÄ±Ã§ main `3441a98b7ce9c37b0576594a845ec09991add011` (PR #48).
-Main Foundation CI `42521481622` baÅŸarÄ±lÄ±, aÃ§Ä±k PR yoktu. Son iki
-canlÄ± kabul ve deÄŸerleme koÅŸusu yeni artifact Ã¼retmedi. Son Ã¼retim
-finansal state/evidence `42455760184` (sequence 10, artifact
-`13608291162` ve `13607408956`), deÄŸerleme `42466713390`,
-skor `42466864670`.
-
-DeÄŸerleme artifact `13612550004` ZIP SHA-256, CRC ve SQLite bÃ¼tÃ¼nlÃ¼ÄŸÃ¼
-kontrol edildi. Reddedilen 18 adayÄ±n kullanÄ±lan kaynaklarÄ± URL, SHA-256
-ve gÃ¶zlem zamanÄ± ile eÅŸlendi. AltÄ± adayÄ±n Ã¶zgÃ¼n kapaÄŸÄ±nda, ÅŸirketin
-SEC submissions listesinde bulunmayan sabit kuponlu borÃ§ senetleri
-vardÄ±. Bu baÅŸlÄ±klar artÄ±k aynÄ± kapaktaki sembol ve borsa bilgisiyle
-ayrÄ± kanÄ±t olarak saklanÄ±r. Belirsiz veya Ã§eliÅŸkili kayÄ±t ve eÅŸleÅŸmeyen
-metadata sembolÃ¼ reddedilir. BorÃ§ sembolleri adi hisse adedine katÄ±lmaz.
-
-100 adaylÄ±k sÄ±fÄ±r GET tekrarÄ±nda Ã¶zgÃ¼n kesim tarihi kullanÄ±ldÄ±.
-14 eski hisse kanÄ±tÄ± birebir korundu. ABBV, JNJ, KO, LLY, PG ve WMT
-iÃ§in Ã¶zgÃ¼n SEC belgesindeki hisse adedi Company Facts ile eÅŸleÅŸti.
-100 kimlik, 20 tarihli hisse sÄ±nÄ±fÄ±/adedi, 25 geÃ§erli fiyat ve 20
-geÃ§erli piyasa geÃ§miÅŸi gÃ¶rÃ¼ldÃ¼. 12 geÃ§ersiz kayÄ±t hÃ¢lÃ¢ incelemede.
-KanÄ±t: `docs/evidence/valuation-share-cover-audit-2026-11-09.json`.
-
-25 odaklÄ± test baÅŸarÄ±lÄ±. Ä°lk olumsuz test, mevcut tekli sembol takma
-adÄ±nÄ±n sabit kuponlu borcu eÅŸleÅŸmeyen metadata sembolÃ¼yle
-iliÅŸkilendirebildiÄŸini gÃ¶sterdi. Bu eÅŸleme engellendi ve test geÃ§ti.
-Tam regresyon ve kesin PR head CI birleÅŸim Ã¶ncesi denetlenir.
-
-Son canlÄ± finansal kapsam 100 metadata, 100 kayÄ±tlÄ± adi hisse Ã¶rneklemi,
-98 finansal ÅŸirket, 961 kabul edilen deÄŸer, 704 hesaplama ve Ã¼Ã§ araÅŸtÄ±rma
-skoru. Yeni canlÄ± kabul veya skor yok. Sequence 10 sÄ±nÄ±rÄ± ve Ã¼retim state
-korundu. SÄ±radaki iÅŸ: dÃ¶rt adayÄ±n tarih sÄ±rasÄ± hatalÄ± eski Company Facts
-satÄ±rlarÄ±nÄ± incele, yalnÄ±z kesin olarak eski satÄ±rlar iÃ§in gÃ¼venli
-karantina testi geliÅŸtir. GÃ¼ncel satÄ±r hatasÄ±nda geriye dÃ¶nÃ¼ÅŸ yapÄ±lmaz.
-
-## 8 KasÄ±m 2026 â€” Piyasa geÃ§miÅŸi bÃ¼tÃ§esi doÄŸrulanmÄ±ÅŸ hisse sÄ±nÄ±fÄ±na ayrÄ±lÄ±yor
-
-BaÅŸlangÄ±Ã§ main `d1d5b08c327ea5af89f627d245dde4e97319b7c8` (PR #47).
-Main Foundation CI `42518515562` baÅŸarÄ±lÄ±. BaÅŸlangÄ±Ã§ta aÃ§Ä±k PR yoktu.
-En son canlÄ± kabul `42517570832` ve onu izleyen deÄŸerleme/skor Ã§alÄ±ÅŸmalarÄ±
-artifactsÄ±z tamamlandÄ±. Son Ã¼retim finansal state/evidence `42455760184`
-(sequence 10, artifact `13608291162` ve `13607408956`), deÄŸerleme
-`42466713390` ve skor `42466864670` olarak belirlendi.
-
-DeÄŸerleme ve skor ZIP SHA-256/CRC, Ã¼Ã§ skor raporu SHA-256, deÄŸerleme
-SQLite bÃ¼tÃ¼nlÃ¼ÄŸÃ¼, 404 ham gÃ¶vde SHA-256 ve 405 kaynak gÃ¶zleminin
-taÅŸÄ±nabilir paketle eÅŸitliÄŸi doÄŸrulandÄ±. Skor manifesti aynÄ± deÄŸerleme
-kaynak manifestine baÄŸlÄ±. 84 deÄŸerleme engelinin 73'Ã¼nde en az bir istek
-bÃ¼tÃ§e nedeniyle ertelenmiÅŸ. Hisse adedi eksik 4, geÃ§ersiz sÄ±nÄ±f/adet kanÄ±tÄ±
-18, kaynak bekleyen 62 aday var. ArÅŸivde sÄ±nÄ±fÄ± doÄŸrulanmayan yedi aday
-iÃ§in ayrÄ± piyasa geÃ§miÅŸi GET isteÄŸi yapÄ±lmÄ±ÅŸ.
-
-ToplayÄ±cÄ± artÄ±k geÃ§erli fiyat bulsa bile piyasa geÃ§miÅŸini ancak tarihli
-hisse sÄ±nÄ±fÄ± doÄŸrulandÄ±ÄŸÄ±nda iÅŸler. Ertelemeyi `share_class_unverified`
-olarak yazar. Fiyat ve hisse sÄ±nÄ±fÄ± kontrolleri baÄŸÄ±msÄ±z kalÄ±r. Mevcut
-arÅŸivde, Ã¶zgÃ¼n kesim tarihiyle sÄ±fÄ±r GET tekrarÄ±nda 100 kimlik, 14 tarihli
-hisse sÄ±nÄ±fÄ± ve 25 fiyat sonucu aynÄ± kaldÄ±. GeÃ§erli geÃ§miÅŸ 21'den 14'e
-indi ve 405 gÃ¶zlem korundu. Yedi eski GET, sonraki Ã§alÄ±ÅŸma iÃ§in Ã¶lÃ§Ã¼lmÃ¼ÅŸ
-tasarruf deÄŸildir. KanÄ±t: `docs/evidence/valuation-history-budget-audit-2026-11-08.json`.
-
-18 odaklÄ± test baÅŸarÄ±lÄ±. Ä°lk odaklÄ± koÅŸuda tarihÃ® ORCL beklentisi eski
-politikaya gÃ¶re geÃ§erli geÃ§miÅŸ arÄ±yordu. ArÅŸivi deÄŸiÅŸtirmeden testin yeni
-erteleme durumunu ve ham gÃ¶zlemin korunduÄŸunu denetlemesi saÄŸlandÄ±.
-Tam regresyon ve kesin PR head CI birleÅŸim Ã¶ncesi denetlenir.
-
-Son kayÄ±tlÄ± kapsam 100 metadata, 100 kayÄ±tlÄ± adi hisse Ã¶rneklemi,
-98 finansal ÅŸirket, 961 kabul edilen deÄŸer, 704 hesaplama ve Ã¼Ã§ araÅŸtÄ±rma
-skoru. MVP kabul edilmedi. Yeni canlÄ± veri toplanmadÄ±. Finansal state,
-sequence 10 sÄ±nÄ±rÄ±, fiyat tazeliÄŸi ve kaynak Ã¶nceliÄŸi korundu.
-SÄ±radaki iÅŸ: sÄ±nÄ±f/adet denetiminde reddedilen 18 adayÄ±n kaynaklarÄ±nÄ±
-Ã¶zgÃ¼n bildirim ve sÄ±nÄ±f bazÄ±nda incele, dÃ¼zeltilebilir kayÄ±tlarÄ± belirle.
-
-## 8 KasÄ±m 2026 â€” DeÄŸerleme engelleri kaynak ve kontrol aÅŸamasÄ±yla aÃ§Ä±klanÄ±yor
-
-BaÅŸlangÄ±Ã§ main `99e57ff636d56102b00721b680c49119c7f775f8` (PR #46).
-Foundation CI `42467491984`, Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±; aÃ§Ä±k PR yoktu.
-Yereldeki yarÄ±m `fix/valuation-blocker-diagnostics` Ã§alÄ±ÅŸmasÄ± incelenip
-aynÄ± dalda tamamlandÄ±; paralel Ã¶zellik veya yeni toplayÄ±cÄ± baÅŸlatÄ±lmadÄ±.
-
-Eksik kaynak URL'si, eksik hisse adedi, belirsiz Ã¶zgÃ¼n bildirim, eski fiyat,
-hisse sÄ±nÄ±fÄ± uyuÅŸmazlÄ±ÄŸÄ± ve SEC finansal teyit reddi artÄ±k JSON Ã¼zerinden
-TÃ¼rkÃ§e Markdown/HTML ÅŸirket raporuna taÅŸÄ±nÄ±yor. Kaynak SHA ve Ã¶zgÃ¼n gÃ¶zlem
-tarihi korunuyor. Reddedilen girdilere puan verilmiyor; hesaplama, kaynak
-Ã¶nceliÄŸi, dÃ¶nem/para birimi ve tazelik koÅŸullarÄ± gevÅŸetilmedi.
-
-Sekiz odaklÄ± test baÅŸarÄ±lÄ±; iki kayÄ±tlÄ± skor entegrasyonu ve beÅŸ kayÄ±tlÄ±
-deÄŸerleme testi baÅŸarÄ±lÄ±. Ä°lk tam regresyon 740 testte Ã¼Ã§ eski rapor
-birebir karÅŸÄ±laÅŸtÄ±rmasÄ±nÄ± yeni tanÄ± alanlarÄ± nedeniyle reddetti. Testler,
-yalnÄ±z ek tanÄ± alanlarÄ±nÄ± ayrÄ±ca denetleyip eski raporun tÃ¼m finansal/skor
-alanlarÄ±nÄ± birebir karÅŸÄ±laÅŸtÄ±racak ÅŸekilde dÃ¼zeltildi; tarihÃ® arÅŸivler
-korundu. Son tam regresyon 740/740 test, 118,920 saniye baÅŸarÄ±lÄ±; CLI status
-kontrolÃ¼ de geÃ§ti. Aradaki ikinci regresyon, test modÃ¼lÃ¼ dÃ¼zeltmeden Ã¶nce
-belleÄŸe yÃ¼klendiÄŸi iÃ§in bir eski karÅŸÄ±laÅŸtÄ±rma hatasÄ±nÄ± yineledi; son temiz
-Ã§alÄ±ÅŸtÄ±rmada hata yok.
-PR #47 kod head `0147a7aef985cb9054ca55c043e5b5d85b9b446e` iÃ§in
-Foundation CI `42517950341`, Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±. Bu belge
-kaydÄ± sonrasÄ± nihai head CI ayrÄ±ca baÅŸarÄ±lÄ± olmadan merge yapÄ±lmayacak.
-Bu testler kayÄ±tlÄ±/sentetik kaynaklarla yÃ¼rÃ¼tÃ¼ldÃ¼, yeni canlÄ± kabul deÄŸildir.
-
-Son veri Ã¼reten finansal run `42455760184` iÃ§in state `13608291162` ve
-evidence `13607408956` mevcut ve sÃ¼resi dolmamÄ±ÅŸ. Sonraki 13 main canlÄ±
-kabul koÅŸusu (`42458573062`â€“`42517570832`) ayrÄ± ayrÄ± kontrol edildi:
-toplama adÄ±mÄ± skipped, artifact yok; recovery paketi de yok. Bunlar veri
-ilerlemesi sayÄ±lmadÄ±. State indirilip deÄŸiÅŸtirilmedi; MAX_REVIEWED_SEQUENCE
-10 olarak korundu. GitHub CLI kimlik doÄŸrulamasÄ± yok; baÄŸlÄ± GitHub API
-Ã¼zerinden inceleme/yayÄ±n yolu kullanÄ±ldÄ±, yeni izin istenmedi.
-
-Son kaydedilmiÅŸ canlÄ± sayÄ±lar deÄŸiÅŸmedi: 100 metadata/100 kayÄ±tlÄ± adi hisse
-Ã¶rneklemi, 98 ÅŸirkette 961 finansal deÄŸer, 704 hesaplama; skor run
-`42466864670` Ã¼Ã§ araÅŸtÄ±rma skoru/97 skorsuz aday. Bu oturumda bu sayÄ±lar
-yeniden Ã¼retilmedi; gÃ¼ncel 100 ÅŸirket MVP kabulÃ¼ yok. TarihÃ® 18 skor
-regresyon Ã¶rneÄŸi gÃ¼ncel kabul sayÄ±lmadÄ±.
-
-Sonraki uygulanabilir iÅŸ: kesin head CI'Ä± doÄŸrulayÄ±p gÃ¼venli merge yap;
-sonra 84 deÄŸerleme kaynak engelini son doÄŸrulanmÄ±ÅŸ canlÄ± paket Ã¼zerinde
-bu tanÄ±larla yeniden deÄŸerlendir ve kaynak tamamlama sÄ±rasÄ±nÄ± belirle.
-Yeni sequence veya istek bÃ¼tÃ§esi ancak sonuÃ§/kaynak denetiminden sonra
-ayrÄ± kararla aÃ§Ä±labilir. Backtest, gÃ¶lge portfÃ¶y ve alÄ±m-satÄ±m kapalÄ±.
-
-## 8 KasÄ±m 2026 â€” Ä°lk Ã¼Ã§ gerÃ§ek 100 puanlÄ±k araÅŸtÄ±rma skoru Ã¼retildi
-
-Ana dala birleÅŸen PR #45 commit `3341231`, Python 3.11/3.12/3.13
-Foundation CI baÅŸarÄ±lÄ±. CanlÄ± SEC finansal kaynak run `42455760184`;
-yeni deÄŸerleme kaynak run `42466713390` baÅŸarÄ±lÄ±, Ã¶nceki finansal
-paketi aynÄ± gerÃ§ek run kimliÄŸiyle kullandÄ±. Ä°lk resmÃ® skor run
-`42466864670` baÅŸarÄ±lÄ±: 100 aday, Ã¼Ã§ altÄ± bileÅŸenli
-`scored_research_hypothesis`, 97 skorsuz, iki kritik finansal inceleme.
-
-SÄ±ralama: MU **92/100** (SIC 3674), AAPL **67,5/100** (SIC 3571),
-MSFT **66,5/100** (SIC 7372). Hesaplar seÃ§ili kaynaklarÄ±n Ã¶zgÃ¼n
-tarihleri, dokuz SEC finansal teyidi, Ã¶nceki yÄ±l gelir dÃ¶nemi, Ã¶zgÃ¼n
-hisse sayÄ±sÄ±, fiyat ve piyasa geÃ§miÅŸiyle tam `build_score_report`
-motorundan Ã¼retildi. ZIP CRC ve Ã¼Ã§ raporun SHA-256 manifesti eÅŸleÅŸti;
-bileÅŸenler ve toplamlar tekrar kontrol edildi. AyrÄ±ntÄ±:
-`docs/evidence/first-live-score-2026-11-08.json`. Kaynak Actions
-artifact `13612260683` (`first-live-score-evidence`).
-
-Skorsuz 97 adayÄ±n aÃ§Ä±klanmÄ±ÅŸ engelleri: 84 deÄŸerleme kaynak kanÄ±tÄ±
-eksik; altÄ± desteklenmeyen sektÃ¶r; beÅŸ finansal/model inceleme girdisi
-eksik; iki kritik finansal inceleme (PM, DELL). Bu sayÄ±lar
-`build_score_report` blocker sonuÃ§larÄ±dÄ±r; gerÃ§ek ÅŸirket yatÄ±rÄ±m
-uygunluÄŸu anlamÄ±na gelmez.
-
-**MVP kabul edilmedi; `mvp_accepted=false`, yatÄ±rÄ±m onayÄ± yok.**
-Model araÅŸtÄ±rma hipotezidir, performans tahmini ve gerÃ§ek alÄ±m/satÄ±m
-yapÄ±lmadÄ±. Sonraki iÅŸ: 84 deÄŸerleme engelini kaynak, yaÅŸ, hisse sÄ±nÄ±fÄ±
-ve fiyat geÃ§miÅŸi nedenlerine ayÄ±r; sÄ±radaki desteklenen sektÃ¶r ve
-dokuz girdisi tamam ÅŸirketleri Ã¶ncele. SEC ve piyasa kanÄ±tlarÄ±nÄ±
-yeniden tarih vererek taze kabul etme; Ã¼retilen skoru arÅŸivle.
-GÃ¶lge portfÃ¶y, backtest veya model geniÅŸletmeye geÃ§me.
-
-
-## 8 KasÄ±m 2026 â€” GerÃ§ek tam skor iÃ§in karÅŸÄ±laÅŸtÄ±rmalÄ± dÃ¶nem ve kaynak zinciri (PR bekliyor)
-
-Sequence 10 finansal durum paketi 100 ÅŸirket, 961 kabul edilmiÅŸ deÄŸer,
-704 hesaplama ve 0 resmÃ® skor iÃ§eriyor. Ä°lk canlÄ± deÄŸerleme kaynak iÅŸi
-42465060347 baÅŸarÄ±yla tamamlandÄ±: 100 tam kimlik, 11 doÄŸrulanmÄ±ÅŸ tarihli
-hisse sÄ±nÄ±fÄ±, 20 geÃ§erli fiyat ve 15 geÃ§erli piyasa geÃ§miÅŸi; yeni GET 51.
-BunlarÄ±n tamamÄ± 100 puanlÄ±k yatÄ±rÄ±m araÅŸtÄ±rma skoru deÄŸildir.
-
-CanlÄ± arÅŸivlerde AAPL, MSFT ve MU iÃ§in desteklenen SIC modelleri, dokuz
-temel finansal kalem, aynÄ± yÄ±llÄ±k bildirimden aÃ§Ä±k Ã¶nceki yÄ±l gelir dÃ¶nemi,
-fiyat, hisse sÄ±nÄ±fÄ± ve piyasa geÃ§miÅŸi kanÄ±tlarÄ± bulunuyor.
-ResmÃ® `build_score_report` henÃ¼z Ã§alÄ±ÅŸtÄ±rÄ±lmadÄ±ÄŸÄ±ndan tamamlanmÄ±ÅŸ
-skor/rank ilan edilmiyor. SayÄ±sal Ã¶n hesap ile resmÃ® kabul birbirinden
-ayrÄ±lÄ±yor.
-
-Yeni `prepare_first_score_plans.py` yalnÄ±z SEC'nin aynÄ± accession
-numaralÄ± yÄ±llÄ±k gelir gÃ¶zlemlerinden ardÄ±ÅŸÄ±k dÃ¶nemleri seÃ§er; hash,
-ÅŸirket, tarih, tam finansal girdi, sektÃ¶r ve piyasa kanÄ±tÄ±nÄ± denetler.
-`first-live-score.yml` deÄŸerleme koÅŸusunun tam finansal kaynak ID'sini
-kullanarak ilgili iki paketi indirir; `research-batch` ile gÃ¼ncel ve
-Ã¶nceki yÄ±lÄ± Yahooâ†’SECâ†’Nasdaqâ†’Finnhub sÄ±rasÄ±yla Ã§Ã¶zÃ¼mler, ardÄ±ndan
-`scripts/build_current_scores.py` Ã¼zerinden gerÃ§ek altÄ± bileÅŸenli
-puanlama ve TÃ¼rkÃ§e rapor Ã¼retimini dener. Eksik kanÄ±tta puan Ã¼retmez.
-SonuÃ§larÄ±n kaynak ve hata kayÄ±tlarÄ± 90 gÃ¼n korunur. Fon/banka/GYO
-modellerini zorla kabul etmez, alÄ±m-satÄ±m yapmaz.
-
-Sonraki iÅŸ: yeni testlerin Python 3.11/3.12/3.13 CI sonucunu denetle.
-BaÅŸarÄ±lÄ±ysa gÃ¼venli merge; ardÄ±ndan gerÃ§ek Actions skor denemesinin
-`first-live-score-evidence` paketindeki sonuÃ§ ve engelleri incele.
-MVP kabulÃ¼ ve gerÃ§ek yatÄ±rÄ±m onayÄ± henÃ¼z yok.
-
-
-## 8 KasÄ±m 2026 â€” Nihai skor iÃ§in otomatik kaynak devri (PR testinde)
-
-BaÅŸlangÄ±Ã§ `main` 5ab3292; aÃ§Ä±k PR yok, 724 test Python 3.11/3.12/3.13
-baÅŸarÄ±lÄ±. En son gerÃ§ek finansal dilim sequence 10 / run 42455760184:
-100/100 adi hisse Ã¶rneklemi, 961 kabul edilmiÅŸ finansal deÄŸer, 704 aritmetik
-sonuÃ§, 0 tam skor. Sonraki saatlik 42458573062 kanÄ±t Ã¼retmeden atlandÄ±.
-AynÄ± kesim tarihinde doÄŸrulanmÄ±ÅŸ fiyat, piyasa geÃ§miÅŸi, hisse sÄ±nÄ±fÄ± ve
-karÅŸÄ±laÅŸtÄ±rmalÄ± Ã¶nceki yÄ±l batch'i puanlama modÃ¼lÃ¼ne henÃ¼z baÄŸlanmadÄ±.
-
-`valuation-live.yml` iÅŸ akÄ±ÅŸÄ±, ana dala alÄ±ndÄ±ÄŸÄ± ilk push sÄ±rasÄ±nda
-son geÃ§erli SEC kanÄ±t paketini seÃ§erek ilk denemeyi de tetikler; ayrÄ±ca
-baÅŸarÄ±lÄ± ana dal SEC koÅŸusunun
-`live-acceptance-evidence` artifact dosyasÄ±nÄ± doÄŸruladÄ±ktan sonra
-otomatik tetiklenecek ÅŸekilde dÃ¼zenlendi. KanÄ±t Ã¼retmeyen dilimler atlanÄ±r;
-son baÅŸarÄ±lÄ± deÄŸerleme Ã§alÄ±ÅŸmasÄ±nÄ±n ayrÄ± durum paketi yÃ¼klenebilir; 51 GET
-varsayÄ±lanÄ±, 501 Ã¼st sÄ±nÄ±rÄ±, SEC iletiÅŸim kimliÄŸi, kaynak SHA doÄŸrulamasÄ± ve
-tekil concurrency korunur. SektÃ¶r/skor kabulÃ¼nde gevÅŸetme, ticaret emri,
-yeni Ã¼cretli kaynak veya eski radar deposuna mÃ¼dahale yok.
-Testler `test_valuation_live_workflow.py` ve Python CI ile doÄŸrulanacak.
-Bu iÅŸ tek baÅŸÄ±na canlÄ± deÄŸerleme veya 100 puanlÄ±k skor Ã¼retildi demek deÄŸildir.
-
-Sonraki adÄ±m: PR CI'Ä± doÄŸrula, gÃ¼venli ÅŸekilde ana dala al; bir sonraki
-gerÃ§ek kaynak Ã¼reten SEC koÅŸusunun otomatik deÄŸerleme artifact dosyasÄ±nÄ±
-denetle; karÅŸÄ±laÅŸtÄ±rmalÄ± dÃ¶nem ve kaynak paketlerini `score-report`
-girdilerine baÄŸlayÄ±p ilk gerÃ§ek skoru Ã¼ret. Finansal alanlar eksikse
-tamamlama/tanÄ±m kanÄ±tÄ± olmadan sÄ±fÄ±rla doldurma.
-
-
-## 8 KasÄ±m 2026 â€” Ä°lk prototip iÃ§in ayrÄ± canlÄ± deÄŸerleme kaynaÄŸÄ± Ã§alÄ±ÅŸma yolu (PR bekliyor)
-
-Sequence 10 (run 42455760184) gÃ¼nlÃ¼k iÅŸ akÄ±ÅŸÄ±nda 100/100 kayÄ±tlÄ± adi hisse
-Ã¶rneklemini doÄŸruladÄ±; 961 kabul edilmiÅŸ finansal deÄŸer, 704 aritmetik sonuÃ§,
-0 skor Ã¼retti. Bu, aktif hisse evreni veya yatÄ±rÄ±m kabulÃ¼ deÄŸildir.
-Saatlik 42458573062 iÅŸi inceleme sÄ±nÄ±rÄ±nda toplama yapmadÄ± ve yeni kanÄ±t
-Ã¼retmedi. Ä°ÅŸ sÄ±rasÄ± veri toplama kotasÄ±nÄ± artÄ±rmak deÄŸil, fiyat/hisse sÄ±nÄ±fÄ±
-ve sektÃ¶r/kÄ±yaslama/deÄŸerleme kanÄ±tlarÄ±nÄ± aynÄ± kesim tarihinde baÄŸlamak.
-
-Manuel `.github/workflows/valuation-live.yml`, Ã¶nceden doÄŸrulanmÄ±ÅŸ
-`live-acceptance-evidence` paketini sayÄ±sal run ID ile indirir;
-SHA kontrollÃ¼ iÃ§eriÄŸi `collect-valuation-sources --seed-bundle` ile
-kullanÄ±r. BaÄŸÄ±msÄ±z 501 GET Ã¼st sÄ±nÄ±rÄ±, 51 varsayÄ±lanÄ±, ana dal ve tekil
-Ã§alÄ±ÅŸma kilidi vardÄ±r. Ã–nceki finansal durum yazÄ±lmaz; sonuÃ§ ayrÄ± artifact
-dosyasÄ±nda saklanÄ±r. Puanlama ve gerÃ§ek alÄ±m satÄ±m yoktur.
-`tests/test_valuation_live_workflow.py` koruma sÃ¶zleÅŸmesini denetler;
-kullanÄ±m `docs/VALUATION_LIVE_WORKFLOW_TR.md` iÃ§indedir.
-Bu satÄ±rlar yeni canlÄ± deÄŸerleme sonucu anlamÄ±na gelmez.
-PR testleri doÄŸrulanmadan ana dala alÄ±nmaz.
-
-Sonraki iÅŸ: PR CI'Ä± doÄŸrula, gÃ¼venli birleÅŸtirme; ardÄ±ndan
-sequence 10 paketini kullanarak ilk manuel canlÄ± fiyat/hisse kaynaÄŸÄ±
-Ã§alÄ±ÅŸmasÄ±nÄ± baÅŸlatÄ±p gerÃ§ek sonuÃ§larÄ±nÄ± denetle.
-
-
-## 8 KasÄ±m 2026 â€” Nasdaq metin eriÅŸimi dÃ¼zeltmesi ve deÄŸerleme kaynaklarÄ±nÄ±n kullanÄ±mÄ±
-
-BaÅŸlangÄ±Ã§ main 1beb58e, PR #41 birleÅŸtirildi. Kesin head 667f255 Ã¼zerinde
-714 test Python 3.11/3.12/3.13 ile baÅŸarÄ±lÄ±; kÃ¼Ã§Ã¼k canlÄ± eriÅŸim iÅŸi geÃ§ti.
-Sequence 9 run 42453626663 tamamlandÄ±. 110 dosya, beÅŸ SQLite, 1189 kaynak
-gÃ¶zlemi, rapor manifestleri ve 1037 finansal kaynak referansÄ± baÄŸÄ±msÄ±z doÄŸrulandÄ±.
-Ã–nceki 888 gÃ¶zlem, 100 Ã¶zgÃ¼n yÄ±llÄ±k belge ve 1400 alan anahtarÄ± korunmuÅŸ.
-1400 sorgunun tamamÄ± iÅŸlendi: 961 deÄŸer, 439 pending_data, not_started 0.
-98 ÅŸirkette deÄŸer var, RY/SNDK'da yok; 704 hesaplama ve 0 skor. Kaynaklar:
-docs/evidence/live-sequence9-audit.json; state libfile_9780498ca4ec819198fa2eaab12f5f9e,
-evidence libfile_1babc9b8973c819183f8f41ddd68feb4.
-
-Adi hisse kabulÃ¼ 0/100: Nasdaq FTP zaman aÅŸÄ±mÄ± ardÄ±ndan www metin daÄŸÄ±tÄ±mÄ±
-HTTP 406 dÃ¶ndÃ¼rmÃ¼ÅŸ. BaÅŸarÄ±lÄ± preflight text/plain kullanÄ±rken yeni MVP yolu
-application/json varsayÄ±lanÄ±nÄ± gÃ¶nderiyordu. Nasdaq listelerine text/plain
-iletimi dÃ¼zeltildi; test fabrikasÄ± baÅŸlÄ±ÄŸÄ± denetliyor. 32 MVP testi baÅŸarÄ±lÄ±.
-Bu dÃ¼zeltmenin canlÄ± kabulÃ¼ henÃ¼z gÃ¶rÃ¼lmedi. BaÄŸÄ±msÄ±z denetim sonrasÄ± yalnÄ±z
-sequence 10 aÃ§Ä±lÄ±r; finansal tazelik, kaynak Ã¶nceliÄŸi ve kabul kapÄ±larÄ± korunur.
-
-DeÄŸerleme toplayÄ±cÄ±sÄ±na mevcut --seed-bundle CLI seÃ§eneÄŸi baÄŸlandÄ±. Kamu kaynak
-paketi bÃ¼tÃ¼nlÃ¼ÄŸÃ¼ denetlenip altÄ± saat iÃ§indeki Ã¶zgÃ¼n gÃ¶zlemler aktarÄ±lÄ±yor.
-Eski/gelecek tarihli ve 16 MB Ã¼stÃ¼ gÃ¶vdeler ayrÄ± sayÄ±lÄ±yor. Fiyat/piyasa geÃ§miÅŸi
-15 dakika tazelik kapÄ±sÄ±nÄ± ayrÄ±ca geÃ§mek zorunda; aktarÄ±m tarihi gÃ¶zlem tarihi
-olamaz. Ä°stek bÃ¼tÃ§esi 0 iken doÄŸrulanmÄ±ÅŸ girdiler kullanÄ±labilir, eksikler aÄŸ
-Ã§aÄŸrÄ±sÄ± yapÄ±lmadan beklemede kalÄ±r. Ã‡akÄ±ÅŸan girdi/Ã§Ä±ktÄ± dizinleri reddedilir;
-bozuk pakette kira serbest bÄ±rakÄ±lÄ±r. Mevcut cache gÃ¶vdesi de boyut sÄ±nÄ±rÄ±ndan geÃ§er.
-
-52 deÄŸerleme testi ve 721 tam regresyon testi (107,574 saniye) baÅŸarÄ±lÄ±.
-GerÃ§ek aÄŸ Ã§aÄŸrÄ±sÄ± olmadan tam kaynak, eski fiyat,
-eski/gelecek gÃ¶zlem, bozuk paket, boyut sÄ±nÄ±rÄ± ve CLI aktarÄ±mÄ± sÄ±nandÄ±. Tam
-regresyon geÃ§ti; Nasdaq dÃ¼zeltmesi sonrasÄ± 32 MVP testi de geÃ§ti. Kesin PR
-head CI birleÅŸimden Ã¶nce denetlenecek. Bu deÄŸiÅŸiklik
-tek baÅŸÄ±na canlÄ± deÄŸerleme, skor, aktif adi hisse veya MVP kabulÃ¼ deÄŸildir.
-KullanÄ±m: docs/VALUATION_SOURCE_REUSE_TR.md.
-
-Sonraki iÅŸ: sequence 10 adi hisse kabulÃ¼nÃ¼ incele; yeni kanÄ±t paketini
-fiyat/piyasa geÃ§miÅŸi toplamasÄ±nda kullan, karÅŸÄ±laÅŸtÄ±rmalÄ± dÃ¶nem ve deÄŸerleme/risk
-raporunu aynÄ± tarihli finansal girdilere baÄŸla. Skor Ã¶nkoÅŸullarÄ± gevÅŸetilmez.
-
-## 8 KasÄ±m 2026 â€” Adi hisse kanÄ±tÄ± ana hatta baÄŸlandÄ±; sequence 8 denetlendi
-
-BaÅŸlangÄ±Ã§ main f338310 (PR #40); aÃ§Ä±k PR yok. Run 42391678693'Ã¼n
-state/evidence ZIP SHA-256, CRC, 109 dosya ve beÅŸ SQLite bÃ¼tÃ¼nlÃ¼ÄŸÃ¼ doÄŸrulandÄ±.
-888 kaynak gÃ¶zlemi, taÅŸÄ±nabilir kaynak paketi ve rapor manifestleri eÅŸleÅŸti.
-Ã–nceki 712 gÃ¶zlem, 100 Ã¶zgÃ¼n belge ve 1374 sorgu anahtarÄ± korunmuÅŸ.
-Bekleyen 26 sorgu denenmiÅŸ; toplam 1400 alan kaydÄ± var. Alan kaydÄ± baÅŸarÄ±lÄ±
-ve gÃ¼ncel finansal deÄŸer demek deÄŸildir. 392 deÄŸerin 407 kaynak referansÄ±
-arÅŸivde baÄŸÄ±msÄ±z eÅŸleÅŸtirildi. KanÄ±t: docs/evidence/live-sequence8-audit.json.
-
-CanlÄ± rapor: 100 dÃ¶nem/100 yeniden kullanÄ±lan yÄ±llÄ±k belge, ertelenen dÃ¶nemsel
-alan 0; 54 ÅŸirkette 392 gÃ¼ncel deÄŸer, 305 hesaplama, skor 0. Finansal veri
-TTL ve Ã§alÄ±ÅŸma bÃ¼tÃ§esi nedeniyle kapsam henÃ¼z 100 ÅŸirket iÃ§in tamamlanmadÄ±.
-Son dilim 500 yeni alan iÅŸledi, 900 alan not_started kaldÄ±. Bu nedenle canlÄ±
-varsayÄ±lan bÃ¼tÃ§e mevcut 100 Ã— 14 alanÄ± kapsayan 1400 oldu. PR denemesi 30 alan,
-120 dakika sÄ±nÄ±rÄ±, altÄ± saatlik tazelik ve kilitler deÄŸiÅŸmedi. Bu yeni bÃ¼tÃ§enin
-canlÄ± sonucu henÃ¼z gÃ¶rÃ¼lmedi; eksik kaynaÄŸÄ±n tamamlanacaÄŸÄ± garanti edilmiyor.
-GeÃ§miÅŸ deÄŸerler yeni tarih verilerek gÃ¼ncel sayÄ±lmadÄ±.
-
-MVP artÄ±k SEC kimliÄŸi, iki Nasdaq liste kaynaÄŸÄ± ve yÄ±llÄ±k bildirim kapaÄŸÄ±nÄ±
-mevcut katÄ± doÄŸrulayÄ±cÄ±yla birleÅŸtirir. SonuÃ§ common-share-evidence.json,
-ÅŸirket JSON kaydÄ± ve TÃ¼rkÃ§e raporda gÃ¶sterilir; taÅŸÄ±nabilir dÄ±ÅŸa aktarÄ±ma
-alÄ±nÄ±r. YÄ±llÄ±k metadata yoksa ek aÄŸ Ã§aÄŸrÄ±sÄ± yapÄ±lmaz. Kaynaklar yok, eski,
-Ã§eliÅŸkili veya farklÄ± hisse sÄ±nÄ±fÄ±ndaysa kabul verilmez. KayÄ±tlÄ± adi hisse
-Ã¶rneklemi kabulÃ¼ finansal/sektÃ¶r/yatÄ±rÄ±m kabulÃ¼ne ve skora dÃ¶nÃ¼ÅŸmez.
-Bu entegrasyonun testleri kayÄ±tlÄ±/sentetik kaynaklarla yÃ¼rÃ¼tÃ¼ldÃ¼; henÃ¼z yeni
-canlÄ± adi hisse kabulÃ¼ iddiasÄ± yok. YalnÄ±z sequence 9 denemesine izin verilir.
-
-Ä°ki kurtarma paketi kaydedildi:
-state libfile_78b6609183e881919851b93563b75907,
-evidence libfile_55ea167067b08191813590b40b921974.
-Ä°lk odaklÄ± testlerde metadata bÃ¼tÃ§esi ve kÃ¼Ã§Ã¼k gÃ¶vde sÄ±nÄ±rÄ± senaryolarÄ± yeni
-liste Ã§aÄŸrÄ±larÄ± nedeniyle baÅŸarÄ±sÄ±zdÄ±; metadata yoksa Ã§aÄŸrÄ±yÄ± atlama dÃ¼zeltildi.
-Taze kaynak paketinin gÃ¶zlem sayÄ±sÄ± 2'den 5'e Ã§Ä±ktÄ±; tazelik/tarih koruma
-beklentileri bu Ã¼Ã§ yeni kimlik/liste kaynaÄŸÄ±nÄ± kapsayacak ÅŸekilde gÃ¼ncellendi.
-31 MVP testi, 6 kapsam testi ve 23 checkpoint testi baÅŸarÄ±lÄ±. Tam regresyon
-713 test / 108,686 saniye baÅŸarÄ±lÄ±; ardÄ±ndan eklenen eksik liste senaryosu
-dahil 6 kapsam testi ve 23 checkpoint testi tekrar geÃ§ti. Kesin PR head CI
-birleÅŸimden Ã¶nce denetlenecek.
-
-Sonraki iÅŸ: sequence 9 gerÃ§ek liste/kapak kabulÃ¼nÃ¼ incele; finansal sorgu
-bÃ¼tÃ§esi ile tazelik penceresini 100 ÅŸirket kapsamÄ±nÄ± tamamlayacak ÅŸekilde Ã§Ã¶z;
-sonra karÅŸÄ±laÅŸtÄ±rmalÄ± dÃ¶nem, fiyat/deÄŸerleme/risk ve aÃ§Ä±klanabilir sÄ±ralama.
-MVP tamamlanmadÄ±; yÃ¼zde veya teslim garantisi verilmedi.
-
-## 7 KasÄ±m 2026 â€” Sequence 7 baÄŸÄ±msÄ±z denetimi tamamlandÄ±
-
-BaÅŸlangÄ±Ã§ main 834c4c9 (PR #39), aÃ§Ä±k PR yok. Son saatlik koÅŸular baÅŸarÄ±lÄ±
-ancak sÄ±nÄ±r nedeniyle veri toplama atlanÄ±yor. Yeni artifact indirme eriÅŸimiyle
-run 42309920856'nÄ±n iki ZIP'i alÄ±ndÄ±; GitHub SHA-256 ve CRC eÅŸleÅŸti.
-109 durum dosyasÄ±, beÅŸ SQLite bÃ¼tÃ¼nlÃ¼ÄŸÃ¼, alan payload Ã¶zetleri, ham yanÄ±tlar,
-712 gÃ¶zlemli kaynak paketi ve rapor manifestleri doÄŸrulandÄ±.
-
-#13'teki 559 kaynak gÃ¶zleminin, 100 belge gÃ¶vdesinin ve 1361 alan anahtarÄ±nÄ±n
-tamamÄ± korunmuÅŸ. Alan anahtarlarÄ±nÄ±n korunmasÄ±, her gÃ¼ncel deÄŸerin eskiyle
-aynÄ± olduÄŸu anlamÄ±na gelmez. 13 yeni alan kaydÄ± var. Ã–nceden hiÃ§ denenmeyen
-39 sorgunun 13'Ã¼ denenmiÅŸ (12 collected, 1 pending_data); 26'sÄ± hÃ¢lÃ¢ eksik:
-AKAM 8, FFIV 9, TYL 9. Rapor dÃ¶nem kaybÄ± bu alanlarÄ±n plan dÄ±ÅŸÄ± kalmasÄ±na yol aÃ§mÄ±ÅŸ.
-
-BaÄŸÄ±msÄ±z doÄŸrulanmÄ±ÅŸ rapor: 100 Ã¼stveri, 98 ÅŸirkette 695 deÄŸer, 481 hesaplama,
-50 kullanÄ±lan yÄ±llÄ±k belge, 450 ertelenen dÃ¶nemsel alan, 0 skor.
-VeritabanÄ±nda 100 belgenin tamamÄ± mevcut. PR #39 koduyla bu veritabanÄ±nÄ±n
-ayrÄ± kopyasÄ±nda sÄ±fÄ±r aÄŸ/sÄ±fÄ±r indirme bÃ¼tÃ§eli gerÃ§ek belge tekrar kontrolÃ¼:
-100 belge yeniden kullanÄ±ldÄ±, 100 dÃ¶nem doÄŸrulandÄ±, ertelenen dÃ¶nemsel alan 0.
-AsÄ±l 109 dosyanÄ±n Ã¶zetleri deÄŸiÅŸmedi. Bu aÄŸsÄ±z entegrasyon denemesidir;
-yeni gÃ¼ncel fiyat/finansal kabul veya aktif adi hisse kabulÃ¼ deÄŸildir.
-
-Denetim kanÄ±tÄ±: docs/evidence/live-sequence7-audit.json. Kurtarma kopyalarÄ±:
-state libfile_f385ef9b2ea08191b1de30b45fcffe21,
-evidence libfile_6fada512135481919a47ead0de4387d0.
-Bu denetime dayanarak yalnÄ±z bir ek dilim (sequence 8) aÃ§Ä±lÄ±r; 8 ve Ã¼stÃ¼nde
-tekrar inceleme gerekir. Concurrency, kilitler, kaynak sÄ±rasÄ± ve kabul koÅŸullarÄ±
-korunur. Test/CI baÅŸarÄ±lÄ± olmadan ana dala alÄ±nmayacak.
-
-Sonraki iÅŸ: yeni dilimde 100 dÃ¶nem kapsamÄ±nÄ±n korunduÄŸunu ve 26 sorgunun
-Ã§alÄ±ÅŸtÄ±ÄŸÄ±nÄ± doÄŸrula; ardÄ±ndan aktif adi hisse doÄŸrulamasÄ± ve deÄŸerleme hattÄ±.
-MVP henÃ¼z tamamlanmadÄ±; 10â€“12 KasÄ±m hedefi eriÅŸim/yÃ¼rÃ¼tme koÅŸullarÄ±na baÄŸlÄ±.
-
-## 7 KasÄ±m 2026 â€” YÄ±llÄ±k belge devamlÄ±lÄ±ÄŸÄ± ve MVP yol haritasÄ±
-
-BaÅŸlangÄ±Ã§ main 944e37e (PR #38); aÃ§Ä±k PR yok, ana dal CI baÅŸarÄ±lÄ±.
-MVP hattÄ± SEC Ã¼stverisinden seÃ§ilmiÅŸ aynÄ± accession/belge/dÃ¶nem iÃ§in arÅŸivdeki
-SHA doÄŸrulanmÄ±ÅŸ dosyayÄ± altÄ± saat geÃ§tiÄŸi iÃ§in dÃ¼ÅŸÃ¼rmeyecek. Ã–zgÃ¼n retrieved_at
-korunur; yeni gÃ¶zlem veya aktif adi hisse kabulÃ¼ sayÄ±lmaz. DeÄŸiÅŸen belge anahtarÄ±,
-bozuk Ã¶zet ve gelecekteki kayÄ±t zamanÄ± reddedilir. Fiyat, finansal deÄŸer ve
-SEC Ã¼stveri tazelik sÄ±nÄ±rlarÄ± deÄŸiÅŸmedi; genel DocumentRunner TTL varsayÄ±lanÄ± da
-korundu. YalnÄ±z gÃ¼ncel metadata ile Ã§alÄ±ÅŸan MVP hattÄ± arÅŸiv yeniden kullanÄ±mÄ±nÄ± aÃ§ar.
-
-16 belge + 16 MVP testi baÅŸarÄ±lÄ±. Otuz gÃ¼nlÃ¼k belge ve sÄ±fÄ±r indirme bÃ¼tÃ§esiyle
-kayÄ±tlÄ± Ã¶rnek uÃ§tan uca denemesinde dÃ¶nem korunur, yeni GET yok, skor 0.
-Bu fixture kontrolÃ¼dÃ¼r; yeni canlÄ± kabul deÄŸildir. Tam regresyon ve PR CI
-birleÅŸim Ã¶ncesi denetlenecek. Dilim sÄ±nÄ±rÄ± artÄ±rÄ±lmadÄ±, yeni toplayÄ±cÄ± aÃ§Ä±lmadÄ±.
-
-Son run 42309920856 paketleri baÄŸÄ±msÄ±z indirilip denetlenmedi. Ã–nceki oturumun
-log Ã¶zeti 98 ÅŸirkette 695 deÄŸer/50 belge bildiriyor; baÄŸÄ±msÄ±z arÅŸiv sayacÄ± deÄŸildir.
-Son baÄŸÄ±msÄ±z paket denetimi #13: 96 ÅŸirket/933 deÄŸer/100 belge/0 skor.
-Veri silinmesi veya tam dÃ¼zelmiÅŸ canlÄ± sonuÃ§ iddiasÄ± yok.
-
-Ä°ÅŸ sÄ±rasÄ± ve koÅŸullu 10â€“12 KasÄ±m hedefi: [MVP_ROADMAP_TR.md](MVP_ROADMAP_TR.md).
-Sonraki iÅŸ: son arÅŸiv bÃ¼tÃ¼nlÃ¼ÄŸÃ¼ ve 39 alanÄ± doÄŸrula; ardÄ±ndan aktif adi hisse,
-karÅŸÄ±laÅŸtÄ±rma dÃ¶nemleri, fiyat/sektÃ¶r/risk ve TÃ¼rkÃ§e rapor kabul zincirini tamamla.
-Work baÄŸÄ±msÄ±z yÃ¼rÃ¼tme hatasÄ± aÃ§Ä±k; ilk sÃ¼rÃ¼m kabul edilmiÅŸ deÄŸil.
-
-## 7 KasÄ±m 2026 â€” Ä°nceleme sÄ±nÄ±rÄ±nda veri toplamamanÄ±n gÃ¶rÃ¼nÃ¼r kÄ±lÄ±nmasÄ±
-
-BaÅŸlangÄ±Ã§ main `2281e37019a7ac45b0c1d42b2e31100ae149dbea`, PR #37;
-aÃ§Ä±k PR yok. Main CI Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±.
-Run `42309920856` toplama, taÅŸÄ±nabilir kanÄ±t, mÃ¼hÃ¼rleme ve iki artifact yÃ¼kleme
-adÄ±mlarÄ±nÄ± baÅŸarÄ±yla tamamlamÄ±ÅŸ. State artifact `13548118352`, evidence
-`13548561725` mevcut, sÃ¼resi dolmamÄ±ÅŸ. Bu oturumda paketler indirilmedi;
-yeni finansal sayaÃ§lar ve baÄŸÄ±msÄ±z bÃ¼tÃ¼nlÃ¼k/kayÄ±psÄ±zlÄ±k kabulÃ¼ yapÄ±lmadÄ±.
-Run `42341264664` bÃ¼tÃ¼nlÃ¼k adÄ±mÄ±nÄ± geÃ§ti ama veri toplamayÄ± atladÄ±.
-BaÅŸarÄ±lÄ± workflow sonucu yeni veri ilerlemesi olarak raporlanmamalÄ±.
-
-Ä°nceleme sÄ±nÄ±rÄ±nda checkpoint aracÄ± artÄ±k Actions Ã¶zetine TÃ¼rkÃ§e aÃ§Ä±klama,
-doÄŸrulanmÄ±ÅŸ run ID, devam sÄ±rasÄ± ve sÄ±nÄ±rÄ± yazar. Kabul/limit/kira kurallarÄ±
-deÄŸiÅŸmedi; yeni toplayÄ±cÄ± baÅŸlatÄ±lmadÄ±. SÄ±nÄ±r altÄ±, sÄ±nÄ±r ve sÄ±nÄ±r Ã¼stÃ¼ testleri
-Ã¶zetin eski iÃ§eriÄŸini koruduÄŸunu ve yalnÄ±z toplama kapalÄ±yken yazÄ±ldÄ±ÄŸÄ±nÄ± denetler.
-
-GÃ¼nlÃ¼k Work gÃ¶revi etkin; kayÄ±tlÄ± baÅŸlangÄ±Ã§ 8 KasÄ±m 08:00 UTC+3.
-Son baÄŸÄ±msÄ±z deneme 6 KasÄ±m 23:44:38Zâ€“23:45:13Z failed, hata Ã§Ä±ktÄ±sÄ± yok.
-Hemen Ã§alÄ±ÅŸtÄ±rma tekrar inline_run dÃ¶ndÃ¼rdÃ¼; baÄŸÄ±msÄ±z zamanlayÄ±cÄ± testi deÄŸildir.
-Ortam inherited/environments null olduÄŸundan Ã§alÄ±ÅŸma ortamÄ± doÄŸrulanamadÄ±;
-mevcut otomasyon araÃ§larÄ± ortam/model deÄŸiÅŸtirme yeteneÄŸi sunmuyor.
-Yerel depo klonlama baÅŸarÄ±lÄ±; gh CLI kimlik doÄŸrulamasÄ± bulunmadÄ±ÄŸÄ±ndan
-log indirme yapÄ±lamadÄ±. GitHub baÄŸlÄ± araÃ§larÄ±yla metadata eriÅŸimi baÅŸarÄ±lÄ±.
-
-Son baÄŸÄ±msÄ±z denetimli sayaÃ§lar #13'e aittir: 100 yÄ±llÄ±k belge, 96 ÅŸirkette
-933 deÄŸer, 684 aritmetik sonuÃ§, 0 skor. MVP kabulÃ¼ yok.
-OdaklÄ± kontrol noktasÄ± testleri: 23/23 baÅŸarÄ±lÄ±. Yerel tam regresyon:
-705 test, 154.325 saniye, baÅŸarÄ±lÄ±. CLI status kontrolÃ¼ baÅŸarÄ±lÄ±;
-MVP eksik durumunu koruyor. PR #38 CI sonucu birleÅŸim Ã¶ncesi doÄŸrulanacak.
-
-Sonraki iÅŸ: `42309920856` paketlerini doÄŸrula; 39 daha Ã¶nce denenmemiÅŸ alanÄ±
-ve Ã¶nceki kaynaklarÄ±n korunmasÄ±nÄ± denetle; ardÄ±ndan aktif adi hisse kabulÃ¼.
-
-
-## 7 KasÄ±m 2026 â€” Run #13 denetimi ve sÄ±nÄ±rlÄ± bÃ¼tÃ§ede ilerleme dÃ¼zeltmesi
-
-PR #36 kaynak `eed5f6e988970de4bbf1b4f6d55b6bac2ad13bad`, main birleÅŸimi
-`64f848dea3af6bd8f8cc13f9f8f5fce299b31a93`. Foundation tests `42264624183`
-Python 3.11/3.12/3.13 baÅŸarÄ±lÄ±; yerelde 701 test/143.718s. GerÃ§ek #8 durumuyla
-CLI tekrar denemesi reddedildi, 61 dosyanÄ±n tamamÄ± deÄŸiÅŸmeden kaldÄ±.
-
-Son veri Ã¼reten #13 run `42277691544`, parent `42266608774`, root `42223465006`,
-sequence 6. ArdÄ±ndan `42308380290` gibi baÅŸarÄ±lÄ± gÃ¶rÃ¼nen koÅŸular altÄ± dilim
-sÄ±nÄ±rÄ±nda veri toplamayÄ± atladÄ±; bunlar yeni ilerleme deÄŸildir.
-#13 iki ZIP CRC/SHA doÄŸrulamasÄ±, manifestte 107 dosya, beÅŸ SQLite integrity_check,
-payload/ham kaynak Ã¶zetleri, 559 kaynak gÃ¶zlemi ve rapor manifestleri geÃ§ti.
-#8'in 249 kaynak gÃ¶zlemi korunmuÅŸ. Etkin kira 0. ArÅŸivler ayrÄ±ca kalÄ±cÄ± yedeklendi;
-kimlikler ve ayrÄ±ntÄ±lar `docs/evidence/live-run13-audit.json` iÃ§inde.
-
-100 yÄ±llÄ±k belge, 96 ÅŸirkette 933 kabul edilmiÅŸ deÄŸer, 684 aritmetik sonuÃ§,
-0 skor. 316 alan pending_data, 151 alan not_started; son kategorinin 39'u
-veritabanÄ±nda hiÃ§ denenmemiÅŸ: AKAM 11, FFIV 14, TYL 14. DiÄŸerleri daha Ã¶nceki
-kaydÄ±n yeniden kullanÄ±lma koÅŸulunu saÄŸlayamadÄ±ÄŸÄ± iÃ§in ertelenmiÅŸ. RY ve SNDK
-14'er pending_data alanÄ±yla henÃ¼z kabul edilmiÅŸ deÄŸere sahip deÄŸil. Kapak
-kayÄ±tlarÄ± aktif adi hisse kabulÃ¼ yerine geÃ§mez; bÃ¼tÃ¼n adaylar review_required.
-
-Sabit ÅŸirket/alan sÄ±rasÄ± nedeniyle sÃ¼resi dolmuÅŸ baÅŸarÄ±sÄ±z kayÄ±tlar tekrar
-bÃ¼tÃ§e tÃ¼ketirken listenin sonundaki yeni alanlar bekliyordu. SÄ±nÄ±rlÄ± BatchRunner
-bÃ¼tÃ§esi artÄ±k hiÃ§ denenmemiÅŸ/geÃ§ersiz kayÄ±tlarÄ± Ã¶nce, sonra en eski tamamlanan
-denemeleri seÃ§er. Rapor sÄ±rasÄ±, kaynak Ã¶nceliÄŸi, bekleme sÃ¼resi, kanÄ±t tazeliÄŸi,
-kira ve yatÄ±rÄ±m kabul kurallarÄ± korunur. GerÃ§ek #13 veritabanÄ±nÄ±n ayrÄ± kopyasÄ±nda
-39 alanlÄ±k bÃ¼tÃ§e tam olarak bu 39 denenmemiÅŸ alanÄ± seÃ§ti; 0 aÄŸ Ã§aÄŸrÄ±sÄ±.
-Yerel tam regresyon 705 test/109.925s baÅŸarÄ±lÄ±. 23 BatchRunner ve 23 kontrol
-noktasÄ± testi baÅŸarÄ±lÄ±. Sentetik testler yeniden denemeler, eski baÅŸarÄ±lÄ± kayÄ±tlar ve kapsam dÄ±ÅŸÄ±
-ÅŸirketlerin yeni alanlarÄ± engellemediÄŸini doÄŸruluyor; canlÄ± kabul sayÄ±lmaz.
-
-Denetim sonrasÄ± yalnÄ±z bir ek devam dilimine izin verildi: limit 7. Sequence 6
-bir kez ilerleyebilir; 7 ve Ã¼zeri yine teknik inceleme ister. PR CI geÃ§meden
-bu deÄŸiÅŸiklik ana dala alÄ±nmayacak. Yeni canlÄ± sayÄ±lar sonuÃ§tan sonra doÄŸrulanacak.
-Work zamanlayÄ±cÄ±sÄ± iÃ§in baÅŸarÄ±lÄ± baÄŸÄ±msÄ±z geliÅŸtirme koÅŸusu hÃ¢lÃ¢ gÃ¶zlenmedi.
-
-Sonraki gÃ¶rev: sequence 7 sonucunu doÄŸrula; 39 alanÄ±n gerÃ§ekten denendiÄŸini,
-eski kaynaklarÄ±n korunduÄŸunu incele. Sonra aktif adi hisse kapsamÄ±, gÃ¼ncel fiyat,
-Ã¶nceki dÃ¶nem, sektÃ¶r ve nitel risk kanÄ±tlarÄ±nÄ± rapora baÄŸla. MVP kabulÃ¼ yok;
-backtest, gÃ¶lge portfÃ¶y ve gerÃ§ek alÄ±m-satÄ±m aÃ§Ä±lmadÄ±.
-
-## 6 KasÄ±m 2026 â€” AynÄ± run ID ile yeniden denemede eski duruma dÃ¶nÃ¼ÅŸ korumasÄ±
-
-BaÅŸlangÄ±Ã§ main `a3c00f104725f92f2c11dde5b8dac6ae27c64975` (PR #35);
-aÃ§Ä±k PR yok, main Foundation tests `42243577780` baÅŸarÄ±lÄ±.
-Kod incelemesinde select() fonksiyonunun mevcut run ID'yi atladÄ±ÄŸÄ± gÃ¶rÃ¼ldÃ¼.
-GitHub aynÄ± Ã§alÄ±ÅŸmayÄ± yeniden denediÄŸinde ID deÄŸiÅŸmediÄŸinden, ilk denemenin
-state paketi yerine daha eski parent seÃ§ilebilirdi. Bu bir kod yolu riskidir;
-Ã¼retimde veri kaybÄ± yaÅŸandÄ±ÄŸÄ±na dair kanÄ±t bulunmadÄ±.
-
-`GITHUB_RUN_ATTEMPT` 1 deÄŸilse seÃ§im artÄ±k API Ã§aÄŸrÄ±sÄ±ndan ve durum indirmeden
-Ã¶nce durur. Devam iÃ§in yeni workflow_dispatch Ã§alÄ±ÅŸmasÄ± gerekir; son saÄŸlam
-state otomatik seÃ§ilir. Mevcut arÅŸivler silinmez veya Ã¼zerine yazÄ±lmaz.
-Eski commit'lerin yeniden Ã§alÄ±ÅŸtÄ±rÄ±lmasÄ± bu yeni korumayÄ± iÃ§ermez; eski
-Ã§alÄ±ÅŸmalarda Re-run kullanÄ±lmamalÄ±. AynÄ± concurrency ve altÄ± dilim sÄ±nÄ±rÄ± korunur.
-
-OdaklÄ± 22 test baÅŸarÄ±lÄ±: tekrar denemelerin API'ye ulaÅŸmamasÄ± ve dosyalarÄ±
-korumasÄ±, ilk denemenin geÃ§mesi, yeni run'Ä±n en yeni durumu seÃ§mesi ve SQLite
-mÃ¼hÃ¼rleme/geri yÃ¼kleme turu. Yerel tam regresyon: 701 test, 143.718 saniye,
-baÅŸarÄ±lÄ±. PR CI sonucu birleÅŸimden Ã¶nce ayrÄ±ca doÄŸrulanacak.
-
-GÃ¼ncel canlÄ± kanÄ±t: run `42258906464` (#11), job `128033367454` baÅŸarÄ±lÄ±.
-Logda parent `42248854054`, kÃ¶k `42223465006`, sequence 4; 100 yeniden kullanÄ±lan
-yÄ±llÄ±k belge, 89 ÅŸirkette 861 kabul edilmiÅŸ deÄŸer, 625 aritmetik sonuÃ§,
-0 ertelenmiÅŸ dÃ¶nemsel alan, 0 skor, 45 kamu GET. 100 aday review_required;
-kapak/liste kaydÄ± aktif adi hisse kabulÃ¼ deÄŸildir. Bu oturumda yeni veri
-indirilmedi ve #11 paketlerinin baÄŸÄ±msÄ±z ZIP/SQLite denetimi yapÄ±lmÄ±ÅŸ sayÄ±lmadÄ±.
-
-Work yÃ¶netim gÃ¶revinin 16:15Z iÃ§in planlanan denemesi 17:10:41Z'de baÅŸlayÄ±p
-17:11:17Z'de failed olmuÅŸ; sonuÃ§/hata ayrÄ±ntÄ±sÄ± yok. Hemen Ã§alÄ±ÅŸtÄ±rma isteÄŸi
-arka plan gÃ¶revi aÃ§mak yerine bu konuÅŸmada yÃ¼rÃ¼tme talimatÄ± dÃ¶ndÃ¼rdÃ¼.
-Bu, baÄŸÄ±msÄ±z zamanlayÄ±cÄ±nÄ±n dÃ¼zeldiÄŸinin kanÄ±tÄ± deÄŸildir; kÃ¶k neden belirsiz.
-
-Sonraki gÃ¶rev: #11 veya daha yeni durum paketini baÄŸÄ±msÄ±z doÄŸrula; gÃ¼ncel
-aktif adi hisse ve dÃ¶nemler arasÄ± karÅŸÄ±laÅŸtÄ±rma kanÄ±tlarÄ±nÄ± raporlama hattÄ±na
-baÄŸla. 0 skor ve MVP kabulÃ¼nÃ¼n eksikliÄŸi aÃ§Ä±k tutuluyor.
-
-## 6 KasÄ±m 2026 â€” Run #8 tamamlandÄ±: 50 belge, 48 ÅŸirkette 471 deÄŸer
-
-Son baÅŸarÄ±lÄ± kod PR #34, kaynak `820e5db45536dedccf701147178857e992e30432`,
-main birleÅŸimi `b858c4d18099c1820e5c8f137d5c9a84fc3adbfd`.
-CI `42241675487`: Python 3.11/3.12/3.13 Ã¼zerinde 698 test baÅŸarÄ±lÄ±.
-Ä°kinci yerel tam regresyon 696 test/122.782s; son iki sÄ±nÄ±r testi dahil
-23 odaklÄ± test baÅŸarÄ±lÄ±. Daha Ã¶nceki PR #33 de main CI ile doÄŸrulandÄ±.
-
-CanlÄ± kabul #8, run ID `42240561663`, 6 KasÄ±m 18:19 (UTC+3) baÅŸarÄ±lÄ±.
-KÃ¶k ve parent `42223465006`, sequence 1. Eski 49 ÅŸirket paketi kullanÄ±lmadÄ±.
-100 metadata yeniden kullanÄ±ldÄ±. 25 eski + 25 yeni yÄ±llÄ±k belge = 50 belge.
-48 ÅŸirkette 471 kabul edilmiÅŸ finansal deÄŸer, 346 aritmetik sonuÃ§,
-450 ertelenmiÅŸ dÃ¶nemsel alan; 0 skor ve 0 tam MVP kabulÃ¼. 50 kapak kaydÄ±
-aktif adi hisse kabulÃ¼ deÄŸildir. Bu dilimde 101 kamu GET Ã§aÄŸrÄ±sÄ± var.
-
-ZIP CRC/GitHub SHA, manifestteki bÃ¼tÃ¼n dosya Ã¶zetleri, beÅŸ SQLite integrity_check,
-alan payload Ã¶zetleri, ham kaynak gÃ¶vdeleri, rapor manifestleri ve 249 kaynak
-gÃ¶zleminin taÅŸÄ±nabilir paketi doÄŸrulandÄ±. #6'nÄ±n 162 kaynak gÃ¶zlemi ve 182 kabul
-edilmiÅŸ fact nesnesi #8'in birebir altkÃ¼mesidir: Ã¶nceki deÄŸer/kanÄ±t kaybÄ± yok.
-Etkin kira yok. AyrÄ±ntÄ±lÄ± sayaÃ§ ve Ã¶zetler: `docs/evidence/live-run8-audit.json`.
-
-State artifact `13515721153`, evidence `13516376164`; 4 Åžubat 2027'ye kadar
-saklanÄ±yor. AyrÄ±ca kalÄ±cÄ± kopyalar:
-state `libfile_7d675bb9b70881919a91ba9ba0c6221b`,
-evidence `libfile_2f1fcb464bdc8191933f1463db3a2479`.
-Bunlar artÄ±k #6'dan daha yeni kurtarma durumudur; sonraki baÅŸarÄ±lÄ± koÅŸu varsa
-onun doÄŸrulanmÄ±ÅŸ artifact'i Ã¶nceliklidir. Bu paketleri eski durumla ezme.
-
-PR #34 birleÅŸimi sonraki #9 koÅŸusunu (`42242552149`) tetikledi; bu kayÄ±tta
-henÃ¼z tamamlanmÄ±ÅŸ sayÄ±lmÄ±yor. GitHub toplayÄ±cÄ± ve Work proje yÃ¶netimi zamanlamasÄ±
-etkin. Eski baÅŸarÄ±sÄ±z sohbet gÃ¶revi kapalÄ±. Gelecek Work gÃ¶revinin baÅŸarÄ±sÄ±
-henÃ¼z gÃ¶zlenmedi. Saatlik Actions, tek concurrency grubu ve altÄ± devam dilimi
-sÄ±nÄ±rÄ±yla Ã§alÄ±ÅŸÄ±yor; sÄ±nÄ±rda yÃ¶netim gÃ¶revi teknik inceleme yapmalÄ±dÄ±r.
-
-Sonraki uygulanabilir gÃ¶rev: en yeni run sonucunu/artifact bÃ¼tÃ¼nlÃ¼ÄŸÃ¼nÃ¼ doÄŸrula;
-kalan 50 yÄ±llÄ±k belge ile finansal alanlarÄ± tamamla. ArdÄ±ndan mevcut canlÄ±
-adi hisse/liste doÄŸrulamasÄ±, gÃ¼ncel/yÄ±llÄ±k karÅŸÄ±laÅŸtÄ±rma ve deÄŸerleme/kaynak
-mutabakatÄ±nÄ± aynÄ± 100 adayla birleÅŸtir. Eksik/uygunsuz sektÃ¶r kanÄ±tÄ± nedeniyle
-skor kapÄ±sÄ±nÄ± gevÅŸetme; MVP kabulÃ¼, backtest ve portfÃ¶y iÅŸleri beklemede.
-
-## 6 KasÄ±m 2026 â€” PR #33 birleÅŸimi, Work yÃ¶netimi ve yÃ¼kleme kaybÄ± korumasÄ±
-
-PR #33 kaynak commit `d33bd7c7eb9427e4cfb4114a697a1b349f89ed68`,
-main birleÅŸimi `ed682cf0edd8417c4c095e7cd8d45ae0119f710c`.
-Foundation tests `42240026401` Python 3.11/3.12/3.13 Ã¼zerinde 694 testle baÅŸarÄ±lÄ±;
-main CI `42240562113` de baÅŸarÄ±lÄ±. Yerelde ilk tam regresyon 693 test/123.488s,
-sonradan eklenen mÃ¼hÃ¼rleme tur testiyle odaklÄ± 19 test baÅŸarÄ±lÄ±ydÄ±. Yerel
-kaynak aÄŸacÄ± GitHub aÄŸacÄ± `508f920a208c92abb5738c0fe58567e772670af7` ile eÅŸleÅŸti.
-
-#6'nÄ±n ayrÄ± kopyasÄ±nda aÄŸ katmanÄ± Ã§aÄŸrÄ±sÄ± yasaklanarak gerÃ§ek yeniden baÅŸlatma
-denendi: 100 metadata, 25 yeniden kullanÄ±lan belge, 182 deÄŸer ve 144 aritmetik
-sonuÃ§ korundu; 0 HTTP, 0 yeni skor. AsÄ±l durum dosyalarÄ±nÄ±n SHA deÄŸerleri
-sonrasÄ±nda tekrar kontrol edildi; deÄŸiÅŸmedi. KanÄ±t: live-run6-resume-test.json.
-
-PR canlÄ± denemesi `42240026263` baÅŸarÄ±lÄ± gÃ¶rÃ¼nse de SEC Ã¶nkoÅŸulu saÄŸlanmadÄ±ÄŸÄ±
-iÃ§in koleksiyon atlandÄ±; canlÄ± ilerleme deÄŸildir. Ana dal gerÃ§ek devam koÅŸusu
-#8 `42240561663`, #6'yÄ± indirdi ve dosya/SQLite/kira kontrolÃ¼nÃ¼ geÃ§ti; bu kayÄ±t
-yazÄ±lÄ±rken toplayÄ±cÄ± sÃ¼rÃ¼yor. BitiÅŸ sonucu henÃ¼z kabul edilmedi.
-
-Ek hata dÃ¼zeltmesi: son main koÅŸusunda state artifact bulunmamasÄ± artÄ±k tek
-baÅŸÄ±na eski duruma dÃ¶nÃ¼ÅŸ izni vermez. BÃ¼tÃ¼n job denemelerinde koleksiyon
-adÄ±mÄ±nÄ±n skipped olduÄŸu kanÄ±tlanmalÄ±; eksik job sayfasÄ± veya baÅŸlamÄ±ÅŸ koleksiyon
-varsa durulur. BÃ¶ylece baÅŸarÄ±lÄ± veri toplama sonrasÄ±ndaki artifact yÃ¼kleme
-kaybÄ± gÃ¶rÃ¼nmez olmaz. Ã–nkoÅŸul eriÅŸim hatasÄ± nedeniyle hiÃ§ baÅŸlamayan koleksiyon
-ise daha sonraki Ã§alÄ±ÅŸmada aynÄ± saÄŸlam durumdan yeniden denenebilir.
-OdaklÄ± 22 test baÅŸarÄ±lÄ±; yeni tam regresyon/PR CI kontrolÃ¼ sÃ¼rÃ¼yor.
-
-Work proje yÃ¶netimi bu konuÅŸmada saatlik etkin gÃ¶rev olarak kuruldu;
-6 KasÄ±m 19:15 Europe/Istanbul baÅŸlangÄ±cÄ± ayarlandÄ±. Ä°lk gelecekteki Ã§alÄ±ÅŸmasÄ±
-henÃ¼z gÃ¶zlenmedi. Eski baÅŸarÄ±sÄ±z gÃ¶rev kapalÄ± tutuldu. YÃ¶netim gÃ¶revi Ã§alÄ±ÅŸan
-toplayÄ±cÄ±yÄ± Ã§oÄŸaltmaz; en son artifact ve PR/CI durumundan sonraki somut MVP
-gÃ¶revini yÃ¼rÃ¼tÃ¼r. GitHub veri toplayÄ±cÄ±sÄ±nÄ±n altÄ± dilim sÄ±nÄ±rÄ±nda teknik inceleme
-yapar. Bu kayÄ±t 24/7 kesintisiz model Ã§alÄ±ÅŸmasÄ± iddiasÄ± deÄŸildir.
-
-## 6 KasÄ±m 2026 â€” Run #6 bÃ¼tÃ¼nlÃ¼k denetimi ve gÃ¼venli devam
-
-BaÅŸlangÄ±Ã§ main `fb0aa2d2830ec94dc46f0d35b1d4c3dabb8ed54d` (PR #32),
-aÃ§Ä±k PR yok; Foundation tests `42045557265` baÅŸarÄ±lÄ±. CanlÄ± kabul #6 gerÃ§ek
-run ID `42223465006`, baÅŸarÄ±lÄ±. Ã–nceki durum indirme adÄ±mÄ± atlanmÄ±ÅŸ;
-49 ÅŸirketlik eski checkpoint bu Ã§alÄ±ÅŸmanÄ±n baÅŸlangÄ±cÄ± deÄŸildir.
-
-Ä°ki ZIP indirildi, CRC ve GitHub SHA-256 ile birebir doÄŸrulandÄ±:
-- state artifact `13504628203`: `fb6acb6c3df1f51a5b2c28f258a6889e06637349073581277ac4150443551243`
-- evidence artifact `13505520146`: `1bc4d9b9be755e919ee4e2e2d742f7328a027d46252fffc5c2dad9f827ca5dfe`
-
-BeÅŸ SQLite integrity_check sonucu ok; etkin kira 0. 100 submissions,
-25 yÄ±llÄ±k belge, 250 alan denemesi, 162 ham yanÄ±t/gÃ¶zlem. Kaynak paketinin
-bÃ¼tÃ¼n parÃ§a/yanÄ±t Ã¶zetleri ve rapor manifestleri doÄŸrulandÄ±. Rapor: 18 ÅŸirkette
-182 kabul edilmiÅŸ finansal deÄŸer, 144 aritmetik sonuÃ§, 675 ertelenmiÅŸ dÃ¶nemsel
-alan, 0 skor. 168 GET sayacÄ± dahili yeniden denemeleri iÃ§ermez. Aktif adi
-hisse ve gÃ¼ncel MVP kabulÃ¼ henÃ¼z yok. 25 kapak kaydÄ± tek baÅŸÄ±na aktif adi
-hisse kabulÃ¼ deÄŸildir.
-
-AsÄ±l arÅŸivler ayrÄ±ca kalÄ±cÄ± kurtarma kopyasÄ± olarak saklandÄ±:
-state `libfile_f12ec3dbec688191a48e562ea82cc5dc`,
-evidence `libfile_ea7720adb2548191b7c3a4688c2f8dd9`.
-Kod deposuna operasyonel veritabanÄ± veya saÄŸlayÄ±cÄ± Ã¶nbelleÄŸi eklenmedi;
-`docs/evidence/live-run6-checkpoint.json` yalnÄ±z dosya Ã¶zetleri iÃ§erir.
-
-Yeni devam aracÄ± en son main Ã¼retim durumunu seÃ§er; eski aÃ§Ä±k run ID,
-bozuk/eksik dosya, yanlÄ±ÅŸ kÃ¶k, etkin kira ve incelenmemiÅŸ kurtarma paketiyle
-baÅŸlamaz. PR durumlarÄ± seÃ§ilmez. Her Ã§Ä±ktÄ± run/parent/root kimliÄŸi ve dosya
-Ã¶zetleriyle mÃ¼hÃ¼rlenir. Kesinti kiralarÄ± silinmeden korunur; sonraki Ã§alÄ±ÅŸmada
-sÃ¼releri dolmadan iÅŸlem yapÄ±lmaz. MÃ¼hÃ¼rlenemeyen kayÄ±t ayrÄ± kurtarma artifact'ine
-alÄ±nÄ±r ve otomatik eski duruma dÃ¶nÃ¼ÅŸ engellenir. Tek Actions concurrency grubu
-korunur. Saat baÅŸÄ±ndan 17 dakika sonra en Ã§ok 25 belge/500 alanlÄ±k devam;
-altÄ± dilimden sonra veri Ã§aÄŸrÄ±larÄ±na ara verilerek teknik inceleme gerekir.
-Yeni state/evidence artifact saklama sÃ¼resi 90 gÃ¼ndÃ¼r. Bu sÃ¼re kalÄ±cÄ± depolama
-garantisi deÄŸildir. Ana dala workflow deÄŸiÅŸikliÄŸi birleÅŸince ilk dilim tetiklenir.
-
-Eski proje mÃ¼dÃ¼rÃ¼ gÃ¶revi `6ae7781d799c8191a98d1442d0d6ec58` kapalÄ±;
-son Ã§alÄ±ÅŸma `a66d6be3-ae30-8322-a7a7-999dbfc4d48c` failed olarak kayÄ±tlÄ±dÄ±r.
-AynÄ± Ã§alÄ±ÅŸmanÄ±n sonuÃ§ metni PR #32 birleÅŸimini bildiriyor; iÃ§ hata/exception
-verisi yok, kesin kapanma nedeni bilinmiyor. Bu gÃ¶rev veri toplayÄ±cÄ±sÄ± olarak
-yeniden aÃ§Ä±lmadÄ±; eski 49 ÅŸirket talimatÄ± gÃ¼ncel devam kaynaÄŸÄ± sayÄ±lmamalÄ±.
-
-DoÄŸrulama: odaklÄ± testler ve #6 gerÃ§ek durum denetimi baÅŸarÄ±lÄ±. Tam regresyon
-ve yeni PR CI sonucu aÅŸaÄŸÄ±daki teslim kaydÄ±nda gÃ¼ncellenecek. MVP tamamlanmadÄ±.
-Sonraki gÃ¶rev: birleÅŸimden tetiklenen devam diliminde parent_run_id deÄŸerinin
-42223465006 olduÄŸunu, Ã¶nceki kaynak kayÄ±tlarÄ±nÄ±n korunduÄŸunu ve yeni belge/
-finansal alan sayÄ±larÄ±nÄ± doÄŸrulamak; ardÄ±ndan adi hisse/karÅŸÄ±laÅŸtÄ±rma/deÄŸerleme
-kabul zincirini tamamlamak. Backtest ve iÅŸlem otomasyonu aÃ§Ä±lmadÄ±.
-
-## 5 KasÄ±m 2026 â€” SEC HTTP 403 eriÅŸim engeli doÄŸrulamasÄ±
-
-Github Actions 42043751407 koÅŸusunda DNS, TCP ve TLS baÄŸlantÄ±larÄ±
-data.sec.gov ve www.sec.gov iÃ§in baÅŸarÄ±lÄ±ydÄ±. SEC kimlik, submissions ve
-Companyfacts Ã§aÄŸrÄ±larÄ± HTTP 403 access_denied dÃ¶ndÃ¼rdÃ¼. Bu nedenle
-GitHub yÃ¼rÃ¼tÃ¼cÃ¼sÃ¼nÃ¼n sorunu DNS deÄŸil, SEC tarafÄ±ndaki HTTP eriÅŸim
-reddidir. SEC kimliÄŸi ve IP kaynaÄŸÄ± gibi eriÅŸim ÅŸartlarÄ± incelenmeli;
-403'Ã¼ aÅŸma amaÃ§lÄ± proxy veya hÄ±z artÄ±rÄ±mÄ± yapÄ±lmamalÄ±dÄ±r.
-
-Bu geliÅŸtirme SEC preflight timeout deÄŸerini 5'ten 12 saniyeye,
-istek bÃ¼tÃ§esini 8'den 16 saniyeye Ã§Ä±karÄ±r, tek deneme sÄ±nÄ±rÄ±nÄ± korur.
-AyrÄ± DNS/TCP/TLS tanÄ±sÄ±nÄ± 14 gÃ¼n saklar. Manuel canlÄ± koÅŸuda gerÃ§ek
-iletiÅŸim kimliÄŸi iÃ§eren SEC_USER_AGENT GitHub Actions secret'Ä± ÅŸarttÄ±r;
-PR'da secret kullanÄ±lmaz. Secret'Ä±n var olduÄŸu veya geÃ§erli kimlikle
-403'Ã¼n dÃ¼zeldiÄŸi henÃ¼z doÄŸrulanmadÄ±. Finansal kabul hÃ¢lÃ¢ beklemede.
-
-## 5 KasÄ±m 2026 â€” 49/100 devam checkpointi ve metadata istek bÃ¼tÃ§esi
-
-BaÅŸlangÄ±Ã§ main'i `c0f095b734cb21a6113055162dd9b3f8ff59967c` idi; aÃ§Ä±k PR
-yoktu. PR #27'nin kaynak commit'i
-`722acff19a5a01ef5279527b243cc04e7355b1a8`, birleÅŸim commit'i baÅŸlangÄ±Ã§
-main'idir. AynÄ± committe Foundation tests koÅŸusu `42029487224`, canlÄ± kabul
-iÅŸ akÄ±ÅŸÄ± koÅŸusu `42029487222` baÅŸarÄ±lÄ±ydÄ±. CanlÄ± koÅŸunun baÅŸarÄ±lÄ± olmasÄ±
-finansal alan veya MVP kabulÃ¼ anlamÄ±na gelmez.
-
-24/100 Library checkpointi SHA-256
-`6fb06cfddbf11a78313f571d388a8efb112692f54090b5a7cfbd65b6e9671882`
-ile doÄŸrulanÄ±p geri yÃ¼klendi. Etkin sÃ¼reÃ§ yoktu ve eski kira sÃ¼resi dolmuÅŸtu.
-Metadata aÅŸamasÄ±nÄ±n kendi iÅŸ bÃ¼tÃ§esi olmadÄ±ÄŸÄ±, kesinti halinde 15 dakikalÄ±k
-kira bÄ±rakabildiÄŸi saptandÄ±. Commit
-`44f1f58985572badcb56dbfa8932bb2051dd019b` ile `mvp-run` komutuna
-`--max-new-metadata` eklendi. BÃ¼tÃ§e, Ã¶nbellek isabetlerini deÄŸil gerÃ§ek kamu
-metadata isteklerini sayar; sÄ±nÄ±rda kÄ±smi metadata ile ilerleme dosyasÄ±nÄ±
-yazar, belge/finansal alan/rapor aÅŸamasÄ±na geÃ§mez ve kirayÄ± serbest bÄ±rakÄ±r.
-Sonraki Ã§alÄ±ÅŸma aynÄ± durum dizininden Ã¶nbelleÄŸi kullanarak devam eder.
-
-OdaklÄ± testler 19/19, tam yerel regresyon Python 3.12.14 Ã¼zerinde 675/675
-baÅŸarÄ±lÄ±dÄ±r (`369.641s`). PR #28
-https://github.com/fatalvayn-dot/us-equity-research/pull/28 adresinde aÃ§Ä±ldÄ±.
-Nihai kaynak commit `2ebf20efd7eeceab5f84375e3e1546023eb38b4a` iÃ§in Foundation
-tests koÅŸusu `42043509492`, Python 3.11, 3.12 ve 3.13 iÅŸlerinde baÅŸarÄ±lÄ±dÄ±r.
-PR, `1eb40117854b9c710c842ff0ad03d7c7bc6262c0` commit'iyle main'e
-birleÅŸtirildi.
-
-Geri yÃ¼klenen durumdan tam 25 yeni SEC metadata isteÄŸi yapÄ±ldÄ±. Toplam 49/100
-aday iÅŸlendi: 47 kayÄ±t `metadata_available_legal_type_pending`, UNH
-(`0000731766`) ve CRWD (`0001535527`) zaman aÅŸÄ±mÄ±dÄ±r. Bu dilimde 23 yeni
-geÃ§erli metadata kaydÄ± oluÅŸtu. SQLite sayÄ±mlarÄ±: 47 submissions, 47 ham yanÄ±t
-gÃ¶zlemi, 0 finansal alan ve 0 etkin kira. Adi hisse onayÄ± 0, skor 0 ve canlÄ±
-MVP kabulÃ¼ false deÄŸerindedir.
-
-Ä°lk checkpoint yÃ¼kleme giriÅŸimi kesik dosya Ã¼retti ve kabul edilmedi. AynÄ±
-Library dosyasÄ±nÄ±n sÃ¼rÃ¼m 3 iÃ§eriÄŸi temiz arÅŸiv olarak yeniden yÃ¼klendi,
-yeniden indirildi ve SHA-256
-`d97d2128a22c71bf2b2b1a3458b3064411d3edd51c960eae70a7b552c3f3b9a3`
-ile doÄŸrulandÄ±. ArÅŸivde 49 iÅŸlenmiÅŸ aday, 47 submissions, 47 ham yanÄ±t,
-0 finansal alan ve 0 etkin kira vardÄ±r. Library kimliÄŸi
-`libfile_b865a66575348191bc9fdd1255e20c20` olarak korunmuÅŸtur.
-
-Sonraki tek gÃ¶rev: aynÄ± doÄŸrulanmÄ±ÅŸ checkpointten en fazla 25 yeni metadata
-isteÄŸiyle devam etmek; 100 aday tamamlanmadan belge ve finansal alan aÅŸamasÄ±nÄ±
-tamamlanmÄ±ÅŸ saymamak.
-
-## 5 KasÄ±m 2026 â€” Otomasyon ve kesintili kaynak teÅŸhisi (PR incelemesinde)
-
-YÃ¶netim denetimi: Tek merkez gÃ¶rev saatlik zamanlÄ± olmasÄ±na raÄŸmen son koÅŸu
-`failed` kaydedilmiÅŸ ve gÃ¶rev kapalÄ±ydÄ±. Kesin Ã§alÄ±ÅŸma hatasÄ± bu kayÄ±ttan
-Ã§Ä±karÄ±lamÄ±yor; saatlik otomasyonun sÃ¼rekli bir sunucu iÅŸlemi olmadÄ±ÄŸÄ± teyit
-edildi. GÃ¶rev yeniden aÃ§Ä±ldÄ± ve Ã§alÄ±ÅŸma talimatÄ± her oturumda tek sÄ±nÄ±rlÄ±
-deÄŸiÅŸiklik, kalÄ±cÄ± checkpoint, kilit denetimi ve kanÄ±t raporu Ã¼zerine
-daraltÄ±ldÄ±. Bu deÄŸiÅŸiklik otomasyonun sonraki koÅŸusunun baÅŸarÄ±lÄ± olduÄŸunu
-tek baÅŸÄ±na kanÄ±tlamaz.
-
-Veri eriÅŸim engeli: GitHub Actions 42002017777 koÅŸusunda yalnÄ±z 3/6
-kaynak eriÅŸilebildi; kaynak tanÄ±sÄ± SEC uÃ§larÄ±nÄ± ayrÄ± gÃ¶steriyor. Mevcut
-`live-acceptance.yml`, SEC kimlik dizini, submissions ve companyfacts
-Ã¼Ã§Ã¼nÃ¼n eÅŸzamanlÄ± eriÅŸimini tÃ¼m veri toplamanÄ±n Ã¶n ÅŸartÄ± yapÄ±yordu.
-Oysa ilk metadata aÅŸamasÄ± submissions yanÄ±tÄ±yla kÄ±smen ilerleyebilir.
-Yeni dar kapÄ± yalnÄ±z `sec_submissions` eriÅŸimini Ã¶nkoÅŸul yapÄ±yor;
-diÄŸer kaynaklarÄ±n yokluÄŸunu tanÄ±da koruyor. Finansal doÄŸrulama,
-adi hisse sÄ±nÄ±fÄ± ve toplam MVP kabulÃ¼ iÃ§in hiÃ§bir kapÄ± kaldÄ±rÄ±lmadÄ±.
-SEC submissions da eriÅŸilemezse iÅŸlem yine gÃ¼venli biÃ§imde baÅŸlatÄ±lmaz.
-
-Bu dalda deÄŸiÅŸenler: canlÄ± kabul Actions kapÄ±sÄ± ve ilgili sÃ¶zleÅŸme testi.
-Yerel regresyon ve GitHub CI sonucu henÃ¼z doÄŸrulanmadÄ±; PR birleÅŸimi
-baÅŸarÄ±lÄ± CI sonrasÄ±na bÄ±rakÄ±lacak. 24/100 son kalÄ±cÄ± metadata sayÄ±mÄ±dÄ±r;
-yeni doÄŸrulanmÄ±ÅŸ finansal alan ve skor hÃ¢lÃ¢ sÄ±fÄ±rdÄ±r.
-
-Sonraki gÃ¶rev: PR testlerinin sonucunu incelemek; ardÄ±ndan eriÅŸilebilir
-SEC submissions ortamÄ±nda kayÄ±tlÄ± 24/100 checkpointinden devam etmek,
-Ã¼stveri, finansal alan ve skor sayÄ±larÄ±nÄ± ayrÄ± kaydetmek.
-
-## 5 KasÄ±m 2026 â€” CanlÄ± kabul iÅŸ akÄ±ÅŸÄ± birleÅŸimi ve ilk devam kontrol noktasÄ±
-
-PR #24 main'e birleÅŸtirildi:
-https://github.com/fatalvayn-dot/us-equity-research/pull/24
-Kaynak commit `af45bde650f1b47ae622dc3ac5a98429bb236f11`, birleÅŸim commit'i
-`7ec7bb09ad09c805f7b87ce0979e9b7e9bb323b5` deÄŸerindedir. AynÄ± iÅŸi yapan
-taslak PR #23 ve yinelenen PR #25 kapatÄ±ldÄ±; eski `radar-agent` deposuna
-dokunulmadÄ±.
-
-Foundation tests koÅŸusu `42002017637`, Python 3.11, 3.12 ve 3.13 iÅŸlerinde
-baÅŸarÄ±lÄ±dÄ±r. Kesin kaynak committeki canlÄ± kabul koÅŸusu `42002017777` de
-baÅŸarÄ±lÄ± tamamlandÄ±; GitHub yÃ¼rÃ¼tÃ¼cÃ¼sÃ¼ 3/6 kaynak grubundan yanÄ±t aldÄ±. ÃœÃ§
-zorunlu SEC kaynaÄŸÄ± birlikte eriÅŸilebilir olmadÄ±ÄŸÄ± iÃ§in finansal toplama
-baÅŸlatÄ±lmadÄ±. EriÅŸim kanÄ±tÄ± 14 gÃ¼n saklanan `live-source-preflight` artifact'i
-`13403240759` iÃ§indedir. Bu koÅŸu ÅŸirket finansallarÄ±nÄ± doÄŸrulamadÄ±.
-
-Yerel devam Ã§alÄ±ÅŸmasÄ± aynÄ± 100 adayÄ± ve yeni bir durum dizinini kullandÄ±. 24
-ÅŸirket iÃ§in gÃ¼ncel SEC submissions yanÄ±tÄ± ile yÄ±llÄ±k bildirim Ã¼stverisi
-kaydedildi; tamamÄ± `metadata_available_legal_type_pending` durumundadÄ±r.
-Finansal belge ve alan aÅŸamasÄ±na geÃ§ilmeden iÅŸlem kesildi: 24/100 ÅŸirket
-Ã¼stverisi, 24 ham yanÄ±t gÃ¶zlemi, 0 finansal alan ve 0 puan. TamamlanmÄ±ÅŸ
-`report.json` bulunmadÄ±ÄŸÄ±ndan taÅŸÄ±nabilir kanÄ±t dÄ±ÅŸa aktarÄ±mÄ± aÃ§Ä±k hata ile
-reddedildi; bu kÄ±smi durum canlÄ± kabul sayÄ±lmadÄ±.
-
-Yerel birleÅŸik aÄŸaÃ§ta iÅŸ akÄ±ÅŸÄ± sÃ¶zleÅŸme testleri 4/4 ve tam regresyon 674/674
-baÅŸarÄ±lÄ±dÄ±r (Python 3.12.14). Ä°lk tam regresyon Ã§aÄŸrÄ±sÄ± `PYTHONPATH` olmadan
-51 iÃ§e aktarma hatasÄ± verdi; doÄŸru ortamla tekrarlandÄ± ve geÃ§ti.
-
-Sonraki tek gÃ¶rev: etkin sÃ¼reÃ§ bulunmadÄ±ÄŸÄ± ve kayÄ±tlÄ± kira sÃ¼resi dolduÄŸu
-doÄŸrulandÄ±ktan sonra `data/live-acceptance-20261105` durum dizininden aynÄ±
-komutla devam ederek 100 ÅŸirket Ã¼stverisini tamamlamak; ardÄ±ndan yÄ±llÄ±k belge
-ve finansal alan aÅŸamasÄ±nÄ±n sonuÃ§larÄ±nÄ± ayrÄ± sayÄ±mlarla kaydetmektir.
-
-## 5 KasÄ±m 2026 â€” GitHub Actions Ã¼zerinde devam ettirilebilir canlÄ± toplama
-
-BaÅŸlangÄ±Ã§ main: `d99cf7967db61fcdb1a2860285a4a512cf17e754` (PR #22).
-AÃ§Ä±k PR yoktu. PR #22 kaynak commitinin Foundation tests koÅŸusu
-`41975883291` baÅŸarÄ±lÄ±ydÄ±.
-
-MogadiÅŸu saatiyle 12:21'de altÄ± kamu kaynaÄŸÄ±ndan ikisi yanÄ±t verdi.
-SEC kimlik dizini ile Nasdaqâ€™Ä±n kendi liste dosyasÄ± eriÅŸilebilirdi. SEC
-bildirimleri, Companyfacts, Yahoo fiyatÄ± ve Nasdaqâ€™Ä±n diÄŸer borsalar listesi
-zaman aÅŸÄ±mÄ±na uÄŸradÄ±. KanÄ±t: `docs/evidence/live-source-preflight-2026-11-05-1221.json`.
-Bu yoklama ÅŸirketlerin finansal verisini doÄŸrulamadÄ±.
-
-Yeni iÅŸ akÄ±ÅŸÄ± eriÅŸim kanÄ±tÄ±nÄ± ayrÄ± saklar. ÃœÃ§ SEC adresi eriÅŸilebilir olduÄŸunda
-aynÄ± depodan aÃ§Ä±lan ilgili PR'da 100 adayÄ±n bildirim Ã¼stverisi ile en fazla 5 yeni
-yÄ±llÄ±k belge ve 30 finansal alan denenir. Elle baÅŸlatÄ±lan Ã§alÄ±ÅŸmada belge ve
-alan bÃ¼tÃ§esi seÃ§ilir. Ã–nceki durum paketi verilirse mevcut kontrol noktalarÄ±
-kullanÄ±lÄ±r. Veri toplama ve kanÄ±t aktarÄ±mÄ± iÅŸ akÄ±ÅŸÄ±nda ayrÄ± adÄ±mlardÄ±r.
-
-GÃ¼ncel 100 ÅŸirket kabulÃ¼ bekliyor. Mali veri toplamasÄ±nÄ±n ardÄ±ndan gÃ¼ncel
-liste/adi hisse teyidi, karÅŸÄ±laÅŸtÄ±rma, piyasa verisi ve puanlama da doÄŸrulanmalÄ±.
-
-## 5 KasÄ±m 2026 â€” CanlÄ± kabul Ã¶ncesi kaynak eriÅŸimi
-
-BaÅŸlangÄ±Ã§ main: `3226b2b3cf8b391ef09469070193123b31321292` (PR #21).
-AÃ§Ä±k PR yoktu. Ana dal CI Ã§alÄ±ÅŸmasÄ± 41963433843 baÅŸarÄ±lÄ±ydÄ±.
-`feat/live-source-preflight` dalÄ±nda canlÄ± kabul iÃ§in gerekli kamu adreslerini
-mevcut HTTP istemcisiyle yoklayan `scripts/check_live_sources.py` eklendi.
-YanÄ±t alÄ±nÄ±rsa zaman, uzunluk ve SHA-256 kaydedilir. Bu araÃ§ iÃ§erik doÄŸrulamasÄ±
-yapmaz. Hatalarda istemcinin sÄ±nÄ±flandÄ±rmasÄ±nÄ± ve varsa HTTP kodunu kaydeder.
-Bir adres yanÄ±t vermezse sÃ¼reÃ§ 1 Ã§Ä±kÄ±ÅŸ kodu dÃ¶ndÃ¼rÃ¼r ve raporu saklar.
-
-MogadiÅŸu saatiyle 08:42'de SEC kimlik, SEC bildirim, SEC Companyfacts, Yahoo
-fiyat ve iki Nasdaq Trader liste kaynaÄŸÄ± yoklandÄ±. Ä°ki liste iÃ§in ikinci resmi
-adres de denendi. Sekiz deneme zaman aÅŸÄ±mÄ±na uÄŸradÄ±. Bu oturumda eriÅŸilen
-kaynak 0/6, canlÄ± verisi doÄŸrulanan ÅŸirket 0/100 ve kabul durumu beklemede.
-KanÄ±t: `docs/evidence/live-source-preflight-2026-11-05.json`.
-SEC HTTP istemcisi, Nasdaq, fiyat ve MVP kapsamÄ±ndaki 83 yerel test geÃ§ti.
-
-EriÅŸimi olan Ã§alÄ±ÅŸma ortamÄ±nda aÅŸaÄŸÄ±daki komutla yeniden Ã¶lÃ§:
-
-```sh
-PYTHONPATH=src python scripts/check_live_sources.py \
-  --user-agent "$SEC_USER_AGENT" --output data/live-preflight.json
-```
-
-ArdÄ±ndan `docs/evidence/common100/candidates.json` ile README'deki canlÄ±
-`mvp-run` komutunu yeni durum dizininde Ã§alÄ±ÅŸtÄ±r. Kesinti olursa aynÄ± durum
-dizininden devam et. GÃ¼ncel liste, karÅŸÄ±laÅŸtÄ±rma ve deÄŸerleme kanÄ±tlarÄ±nÄ± ayrÄ±
-aÅŸamalarda tamamla. PR #21'in 18 puanlÄ±, 82 puansÄ±z raporu tarihli prototip
-olarak kalÄ±r.
-
-## 5 KasÄ±m 2026 â€” Ã–zgÃ¼n SEC bilanÃ§o denklemiyle yÃ¼kÃ¼mlÃ¼lÃ¼k doÄŸrulamasÄ±
-
-Dal: `feat/liabilities-equation-proof`; baÅŸlangÄ±Ã§ main
-`37e41efe5d5e5af1a16f9d0dd3b3c8c8d2adc7cc` (PR #20 birleÅŸimi). BaÅŸlangÄ±Ã§ta
-aÃ§Ä±k PR yoktu; Actions `41930220540` Python 3.11/3.12/3.13 Ã¼zerinde 666 testle
-baÅŸarÄ±lÄ±ydÄ±. AGENTS, proje Ã¶zeti ve Ã¶nceki durum okundu. TÃ¼rkÃ§e rapor sistemi
-yeniden yazÄ±lmadÄ±; eski radar-agent deposuna dokunulmadÄ±.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/21
-Kaynak commit: https://github.com/fatalvayn-dot/us-equity-research/commit/8956660acb39e3188721aa58ef144f89bc36f12b
-Kaynak aÄŸacÄ± `45900b14bed3d867538a5795c631b6931c7d5b8d`, 670 testin geÃ§tiÄŸi
-yerel aÄŸacÄ±n birebir aynÄ±sÄ±dÄ±r. Kaynak CI:
-https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41962692911 â€”
-Python 3.11, 3.12 ve 3.13 Ã¼zerinde 670 test ile CLI durum kontrolÃ¼ baÅŸarÄ±lÄ±.
-
-v0.35.0, SEC Companyfacts iÃ§inde literal `us-gaap:Liabilities` bulunmayan beÅŸ
-desteklenen ÅŸirket iÃ§in Ã¶zgÃ¼n yÄ±llÄ±k iXBRL bildiriminden dar bir bilanÃ§o denklemi
-kanÄ±tÄ± Ã¼retir. CIK, dÃ¶nem, USD, boyutsuz olgu, toplam bilanÃ§o eÅŸitliÄŸi ve Ã¶zkaynak
-kapsamÄ± tam eÅŸleÅŸmelidir. GeÃ§ici veya itfa edilebilir Ã¶zkaynak, aÃ§Ä±klanamayan
-kontrol gÃ¼cÃ¼ olmayan pay, ayrÄ± kapsam ya da negatif sonuÃ§ kanÄ±tÄ± reddeder. Bu yol
-yalnÄ±z literal olgu temiz biÃ§imde yoksa Ã§alÄ±ÅŸÄ±r; ilk geÃ§erli kaynak seÃ§imini
-deÄŸiÅŸtirmez ve otomatik muhasebe ikamesi sayÄ±lmaz.
-
-KayÄ±tlÄ± Ã¶zgÃ¼n bildirim mutabakatÄ±: AMD 13.927.000.000 USD, ADI 14.176.957.000
-USD, CDNS 4.678.967.000 USD, ADSK 9.422.000.000 USD ve INTC 85.069.000.000 USD.
-INTC toplam Ã¶zkaynaÄŸÄ± ayrÄ±ca 114.281.000.000 USD adi Ã¶zkaynak ile
-12.079.000.000 USD kontrol gÃ¼cÃ¼ olmayan payÄ±n toplamÄ± olarak doÄŸrulandÄ±. BeÅŸ
-seÃ§ilmiÅŸ Nasdaq deÄŸeri SEC denklemiyle tam eÅŸleÅŸti; reddedilen ÅŸirket yoktu.
-KanÄ±t: `docs/evidence/liability-equation5` ve
-`tests/fixtures/liability-equation5-sources` (manifest SHA-256
-`4f776e90ae382c4e6f3075f0541fb149f7fdf344303c38438d20b5602dd7812e`).
-
-Tarihli 3 KasÄ±m prototipi aynÄ± kesim anÄ±nda 18 puanlÄ±, 82 puansÄ±z ve dÃ¶rt zorunlu
-incelemeli sonuÃ§ verecek ÅŸekilde yeniden Ã¼retildi. BeÅŸ yeni puan ADI 74, AMD 67,
-CDNS 65,5, ADSK 57 ve INTC 20,5'tir. PuanlarÄ±n tamamÄ±ndaki 180 yÄ±llÄ±k finansal
-iÅŸlenen Ã¶zgÃ¼n bildirimle eÅŸleÅŸti. JSON, Markdown ve HTML geÃ§ici klasÃ¶rde bayt bayt
-aynÄ± Ã¼retildi; JSON SHA-256 deÄŸeri
-`abd2b819069ccf55544eefa820acb8221634e2dcd64e67f90110ce02225d6983`.
-Bu Ã§alÄ±ÅŸma sÄ±fÄ±r yeni HTTP isteÄŸi yaptÄ±; 2â€“3 KasÄ±m kayÄ±tlarÄ±nÄ± kullanÄ±r ve gÃ¼ncel
-100 ÅŸirket kabulÃ¼ deÄŸildir.
-
-Ä°lk odaklÄ± test Ã§aÄŸrÄ±sÄ± test modÃ¼lÃ¼ yolunu iÃ§ermediÄŸi iÃ§in iÃ§e aktarma aÅŸamasÄ±nda
-durdu; `PYTHONPATH=src:tests` ile dÃ¼zeltildi. Sonraki rapor denemesinde yinelenen
-`raw_sha256` anahtarÄ±, HTML sunumunda doÄŸrudan doÄŸrulamaya Ã¶zgÃ¼ alan beklentisi ve
-tekrar Ã¼retim Ã§Ä±ktÄ±sÄ±nda datetime serileÅŸtirmesi ayrÄ± ayrÄ± gÃ¶rÃ¼ldÃ¼ ve giderildi.
-Ä°lk 41 odaklÄ± testte eski 87 puansÄ±z kart beklentisinin tek satÄ±rÄ± kaldÄ±; 18/82
-sÃ¶zleÅŸmesine gÃ¼ncellendi. Son odaklÄ± koÅŸu 41/41 (38,365 saniye), tam yerel
-regresyon 670/670 geÃ§ti (295,268 saniye, Python 3.12.14). CLI durum kontrolÃ¼ ve
-`git diff --check` baÅŸarÄ±lÄ±. Kaynak commitin Ã¼Ã§ sÃ¼rÃ¼mlÃ¼ uzak CI'Ä± baÅŸarÄ±lÄ±dÄ±r;
-bu durum kaydÄ±nÄ± iÃ§eren son commit de birleÅŸmeden Ã¶nce ayrÄ±ca doÄŸrulanacaktÄ±r.
-
-Kalan engel: PLTR iÃ§in doÄŸrulanmÄ±ÅŸ gÃ¼ncel adi hisse adedi yok; ON girdisi geÃ§ersiz.
-Bu iki durum puansÄ±z kalmalÄ±. Sonraki tek gÃ¶rev, yeni bir durum klasÃ¶rÃ¼ ve Ã§alÄ±ÅŸmanÄ±n
-yapÄ±ldÄ±ÄŸÄ± zamana ait kaynaklarla devam ettirilebilir 100 ÅŸirket uÃ§tan uca kabulÃ¼nÃ¼
-Ã§alÄ±ÅŸtÄ±rmak; baÅŸarÄ±, eksik ve hata sayÄ±larÄ±nÄ± eski kayÄ±tlarla karÄ±ÅŸtÄ±rmadan kaydetmek.
-
-## 5 KasÄ±m 2026 â€” Ek tercihli sembolleri olan adi hisselerin kesin sÄ±nÄ±f doÄŸrulamasÄ±
-
-Dal: feat/share-class-corroboration; baÅŸlangÄ±Ã§ main
-48ae648975d1ca362ff9d331a82625bfea4ebefd (PR #19). AGENTS, proje Ã¶zeti,
-durum, uzak main, aÃ§Ä±k PR ve Actions incelendi. AÃ§Ä±k/Ã§akÄ±ÅŸan PR yoktu; PR #19
-TÃ¼rkÃ§e raporlarÄ± tamamlamÄ±ÅŸ ve 662 testli CI ile birleÅŸmiÅŸti. TÃ¼rkÃ§eleÅŸtirme
-yeniden yapÄ±lmadÄ±. Eski radar-agent deposuna dokunulmadÄ±.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/20
-Kaynak commit: https://github.com/fatalvayn-dot/us-equity-research/commit/90d3426ac0b864be6767ecc135096ace153cef59
-Kaynak aÄŸacÄ± 18abf252413da6cb89d34e7926c91359347601c7, 666 testin geÃ§tiÄŸi
-yerel 9d5fa46 aÄŸacÄ±yla birebir eÅŸittir. Kaynak CI:
-https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41929668290 â€”
-Python 3.11/103.164s, 3.12/147.351s ve 3.13/142.878s Ã¼zerinde 666 test ve
-CLI durum kontrolÃ¼ baÅŸarÄ±lÄ±. Son belge commitinin CI sonucu ayrÄ±ca kontrol edilecek.
-
-v0.34.0, SEC submissions iÃ§inde adi hisse sembolÃ¼nÃ¼n yanÄ±nda tercihli veya baÅŸka
-adi hisse dÄ±ÅŸÄ± sembol bulunmasÄ±nÄ± otomatik sembol uyuÅŸmazlÄ±ÄŸÄ± saymaz. Ä°stenen
-sembol Ã¶zgÃ¼n dÃ¶nemsel bildirim kapaÄŸÄ±nda aÃ§Ä±kÃ§a adi hisse olmalÄ±; diÄŸer her sembol
-aynÄ± kapakta tercihli/depositary/borÃ§ benzeri adi hisse dÄ±ÅŸÄ± menkul olarak kesin
-eÅŸleÅŸmelidir. Ä°kinci bir adi hisse, bilinmeyen baÅŸlÄ±k, eksik kapak eÅŸlemesi veya
-birden Ã§ok olasÄ± eÅŸleÅŸme reddedilir. Sembol noktalamasÄ± dÃ¶nÃ¼ÅŸtÃ¼rÃ¼lmez. SEC
-submissions ile kapak farklÄ± yazÄ±m kullanÄ±yorsa yalnÄ±z tek eÅŸleÅŸmemiÅŸ adi hisse
-dÄ±ÅŸÄ± Ã§ift kabul edilir ve iki Ã¶zgÃ¼n sembol ayrÄ± ayrÄ± kanÄ±tta tutulur.
-
-GerÃ§ek sÄ±nÄ±rlÄ± doÄŸrulama ORCL ve MCHP iÃ§in 11 yeni kamu GET isteÄŸi yaptÄ±:
-www.sec.gov 3, data.sec.gov 4, Yahoo 4. Ä°ki kesin CIK, iki fiyat ve iki yÄ±llÄ±k
-fiyat geÃ§miÅŸi geÃ§erliydi. Ä°lk koÅŸuda MCHP geÃ§ti; ORCL, submissions `ORCL-PD`
-ile kapak `ORCL PRD` yazÄ±mÄ± farklÄ± olduÄŸu iÃ§in geÃ§medi. Dar ve denetlenebilir
-kapak kuralÄ±ndan sonra aynÄ± 11 ham yanÄ±tla sÄ±fÄ±r GET tekrarÄ±nda iki adi hisse
-sÄ±nÄ±fÄ± da doÄŸrulandÄ±. MCHP ek `MCHPP` depositary/preferred sembolÃ¼ kapakta birebir;
-ORCL iki Ã¶zgÃ¼n etiketi ve tek-eÅŸleÅŸme gerekÃ§esini saklar. Ham kaynak aralÄ±ÄŸÄ±
-2026-11-04T22:44:05.147133+00:00â€“22:44:41.798655+00:00; baÅŸlÄ±k/kimlik bilgisi
-yok, 11 gÃ¶zlemli sÄ±kÄ±ÅŸtÄ±rÄ±lmÄ±ÅŸ kaynak SHA-256 deÄŸeri
-0e581a6cce000afd65b851fb859552629796a96ef3d5fdfa7b60cc9ab68ffd3b.
-KanÄ±t: docs/evidence/share-class2 ve tests/fixtures/share-class2-sources.
-
-OdaklÄ± 72 birim/entegrasyon/kayÄ±tlÄ±-veri testi geÃ§ti (27.986s). Eski tarihli
-7 ÅŸirket kanÄ±tÄ± deÄŸiÅŸtirilmedi; yeni kural altÄ±nda ORCL, Ã¶zgÃ¼n kapak yanÄ±tÄ± yoksa
-`pending_source_collection` kalÄ±r. Tek sembollÃ¼ eski 13 puanÄ±n JSON Ã§Ä±ktÄ±sÄ±
-birebir korunur. Ä°lk tam regresyonda 666 testten 665'i geÃ§ti; ortak Ã¶rnek Ã§Ä±ktÄ±sÄ±na
-iÃ§ doÄŸrulama iÃ§in eklenen `listed_security` alanÄ± eski kayÄ±tlÄ± JSON sÃ¶zleÅŸmesini
-deÄŸiÅŸtirmiÅŸti. Alan yalnÄ±z yeni doÄŸrulayÄ±cÄ± aÃ§Ä±kÃ§a istediÄŸinde Ã¼retilecek ÅŸekilde
-daraltÄ±ldÄ±; finansal sayÄ± veya sÄ±nÄ±f sonucu deÄŸiÅŸmedi. Son tam yerel regresyon
-666/666 geÃ§ti (133.482s, Python 3.12.14); CLI ve `git diff --check` ayrÄ±ca
-baÅŸarÄ±lÄ±. Kaynak commitin uzak CI'Ä± baÅŸarÄ±lÄ±; bu durum kaydÄ±nÄ± iÃ§eren son commitin
-CI'Ä± birleÅŸmeden Ã¶nce ayrÄ±ca Ã§alÄ±ÅŸtÄ±rÄ±lacak.
-Bu iki ÅŸirketlik doÄŸrulama tam 100 ÅŸirket kabulÃ¼ veya yatÄ±rÄ±m onayÄ± deÄŸildir.
-
-Kalan engel: PLTR iÃ§in doÄŸrulanmÄ±ÅŸ gÃ¼ncel adi hisse adedi yok; ON girdisi geÃ§ersiz.
-BeÅŸ desteklenen adayÄ±n literal Liabilities baÄŸÄ±msÄ±z teyidi eksik. Sonraki tek gÃ¶rev,
-Ã¶zgÃ¼n gÃ¼ncel bildirimlerde toplam yÃ¼kÃ¼mlÃ¼lÃ¼ÄŸÃ¼ oluÅŸturan kalemleri kavramsal ve
-aritmetik olarak ayrÄ± bir kanÄ±t politikasÄ±yla doÄŸrulamak; gÃ¼venli deÄŸilse adaylarÄ±
-puansÄ±z bÄ±rakmak. ArdÄ±ndan gÃ¼ncel, devam ettirilebilir 100 ÅŸirket kabulÃ¼ Ã§alÄ±ÅŸtÄ±rÄ±lacak.
-
-## 5 KasÄ±m 2026 â€” TÃ¼rkÃ§e radar ve raporlar
-
-Dal: feat/turkish-reports; baÅŸlangÄ±Ã§ main 2136438acb64c2e49319006a239a78fb1c3ef53d
-(PR #18). AGENTS, proje Ã¶zeti ve Ã¶nceki durum okundu. BaÅŸlangÄ±Ã§ta aÃ§Ä±k PR yoktu;
-main Ã¼zerindeki son Foundation tests Ã§alÄ±ÅŸmasÄ± 41824775204 baÅŸarÄ±lÄ±ydÄ±.
-KullanÄ±cÄ±nÄ±n TÃ¼rkÃ§e dil kararÄ± AGENTS ve PROJECT_BRIEF iÃ§ine kaydedildi.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/19
-Kaynak commit: https://github.com/fatalvayn-dot/us-equity-research/commit/0de9fd773a89fa00cae8161d5f6a999b56fa7380
-Uzak e5c38077ea07c1ef3dbb8a04c72d98a6812f6c92 aÄŸacÄ±, 662 testin geÃ§tiÄŸi yerel
-a81d1b5 aÄŸacÄ±yla birebir eÅŸittir. Son belge commitinin CI sonucu birleÅŸmeden Ã¶nce
-kontrol edilecek; bu kayÄ±t tek baÅŸÄ±na uzak CI baÅŸarÄ±sÄ± iddiasÄ± deÄŸildir.
-Eski radar-agent deposuna dokunulmadÄ±.
-
-Radar ve finansal HTML ekranlarÄ± ile araÅŸtÄ±rma, finansal, fiyat, yÄ±llÄ±k karÅŸÄ±laÅŸtÄ±rma,
-deÄŸerleme ve karma tarihli finansal raporlarÄ±n Markdown Ã§Ä±ktÄ±larÄ± TÃ¼rkÃ§eleÅŸtirildi.
-BileÅŸen, model, durum, eksik veri ve kaynak hatasÄ± aÃ§Ä±klamalarÄ± ortak sÃ¶zlÃ¼kten gelir.
-Bilinmeyen tanÄ±lar Ã¶zgÃ¼n koduyla gÃ¶rÃ¼nÃ¼r; baÅŸarÄ±ya dÃ¶nÃ¼ÅŸtÃ¼rÃ¼lmez. Filtre deÄŸerleri ve
-JSON sÃ¶zleÅŸmesi Ã¶zgÃ¼n kalÄ±r. Finansal deÄŸerlendirme, puan modeli, ilk geÃ§erli kaynak
-sÄ±rasÄ±, dÃ¶nem/para birimi kurallarÄ± ve kabul kapÄ±larÄ± deÄŸiÅŸtirilmedi.
-
-TÃ¼rkÃ§e kayÄ±tlÄ± Ã§Ä±ktÄ±lar: docs/evidence/turkish-reports/. Tekrar Ã¼retim:
-PYTHONPATH=src python scripts/export_turkish_reports.py
-Bu komut aÄŸ isteÄŸi yapmaz; Ã¶zgÃ¼n tarihli JSON raporlarÄ±nÄ± yeniden gÃ¶rÃ¼ntÃ¼ler.
-Ã–nceki Ä°ngilizce raporlar ve Ã¶zetleri tarihli kanÄ±t olarak korunmuÅŸtur. Yedi yeni
-HTML/Markdown Ã§Ä±ktÄ±sÄ±nÄ±n ve beÅŸ girdi dosyasÄ±nÄ±n SHA-256 Ã¶zeti manifestte yer alÄ±r.
-
-Kontrol: tam kaynak paketinden build_current_scores ile aynÄ± kesim zamanÄ±nda yeniden
-Ã¼retilen JSON, Ã¶nceki current-score100 JSON kaydÄ±yla birebir eÅŸittir. 100 aday,
-13 puanlÄ±, 87 puansÄ±z ve dÃ¶rt kritik inceleme deÄŸiÅŸmedi; kaynak tarihleri korunmuÅŸtur.
-Yeni canlÄ± istek: 0. Bu Ã§alÄ±ÅŸma gÃ¼ncel 100 ÅŸirket kabulÃ¼ veya yatÄ±rÄ±m onayÄ± deÄŸildir.
-
-Hata ve dÃ¼zeltmeler: ilk 658 testlik koÅŸuda dÃ¶rt sunum testi eski Ä°ngilizce metni
-ve eski HTML gÃ¶rÃ¼nÃ¼mÃ¼nÃ¼ beklediÄŸi iÃ§in baÅŸarÄ±sÄ±z oldu; finansal sayÄ±lar deÄŸiÅŸmedi.
-Dil beklentileri gÃ¼ncellendi; eski HTML kanÄ±tÄ±nÄ±n manifest doÄŸrulamasÄ± korundu.
-662 testlik sonraki koÅŸuda 661 test geÃ§ti; fiyat raporunda kalan bir Ä°ngilizce
-metin beklentisi dÃ¼zeltildi.
-Ä°ncelemede data-gate niteliÄŸinin Ã§evirisinin filtreyi bozabileceÄŸi gÃ¶rÃ¼ldÃ¼; makine
-kodu korundu ve buna Ã¶zel kontrol eklendi. TÃ¼rkÃ§e dÄ±ÅŸa aktarma ilk denemede yanlÄ±ÅŸ
-.json yolu ve fiyat raporunun farklÄ± tarih anahtarÄ± nedeniyle durdu; Ã¶zgÃ¼n .json.gz
-ve generated_at sÃ¶zleÅŸmeleri kullanÄ±larak dÃ¼zeltildi. Kaynak dosyalar deÄŸiÅŸmedi.
-Ä°lk git push otomatik onay incelemesinde reddedildi. Ã–nceki aÃ§Ä±k GitHub geliÅŸtirme
-ve PR yetkisi proje kaynaklarÄ±ndan doÄŸrulandÄ±; deÄŸiÅŸen 31 dosyada gizli bilgi
-Ã¶rÃ¼ntÃ¼sÃ¼ bulunmadÄ±. DoÄŸrulama sonrasÄ± normal gÃ¶nderim, komut satÄ±rÄ±nda GitHub
-kimlik doÄŸrulamasÄ± olmadÄ±ÄŸÄ± iÃ§in baÅŸarÄ±sÄ±z oldu. Mevcut GitHub baÄŸlantÄ±sÄ±yla aynÄ±
-kaynak aÄŸacÄ± ayrÄ± dala aktarÄ±ldÄ±; yeni hesap eriÅŸimi istenmedi.
-
-DoÄŸrulama: dÃ¶rt yeni TÃ¼rkÃ§e gÃ¶rÃ¼nÃ¼m/sÃ¶zlÃ¼k testi ve 30 fiyat testi baÅŸarÄ±lÄ±.
-Son tam yerel regresyon: 662/662, 131.683 saniye, Python 3.12.14. CLI status
-ve git diff --check baÅŸarÄ±lÄ±. Sekiz TÃ¼rkÃ§e Ã§Ä±ktÄ±/manifest dosyasÄ± yeniden
-Ã¼retimde birebir aynÄ±; beÅŸ girdi ve yedi Ã§Ä±ktÄ± Ã¶zeti doÄŸrulandÄ±. Uzak CI bu PR
-aÃ§Ä±ldÄ±ktan sonra, birleÅŸmeden Ã¶nce tam commit Ã¼zerinde kontrol edilecek.
-
-Devam dÃ¼zeni: mevcut US Equity Research â€“ Tek Merkez saatlik gÃ¶revi
-baÅŸlangÄ±Ã§ kontrolÃ¼nde duraklatÄ±lmÄ±ÅŸ bulundu. KullanÄ±cÄ±nÄ±n devam talimatÄ±na gÃ¶re
-TÃ¼rkÃ§e dil kuralÄ± eklenecek ve bu PR tamamlandÄ±ktan sonra mevcut sÄ±klÄ±kla yeniden
-etkinleÅŸtirilecek. Eski radar ve sanal portfÃ¶y gÃ¶revleri aÃ§Ä±lmayacak.
-
-Sonraki gÃ¶rev deÄŸiÅŸmedi: yÃ¼kÃ¼mlÃ¼lÃ¼k ve hisse sÄ±nÄ±fÄ± doÄŸrulama aÃ§Ä±klarÄ±nÄ± Ã¶zgÃ¼n gÃ¼ncel
-bildirimlerle Ã§Ã¶z; ardÄ±ndan tam, gÃ¼ncel ve devam ettirilebilir 100 ÅŸirket kabulÃ¼nÃ¼
-Ã§alÄ±ÅŸtÄ±r. Kapsam geniÅŸletme, geÃ§miÅŸ performans iddiasÄ± veya sanal portfÃ¶y aÃ§ma yok.
-
-## 2026-11-03 â€” Current-market 22-candidate collection and 13-score common100 prototype
-
-Branch feat/current-score-cohort from main 8060ed36dbb6d9de7844e1c75402a8d45df9650b
-(PR #17). Read AGENTS, PROJECT_BRIEF, development status; checked remote main,
-open PRs and Actions. No conflicting open PR, main matched, final PR #17 CI
-41579639000 passed 646 tests on three versions. Legacy repository untouched;
-pre-existing unrelated temporary source files preserved and excluded.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/18
-Source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/97c329d6812c527cfd8c09540428c484dbc92589
-Source tree 328f27c7af666d922f6e8f6380f15cb0243020f7 equals local a57142e;
-all 59 uploaded Git blobs independently matched before branch publication.
-Code/data review: PR comment 6596469421. Source CI:
-https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41585839972 â€”
-658 tests and CLI status passed on Python 3.11/131.653s, 3.12/112.885s and
-3.13/142.644s. Machine-readable evidence: docs/evidence/current-score-actions.json.
-
-v0.33.0 adds immutable score-input provenance: canonical digests, original batch
-generation dates, selected-source counts and observed-time ranges, plus missing/
-additional comparison identities. Future/naive batch dates or future selected
-observations cannot score. Caller freshness/approval flags are not adopted.
-HTML/Markdown visibly distinguish retained financials from refreshed market data;
-no report generation is presented as a full-100 financial refresh. A fixed,
-sanitized validation-stage code identifies the exact rejected financial operand.
-No numeric point bands, sector whitelist, source priority or model gates relaxed.
-A generic script builds portable gzip JSON/Markdown/HTML plus checksum manifest,
-with explicit cutoff and source/output isolation; no network during report build.
-
-Real bounded collection on the 22 input-ready common100 candidates: 103 public
-GET invocations (www.sec.gov19, data.sec.gov42, Yahoo42; internal retries excluded).
-22 exact SEC identities and valid prices, 20 histories, 18 original-share class
-reconciliations. PLTR lacks required disclosed shares; ORCL and MCHP fail exact
-ticker/class matching; ON has invalid share inputs. PLTR/ON histories remained
-unstarted, not falsely attempted. Warm cache-only repeat: zero GETs and identical
-accepted share/price/history values, original dates and evidence. Raw bundle:
-tests/fixtures/valuation22-sources (103 observations, 33 parts, 16,801,866 compressed
-bytes). No operational SQLite, credentials or request headers published.
-
-Score report cutoff 2026-11-03T05:36:21.308165+00:00: exact common100 rows,
-13 scored research hypotheses / 87 unscored / 4 critical mandatory reviews.
-13 scores: MU87, INTU78, MPWR78, SWKS68, MSFT66.5, CRM66, MRVL64.5, TXN63,
-NOW62, AMAT59.5, TYL55.5, AAPL53, SNPS53. These are dated model hypotheses,
-not investment approval or return promises. Five additional candidates (AMD,
-INTC, ADI, CDNS, ADSK) fail current SEC confirmation of literal Liabilities and
-stay unscored. No alias/equation/source replacement introduced to manufacture
-those scores. Diagnostic replay found the literal Liabilities concept absent in
-all five current companyfacts snapshots; this is missing independent confirmation,
-not evidence that Nasdaq's selected values are wrong. Recorded annual documents
-also lack an accepted exact value (four concept_not_disclosed, INTC period_or_scope_mismatch).
-These source facts are preserved in the PR follow-up; no new request for diagnosis. Other unqueried valuation sources remain missing/unstarted.
-
-All 130 operands for the 13 scored companies (nine current financial fields plus
-prior contract revenue each) match original annual iXBRL exact CIK/period/USD/
-concept contexts, using original source bodies. No new HTTP for reconciliation.
-Fresh SEC companyfacts independently confirms those values during score build.
-Original annual check details: current-score100/original-annual-checks.json.
-Retained financial batch remains 988 original observations; comparison remains
-534 per side / 514 growth results. This run refreshes 22 market/share inputs,
-not all 100 financial histories. Report JSON/HTML/Markdown, original checks and
-reproduction proof: docs/evidence/current-score100/. Collection/resume evidence:
-docs/evidence/valuation22/. Old pilot scores and all earlier evidence preserved.
-
-Validation: 24 focused scoring/provenance tests passed (0.265s), 10 focused
-provenance/export tests passed after final display update (0.207s), actual 100-row
-13-score raw replay plus cold/warm integration tests passed (15.999s). Fixed-cutoff
-CLI reproduced JSON/Markdown/HTML byte for byte; final display builder rerun also
-reproduced exactly. Full local regression 658/658 passed (127.197s, Python 3.12.14), with final
-rejected-stage display changes additionally checked by the focused 10-test run.
-The source commit CI passed; a final exact-head CI remains required after the
-output-safety follow-up. Concurrent local timings are not benchmarks. These are
-offline/recorded tests and Actions, not a fresh live 100-company acceptance.
-
-Failures/corrections: first 653-test full run had 652 pass / one old report golden
-comparison failure because additive provenance was new. Updated the legacy test
-to separately assert the new audit and still compare EVERY old score/evidence field
-unchanged; targeted replay passed. Subsequent 655-test full run passed (106.696s).
-No observed old numeric score change. New 658-test regression includes two real-
-collection tests and one safe rejected-stage test. No provider access bypass or
-rate/quota override used; no fake missing-data zeros or unsupported-sector points.
-The final follow-up atomically replaces report.json.gz and refuses to follow an
-existing output symlink into retained raw evidence. Its focused two-test regression
-passed locally (0.360s); the complete follow-up regression passed 658/658
-(217.081s, Python 3.12.14). The exact follow-up head still requires full Actions.
-
-Remaining/next concrete task: resolve literal liabilities confirmation gaps and
-unsupported share disclosures using exact original current filings with a separately
-validated adapter; preserve class ambiguity exclusions. Run a fresh, resumable
-end-to-end 100-company acceptance across scope/financial/current market inputs,
-with full missing/unattempted/error accounting and exact CI. Current prototype is
-usable as a dated research report but full MVP acceptance remains unverified.
-Do not expand scope or activate portfolios before acceptance and user usefulness
-assessment. No user action required.
-
-## 2026-11-03 â€” Exact common100 comparative inputs (v0.32.0)
-
-Branch feat/common-annual-comparisons from main a7dc5accf719fdad405c70c1b783fc3c3090c301
-(PR #16). Inspected AGENTS, PROJECT_BRIEF, status, remote main/development refs,
-open PRs and Actions. Main matched, no open/conflicting PR, previous exact-head
-CI 41577426677 successful. Legacy repository untouched; unrelated temporary
-source-part files preserved and excluded.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/17
-Source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/c70fd5c89d6ba80da4851c08c88ec027cc296927
-Verified source tree a83e66ad3e57f8918d49a698782d5c5a23955b5d equals local c6a5dda;
-all 19 uploaded blobs independently matched their committed Git SHAs.
-Source CI: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41579347214
-All 646 tests and CLI status passed: Python 3.11/65.153s, 3.12/106.344s,
-3.13/66.190s. Code/data review recorded in PR comment 6595624934.
-Final documentation-head CI is checked before merge; no local/CI/live conflation.
-
-Added candidate-driven comparative_replay and a bounded-scope offline script
-accepting multiple original document cohorts and hash-validated public bundles.
-Uses explicit aware as-of, exact symbol/CIK joins, exact document URL/hash/time,
-latest available-at-cutoff companyfacts observations and existing strict annual
-planner. No fiscal calendar guesses, tag aliases, source date rewrites or network
-transport. Conflicting same-URL/timestamp bytes and overlapping document issuers
-reject. Future observations cannot supply current operands. Source providers
-retain Yahoo->SEC->Nasdaq->Finnhub first-valid behavior; later providers not
-queried after SEC success. No environment credential access. Recorded replay
-age is explicitly unrestricted inside this replay only; live six-hour policies
-remain unchanged. Source/query dates and all arithmetic operands remain visible.
-
-Exact new common100 plan: 100 identities retained on both sides, 96 ready annual
-pairs; 534 current + 534 prior accepted values. 514 literal growth calculations,
-20 nonpositive bases with unavailable growth ratio. GEV/SNDK/BLK fail original
-annual-period verification; RY lacks a literal supported US-GAAP comparable pair.
-All four stay visible, with no fabricated values/scores. New 17 issuers contribute
-101 accepted values per side; 202/202 paired values matched exact original annual
-iXBRL CIK/period/USD/concept contexts. All checks and original URLs/hashes/dates
-are retained. This reconciles recorded public bodies; zero new HTTP requests,
-not fresh live or historical-vintage acceptance. No new financial-model, common-
-share or investment approval. No scores/ranks from this work. Old pilots preserved.
-
-Artifacts: docs/evidence/common-comparative100/ (current/prior batches/plans,
-report, explicit unresolved candidates, audit, original checks and reproduction
-proof). Repeated fixed-cutoff CLI produced byte-identical numerical/audit outputs.
-All 202 original-value checks were separately rerun with byte-identical reconciliation
-JSON; every manifest input/output checksum passed. README provides exact rerun command. They feed existing comparison/score
-interfaces without replacing main financial observations or weakening model gates.
-
-Tests: 14 focused tests passed (2.205s); full local 646/646 passed (98.747s,
-Python 3.12.14). Covers wrong identity/currency, missing/conflicting raw references,
-future observations, exact date/hash selection, stale recorded replay labeling,
-empty/unresolved candidates, no network, ordered source stop, deterministic
-synthetic rerun and source/output isolation. Actual ADBE/INTU/TYL annual bodies
-reproduce 36 paired operands; full 100 artifact reproduces all 514 calculations.
-Local tests are not Actions or live acceptance. Exact-head CI checked before merge.
-
-Failures/corrections: initial replay incorrectly let live BatchRunner six-hour
-freshness mark 433 old retained pairs stale, leaving 101 per side. Explicit
-replay-only age policy corrected this; no live TTL relaxed or observation time
-changed. An inspection command tried to read the still-uncreated output folder;
-it was corrected after the collection finished. No source or user file removed.
-First collection/warm behavior here is offline only, never counted as new live work.
-
-Remaining blocker: latest sufficient financial operands, independently confirmed
-critical facts, refreshed share counts/quotes/history and full current scored
-100-company acceptance/CI are still required. Next concrete code task: refresh
-valuation sources for supported-model candidates in the exact common100 plan,
-join these current/prior batches, reconcile critical annual operands, produce
-explained research scores and an explicit end-to-end acceptance report. Keep
-special-sector/unknown and incomplete scores withheld. MVP remains unaccepted.
-
-## 2026-11-03 â€” New 17-company financial collection and mixed 100-cohort continuation
-
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/16
-Source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/3ff708b1dffe97d338d7f239d2ebea617f1602ad
-Source tree de3be0af1f6ee68869da8d0b519c2383311a00ce matches local 6a4350c;
-each uploaded Git blob SHA independently matched before branch publication.
-Source CI: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41576906725
-631 tests and CLI status passed: Python 3.11/109.290s, 3.12/124.608s,
-3.13/111.637s. Manual review additionally required cached responses to pass
-transport origin/credential validation and original maximum response-byte bounds.
-These checks now apply before any cached body can be returned; oversized cached
-metadata remains invalid_data with zero GETs and zero accepted facts. One added
-regression raises final suite size to 632; final local 632/632 passed
-(93.212s, Python 3.12.14), and exact final-head CI is checked before merge. No copied secret, header or operational database in published evidence.
-
-Branch feat/common-financial-cohort from main
-1610fdeccb928d2dee15d9e77819c4810e73c59b (PR #15). Read main/open PRs/Actions,
-AGENTS, PROJECT_BRIEF and status; no open/conflicting PR at start, prior exact
-Actions 41566957370 passed 614 tests on all three supported Python versions.
-Legacy untouched. Existing unrelated temporary source-part files preserved.
-
-v0.31.0: mvp-run accepts public raw seed bundles. A six-hour policy skips stale/
-future observations and reuses only original fresh-in-policy bodies, without
-rewriting source times. First-valid Yahoo->SEC->Nasdaq->Finnhub selection remains.
-Seed counts and archived transport reuses are separate from actual GET calls.
-Writable state cannot be placed inside a source bundle; checksum errors cannot
-initiate network calls. Completed runs explicitly finalize full metadata.
-
-New financial-cohort CLI selects exact symbol/CIK entries across supplied dated
-batches, refuses duplicate/ambiguous identities and wrong symbols, preserves
-all original field values/periods/currencies/attempts/source/query dates and
-keeps missing firms unresolved. Caller points/approvals cannot be adopted.
-Input hashes and cohort generation dates are retained. JSON/HTML/Markdown
-explicitly identify mixed dated inputs, not a new all-100 live scan. CLI input
-and batch/report destinations cannot overwrite each other. No score/rank or
-sector/model/investment approval is created by financial assembly.
-
-Actual new-list gap: 17 identities in the common100 plan absent from the old
-financial batch. Run attempted all 238 field jobs: 186 facts (SEC168, Yahoo14,
-Nasdaq4), 141 arithmetic results, 52 pending jobs. All 17 have verified annual
-starts/ends and selected facts; all financial/identity/unit references archived.
-Cold run made 42 public transport GET invocations (internal retries/private
-Finnhub excluded), reused 35 archived fresh-in-policy responses from 37 eligible
-seeds; 2 dated Nasdaq membership seeds skipped outside six-hour policy.
-No seed was presented as a fresh HTTP retrieval. Immediate zero-work resume used
-zero public GETs, kept 186 facts/141 calculations and identical accepted fact
-values, original source dates and evidence. First as_of 2026-11-03T03:50:01.038329+00:00.
-
-New delta archive: tests/fixtures/common-financial17-sources/ (42 observations,
-18 parts), with reused originals in common-extra-sources. No operational SQLite
-published. Reports and traceability: docs/evidence/common-financial17/. All 186
-selected values independently re-extract from the three providers' exact raw
-responses. Original SEC document checks on ADBE/INTU/TYL matched 26 selected
-values; one ADBE literal contract-revenue input absent in selection and original
-remained unavailable. No tag substitution or zero fill.
-
-100-candidate continuation selects 83 retained old issuers plus 17 new ones:
-988 facts, 704 arithmetic results, zero scores. Reproducible mixed batch/report,
-portable HTML and source hashes: docs/evidence/common-financial100/. The old
-83 observations are NOT refreshed by merging. This does not establish a new
-live-100 acceptance, latest comparative periods, current prices, valuation,
-supported special-sector models or a new ranked report. Old dated two-score
-pilot remains a separate artifact; no transferred/invented score.
-
-Failures/recovery: first raw re-extraction test passed serialized date strings
-to the strict FactRequest constructor; corrected the fixture to decode dates.
-A concurrently started 630-test run reported this same test error; corrected
-focused raw replay then passed (186/186, 6.619s). No observed financial mismatch.
-Completed metadata/report had 17 issuers while one progress JSON showed 11;
-rebuilt complete metadata from hash-verified submissions checkpoint bodies,
-with no new requests/date changes, and added explicit final metadata snapshot
-plus export count refusal. The original count and recovery are archived in
-metadata-finalization-audit.json. No partial metadata was accepted as full proof.
-
-Tests: 27 focused unit/seed/cohort/MVP tests passed (5.448s), corrected 630/630
-full local regression passed (92.522s, Python 3.12.14). One additional recorded
-original-document test makes final suite 631; source-head 631/631 full local regression
-passed (94.134s, Python 3.12.14). Exact-head CI checked before merge. These are offline/recorded tests, not live CI.
-
-Next concrete task: derive and collect exact current/prior annual periods for
-the 17 new issuers and align the retained comparisons to this exact 100-company
-plan. Refresh raw valuation/share/history inputs for eligible supported models,
-reconfirm critical annual operands, then produce explained scores and a real
-end-to-end acceptance report. Continue to withhold special-sector/unknown and
-incomplete scores. Do not call this mixed continuation a completed MVP.
-
-## 2026-11-03 â€” Source-bound 100-common-share sample (latest)
-
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/15
-Source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/10111dc5324ab0c3f8f86df85d884cc225c8da7e
-Published source tree de47302e07df4f104c70af62eb0eebcdb4bcddfa matches local a5399f4.
-Source CI: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41557895303
-All 613 tests and CLI status passed: 3.11/93.392s, 3.12/103.394s, 3.13/99.444s.
-Final addition retains the new-plan price100 artifacts plus one exact raw-price
-integration test (final suite 614). Targeted 2 tests passed in 3.849s; full final
-head CI is checked before merge. Source/local full 613 must not be called 614.
-Manual review: primary class cannot be joined across contexts/symbols/venues;
-known date/exchange variants do not guess periods/classes. Sample approval is
-separate from financial/model/legal approval, and all scores remain unavailable.
-Source artifacts preserve original times; listed as-of limitations stay explicit.
-
-Branch feat/source-bound-common-sample from main
-0e3c513a86eca99b7e510b893793dba17e476406 (PR #14). Read AGENTS, PROJECT_BRIEF,
-status, main/open PRs and Actions; no open/conflicting PR at start; exact-head
-Actions 41546619377 passed 595 tests on three Python versions. Legacy unchanged.
-Unrelated pre-existing temporary files preserved and excluded from staging.
-
-Implemented v0.30.0 registered-common-sample-v1 and common-sample CLI. Rebuild
-membership from original two Nasdaq directory bodies and exact SEC identity,
-then current-in-policy SEC submissions and original latest annual registered
-class/symbol/report-period/primary-exchange evidence. No caller approval flag
-can admit an entry. Explicit fund/shell contraindications and unsupported
-investment-company SIC routes remain under review; absent flags stay unknown.
-The narrow sample gate never sets scope/legal/model/investment approval or a
-score, nor guarantees immediate tradability or the full active universe.
-
-101 candidates examined: existing 83 corroborated covers plus 18 explicit
-replacement candidates. 100 source-bound common-class/listing matches selected;
-TER remains under review because its original cover triggers the existing
-unsupported/conflicting-structure guard. TYL was an explicit reserve, not a
-relaxation or symbol substitution. Pool, exact 100 identities, per-company raw
-URLs/hashes/dates and Markdown audit: docs/evidence/common100/. Original old
-100-candidate financial/price reports and unresolved names remain preserved.
-Development sample is technology-biased, not market-representative or a tested
-investment strategy. No scores/financial completeness added by sample admission.
-
-Live source work: 18 replacement SEC metadata + 18 original annual filings +
-1 fresh SEC directory = 37 public observations; two original Nasdaq membership
-files retained at 2026-11-02 observation times within the four-day policy.
-Initial 17-name collection used 35 GET invocations; TYL reserve added 2; final
-warm repeat used zero and retained identical evidence events. Raw extra bundle:
-tests/fixtures/common-extra-sources/ (39 total observations), alongside original
-tests/fixtures/mvp100-sources/. No copied credentials, headers or SQLite in Git.
-A preliminary fresh Nasdaq retrieval failed api_error; individual endpoint
-outcomes were not retained from that failed preliminary attempt. Do not count
-recorded membership as a fresh successful Nasdaq download or hide that limit.
-
-Date parsing now handles explicit four-digit month-first numeric and supported
-English full/short title/upper-case month presentations. Unknown transforms,
-invalid dates, two-digit numeric years and spoofed date-transform namespaces
-cannot admit sample rows. Definitions checked against XBRL registry 3/4 primary
-specifications linked in README. Primary exchange matching accepts documented
-case/spelling variants only; exact company/class symbol matching remains.
-Shared legal contraindication parsing factored without changing legacy scoring.
-Public raw archive allowlist adds only official Nasdaq Trader text origins;
-credential-bearing URLs remain rejected. CLI protects candidate and bundle paths.
-
-Failures/recovery: first stricter base pass admitted 70/83 because 13 real Nasdaq
-exchange labels used known case/name variants; explicit documented label matching
-resolved these, without accepting NYSE Arca or changing CIK/symbol matching.
-An operational source-index SQLite file failed integrity_check during rebuilding;
-it was preserved. Source reconstruction now reads/hash-validates original Git
-bundles directly, with no reliance on that corrupt operational cache. The
-100-selection result was produced from original bytes, not repaired cache data.
-
-Tests: 613/613 full local regressions passed (206.012s, Python 3.12.14), including
-18 new unit/CLI/actual-cover replay tests. Earlier full 611 passed (143.431s).
-These concurrent local timings are not performance benchmarks. Four actual
-replacement covers (ADBE, INTU, TYL, unresolved TER) replay to exact report rows;
-100 artifact identity/class/hash invariants and zero-GET proof checked. Existing
-financial/valuation/scoring regressions retained. Exact-head CI checked before
-merge; no live CI or full-MVP acceptance claim. Full common-sample CLI replay
-then reproduced both report and candidate plan BYTE FOR BYTE, with zero network
-calls. Proof: docs/evidence/common100/cli-reproduction.json.
-
-A separate actual price-run now covers this exact new 100-company plan:
-100/100 valid USD regular-session observations, 100 Yahoo quote GET invocations
-plus one fresh SEC identity GET. All selected source/identity references were
-archived. Immediate zero-budget repeat retained 100/100 with zero new quote or
-identity GETs and identical values, source times and identity evidence. Sources:
-tests/fixtures/common-price100-sources/ (101 observations); dated reports,
-initial/resume proof and rerun command: docs/evidence/common-price100/, README.
-Initial generated_at 2026-11-03T01:09:40.306623+00:00; no perpetual current-price
-or executable-price claim. A new targeted integration test reconstructs all 100
-prices from their exact raw bodies/identity and checks source currency/times;
-full final-head CI is required. Earlier 613-test local full run predates this
-one added test; do not mislabel it as a local full 614-test run.
-
-Remaining/next concrete task: use docs/evidence/common100/candidates.json for
-financial metadata/document/14-field and comparable-period collection, then
-valuation/history refresh and scored report. Old 843 facts/576 calculations and
-two dated pilot scores belong to the old candidate batch; they cannot establish
-coverage for the 17 new selected companies. Preserve special-sector/unverified
-model review and critical-financial gates. A new complete financial 100-company
-acceptance run and CI remain necessary before MVP delivery. Fresh price
-coverage was verified above at its recorded cutoff, not accepted indefinitely.
-
-## 2026-11-03 â€” Candidate-driven bounded source collection and Salesforce recovery
-
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/14
-Source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/ae1d4cd3825d4176474843f71799ce005a89c708
-Tested source tree 668bf03ddf6588f034dc8cd9bf89637ee52b2766 matches local 59e09d5.
-Source CI: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41546191295
-All 595 tests and CLI status passed: Python 3.11/103.460s, 3.12/97.527s,
-3.13/95.194s. Exact final documentation head is checked before merge.
-Manual review: hard budget counts actual GET invocations, leases renew before
-source steps, failures do not become missing, identity/exchange mismatches block
-company-specific queries, classes require original disclosure, unselected historic
-numeric defects cannot replace latest values, and latest-invalid fallback is
-rejected. Source artifacts hold public bytes/URLs/times only; no SQLite or headers.
-
-Branch feat/bounded-valuation-collection from main 7e1d2be3fc68088b14c974ac307c90b3fdef8a7b
-(PR #13). Read PROJECT_BRIEF, status and AGENTS; remote main matched, no open
-PR at start; exact-head Actions 41539190808 passed 577 tests on three versions.
-Legacy untouched. Existing unrelated temporary source files preserved.
-
-Implemented v0.29.0 collect-valuation-sources CLI for 1â€“100 exact unique symbol/
-CIK candidates, with a hard 0â€“501 GET-invocation budget across all source legs,
-zero-budget cache-only mode including directory, per-URL cooldown checkpoints,
-leased/renewed state and original response archive/bundle. Shared 0.6-second
-request spacing; 10-second request timeout, 25-second budget and two maximum
-internal attempts. A GET invocation is not an individual retry. Missing, rate
-limit, access denial, timeout, invalid identity and unstarted-budget states are
-separate. Exact US-exchange identity is required before company-specific GETs.
-Independent share, price and history legs cannot approve one another. No annual
-financial refresh, financial-source priority change, capital-action/sector/
-active-common-share acceptance, score or investment approval is implied.
-
-Real bounded sample: MSFT, AMD, ORCL, AMAT, TXN, QCOM, CRM. Original selection
-requested ten symbols but only these seven existed in the retained candidate
-batch; the run and every artifact honestly use seven. Initial run made 32 GET
-invocations (www.sec.gov 6, data.sec.gov 13, Yahoo 13), retaining 32 bodies:
-7 exact identities/prices, 6 histories, 5 original-share reconciliations,
-ORCL symbol mismatch and CRM invalid share data. Initial warm repeat made zero
-GETs with unchanged share/price/history evidence. No all-100 acceptance claim.
-
-Investigation found CRM's current DEI shares were rejected because of a 2011
-unselected shares-unit row containing 133.9. Updated disclosed_shares to select
-the latest available date cohort before numeric validation, quarantine invalid
-unselected numeric rows with accession/date evidence and never correct/use them.
-The latest invalid/conflicting count still rejects; it cannot fall back to an
-older valid count. Structural, unit, chronology and exact primary-filing checks
-remain. A follow-up made 3 new GETs (CRM metadata, original 10-Q, history):
-6 dated-share reconciliations, 7 prices and 7 histories. Its cache-only repeat
-made zero GETs with all original evidence unchanged. Combined 35 public source
-observations retained, not a full financial-batch or score refresh. ORCL metadata
-lists ORCL and ORCL-PD, so existing single-class model correctly remains blocked.
-Source cutoffs and both before/after attempts: docs/evidence/collection7/;
-portable raw bundle: tests/fixtures/collection7-sources/. README gives rerun CLI.
-
-Tests: 15 new collector tests initially passed, then 16 including actual seven-
-company raw replay; two added numeric-cohort tests ensure historic quarantine
-and refusal to fall back from an invalid latest count. An initial stale-cache
-test failed because its synthetic owner exceeded its 15-minute lease; fixed the
-test to acquire a new lease for the next run, retaining strict runtime exclusion.
-27 focused valuation/recorded checks passed after the numeric-cohort change.
-Earlier full 592-test regression passed (72.804s, Python 3.12.14). Final full
-595/595 passed (71.463s, Python 3.12.14), including 18 new tests. Exact-head
-CI is checked before merge; these are offline regressions, not live CI acceptance.
-
-Remaining blocker/next code task: collect and reconcile the original current
-common-share covers for the remaining 17 sample candidates, or replace only
-unsupported candidates with explicit verified common stocks; bind accepted
-listing evidence to a 100-company plan. Then use bounded collector for missing
-valuation/history inputs and refresh required annual/comparative batches for a
-true end-to-end 100-company acceptance. Multi-class/ORCL-PD economics require a
-separate model; do not drop preferred shares into a common-share price ratio.
-Original unresolved covers (from docs/evidence/mvp100/documents.json): SPCX,
-XOM, NVS, HSBC, AZN, MUFG, TM, WFC, IBM, C, TD, TTE, DIS, VZ, NVO, UBS,
-BBVA. Several have raw documents but unresolved period/class; others have no
-original document or no annual in the recent window. These are triage states,
-not proof of inactivity or non-common status. Inspect exact original documents
-and listing instrument evidence before replacing a candidate.
-Old two-score pilot remains dated; no extra company score is claimed here.
-
-## 2026-11-03 â€” Publish scored pilot and protect HTML source evidence
-
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/13
-Published source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/21935908f498efbf0169c10da713e538579bac31
-Tested source tree 51119acd8e5fc94ef2592f5ea3ad1488a2f26f0e matches local
-25ba568 exactly. Main remained bb6b21c, no other open PR at session start;
-prior Actions 41518212940 passed. Read PROJECT_BRIEF, status and AGENTS.
-
-Source CI: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41538732876
-All 576 tests and CLI status passed on Python 3.11 (82.209s), 3.12 (85.780s),
-3.13 (84.965s). Current-session local baseline: 576/576, 69.481s on 3.12.14.
-These are offline recorded-source/unit/integration regressions, not CI live
-financial collection. Source replay retains the pilot's original cutoff and
-2 scored/98 unscored/4 critical-review counts; no new live 100-company claim.
-
-Manual review of scoring admission, literal financial definitions, critical
-risk precedence, dated-share assumptions, history statistics, HTML escaping,
-CLI paths and reproduction found a concrete defect: HTML destinations were
-omitted from the source-bundle overwrite guard. Fixed all three destinations
-(JSON/Markdown/HTML), including bundle root and nested paths for both SEC and
-market bundles. One added regression checks 12 combinations with byte-preserved
-sentinels and refusal before any report write. Targeted test passed (0.989s).
-No source evidence was overwritten. Final local regression passed 577/577
-(69.754s, Python 3.12.14); exact final-head CI is checked before merge.
-Unrelated temporary files preserved and excluded from publication.
-
-Remaining blocker: original 100-candidate sample has only 83 common-cover
-matches, 97 valuation bundles remain unqueried and sector model coverage is
-limited. Next implement bounded configurable source collection for an explicit
-verified 100-common-share plan, then actual end-to-end acceptance. Do not
-normalize missing scores or claim all-100 coverage from this two-score pilot.
-Legacy repo untouched; no paid access, credentials, orders or portfolio work.
-
-## 2026-11-03 â€” First explained research scores and portable ranked pilot (latest)
-
-Branch: feat/explainable-research-score, based on main
-bb6b21ca09c9806fd24b4544cd94c5f39539e601 (PR #12 merge). Read main, current
-PROJECT_BRIEF/status/AGENTS, comparative/valuation/provider code; no open or
-conflicting PR at start. Prior exact-head Actions 41518212940 successful.
-Main/remote checks and local source state agreed. Legacy untouched; no paid
-service, new permission, broker, portfolio, access workaround or automation.
-
-Completed v0.28.0: technology-research-v1 with explicit SIC 3571/3674/7372 routes,
-six 20/20/20/15/15/10 components and versioned published threshold hypotheses.
-Eligibility is derived from raw operating-issuer metadata, original common-share
-class/count evidence, recent US USD quote and latest available annual period.
-Explicit BDC/fund/shell or unsupported/conflicting known disclosures override
-an apparently supported SIC. Missing tags stay unknown, never false. Other
-financial/special/unknown sector models remain unscored. All nine required annual
-facts and prior comparable contract revenue are independently confirmed against
-recent SEC snapshots. Caller scores/approvals/calculations cannot grant admission.
-
-Critical financial review overrides all component points. Missing or unresolved
-required evidence withholds the entire total; no available-weight normalization.
-Literal contract revenue/PP&E payments remain required: no Revenues/Productive-
-Assets/ProfitLoss alias. Valuation uses an explicitly labeled stress scenario:
-dated disclosed shares plus one precision quantum, then 25% extra shares. This
-is not an observed count, statistical confidence interval or complete capital-
-change clearance. A returned split since disclosure requires review, not an
-automatic share adjustment. Fair value and investment approval remain absent.
-
-New daily-history adapter: exact issuer/symbol/USD/US exchange/window, bounded
-200â€“400 ordered complete rows, >=300 calendar days/>=200 completed sessions,
-no >10-day gaps, 15-minute source age, share-to-quote window and future rejection.
-Exclude the quote day from statistics, even after the close. Observed risk uses
-adjusted-close sample return volatility x sqrt(252) and last-63-session median
-close x reported volume. Low liquidity (<USD5m) or >20% quote/history price
-disagreement blocks totals. Absence of a split record does not clear issuance,
-buybacks or all capital events. Historical statistics are not forecasts.
-
-New score-report CLI reproduces JSON/Markdown/HTML from explicit input batches,
-public source bundles and cutoff, without network calls. Input/bundle collision
-protection retained. Portable Turkish HTML browser shows ranking, per-component
-points, exact financial inputs/periods/source hashes and all unscored reasons.
-Open docs/evidence/score-pilot/report.html. Model rules/limits:
-docs/RESEARCH_SCORE_MODEL.md; reproduction and bounded live commands in README.
-Status CLI now clarifies that it does not probe providers and that zero full-MVP
-acceptances does not mean zero individual source checks. No false completion.
-
-PILOT cutoff 2026-11-02T21:33:48.135379+00:00 (2026-11-03 local): retained
-100-candidate financial and 80-issuer current/prior comparison batches plus
-recent retained SEC source snapshots and seven new market observations. Calls:
-3 Yahoo quotes, 3 Yahoo one-year daily histories and 1 SEC directory invocation,
-excluding internal retries. Base 13-observation valuation bundle reused without
-changing dates; overlay is tests/fixtures/score-market-sources/. One earlier
-MSFT history availability probe was separate, not included in these seven calls.
-No subscription CSV, credentials or authenticated endpoint used. Official SEC
-SIC and Yahoo adjusted-close definitions checked; score thresholds are our
-research hypotheses, not SEC/Yahoo endorsements or calibrated investment success.
-
-Result: 100 candidates, 2 research scores (MSFT 66.5, AAPL 53.0), 98 unscored,
-including 4 critical financial reviews. Both scored companies have 9 confirmed
-annual inputs plus a confirmed prior revenue value; six components sum exactly
-to the published total. NVIDIA's required contract revenue and PP&E inputs were
-absent, so it remained unscored. Remaining 97 valuation bundles were unqueried
-in this bounded pilot. These are dated annual inputs, not fresh full-100 financial
-updates, TTM or a complete investment-risk review. Risk/value/strength separate.
-
-Live helper integration was then verified in a separate state/cohort. It now
-seeds dated observations and refreshes expired SEC/price data through the existing
-collector, rather than permanently using six-hour-expired fixtures. That cohort
-reused recent SEC/identity caches (0 GETs), fetched 3 quotes +3 histories, then
-repeated with ZERO source/quote/identity/history GETs and unchanged sourced values,
-times, component points, metrics and ranking. Separate replayable market bundle
-and evidence: tests/fixtures/score-helper-market-sources/ and
-docs/evidence/score-pilot/live-helper-validation.json. Financial annual/comparative
-inputs remain recorded; new annual periods/conflicts correctly require updates.
-
-Tests: final 576/576 full local regressions passed on Python 3.12.14 (69.131s),
-including 23 new scoring/history/recorded/CLI tests. Earlier 575-test full run
-also passed (65.909s). Remote matrix is checked before merge. Includes exact raw-source replay,
-independent statistics-reference calculations, all six point sums, source/model
-admission, financial critical-vs-favorable precedence, missing/negative/zero,
-sector/legal/split/liquidity/price mismatches, future/stale/gapped/null data,
-quote expiry removing scores, counter-injected approvals, escaped native/JSON
-HTML and protected CLI destinations. Initial 6-test recorded run had one HTML
-formatting error on JSON-serialized Decimal strings; corrected rendering to
-accept both native Decimal and serialized numbers without changing finance.
-All 6 then passed. No financial/statistical/primary-source reconciliation failure.
-Diff and CLI checks passed. An unrelated temporary worktree file was preserved
-and excluded from staging; no user changes were removed.
-
-Remaining/next concrete task: complete a verified active 100-common-share sample
-(original record has only 83 cover matches), collect missing valuation/history
-sources for supported eligible issuers, refresh annual/comparative batches where
-needed and perform the actual 100-company acceptance run. Keep unsupported/
-special models and incomplete firms unranked; a separately verified semiconductor
-literal-Revenues/productive-cash-payment model may be developed, never an alias.
-These pilot scores are not a completed MVP or an investment recommendation.
-Full sector coverage, qualitative risk, strategy performance and all-100 active
-share acceptance remain unverified. P2/P3/P4 deferred; no invented percentage.
-
-## 2026-11-02 â€” Original-filing-bound shares and valuation indications (latest)
-
-Branch: feat/market-cap-valuation, based on main
-dcb50c8d461ef7b71557ba4ef9cbb05d3d35536b (PR #11 merge). Read main status,
-PROJECT_BRIEF/AGENTS and source adapters. Remote heads matched local main; no
-open PR or conflicting work. Prior final-head Actions 41506243130 successful.
-Legacy untouched; no new project, credential, access workaround or automation.
-
-Completed v0.27.0: exact SEC DEI disclosed-share extraction, original primary
-filing/class reconciliation and source-bound capitalization/ratio indications.
-Shares are positive integral shares, not weighted-average/issued shares or
-monetary fields. Latest nonfuture exact DEI observations require the explicit
-share unit, filing availability, <=120-day date and <=6-hour source snapshot.
-SEC submissions/accession/form/filing date/primary URL and original 10-Q/10-K
-CIK, instant, non-dimensional shares unit/count and common-security cover must
-agree. Multi-ticker, class-labeled, dimensional, preferred/depositary or conflicting
-evidence is withheld. Precision and all source times/URLs/hashes are preserved.
-
-Indicative capitalization = sourced Yahoo regular-session USD price times dated
-original-filing-verified common shares. Three literal ratios: contract revenue,
-issuer NetIncomeLoss and OCF less PP&E payments divided by the indication.
-Missing operands remain absent, negative results remain negative. No Revenues,
-ProfitLoss or productive-asset-payment alias. Each available annual numerator is
-independently confirmed against fresh exact-period SEC companyfacts; conflicts
-block rather than replace the first selected source. Original field trails and
-Yahoo->SEC->Nasdaq->Finnhub priority remain intact. Derived capitalization is
-not a provider market-cap observation. Fair value, sector/scope approval and
-investment scores remain absent; capital changes since disclosure are unverified.
-
-New CLI: valuation-report --input --source-bundle --as-of --output --markdown.
-It evaluates provided raw observations with no network request, requires an
-explicit cutoff, rejects future/stale prices and protects bundle/input paths.
-Bounded three-company live verification helper reuses original-source caches
-and a run lease. Portable source export excludes operational SQLite. Reproduction
-commands and economic limitations: README and docs/DISCLOSED_SHARE_VALUATION.md.
-SEC's official API documentation was checked; no API key is required for these
-public endpoints. This is not a new investment model or a 100-share acceptance.
-
-REAL SAMPLE, cutoff 2026-11-02T20:00:15.589376+00:00: AAPL/MSFT/NVDA, three
-DEI counts matched exact original 10-Q disclosures (dated 2026-07-17,
-2026-10-22 and 2026-08-21 respectively). Ten available annual values matched
-fresh SEC companyfacts (AAPL 4, MSFT 4, NVDA 2); seven ratios calculated.
-Financial annual periods and first-selected facts remain from the retained
-recorded 100-candidate input, not a full refresh or TTM. Thirteen public source
-observations: nine SEC source GET invocations, three Yahoo quote GETs and one
-SEC directory GET (transport-internal retries excluded). Exact raw bundle:
-tests/fixtures/valuation-sources/. Report/audit/manifest: docs/evidence/valuation-sample/.
-The 100-candidate report has three indications, 97 pending source bundles (not
-queried by this sample), zero rejected and zero scores. All fair values absent.
-
-Immediate cache-only repetition: zero source, quote and identity GET invocations;
-all original prices, disclosed counts, source hashes/times, metrics and indicated
-capitalization values unchanged. Report evaluation cutoff advanced without
-relabeling source observations as fresh. Original capture audit/cutoff retained
-on export; later resume counters are separate. The initial helper looked for the
-price GET count at the wrong dictionary level; corrected exported top-level
-count from the preserved nested summary (3), with explicit correction trail.
-No source value/timestamp changed. Replay at +16 minutes rejects all three
-expired prices and cannot claim a current valuation.
-
-Separate access diagnostics: five bounded GET invocations. Yahoo v7 quote timed
-out; quoteSummary returned access_denied. First AAPL submissions attempt timed
-out; MSFT submissions and Nasdaq AAPL info succeeded. Nasdaq's Common Stock
-label was observed but quote currency was null, so it granted no market-cap or
-scope approval. Two successful public probe bodies archived separately at
-tests/fixtures/valuation-access-sources/. Direct provider market-cap values
-accepted: zero. These probes are additional to, not part of, the 13-observation
-sample. No quota bypass, host rotation, cookies, tokens or new access was used.
-
-Tests: final 553/553 full local regressions passed on Python 3.12.14 (58.166s),
-including 24 new valuation unit/recorded/CLI tests. Earlier 551-test full run also
-passed (59.857s), followed by the 24-test targeted run (5.235s). Remote matrix is
-checked before merge. Covers literal units/identity/periods, ambiguous/latest
-rows, stale/future/malformed source data, primary class/precision, SEC conflicts,
-calculation injection, Decimal precision, missing/negative cases, isolated bad
-companies, exact recorded reconstruction and CLI bundle protection. One recorded
-assertion initially expected nine available annual confirmations instead of ten
-(NVDA has an additional OCF operand without complete PP&E ratio); corrected the
-count, without changing validation or source values. No live share/financial
-reconciliation failure. Diff/CLI checks pass; publication links follow in PR.
-
-Remaining/next concrete task: validate the capital-change window and implement
-an explicit versioned nonfinancial-sector research score model using these
-source-bound inputs, with critical financial review overriding totals. Then
-collect the remaining verified common-share sample and run real 100-company
-acceptance. Original universe still has only 83 common-share cover matches;
-100 current active common shares are not accepted. 97 new valuation source
-bundles remain unqueried, special/unknown models remain unapproved, all scores
-and ranks absent, and MVP acceptance remains FALSE. No 500+ expansion or P3/P4.
-
-Publication: https://github.com/fatalvayn-dot/us-equity-research/pull/12
-Source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/f85867bc73d12862db6f7b3121d800d14b8d0bf4
-Source Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41517767392
-All 553 tests plus CLI status passed on Python 3.11/3.12/3.13; all job logs
-inspected (53.268/59.317/56.780 seconds). Source tree
-033198f0e627c1e28fffd60bb160eeaee8fb6d67 matched the local tested tree.
-Manual review checked source order vs independent confirmation, exact class/
-unit/period matching, missing/negative/rounding rules, protected outputs, fresh
-vs recorded evidence and the prohibition on interpreting indications as approved
-scores/fair values. Documentation-head CI and merge SHA are recorded in PR #12.
-The first upload-manifest read failed because the transient helper was absent;
-it was recreated before any remote mutation. No repository data was lost.
-
-## 2026-11-02 â€” Portable research browser and non-compensating financial review (latest)
-
-Branch: feat/financial-risk-assessment, based on main
-2a27a6dc405ccfe31ce02df2e00f9e85a25c8253. Checked remote heads and main, open
-PRs (none), PROJECT_BRIEF/status/AGENTS and prior exact-head Actions
-41498364737 (success, Python 3.11/3.12/3.13). No conflicting work observed.
-Legacy repository untouched. User reconfirmed autonomous technical decisions
-and working-prototype priority. No new permissions, service or automation.
-
-Completed v0.26.0: portable searchable/filterable HTML research browser with
-100 candidate cards, exact periods, 843 collected values, 576 calculations,
-source links/hashes and explicit missing/attempted-source states. Open
-docs/evidence/risk100/report.html locally. Regenerate JSON/Markdown/HTML using
-the README research-report command. No server, external script or installation
-is needed to inspect the saved HTML. CLI output destinations are checked for
-input/output collisions and written atomically per file. Escaped issuer/source
-text cannot inject markup into the page.
-
-Added financial-review-v1: exact Assets/Liabilities balance deficit and same-
-annual-period loss plus operating cash outflow require mandatory review.
-Operating losses and classified current balance shortfall are watch signals.
-Each check revalidates issuer, definition, currency, period, chronology and raw
-source hash. Explicit annual 350â€“380-day periods and a 550-day period-end age
-guard prevent quarterly/ancient figures passing as current annual checks.
-Missing/invalid evidence remains unresolved; a critical trigger takes priority
-over favorable or incomplete other checks. No insolvency finding, debt proxy,
-sector approval or overall risk clearance is inferred. Original inputs and
-observation times are preserved. All investment scores/ranks remain absent.
-
-Recorded 100-candidate replay: 4 mandatory reviews (ABBV/PM/DELL/MCD reported
-balance deficits), 44 unresolved quantitative screens and 52 without a trigger
-in these four checks. Watch signals: 20 current balance shortfalls and two
-operating losses, overlapping company categories. Zero network requests for
-this reassessment. These are not a fresh financial run, original-statement
-independent revalidation of all 843 values, or live acceptance. Original 83
-common-share cover matches still do not establish the required current active
-100-share universe. Four check outcomes are screening-policy hypotheses, not
-calibrated risk probabilities. Details: docs/FINANCIAL_REVIEW.md.
-
-Tests: final 529/529 full local regression passed on Python 3.12.14 (58.418s),
-including 16 new assessment/browser/CLI tests. Earlier 528-test full regression
-also passed (58.411s). Remote matrix is checked before merge. Coverage includes critical-over-missing
-precedence, favorable-other-figure non-compensation, zero vs missing, exact
-identity/currency/concept/period/hash, old/future data, input immutability,
-invalid-company isolation, HTML escaping, CLI collision refusal and deterministic
-100-candidate artifact reconstruction. Initial 13-test run had two integration
-errors from decoding already typed report facts; corrected by reconstructing
-Fact directly, with no financial-validation relaxation. All 13 then passed.
-One trailing README blank line found by diff check was removed.
-
-Live valuation diagnostics: four bounded single-attempt GET invocations across
-two Yahoo and two Nasdaq endpoints. Both Yahoo endpoints and Nasdaq info timed
-out. Nasdaq summary returned a market-cap string but lacked explicit currency
-and market timestamp for that field; it was not accepted as a valuation input.
-No raw response was archived for this diagnostic, so it is not replay/live
-financial acceptance evidence. No access workaround was attempted. Outcomes:
-docs/evidence/valuation-access-diagnostics.json. Public SEC financial-statement
-guide checked as conceptual documentation; thresholds are our research policy.
-The optional equity skill router's linked shared resources were unavailable;
-implementation followed this repository's authorized source/model contracts.
-
-Remaining/next concrete task: obtain source-bound market capitalization or
-class-compatible share-count/price inputs with explicit units, currency and
-observation times; implement versioned sector-eligible valuation and explained
-score components, then finish the verified 100-share sample and real acceptance
-run. No generic/special-sector score is approved by this change. The delivered
-HTML is a working evidence-inspection prototype, not the accepted ranked MVP.
-Commit/PR/exact CI links are recorded in the publication follow-up below and PR
-discussion. Do not report local tests as Actions or recorded inputs as live data.
-
-Publication: https://github.com/fatalvayn-dot/us-equity-research/pull/11
-Source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/76bd7d78574cf3607fbfd0b376871c7bdbccb27d
-Source Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41505752772
-Source CI passed: all 529 tests and CLI status on Python 3.11/3.12/3.13.
-All three job logs were inspected; test durations 33.846/62.743/63.620 seconds.
-Evidence: docs/evidence/financial-review-tests.json and financial-review-actions.json.
-Exact source tree 3d1ae7058b72f80676b94d0e28398adbaa736135 matched the local
-tested tree. Manual review checked source/period revalidation, critical-before-
-missing precedence, no risk clearance/model admission, escaped HTML content,
-output collision checks and retained numeric regression counts. Source CI
-and final documentation-head CI results are recorded before merge in PR #11.
-
-## 2026-11-02 â€” Reference review and exact liquidity/operating inputs (latest)
-
-Branch: feat/liquidity-operating-analysis, based on main
-1338a40a830d8781acb22636dba8de96f33a49aa (PR #9 merge). Main fetched; inspected
-remote heads, open and recent merged PRs, README/AGENTS/PROJECT_BRIEF/status,
-provider/model/SQLite/report code and original evidence. No open/conflicting PR
-at start. Prior exact-head Actions 41484828688 successful. Baseline 492 tests
-passed again locally (30.073s). Legacy untouched; no new main project created.
-Connector branch-search argument binding failed; remote heads were read using
-git ls-remote instead. No data or repository state changed by failed reads.
-
-TRADE28 read-only audit: pinned Jakeschincariol/day-trader-skill commit
-3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd, MIT copyright 2026 Jake Schincariol,
-stdlib Python >=3.8; plugin manifests and external Alpaca MCP example reviewed.
-No reference installation, imports/execution, tests, broker or credential setup;
-no third-party code copied. Five requested modules reviewed. Detailed source-
-linked license/dependency/data/security/model decisions and independent criticism:
-docs/reviews/TRADE28_REVIEW.md. Preserve stronger existing provenance/identity;
-do not copy revenue/net-income alias merging, arbitrary unit fallback, inferred
-Q4, loose YoY dates, symbol punctuation conversion, quota-host rotation or
-missing-price/freshness defaults. Batch queries and input-bound risk gates are
-future design candidates. News, technical signals, simulation and portfolio work
-remain deferred. Monte Carlo resampling is not a future-success probability.
-PROJECT_BRIEF records the newly approved P0/P1 and non-compensating risk priority.
-
-Completed v0.25.0: five literal fields AssetsCurrent, LiabilitiesCurrent,
-CashAndCashEquivalentsAtCarryingValue, OperatingIncomeLoss, GrossProfit. Seven
-new traceable calculations: current ratio, cash-equivalents/current-liabilities,
-working capital, two operating and two gross margin variants. No accounting
-aliases, inferred debt/EBIT/cash aggregation or derived gross profit. Exact
-instant-vs-duration operands use the same issuer/end/currency/definition/as_of
-and raw-proof contracts. Instant-only reporting now calculates liquidity without
-inventing annual starts. Negative working capital and operating losses remain
-literal; negative balance inputs and nonpositive ratio bases are withheld.
-Model/scope/investment approvals remain false, including special/unknown sectors.
-A low current ratio or negative book working capital is not an insolvency finding.
-
-MVP plan now includes 14 literal fields. An explicit annual end with unresolved
-start requests five instant fields and defers nine duration fields; no guessed
-dates. Default source order remains Yahoo->SEC->Nasdaq->Finnhub, first valid
-stops. Unsupported local adapters do not create an HTTP request. Cached/source
-recordings are not relabelled as fresh; source observation times stay unchanged.
-Original 100-candidate record remains preserved. Expanded original-source replay:
-470 additional field jobs, 307 accepted and 163 pending (121 SEC missing,
-27 unsupported/15 invalid outcomes; lower-source availability is explicit).
-Combined 100-candidate report: 843 facts and 576 arithmetic results, including
-72 current ratios; 98 review-required and 2 period-unresolved companies. Original
-recorded sector profiles are preserved as review labels, not fresh approvals.
-No new HTTP request in this replay, and no new 100-company live acceptance.
-
-Separate fresh connections: AAPL/MSFT/NVDA SEC companyfacts fetched in three GET
-invocations; all 15 selected fields matched the exact original annual iXBRL
-issuer/period/USD concepts. Six original public observations (3 fresh financial
-responses +3 original annuals) stored in a bounded hash-checked source bundle.
-Separate current price sample: 3/3 Yahoo prices accepted with one fresh SEC
-identity GET and three Yahoo GET invocations; four raw observations archived.
-Old 100-price snapshot was revalidated as recorded evidence, not treated as
-current beyond its 15-minute cache freshness. All tests/CI replays are offline.
-
-Tests: 513/513 local tests passed on Python 3.12.14, 53.691s (492 baseline +16
-new unit/integration tests +5 recorded/primary-source tests). All 307 additional
-facts re-extract from exact original companyfacts bytes; all 15 fresh values
-reconcile to original iXBRL. Coverage includes missing/zero/negative amounts,
-no total-vs-current or cash/operating aliases, wrong issuer/currency/period,
-future proof, precision, instant-only report, first-valid stopping and unchanged
-legacy numeric results. Four outdated plan-size/deferred-field assertions failed
-across two early targeted runs (3, then 1); updated to 14 fields/five instant/
-nine duration expectations without relaxing financial validation. New calculation
-tests passed first run. No fresh provider/original-value mismatch. Working-tree
-capture policy_version fields retain their original capture label; release bump
-affects future checkpoint keys, not recorded numeric evidence. CLI and diff checks
-are required before publication; corrected full matrix CI is checked before merge.
-Evidence: docs/evidence/liquidity100/, current-price-sample/, liquidity-tests.json.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/10
-Code commit: https://github.com/fatalvayn-dot/us-equity-research/commit/3975a0ff181f36f76efd4ae1a1426fab6b522275
-Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41497740509
-All 513 tests plus CLI status passed on Python 3.11/3.12/3.13; all job logs
-inspected (53.010/50.431/39.091 seconds). No failing matrix job. The published
-tree cc30dd1a30f8a1a9b59b291b237b55526aa6ad4b matches the local staged/tested
-implementation plus release metadata. Manual code review checked exact period/
-unit handling, no aliases or guessed starts, negative/zero balance rules,
-unsupported-provider stopping and unapproved-sector/no-score invariants.
-Documentation follow-up CI is checked before merge; exact-head CI and merge
-SHA are recorded in PR #10 discussion.
-
-Remaining: 100 verified active common-share coverage is not accepted (original
-83 cover matches); 439 combined attempted field outcomes remain pending, 90
-duration jobs deferred for ten missing starts, and 28 fields unattempted for two
-missing annuals. Alternative literal definitions are not all required by every
-model; these are field-job counts, not an economic completeness threshold.
-Zero sector-approved investment scores/ranks; source-bound valuation and generic
-sector eligibility remain missing. No investment-ready company count established,
-no fabricated overall completion percentage and MVP acceptance remains FALSE.
-Next concrete code task: unify financial suitability, valuation and risk outputs;
-add source-bound valuation inputs and an explicit versioned generic-sector model
-with mandatory critical-risk gates before weighted scores. Unknown/special or
-incomplete issuers stay unranked. Then complete the verified 100-share sample and
-run the reproducible report. P2/P3/P4 cannot delay that work.
-
-## 2026-11-02 â€” Live source-bound Yahoo prices for 100 candidates (latest)
-
-Branch: feat/yahoo-market-price, based on main
-9676b5c298299c418b4eea6941e34468dc3f119b (PR #8 merge). Fresh clone recovered
-current GitHub sources after workspace cleanup; main and PROJECT_BRIEF/status
-reviewed. No open PRs or conflicting work at start or before publication. Previous
-exact-head Actions 41474627084 successful. Legacy repository untouched.
-
-Completed v0.24.0: separate immutable MarketPrice contract, strict Yahoo chart
-regularMarketPrice adapter, bounded resumable price-run CLI and portable raw
-source export. Prices are USD per share, distinct from accounting periods, NAV,
-adjusted closes, after-hours prices or market cap. Exact uppercase class symbols
-(no punctuation alias), fresh raw SEC-directory symbol/CIK binding, explicit
-matching US exchange labels, EQUITY metadata and aware market/source times are
-required. Missing/invalid/old/future responses never become zero prices. Positive
-Decimal values preserve exact JSON precision. First observed availability equals
-original retrieval; it is not backdated to market time. Immutable approval flags
-cannot be constructor-injected. EQUITY/directory membership do not prove common
-share or sector-model eligibility; all companies remain unranked and in review.
-
-Pacing/timeouts/size limits/sanitized quota/access/network errors reuse the HTTP
-transport. Price response TTL is 15 minutes; SEC identity TTL one day; quote-age
-limit four calendar days, explicitly separate from response age and permitting
-common market closures. Original public responses are incrementally archived;
-restarts retain raw bytes and observation times. Renewable run lease prevents
-concurrent writers. Zero-work mode never fetches missing/expired data or identity.
-The default price state directory is separate from MVP financial reports. Yahoo
-valid prices stop fallback; absent/failed Yahoo outcomes expose SEC unsupported
-market-quote field plus unconfigured Nasdaq/Finnhub quote adapters with no HTTP
-request claimed for those entries. SEC identity fetch is counted separately.
-Missing/invalid successful response bodies retain their raw source evidence.
-
-REAL RUN on 2026-11-02: 100/100 existing candidates yielded contract-valid Yahoo
-regular-session prices. SEC exact CIK/class-symbol binding and USD/exchange/time
-contracts passed for every selected price; 36 NMS and 64 NYQ. Original price
-observations span 16:26:53.900693â€“16:32:52.493309 UTC. Collection made 100 Yahoo
-GET invocations and one SEC-directory GET invocation (internal transport retries
-are excluded from these counters). A separate initial one-GET AAPL availability
-probe preceded collection and is recorded separately; it is not an accepted
-identity-validated batch input. No authenticated/paid source or new access.
-
-All 100 price values and both price/identity source references are backed by
-101 exact public observations in the portable raw bundle. Every stored report
-hash and every parsed price was checked against the original source bytes.
-Immediate max-new-prices=0 rerun retained all 100 original prices, market times,
-retrieval times and raw hashes with ZERO price and ZERO identity GET invocations.
-That rerun is cached reproduction, not another fresh live run. Evidence:
-docs/evidence/price100/, tests/fixtures/price100-sources/, price-probe.json.
-README gives collection/cache-only/export commands. CLI outputs source-bound
-JSON and readable Markdown; operational SQLite files are not published.
-
-Tests: 492/492 local unittest tests passed on Python 3.12.14, 32.465 seconds
-(457 regressions +30 unit/CLI/integration tests +5 real-recorded regressions).
-Covers exact class/CIK/endpoint, ETF/foreign/unknown exchange rejection, Decimal
-precision, invalid/duplicate JSON, missing vs API/quota, explicit USD, separate
-market/response/identity age and future rejection, local fallback vs HTTP,
-first-valid stopping, cache restart/zero-work budgets, lease conflict, safe CLI
-errors/export, retained missing-response proof and reconstruction of all 100
-actual prices from both original source bodies. CLI status and diff check pass.
-Earlier 484-test regression run also passed; initial 492-test run took 35.867s.
-Initial PR CI 41483836238 exposed a Python 3.13 test-only exception mismatch:
-dataclasses.replace rejects init=False approval injection with TypeError rather
-than ValueError. The protection itself worked; the assertion now accepts both
-version-specific rejection types. The 3.11 job passed, 3.13 failed one test and
-the 3.12 job was cancelled. Review also clarified the future identity diagnostic
-as future_observation rather than stale_identity; both reject the observation.
-The full local 492-test regression rerun passed after the corrections. No terminal
-live-provider failure was reported. A status-edit helper stopped before writing
-because of a string/Path mix; corrected without changing source data or test results.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/9
-Initial source commit: https://github.com/fatalvayn-dot/us-equity-research/commit/49b0d92ba5f37836ca73e48f73bacc9514bbbf0b
-Compatibility/diagnostic fix: https://github.com/fatalvayn-dot/us-equity-research/commit/735bf48ac273b328664331bf704426831a65f811
-Corrected matrix run: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41484335857
-Corrected Actions 41484335857 passed all 492 tests plus CLI status on Python
-3.11/3.12/3.13; all three job logs inspected (34.963/38.318/32.761 seconds).
-Published corrected source tree dd393b98ab0aeafa85cb4fe10d0b0d32aa4309f9 exactly
-matched the tested local source tree. Documentation follow-up CI must pass before
-merge; final exact-head CI and merge SHA are recorded in PR #9 discussion.
-Evidence: price-tests.json. Recorded-response CI is not a fresh live acceptance.
-
-Remaining MVP blockers: no source-bound market-cap/share-count valuation bridge,
-no accepted generic operating-sector eligibility/scoring path, only 83 registered
-common-share cover matches in the original 100 financial candidates, unresolved
-annual/financial fields. These 100 prices are NOT 100 accepted common-share
-investment analyses. Zero scores/ranks and MVP acceptance remains FALSE.
-Next concrete code task: join the existing exact financial, comparative and price
-inputs into a versioned general operating-company eligibility/score contract;
-obtain exact sourced valuation inputs, withhold incomplete components and keep
-bank/insurance/REIT/BDC/unknown profiles in review. Test numerical thresholds,
-operand provenance and missing-value behavior; then run the 100-company report.
-Do not expand to 500+ or backtests before usable-MVP acceptance/user assessment.
-
-## 2026-11-02 â€” Source-bound annual comparisons and growth CLI (latest)
-
-Branch: feat/comparable-annual-inputs, based on main
-77ca70c8d1927888806de607f1f7fba622af7375 (PR #7 merge). Fetched main;
-no open PRs or conflicting source work; previous exact-head Actions 41454028341
-successful. Reviewed PROJECT_BRIEF and DEVELOPMENT_STATUS. Legacy untouched.
-
-Completed v0.23.0: reparse original annual document contexts, discover explicit
-prior start/end dates from the same annual accession and exact accounting tag,
-then emit separate current/prior research-batch plans. Discovery selects periods,
-not numeric financial winners, and never counts a provider as tried. No fiscal
-start inferred from fy/fp/frames or subtracting a year. Conservative comparability
-requires consecutive 350â€“380 day full years with <=7-day length difference,
-including 52/53-week years. Stub years, ambiguous periods and conflicting values
-stay unresolved. Literal broader accounting concepts remain separate.
-
-New comparative-report CLI revalidates both original ordered source trails and
-exact issuer/currency/accounting contexts before calculating current/prior - 1.
-SEC operands must share accession, original snapshot hash/time and filing date.
-Both full operand facts and original collection attempts remain in JSON; Markdown
-shows each arithmetic/missing result. Nonpositive prior bases produce no value.
-No investment score/rank or general sector approval. Business-perimeter/accounting
-policy comparability and special/unknown sector models still require review.
-Gzip batch inputs and safe atomic report export are supported. Prior plans can
-also be used for fresh ordered research-batch collection.
-
-Recorded original-source replay: all 100 candidates considered; 80 companies
-have comparison plans, 5 lack a matching literal prior-period pair and 15 are
-deferred (12 without a verified annual context, 3 invalid original evidence).
-347 current +347 prior facts accepted by actual adapter/resolver contracts;
-Yahoo duration adapter returns local unsupported_field, SEC is valid, lower
-sources stop unqueried. 334 arithmetic growth results; 13 nonpositive bases
-remain unavailable. All original source observations preserved, replay cutoff is
-current session time, ZERO new HTTP requests. This is recorded-source replay,
-not a new live run, freshness acceptance or historical-vintage dataset. Original
-100-candidate live acceptance limits from PR #7 remain unchanged. Evidence:
-docs/evidence/comparative100/ (compressed full report/batches, exact query plans,
-audit, Markdown, file hash manifest); raw responses reuse immutable PR #7 bundle.
-Reproduce with README commands and scripts/verify_comparative_inputs.py.
-
-Tests: 457/457 local unittest tests passed, Python 3.12.14, 47.615s (426
-regressions +28 unit/CLI tests +3 real-recorded regressions). Coverage includes
-52/53-week calendars, dates not inferred, stub/gap rejection, exact annual
-accession, wrong identity/URL/future observation, ambiguous/conflicting values,
-foreign currency, source-order/scope injection, zero/negative base, literal
-semantic labels, precision/magnitude bounds, compressed CLI export/destination
-collision and all 334 real-recorded calculations/694 input source references.
-CLI status and git diff --check passed. Evidence: comparative-tests.json.
-Initial new-test run found a duplicate test-helper argument (18 tests passed,
-1 error); corrected the fixture construction; subsequent 28-test and full457
-runs passed. No failed live API request or new access requirement this session.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/8
-Code commit: https://github.com/fatalvayn-dot/us-equity-research/commit/61ed2678b27d1133de7387ee7553341b7c4f22cf
-Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41474272724
-GitHub Actions passed all 457 tests plus CLI status on Python 3.11/3.12/3.13;
-all three job logs inspected (24.568/20.476/32.720 seconds). This is recorded
-regression CI, not a new live run. The published tree
-4210bf47d52e06da97183830abb4b9c64d93b211 exactly matched the locally tested tree.
-All seven report artifact hashes also passed a separate integrity check.
-Documentation follow-up CI is checked before merge; exact-head CI and final
-merge SHA are recorded in PR #8 discussion.
-
-Remaining blockers: no provenance-bound current market price/class-share inputs,
-no accepted generic-sector scoring/eligibility path, only 83 common-share cover
-matches in the original 100-candidate run, unresolved companies/financial fields.
-MVP NOT COMPLETE; target 2026-11-04 remains an objective, not guarantee.
-Next concrete code task: bounded Yahoo price adapter with exact class-symbol,
-SEC issuer binding, currency and market timestamp/raw evidence; recorded tests
-then live small-sample validation. Connect price/prior-period inputs to an
-explicit generic-sector scoring hypothesis while leaving special/unknown and
-insufficient issuers unranked. Complete 100 verified common shares before MVP
-acceptance; no 500+ expansion, backtest or legacy work.
-
-## 2026-11-02 â€” Unified live 100-candidate pipeline and portable proof (latest)
-
-Branch: feat/mvp-live-pipeline, based on main a8eeba8362e520e5782b6c3075d23807757aa21e
-(PR #6 merge). Main was fetched and clean; no open PRs at start, prior Actions
-41436814684 successful. No concurrent source work observed. Legacy untouched.
-Initial code commit: https://github.com/fatalvayn-dot/us-equity-research/commit/547ba4ed4b8caca14e38a8f85371a6e489d6cae4
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/7
-Initial 420-test PR CI run 41446482758 passed; final 426-test evidence CI passed as recorded below.
-
-Completed v0.22.0: mvp-run wires fresh/cached SEC metadata, exact original annual
-periods, bounded resumable Yahoo->SEC->Nasdaq->Finnhub fields, exact raw-reference
-archive checks, sector review labels and JSON/Markdown report. Global renewable
-run lease prevents conflicting writers; SEC clients share request pacing. Cached
-metadata/documents/facts retain their original observation times. Missing annuals
-are unattempted companies; explicit annual ends without a verified start support
-only instant Assets/Liabilities, with duration jobs explicitly deferred. No fiscal
-start is guessed. Nine literal fields include separate Revenues, ProfitLoss and
-ProductiveAssets payments, never aliases for narrower definitions. All economic,
-scope and investment approvals remain false; special/unknown profiles stay review.
-
-REAL RUN, 2026-11-02: fresh SEC submissions completed for all 100 candidates.
-98 original annual downloads attempted: 93 available source bodies, 88 explicit
-annual periods, 83 registered common-share matches, 5 invalid-data source outcomes
-and 2 no-annual-in-recent-window outcomes. First six-field run completed with
-450 input facts and 151 arithmetic results; 482 public GET invocations, excluding
-internal retries/private Finnhub transport. Original first-run report and batch
-are preserved separately, including missing-data/provider attempts. This is a
-candidate run, not approval of 100 active common shares or financial acceptance.
-
-Expanded exact-field completion resumed existing checkpoints. Final result:
-100 reported candidates, 98 companies with financial queries, 96 with at least
-one contract-valid financial fact, 536 facts and 272 exact arithmetic results.
-812 explicit field jobs: 536 collected and 276 pending_data. Ten companies lack
-a verified annual start, so 70 duration-field jobs remain unattempted. SPCX/XOM
-have no annual filing in the recent window and no financial query; TD/SNDK have
-financial attempts but no accepted facts. No global data absence is inferred.
-Current sector routes: 81 other-industry review, 10 bank signals, 3 insurance,
-5 other finance/real-estate and 1 REIT signal. Zero scored/ranked companies.
-Source/period/currency/accounting/observation/hash contracts are validated; this
-is not independent economic-model or financial-statement acceptance.
-
-A zero-new-document/zero-new-field rerun retained all 536 facts and 272 arithmetic
-results with ZERO public GET calls. This is a same-state cached reproduction,
-not a second fresh-source live run. All selected financial/identity/unit evidence
-references resolve to exact raw observations. Portable proof: 553 observations,
-109,703,028 gzip bytes split into 210 bounded parts. Every part, complete bundle
-and reconstructed response body hash/count was verified. Evidence contains raw
-public responses/URLs/original timestamps, not operational SQLite caches, headers
-or credentials. Large JSON reports are losslessly gzip-stored with stored/raw
-hash manifests. Evidence: docs/evidence/mvp100/, tests/fixtures/mvp100-sources/;
-reproduce with README mvp-run/export commands. Source coverage is not a claim
-that every issuer's statements were independently reconciled or model-accepted.
-
-Failure/recovery: expanded completion hit sqlite3.OperationalError (readonly
-write) after preserving at least 716 field checkpoints. New connection write probe and
-financial integrity_check succeeded; cause not established, no permission change
-needed. Confirmed no MVP process running, recorded/released only the exact orphan
-financial lease, then resumed successfully. Recovery record is persisted. CLI
-now reports safe typed SQLite errors rather than raw exception detail. Initial
-publication assembly encountered nested runtime SQLite files; full data/ ignore
-was added before staging/upload, and no operational database was published.
-Staged diff check caught trailing blank lines in generated Markdown; the renderer
-and report hash manifest were corrected before publication.
-Report-stage zero network count was separated from actual collection GET counts;
-first report's legacy zero counter refers to report generation only.
-
-Tests: 426/426 local tests passed on Python 3.12.14 (400 regressions +14 pipeline/
-recovery tests +7 portable-bundle tests +5 recorded-real-run regressions), 27.614s.
-Offline fixture integration verifies pipeline, work bounds, exact period/identity,
-lease conflict/release, zero-call resume and raw archive coverage. Real-recorded
-regressions reproduce all 536 facts/272 arithmetic counts, verify report hashes,
-all original source references and period deferrals, and assert missing scores/
-no acceptance. Recorded replay in CI is not a new live run. git diff --check
-passed. Test evidence: mvp-pipeline-tests.json. GitHub Actions run 41453428330 passed 426 tests plus CLI status on each Python
-3.11/3.12/3.13; job logs inspected. CI is recorded replay, not a fresh live run.
-Data/code commit: https://github.com/fatalvayn-dot/us-equity-research/commit/40e586e9c1686a2533fa0e27d56171e4405a7fbd
-Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41453428330
-Published tree ad9dcba5b14c340434be1f490588649b39496c2b matched the staged local
-tree exactly. Full tree creation returned GitHub 422 timeout twice; incremental
-15-entry tree batches succeeded with the same final hash. Documentation follow-up
-CI is required before merging; final merge result is recorded in PR #7 discussion.
-
-Remaining MVP blockers: only 83 common-share class matches (not 100 approved
-active common shares), 2 unresolved annuals, 2 additional no-fact companies,
-unaccepted generic-sector eligibility/scoring, missing required market-price/
-comparable prior-period inputs. No fabricated scores and no MVP completion claim.
-Next concrete code task: add provenance-bound market-price and prior-period
-inputs plus a testable eligible generic-sector score contract; keep special/
-unknown/insufficient issuers unranked and complete the 100 common-share selection
-before acceptance. Broad sector taxonomy/backtests/500+ expansion remain deferred.
-
-## 2026-11-02 â€” MVP priority reset and user-facing research report (latest)
-
-Branch: feat/mvp-research-report, based on main ec0907754fff80027e7cdb0e2fb6dac0c09893e8
-(PR #5 merge). Main fetched and clean; no open PRs; prior Actions 41433339549
-successful. No concurrent main update observed. Legacy repository untouched.
-PROJECT_BRIEF updated to the user's approved 48-hour usable-MVP objective,
-target 2026-11-04 without guarantee. Full four-source acceptance, 500/1000/all-US,
-comprehensive backtests and complete specialized models are deferred. User
-usefulness confirmation is required after MVP acceptance before expansion.
-No broad legal-taxonomy work was added in this session.
-
-Completed v0.21.0: research-report CLI exports deterministic JSON and Markdown
-from the actual resumable research-batch schema, requiring no network or key.
-Report revalidates exact issuer, accounting definition, currency, period,
-publication/retrieval cutoff, raw hash and first-valid source-attempt sequence.
-Duplicate issuers cannot inflate company coverage; mixed periods or duplicate
-fields cannot silently overwrite an operand. Malformed evidence invalidates the
-affected company while other companies continue. Report files are atomically
-replaced individually; input/output path collisions are rejected. Export exit
-success is explicitly separate from MVP acceptance.
-
-Reports show full original financial facts/source URLs/raw hashes/observed and
-available timestamps, actual provider attempts (including unstarted/missing/
-configuration states), exact calculation operands/formulas/values and explicit
-score-component blockers. Six weights remain 20/20/20/15/15/10. No generic
-sector approvals or numeric scores are manufactured: pending scope/model,
-missing market prices, comparable prior periods and risk-model gaps remain
-visible. Caller-injected score/scope approval cannot create a ranked company.
-Out-of-scope companies never receive calculation/rank output.
-
-Recorded eight-company example: 43 accepted contract-valid input facts, 17 exact
-arithmetic results, 8 review-required companies and 0 scores/ranks. The extra
-supplemental accounting fields in earlier diagnostic scripts are intentionally
-not aliased into this six-field collection. Original cutoff is retained. No new
-provider/financial HTTP request and no 100-company real run this session. This
-is a usable report/export increment, not MVP completion. Evidence: mvp-report-
-eight.json/.md. Reproduce with the README research-report command.
-
-Tests: 400/400 local unittest tests passed on Python 3.12.14 (383 regressions +
-17 new tests). CLI JSON/Markdown export and git diff --check passed. Evidence:
-mvp-report-tests.json. Coverage includes recorded 43-fact replay, missing vs
-unstarted, isolated invalid-company handling, wrong issuer/definition/period/
-currency, future timestamps, missing hash, source-order/first-valid contracts,
-coverage deduplication, scope injection and safe export destinations. No test
-failure. GitHub Actions run 41436593541 passed 400 tests and CLI status on
-each Python 3.11/3.12/3.13; logs inspected.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/6
-Code commit: https://github.com/fatalvayn-dot/us-equity-research/commit/8607815ea4c37f7ac0111238db923433d39db65d
-Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41436593541
-Published tree 940f56e31f8529454c5a7244d84f70d870968935 matched the locally
-tested tree. Documentation follow-up CI is checked before merging; final merge
-result is recorded in the PR discussion.
-
-Remaining MVP blocker: no 100-company live financial run, no accepted generic
-sector scoring/model/scope path, no required market-price/prior-period inputs.
-Next concrete code task: connect bounded live 100-candidate collection and
-original-response archiving to one MVP command, reporting unresolved periods as
-explicit unattempted jobs; then implement a testable generic-sector score model
-with explicit required inputs/eligibility, leaving special/unknown issuers in
-review. Continue highest-priority pipeline/report work before specialized models.
-
-## 2026-11-02 â€” Positive original registration-cover evidence (latest)
-
-Branch: feat/registration-legal-evidence, based on main bec07410ff367dd581a84a213d6e10172c073e7b
-(PR #4 merge). Main fetched, worktree clean at start, no open PRs, prior Actions
-run 41421991631 successful. No concurrent main update observed. radar-agent
-untouched; no authorized archive API exposed.
-
-Completed v0.20.0: a separate registration_legal_evidence path for literal
-N-2/N-2/A/N-2ASR cover labels. Caller must specify disclosure date; same-day
-start/end duration, issuer CIK and DocumentType plus EntityCentralIndexKey must
-share a verified non-dimensional context. No annual FY focus or fiscal-year
-start is inferred. The cover label is kept distinct from the EDGAR submission
-form: a POS EX amendment may contain DocumentType=N-2. No EDGAR form code is
-invented from that label. Wrong issuer/date/form/endpoint, future observation,
-dimensional contexts and cross-context anchor joins fail closed.
-
-Added narrowly verified registration boolean transforms: SEC boolballotbox maps
-U+2610 to false, U+2611/U+2612 to true; XBRL 2020/2022 fixed-true/fixed-false use
-constant semantics. Exact namespace binding is mandatory, including rebinding
-rejection. Unsupported encoding/characters remain without value. Annual parser
-behavior is preserved: it still does not guess unsupported transforms. Shared
-literal disclosure decoder retains duplicate/conflict/missing/nil semantics and
-raw source/context/text/format evidence. No economic, legal or scope approval.
-
-New source validation: two official SEC issuer documents downloaded successfully
-with bounded 15-second requests and 6,000,001-byte reads (42,312 and 63,681 bytes).
-Both original responses are saved as deterministic gzip fixtures with exact
-URL/SHA/retrieval time. This is fresh retrieval of existing disclosures, not proof
-of current status. CIK 0001902649: context date 2026-08-21, DocumentType=N-2/A,
-BDC reported true / registered closed-end flag false. CIK 0002031545: context
-date 2026-10-01, DocumentType=N-2, BDC reported false / registered closed-end true.
-Four literal flags reproduced from exact original bytes. Evidence:
-registration-source-manifest.json, registration-legal-replay.json and
-scripts/verify_registration_legal.py. These documents are legal-disclosure test
-examples, not additions to the active-common-share universe or investment list.
-
-Old eight-annual replay remains identical: zero reported targeted disclosures,
-24 unknown fields. No old missing field filled by an unrelated registration.
-No financial-value HTTP requests; two new issuer-document downloads. REIT
-narrative extraction remains unsupported and legal-type coverage incomplete.
-No 100-company financial acceptance or accepted sector model is claimed.
-
-Tests: 383/383 local unittest tests passed on Python 3.12.14 (365 regressions +
-18 new tests). Both replay scripts and git diff --check passed. Evidence:
-registration-legal-tests.json. Coverage includes original SEC positive/negative
-flags, namespace-bound ballot/constant transforms, absent vs false, duplicates,
-wrong endpoint/CIK/form/date, future cutoff, dimensions, annual-vs-registration
-separation and original hash/time retention. Exploratory import command lacked
-PYTHONPATH and failed; corrected to PYTHONPATH=src. No regression/test failure.
-GitHub Actions run 41433175246 passed 383 tests and CLI status on each Python
-3.11/3.12/3.13; logs inspected.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/5
-Code commit: https://github.com/fatalvayn-dot/us-equity-research/commit/a4e9cfda46e2c20bc3a9cbe12d052954ec43cc74
-Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41433175246
-Source tree 8df7e63e4ba13ecc8e5f2c34b7c7d7ece4cb3681 exactly matched the
-locally tested tree. Documentation follow-up CI is checked before merge;
-final merge evidence is recorded in the PR discussion.
-
-Primary transform references checked 2026-11-02:
-https://www.sec.gov/files/edgar/filer-information/specifications/xbrl-guide-2026-08-14.pdf
-https://www.xbrl.org/Specification/inlineXBRL-transformationRegistry/REC-2020-02-12/inlineXBRL-transformationRegistry-REC-2020-02-12.html
-https://www.xbrl.org/Specification/inlineXBRL-transformationRegistry/REC-2022-02-16/inlineXBRL-transformationRegistry-REC-2022-02-16.html
-
-Next concrete task: obtain explicit REIT annual-report narrative evidence for
-Welltower with issuer/period/source anchoring and review status, then connect
-positive/unknown legal disclosures to auditable universe exclusion/review outcomes.
-Keep scope approval separate and do not extrapolate old registration status.
-All stage acceptance gates beyond the tested infrastructure remain incomplete.
-
-## 2026-11-02 â€” Literal annual legal-status disclosures (latest)
-
-Branch: feat/annual-legal-evidence, based on main 8f000e4fa319aeeb01bf153e0b66be436aa9556d
-(PR #3 merge). Fetched main, clean worktree, no open PRs; prior Actions run
-41417581200 succeeded. No concurrent main change observed. radar-agent untouched;
-no authorized archive operation is exposed.
-
-Completed v0.19.0: annual_legal_evidence extracts the literal SEC DEI
-EntityInvCompanyType and CEF BusinessDevelopmentCompanyFlag /
-RegisteredClosedEndFundFlag disclosures, independently and without legal/scope
-approval. The old lookalike EntityInvestmentCompanyType is not an alias. Official
-DEI/CEF 2026 schemas were downloaded as reference artifacts and retained with
-URL/hash/download completion times; the actual DEI enum includes N-5 as well as
-the literal token S-1 or S-3. Concept types and enum are checked against those
-recorded primary-source schemas in tests. No made-up REIT taxonomy flag.
-
-Evidence requires original annual HTML response at an exact issuer SEC Archives
-URL, original raw SHA and aware retrieval/cutoff. DocumentType, FY focus and end
-must establish one explicit non-dimensional issuer duration. Only disclosures in
-those exact verified annual document contexts may supply values. Inline XBRL,
-context and concept namespaces are checked; namespace rebinding, lookalike
-inline elements and forged context identifiers cannot supply legal disclosures.
-Source URL query/fragment and future retrieval are rejected. Source observations
-are never relabeled as earlier vintage. This remains report-specific evidence,
-not proof that a legal status persists to the present day.
-
-Literal true/false/1/0 and exact investment-company enum values are retained.
-Missing/nil remains unknown; conflicting duplicate values yield no value;
-unsupported transforms/text/namespaces yield no value. Same-value duplicates
-retain both evidence rows. Unknown continuations/exclusions/truncation fail
-closed. No free-text guessing, company-name classification or SIC override.
-Every legal/scope/investment approval flag remains false. REIT explicitly stays
-unsupported_requires_document_review: its extraction is not completed.
-
-Recorded replay: 8 original annual documents rehashed against existing evidence;
-0 reported legal disclosures, 24 unknown tagged fields, 8 unresolved REIT fields.
-This negative availability result is not evidence that these issuers are not
-investment companies/BDCs/REITs. The tag-only annual approach is insufficient to
-complete legal-type coverage. No new financial/issuer HTTP requests; only two
-fresh official taxonomy-reference downloads. Evidence: annual-legal-replay.json,
-legal-taxonomy-sources.json, scripts/verify_legal_evidence.py. Replay retained
-original retrieval times. No new live legal or 100-company financial acceptance.
-
-Tests: 365/365 local unittest tests passed on Python 3.12.14: 347 regressions +
-18 new tests. git diff --check passed. Evidence: annual-legal-tests.json.
-Coverage includes primary-schema contracts, true vs false vs unknown, duplicates,
-exact enum tokens, obsolete tag rejection, dimensions/unrelated contexts,
-namespace spoofing/rebinding, transform/nil handling, wrong issuer/form/endpoint,
-future retrieval, original source provenance and withheld approvals. First
-364-test run passed; final enum/dimensional/schema assertions passed at 365.
-No test failure. GitHub Actions run 41421812078 succeeded with 365 tests and
-CLI status on each Python 3.11/3.12/3.13; job logs inspected.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/4
-Code commit: https://github.com/fatalvayn-dot/us-equity-research/commit/54169db8a53b5e0ee2d2e240c9a7a491bdfde5cc
-Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41421812078
-Published source tree 2db428352cac3483973a325d2ad1a8808ebf66f2 matched the
-locally tested tree. Documentation follow-up CI must also pass before merge;
-final merge evidence is recorded in the PR discussion.
-
-Primary references checked 2026-11-02:
-https://xbrl.sec.gov/dei/2026/dei-2026.xsd
-https://xbrl.sec.gov/cef/2026/cef-2026.xsd
-https://xbrl.sec.gov/cef/2026/cef-taxonomy-guide-2026-03-16.pdf
-
-Remaining gates unchanged: live four-source acceptance, legal type, accepted
-sector economics, valuation/risk and 100-company financial validation incomplete.
-Next concrete task: acquire positive original BDC/closed-end registration examples
-and add a separate disclosure-date-bound N-2 context path (not an annual-period
-inference), plus explicit REIT annual-report narrative evidence requiring review.
-Do not keep retrying absent annual tags or infer absence from missing disclosures.
-
-## 2026-11-02 â€” SEC sector review routing and calculation guards (latest)
-
-Branch: feat/sector-model-guards, based on main f444ec76ad535f499a5ea92ba48948cbbaf7f1cf
-(PR #2 merge). Main fetched and clean, no open PRs at session start. Prior PR
-Actions run 41411047536 succeeded across Python 3.11/3.12/3.13. No concurrent
-source change observed. Legacy radar-agent untouched; no archive API exposed.
-
-Completed v0.18.0: primary-response-bound sector review routing and a guarded
-calculation entry point. SEC submissions response must have exact CIK/endpoint,
-valid JSON/metadata, original raw hash and aware observation timestamp. Future
-metadata and observations older than six hours fail closed in the guarded path.
-SIC bank/insurance/6798 REIT signals receive distinct routes; other 67xx codes
-receive investment-vehicle review without claiming BDC/fund legal status. Other
-6xxx codes receive finance/real-estate review. Missing/malformed SIC is unknown;
-other industries still require economic model validation. Neither issuer name
-nor entityType=operating bypasses a financial SIC route. Untrusted source URLs
-are not persisted as evidence. No aliasing of financial facts or source fallback
-order was introduced. Existing calculate() remains arithmetic-only.
-
-calculate_with_sector_guard keeps exact-input arithmetic and its provenance
-separate from interpreted_value, which is withheld while no sector model is
-accepted. Specialized routes require an appropriate model; unknown profiles
-require evidence; other industries require model validation. All scope, generic
-cash-flow eligibility, sector model support and investment flags remain false.
-This is a routing/guard implementation, not accepted bank/insurance/REIT/BDC
-valuation or generic FCF methodology. SIC alone is not legal-type approval.
-
-Recorded replay: 100 original issuer responses rehashed against the existing
-source evidence; 81 other-industry review, 10 banking signals, 3 insurance signals,
-5 other finance/real-estate review, 1 REIT signal. Original observation times
-were retained. These are recorded responses, not newly fetched current profiles.
-All 64 exact calculation variants replayed: 24 arithmetic results, 40 without
-complete exact operands; zero economic interpretations or investment approvals.
-No new financial/provider HTTP requests, no 100-company financial acceptance.
-Evidence: docs/evidence/sector-policy-replay.json and scripts/verify_sector_policy.py.
-SIC route definitions were checked against the official SEC list on 2026-11-02:
-https://www.sec.gov/search-filings/standard-industrial-classification-sic-code-list
-The page is a reference for code meanings; broad routing ranges are our conservative
-review policy, not a SEC-supplied investment or legal classification model.
-
-Tests: 347/347 local unittest tests passed on Python 3.12.14 (329 regressions +
-18 new tests); git diff --check passed. Test evidence: sector-policy-tests.json.
-New coverage includes real recorded JPM/Chubb/Welltower/Goldman metadata, missing
-and malformed SIC, banking/insurance/REIT/investment signals, issuer/endpoint
-mismatch, duplicate JSON, stale/future timestamps, evidence preservation, exact
-cash arithmetic separated from withheld interpretation and missing operands.
-No test failures. GitHub Actions run 41417365684 completed successfully, with
-347 tests and CLI status passing on each of Python 3.11, 3.12 and 3.13; logs inspected.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/3
-Code commit: https://github.com/fatalvayn-dot/us-equity-research/commit/5a5d3989887d4f660cafef65275c457603f3fdcb
-Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41417365684
-Source tree 165ec8c5572a6d3c3fad17f0380ff65047c9ab81 matched the locally tested
-tree exactly. Documentation follow-up CI is checked before merge; the final
-merge result is recorded in the PR discussion.
-
-Remaining gates unchanged: four-source live acceptance (Finnhub unverified),
-security legal type, economic sector models, valuation/risk and 100-company
-financial acceptance are incomplete; no ranking/backtest/full-universe claim.
-
-Next concrete task: extract explicit issuer-level SEC annual-document evidence
-for investment-company/BDC/REIT legal status with context/period checks; preserve
-unknown when absent or conflicting, then select and validate the first sector
-model independently of scope approval. Do not infer BDC absence from SIC.
-
-## 2026-11-02 â€” GitHub import after access became available (latest)
-
-Target repository is now accessible with push/admin permission. Existing main
-commit de31dcbeaf131ab641e58a2601ff5f4cc28bc191 contains the initial README only;
-PROJECT_BRIEF and DEVELOPMENT_STATUS were absent. Open PR #1 was inspected at
-7905bac948df1e10b4184c0bcabe2c65828ed42c. Its independent quality module and five
-tests are preserved verbatim in this import; its branch was not overwritten.
-No Actions runs were returned for either inspected commit. No concurrent main
-change was observed before branching. radar-agent remains untouched because no
-authorized archive API is exposed. Repository is already public; visibility was
-not changed. No repository creation, force push or unrelated-root merge used.
-
-Imported the complete tracked v0.17.0 checkpoint (3d0c9b07b14ce788d5875ed82919d72730331cc8),
-recorded public response fixtures, original test evidence, project brief and
-three-version Python CI workflow onto a feature branch rooted at existing main.
-Operational SQLite caches, secrets, Git bundle and temporary files are excluded.
-Prior local history remains in the existing checkpoint rather than replacing
-the remote root. PR #1 provenance: https://github.com/fatalvayn-dot/us-equity-research/pull/1.
-
-Tests: 329/329 local unittest tests passed on Python 3.12.14 (324 checkpoint
-regressions plus 5 preserved PR #1 tests). This is an offline regression replay,
-not a new live financial verification. GitHub Actions run 41410885189 completed successfully: Python 3.11, 3.12
-and 3.13 each passed 329 tests and the CLI status check. Logs were inspected.
-PR: https://github.com/fatalvayn-dot/us-equity-research/pull/2
-Import commit: https://github.com/fatalvayn-dot/us-equity-research/commit/5ed373198f9462d2ca70cbeb36b0f81ec1861609
-Actions: https://github.com/fatalvayn-dot/us-equity-research/actions/runs/41410885189
-This documentation follow-up is checked separately before merging PR #2;
-its final merge result will also be recorded in the PR discussion.
-
-No new live requests or company acceptance. Stage 1 architecture/model/test
-baseline is imported; stage 2 remains partial and sector economics, valuation,
-risk, 100-company financial acceptance and all later gates remain incomplete.
-The previous status entries describe evidence at the time of each local run;
-their GitHub-access blocker is resolved by this import. Finnhub live validation
-still lacks an existing configured key. No paid service or permission requested.
-
-Failed transport attempt: git.chatgpt-team.site requested unavailable credentials.
-Public GitHub fetch plus the authorized GitHub object/ref API succeeded instead.
-Published tree 3312580b94f6bc0cd045bc126acdccecc2804594 exactly matched the
-local tree tested above. No force push or authentication change was needed.
-
-Next: add sector/profile model
-eligibility using primary SEC metadata; unknown/bank/insurance/REIT/BDC profiles
-must not acquire generic cash-flow interpretation or investment approval.
-
-## 2026-11-02 â€” Traceable exact-input financial arithmetic (latest)
-
-Branch: feat/traceable-calculations, based on local 4f899d6 checkpoint.
-Code commit: e9761d0b1393c5d5a20152aec0742c1ff21dd957 (local only).
-Final checkpoint commit is in delivery CHECKPOINT.txt. Fresh target metadata
-returned 404; main, open PRs and Actions cannot be inspected. No repository-create/
-archive operation exposed; radar-agent untouched. No push/PR/merge/Actions run;
-remote evidence links unavailable. Version 15 retained ZIP passed all CRC checks
-and its status matched the clean local baseline before branching. No concurrent
-Git change observed. The prior truncated-ZIP issue is resolved for this baseline.
-
-Completed v0.17.0: frozen eight-formula arithmetic registry distinguishes exact
-NetIncomeLoss/ProfitLoss and contract-revenue/total-Revenues margins, OCF margins,
-and cash after PP&E vs ProductiveAssets payments. No implicit alternate field,
-calendar normalization, annualization, score threshold or owner-earnings label.
-Caller specifies CIK, exact duration, currency and aware cutoff. Each operand
-must match its literal field/accounting identity and FactRequest chronology,
-including publication and original retrieval. A raw-source SHA is required.
-Full input facts/provenance and semantic-review flags accompany results.
-
-Typed no-value outcomes cover missing fields, invalid identity/definition/period/
-currency, future observation/publication, missing source evidence, nonpositive
-ratio denominators, unsupported negative payment sign and excessive magnitude.
-Genuine zero payments and negative profit/cash arithmetic remain valid; nothing
-is floored, filled or clamped. Ratio results are dimensionless, with input
-currency retained separately; subtraction results retain currency. Decimal
-precision is local and sufficient for exact large-value subtraction. No global
-rounding state or financial provider fallback changes a calculation.
-
-Recorded eight-company sample: 64 explicitly requested formula variants, 24
-calculated_arithmetic_only results and 40 pending_data variants. The pending
-variants lack the exact requested operands, including intentional alternative
-accounting families; no replacement is attempted. All eight companies have
-three available arithmetic results. Inputs combine the prior source-archived
-facts and separately verified literal supplemental fields. No new financial
-HTTP request or live-source acceptance run. Cutoff covers original observed
-facts; this is not proof of historical-vintage/backtest eligibility.
-Evidence: calculation-sample.json, scripts/verify_calculations.py. Complete
-inputs, exact formula/date/currency/cutoff and original source hashes are retained.
-
-Every calculation explicitly keeps sector_model_supported, scope_approved and
-investment_approved false. This layer validates arithmetic and input contracts,
-not sector economics, valuation, risk ratings, statistical prediction or a
-100-point score. Cash after specified payments is not presented as a universally
-complete FCF or owner-earnings definition. Sector dispatch/eligibility must be
-validated before ratios can support investment interpretation. Existing source,
-legal-type, missing narrower fields and AMZN direct-liability gaps are unchanged.
-
-Tests: 324/324 local tests passed on Python 3.12.14 (309 regressions + 15 contracts).
-Coverage includes exact ratio/cash arithmetic, real zero vs missing, negative
-profit, denominator/sign guards, exact definition vs broader alias, cross-company/
-period/currency isolation, future-data cutoff rejection, provenance requirements,
-isolated Decimal precision and recorded-input reproducibility for all 24 results.
-Synthetic known-answer arithmetic tests and recorded replay are not sector-model
-acceptance or independent validation of economic usefulness. git diff --check
-passed. Evidence: calculation-tests.json. No remote Actions execution.
-
-Failures/limits: no test failure. Forty formula variants remain without numeric
-outputs because their exact required fields are unavailable. The original five
-narrow field gaps remain; no amount of supplemental arithmetic fills them.
-Sectors/financial institutions/REIT/BDC-specific treatment, market-price valuation,
-risk models and scoring are still absent. Existing GitHub/Finnhub configuration
-blockers unchanged. No paid service, new access, real-money action or new user
-operation requested. Archive delivery uses the verified unique-path builder;
-retained-byte comparison occurs separately after this commit.
-
-Acceptance: stage 1 offline verified/remote CI pending; stage 2 partial and
-four-source live acceptance pending. This is a stage-3 arithmetic prototype,
-not accepted stage 3: valuation/risk/sector validation missing and prior gate
-incomplete. No 100-company, active approved universe, scoring/backtest/full-universe
-or final acceptance. Partial arithmetic success is not full-system completion.
-
-Next concrete task: implement source-backed sector/profile eligibility and
-calculation dispatch, explicitly isolating banks, insurers, REITs/BDCs and unknown
-issuer types from generic cash-flow interpretation. Test profiles/readiness with
-real saved SEC metadata and unsupported-sector cases before any economic score.
-Continue affirmative fund/legal-type review, exact missing-field resolution and
-bounded annual-source expansion. Keep all acceptance gates explicit.
-
----
-
-## 2026-11-02 â€” Distinct accounting fields and immutable checkpoint recovery (latest)
-
-Branch: feat/distinct-accounting-fields, based on local fe31d10 checkpoint.
-Code commit: 1332a97561d8d46bebd24c4c92e55df47392d0b6 (local only).
-Final checkpoint commit is in delivery CHECKPOINT.txt. Fresh target metadata
-returned 404; main, open PRs and Actions cannot be inspected. No repository-create
-or archive operation exposed; radar-agent untouched. No push/PR/merge/Actions;
-remote evidence links unavailable. Worktree was clean before branching; no
-concurrent Git edits observed.
-
-Checkpoint issue: latest materialized version 14 ZIP and the canonical local
-ZIP were both 27,687,574 bytes with ZIP header but missing/invalid central directory.
-Their cause of truncation is not established. Latest ZIP contents could not be
-compared with local status. Surviving Git HEAD fe31d10, source/evidence and prior
-valid version 13 materialization remained intact; the prior ZIP CRC check passed
-and all 296 baseline tests passed before adding new tests. Development continued
-from that known local committed history, not from a guessed reconstruction of
-corrupt bytes. Operational public evidence databases remain available separately.
-
-Completed v0.16.0: immutable FieldSpec registry owns nine exact accounting fields.
-Original revenue (ExcludingAssessedTax), net_income (NetIncomeLoss) and
-capital_expenditure (PP&E payments) are unchanged. New independent names:
-revenue_totalâ†’us-gaap:Revenues; profit_lossâ†’us-gaap:ProfitLoss;
-productive_asset_cash_paymentsâ†’us-gaap:PaymentsToAcquireProductiveAssets.
-SEC exact requests, CLI choices and explicit batch plans support them. No aliases,
-summing or automatic equivalence to the narrower concepts were introduced.
-Finnhub now explicitly rejects fields without a verified section mapping before
-HTTP, preventing a new registry entry from falling through into a KeyError.
-Yahoo/Nasdaq new fields remain explicitly unsupported; no unearned coverage claim.
-
-Accounting readiness checks exact required names/definitions, instant/duration
-shape and common issuer/end/currency/duration-start context. Mixed periods,
-companies/currencies and incorrectly keyed facts do not become complete model
-inputs. Missing narrower fields cannot be filled by broader facts in a mapping.
-New definitions retain semantic-model-review flags. Even complete inputs are
-model-validation-pending, with sector_model_supported and investment_approved false.
-No sector valuation model, financial score or suitability approval was generated.
-
-Recorded real-response verification: five new independently requested SEC fields
-from four companies matched the exact same literal concepts in original annual
-documents: NVDA Revenues and ProductiveAssets payments; GOOGL Revenues; AMZN
-ProductiveAssets payments; AVGO ProfitLoss. This is a recorded-response replay at
-original observation times, not a new live download. Yahoo returns unsupported,
-SEC valid; deferred lower providers are never constructed. No new financial HTTP
-request. Full facts include source, CIK, period, USD, filing/accession, original
-observation/publication, accounting definition and raw-response hash. Original
-filing URLs/hashes/timestamps/context evidence retained. Five prior narrower
-fields remain pending; old sample stays 43/48. Supplemental 5/5 distinct values
-must not be labelled as filling those five missing inputs or 100-company acceptance.
-Evidence: distinct-accounting-fields.json and scripts/verify_distinct_fields.py.
-
-Tests: 309/309 local tests passed on Python 3.12.14 (296 regressions + 13 contracts).
-Coverage includes immutable registry, unchanged old definitions, explicit plans,
-wrong-definition rejection, no alias fill, mixed company/period/currency context,
-instant/duration mismatch, unsupported sources before HTTP, exact five original
-matches and source stopping. git diff --check passed. Evidence:
-distinct-fields-tests.json. Local tests are not Actions or live four-provider tests.
-
-Added scripts/build_checkpoint.py to prevent upload-source path reuse: clean
-committed worktree required, unique output directory, complete verified Git bundle,
-known public SQLite backup/integrity checks, exclusive ZIP creation, full CRC and
-commit-marker verification, plus external SHA-256 manifest. Final archive tests
-and retained-copy verification happen after this status commit and are separate
-from the 309 unit/regression results. Preserve the immutable upload path; verify
-retained bytes before updating a convenience link. Do not infer ZIP health solely
-from tests of the local Python source. Future sessions must retain this procedure.
-
-Failures/limits: corrupt latest ZIP detected and explicitly retained as a failed
-attempt; rebuilding from valid source/Git avoids silently propagating it. No test
-failure. Only SEC bindings for the new literal concepts verified by recorded data;
-other mappings and Finnhub live remain unaccepted. Broader labels do not establish
-common-share profit attribution, tax or PP&E-only scope. AMZN direct total
-liabilities still unresolved, arithmetic candidate unapproved. No new paid service,
-privilege, credential exposure, real-money action or user request. Existing remote
-and Finnhub configuration blockers unchanged.
-
-Acceptance: stage 1 offline verified/remote CI pending; stage 2 partial. No sector
-model/scoring, 100-company financial acceptance, legal active universe, backtest,
-full-universe or final acceptance. Partial new fields do not complete stages 3â€“8.
-
-Next concrete task: consume explicitly selected accounting specifications in
-sector-aware financial calculations, with exact-definition/period comparability
-checks and no implicit alternate-field substitution. First implement and test a
-small calculation model on the verified sample while keeping source/model gates
-unaccepted. Continue affirmative legal-type review, AMZN liability-scope review
-and bounded expansion from the 90 unstarted annual documents. Always build/upload
-from a unique verified checkpoint path and validate the retained copy.
-
----
-
-## 2026-11-02 â€” Original duration reconciliation and accounting-concept diagnostics (latest)
-
-Branch: feat/original-concept-diagnostics, based on local 70c194c checkpoint.
-Code commit: d16fa183f4399632e5702da5702496ef005fc74c (local only).
-Final checkpoint commit is in delivery CHECKPOINT.txt. Fresh target GitHub
-metadata check returned 404; main, PRs and Actions cannot be inspected. No
-repository-create/archive operation exposed; legacy radar-agent untouched.
-No push/PR/merge/Actions execution; remote evidence links unavailable. Version 13
-checkpoint matched clean local status before branching; no concurrent change found.
-
-Completed v0.15.0: isolated original iXBRL concept inventory and duration checker.
-It requires literal standard concept identity, CIK, exact start/end or instant,
-non-dimensional context and explicit USD unit/namespace. Known numeric transform
-namespaces, Decimal scale/sign, strict grouping and precision are validated.
-Conflicting context/unit IDs, missing IDs, nil/dash, unsupported presentation,
-unknown transform namespaces or competing values cannot silently yield a number.
-An unsupported requested-context duplicate cannot be hidden by one parseable fact.
-Absent concept, dimensional-only, period/scope mismatch and unsupported numeric/unit
-cases remain distinct. Diagnostic alternatives never enter the resolver as
-request-equivalent facts. No accepted data value or scoring rule was changed.
-
-Actual original-response replay: all 27 previously collected duration values
-(revenue/net income/operating cash flow/capex) for the eight-company sample matched
-exact original annual facts. Of 32 duration requests, five remain uncollected;
-there are zero numeric mismatches and zero unresolved original comparisons for
-the 27 collected values. Combined with the previous 15 instant balance matches,
-42 of the 43 collected sample values now have direct original-document numeric
-matches. The remaining AMZN direct Liabilities check remains unresolved. These
-are numeric checks, not complete financial/model/legal-type acceptance.
-Evidence: original-concept-diagnostics.json, archived annual fixtures, exact source
-URLs/hashes/original retrieval dates included. No new financial HTTP request was
-made: all diagnostics reuse previously recorded original source bytes and dates.
-
-The five gaps are now distinguished using original contexts: NVDA does not
-present the requested ExcludingAssessedTax revenue or PP&E-only cash capex concepts
-in the original annual document; it does present literal Revenues and
-PaymentsToAcquireProductiveAssets facts. GOOGL's requested ExcludingAssessedTax
-revenue appears only in dimensional contexts; consolidated Revenues is separate.
-AMZN has ProductiveAssets payments, not the requested PP&E-only concept. AVGO
-has ProfitLoss, not the requested NetIncomeLoss. Exact candidate amounts/context
-IDs/taxonomy identities are retained, without asserting semantic equivalence or
-replacing the five pending fields. This is not proof of global data absence;
-other unqueried sources or custom taxonomies may contain additional evidence.
-
-AMZN balance diagnostic: original LiabilitiesAndStockholdersEquity minus original
-StockholdersEquity gives 406977000000 USD, equal to the collected Nasdaq amount.
-Both operands are direct exact non-dimensional USD instant facts for 2025-12-31.
-The result is explicitly an arithmetic candidate requiring scope/mezzanine review,
-not a disclosed us-gaap:Liabilities fact, approved derivation or cleared original
-Liabilities match. Missing potential components are never assumed zero. Prior
-15/16 direct balance report remains unchanged; no retroactive success label.
-
-Tests: 296/296 local tests passed on Python 3.12.14 (280 regressions + 16 new
-contracts), including exact scale/sign/precision, dimensional/foreign-issuer
-isolation, no alternate-concept mapping, contradictory and unsupported duplicates,
-nil/continuation/unit/transform rejection, namespace/ID integrity, instant/duration
-separation, full eight-original-source replay and unaccepted arithmetic candidate.
-git diff --check passed. Evidence: concept-diagnostic-tests.json. No Actions or
-new live financial/source acceptance claimed.
-
-Failures/limits: no test failure. Five requested fields remain pending by design
-because alternative concepts are not established equivalents. AMZN direct total
-remains unresolved despite matching arithmetic candidate. Only constrained USD
-US-GAAP numeric transforms are supported; IFRS/custom taxonomies, continuations,
-long transition periods, legal type and sector models still require work. Current
-collected count remains 43/48. No API quota/error response was fabricated as absence.
-Existing remote/Finnhub configuration blockers unchanged; no new user action,
-paid service, permission, secret exposure or real-money operation.
-
-Acceptance: stage 1 offline verified/remote CI pending; stage 2 partial. Four-source
-live acceptance/Finnhub and broad mappings remain pending. No 100-company financial,
-active approved universe, sector-model/scoring/backtest/full-universe or final
-acceptance. Original numeric matches do not complete stages 3â€“8.
-
-Next concrete task: introduce explicitly distinct accounting field specifications
-for consolidated Revenues, ProfitLoss and ProductiveAssets cash payments, without
-aliasing them to the existing narrower fields. Test/provider-bind them with source
-provenance and sector-model readiness rules before using them in analysis. Review
-AMZN liability scope/mezzanine evidence before any approved derived liability.
-Continue bounded annual-source expansion and affirmative fund/legal-type checks.
-
----
-
-## 2026-11-02 â€” Exact raw financial response archive and original balance checks (latest)
-
-Branch: feat/raw-response-archive, based on local 49484a2 checkpoint.
-Code commit: 39953494066d7f2fc6c3bf49342dbb5045c623b5 (local only).
-Final checkpoint commit is in delivery CHECKPOINT.txt. Fresh target metadata
-check returned 404; main, open PRs and Actions remain inaccessible. No repository
-create/archive operation exposed; radar-agent untouched. No push/PR/merge/Actions
-executed; remote evidence links unavailable. Version 12 checkpoint matched clean
-local status before branching. No concurrent local changes were observed.
-
-Completed v0.14.0: ResponseArchive stores content-addressed raw public response
-bytes plus separate exact URL/hash/original-time observations in transactional
-SQLite. Integrity is checked on read and duplicate writes; timestamp-specific
-lookup cannot substitute a later observation. ArchivedTransport captures successful
-bounded unauthenticated responses without request headers. Authenticated clients,
-non-public origins and credential-bearing query names are rejected before I/O.
-Archive write failure now has distinct evidence_error status, not API_ERROR.
-Finnhub/authenticated capture is not accepted or silently enabled.
-
-Optional archive wiring preserves lazy Yahooâ†’SECâ†’Nasdaqâ†’Finnhub resolution and
-first-valid stopping. ArchivedCompanyFacts records original disk/memory SEC
-snapshots too, with no artificial retrieval refresh or extra HTTP request.
-The legacy/default resolver behavior is retained when no archive is supplied.
-Scripts export content-addressed compressed bodies and complete observations;
-no API credential or request header is in these artifacts.
-
-Actual live ordered sample: fresh financial collection for the same eight
-companies again yielded 43 collected/48 requested fields, five pending as before.
-All 43 accepted facts now have exact archived main financial response, identity
-and (where required) unit evidence at the original observation instants. Nineteen
-public observations exported with raw bytes. Original SEC cached observations
-were imported without changing their timestamps; Yahoo/Nasdaq current responses
-were captured as requested. This proves coverage for this new run, not retroactive
-recovery of every missing raw byte from prior runs. Financial report retains its
-actual pre-release policy version; final package is v0.14.0. No numeric/scoring
-rule or missing-data standard was relaxed to obtain coverage.
-Evidence: archived-eight-financial.json, financial-response-{manifest,coverage}.json.
-All-reference coverage is true for 43 facts; this is not 43 independent filing
-value checks, a historical availability database or financial model acceptance.
-
-Independent original annual iXBRL balances: 16 Assets/Liabilities comparisons for
-eight companies, 15 exact Decimal matches and one unresolved original-concept
-check. AMZN Liabilities (Nasdaq collected 406977000000 USD, 2025-12-31) could not
-be extracted by the narrow original us-gaap:Liabilities parser. This is invalid_data
-in the original-check path, not a proven numeric mismatch or an accepted match.
-No accounting-identity reconstruction, tag substitution, zero or invented value
-was used. Exact original source URL/hash/time/fixture accompanies each check.
-Evidence: eight-original-balances.json. Five added companies now have limited
-original balance evidence; income/cash-flow, legal type and sector model checks
-remain unaccepted. Independent comparison reuses existing filing bytes and does
-not query lower-priority financial providers after a successful field result.
-
-Tests: 280/280 local tests passed on Python 3.12.14 (267 prior regressions + 13
-contracts). Coverage: restart/exact-time retrieval, body deduplication/integrity,
-credential/origin/header exclusions, archive failure classification, cached SEC
-capture without network/time refresh, every exact response reference for 43 facts,
-and separate unresolved balance result. git diff --check passed. Evidence:
-raw-response-tests.json. No remote Actions or final acceptance run.
-
-Failures/limits: one original-concept check unresolved as above; five financial
-fields still lack exact accepted values and Finnhub remains unconfigured/live
-unverified. Failed HTTP response bodies are not captured; authenticated-source
-capture needs separate handling and is deliberately unavailable. Archive is an
-evidence store, not provider freshness cache or a point-in-time/backtest database.
-Existing GitHub/Finnhub configuration blockers unchanged. No paid service, new
-permission, real-money action or new user requirement.
-
-Acceptance: stage 1 offline verified/remote CI pending; stage 2 partial. All
-100-company, legal active-universe, sector-model, scoring/backtest/full-universe
-and final gates remain unaccepted. Eight-company collection and 15 matches do
-not complete stages 3â€“8. No partial success is labelled full completion.
-
-Next concrete task: investigate original AMZN liability disclosure and the five
-unresolved exact-tag fields with explicit accounting-definition/unit evidence.
-Extend original-filing numeric checks beyond instant balances, keeping unsupported
-or custom taxonomies separate. Continue bounded annual-source expansion from the
-90 unstarted documents and affirmative fund/legal-type corroboration; preserve
-acceptance order and do not fabricate scores for incomplete companies.
-
----
-
-## 2026-11-02 â€” Resumable annual documents and eight-company financial run (latest)
-
-Branch: feat/resumable-filing-documents, based on local a4ec919 checkpoint.
-Code commit: 8ca29c40c2c4e3af8967cd7c90187a243bf78e80 (local only).
-Final checkpoint commit is in delivery CHECKPOINT.txt. Target metadata freshly
-returned 404; main, open PRs and Actions cannot be inspected. Repository-create
-and archive operations remain absent; radar-agent untouched. No push/PR/merge/
-Actions occurred; remote evidence links unavailable. Version 11 checkpoint matched
-the clean local baseline before branching; no concurrent local change observed.
-
-Completed v0.13.0: FilingStore/DocumentRunner with exact issuer/filing/path/date
-validation before network I/O, raw-byte/source-hash/original-time SQLite checkpoints,
-six-hour freshness and a bounded new-request budget. Atomic per-document outcomes
-are versioned and saved separately from raw sources. Current parsers recompute
-from cached bytes; no old derived success silently bypasses changed code. Same-file
-renewable leases block concurrent work and expired-owner writes. KeyboardInterrupt
-keeps earlier committed sources/outcomes; hard kills may require lease expiry.
-Missing annual metadata, unsupported formats, unstarted jobs, source errors and
-independent period/share parser outcomes remain separate. Failed HTTP outcomes
-are persisted but not reused as successful raw sources.
-
-Actual original annual collection: 3 existing source fixtures were imported with
-original hashes/times, then 5 new annual reports were downloaded. The eight
-companies are NVDA, AAPL, MSFT, GOOGL, AMZN, AVGO, META and TSLA. All eight yield
-explicit annual period pairs and exact common-share contexts. Immediate repeat
-with max-new-documents=0 reused 8 raw sources, made zero transport GETs and
-recomputed both parsers. Full 100-candidate queue remains visible: 8 source
-checks, 90 annual documents not started, 2 without annual in recent metadata.
-No legal/fund-type approval follows from those eight common-title checks.
-Evidence: annual-document-{batch,resume}.json and content-addressed source fixtures.
-New-document count measures GET invocations including failures, excluding internal
-HTTP retries; unqueried documents are never marked attempted.
-
-Real financial collection using explicit annual periods: 48 field requests for
-8 companies; 43 collected and 5 pending. Sources of accepted facts: SEC 37,
-Yahoo Assets 5, Nasdaq 1. Every fact retains exact issuer/date/definition/unit,
-source URL/hash and observation/publication provenance. Pending fields: NVDA
-revenue/capex, GOOGL revenue, AMZN capex, AVGO net_income. In all five, SEC exact
-tag/period observations were absent, Yahoo/Nasdaq unsupported and Finnhub not
-configured. This is unresolved data, not proof that all sources lack it. No zero,
-substitute tag, invented score or complete-company approval was supplied.
-The financial CLI returned exit 2, as expected for pending fields.
-
-Immediate financial resume reused all 48 outcomes, with 0 new fields and 0 HTTP
-GETs under a guard that would raise on any request (no substitute responses).
-Original evidence times retained. Evidence: annual-eight-financial{,-resume}.json,
-eight-financial-resume-proof.json and annual-eight-plan.json. The five missing
-outcomes use the existing short retry delay; they are not permanent exclusions.
-Eight SEC original response bodies/hashes/times are retained in expanded fixtures.
-Expanded Yahoo/Nasdaq facts have URL/hash provenance, but not every new raw body
-was captured during this run; complete raw replay coverage for those observations
-is a next task. No independent original-filing numeric reconciliation for the
-five added companies is claimed. This is collection evidence, not financial-model
-or real 100-company acceptance.
-
-Tests: 267/267 local tests passed on Python 3.12.14 (253 regressions + 14 new
-contracts), including bounded restart, interruption, corrupt/stale source cache,
-persisted typed 429, active lease/expired writer rejection, path/origin/future
-validation, missing metadata vs unsupported document, no scope promotion, eight
-recorded source replays and 48-query plan readiness. git diff --check passed.
-Evidence: document-checkpoint-tests.json. No remote Actions run.
-
-Failures/limits: no new offline test failure. Five unresolved financial fields
-and the unconfigured fallback remain as described. Original bytes are retained
-for all annual sources and SEC snapshots; expanded Yahoo/Nasdaq raw coverage
-still incomplete. Document failure outcomes are diagnostic, not a retry scheduler;
-transport failure retries use the existing bounded transport. Separate database
-files do not share a lease. Existing GitHub/Finnhub-key blockers unchanged; no
-new user action, paid service, privilege or real-money operation requested.
-
-Acceptance: stage 1 offline verified/remote CI pending; stage 2 partial. Finnhub
-live, broad source mappings and full source replay remain unaccepted. Stages 3â€“8,
-100-company financial validation, legal active universe, sector models/scoring,
-backtests/full-universe/final acceptance remain unaccepted. No partial result is
-labelled complete.
-
-Next concrete task: add durable raw-response capture for expanded Yahoo/Nasdaq
-observations and independent original-filing numeric checks for the five added
-companies. Investigate the five exact-tag gaps without substitution assumptions.
-Continue annual-document collection with bounded new work from the remaining
-90 records, retain legal-type/fund/sector uncertainty, and build the verified
-100-company sample only after source/model acceptance gates pass.
-
----
-
-## 2026-11-02 â€” Original annual duration contexts (latest)
-
-Branch: feat/annual-period-contexts, based on local 30a8736 checkpoint.
-Code commit: 9fca96df1b8ed3e3bb4986a71842e77913b9ef83 (local only).
-Final checkpoint commit is recorded in delivery CHECKPOINT.txt. No remote
-commit/PR/Actions links exist. Target metadata freshly returned 404; main, PRs
-and Actions remain inaccessible. Repository-create/archive operations are still
-not exposed; radar-agent untouched. Version 10 checkpoint matched clean local
-status before branching. No concurrent local changes were present.
-
-Completed v0.12.0: exact annual duration evidence from original filing contexts.
-Requires non-dimensional issuer CIK, exact annual document type, FY focus and
-matching DocumentPeriodEndDate in the same duration context. One unique explicit
-start/end pair required; competing starts, missing starts, quarterly focus, wrong
-identity, nil/truncated/future-mismatched contexts and durations over 550 days
-remain unsupported. No fiscal start is calculated from a calendar or report end.
-Multiple equivalent contexts can corroborate the same pair. Inline English date
-normalization is shared with the registered-security parser.
-
-Fixed an observed nested nonNumeric bug: an untracked inner CurrentFiscalYearEndDate
-closed the tracked outer DocumentPeriodEndDate too soon, losing its year. A fact
-stack now retains parent/child text correctly. Unsupported continuedAt/exclude
-content fails rather than being guessed. The existing three quarterly filing
-regressions remain successful. This remains a narrow evidence parser, not a
-complete XBRL engine or a fund/legal-type classifier.
-
-Real requests: three original annual HTML filings were freshly downloaded from
-submission-derived www.sec.gov archive URLs; hashes, retrieval instants and full
-compressed bytes retained. NVDA 10-K: 2025-01-27 to 2026-01-25; AAPL 10-K:
-2024-09-29 to 2025-09-27; MSFT 10-K: 2025-07-01 to 2026-06-30. Context starts
-are explicit and match the prior three-company extraction's annual starts.
-These are the same three sample companies, not three additional accepted firms.
-
-Initial live parse: three period contexts, zero registered-share matches; the
-nested-date truncation caused invalid_data in cover validation. Original outcomes
-are retained in annual-filings-live.json. After correction, replaying those same
-recorded bytes with original provenance yielded three exact period pairs and
-three registered common-share matches, with zero additional HTTP requests.
-Corrected replay is separate: annual-filings-replay.json. No new live request is
-implied by that replay. No source was relabelled or fiscal date fabricated.
-
-Prepared annual-three-plan.json with explicit durations for income/cash-flow and
-instant dates for Assets/Liabilities. All scope statuses remain pending. No
-financial value requests were executed in this run; no new four-provider or
-100-company financial acceptance. No fund exclusion, sector model or investment
-suitability follows from a common-share title/document period.
-
-Tests: 253/253 local tests passed on Python 3.12.14 (239 prior regressions and
-14 new contracts), including explicit week-calendar starts, same-context FY,
-wrong issuer, nil/dimensional/truncated content, competing starts, unsupported
-continuation, nested date text, three original annual documents and an exact
-six-field plan with instant/duration separation. git diff --check passed.
-Evidence: annual-context-tests.json. These are not remote Actions results.
-
-Failed attempts and limits: initial nested date parse invalid_data retained and
-fixed as above. Only three of 98 annual-document candidates were requested; the
-other 95 were not queried. Two earlier candidates still lack base annual records
-in the recent submissions window. Legal fund/BDC/REIT classification and broad
-registered-class/foreign-accounting support remain unresolved. Over-550-day
-transition periods and unsupported inline transformations require later work.
-Existing remote and Finnhub-key blockers unchanged. No paid service, new access,
-secret exposure or real-money action. No PR/push/merge/Actions execution occurred.
-
-Acceptance: stage 1 offline verified/remote CI pending. Stage 2 partial; Finnhub
-live and broader financial mappings still unaccepted. Annual sample evidence
-does not complete stages 3â€“8 or a 100-company financial test. Active approved
-universe, sector models, scoring/backtests and final acceptance remain pending.
-
-Next concrete task: extend bounded annual-document evidence collection to the
-remaining candidate queue with persisted per-document outcomes/reuse, and add
-primary fund/legal-type corroboration. Use the validated period pairs to collect
-financial facts via the existing ordered resolver, retaining missing/unsupported
-foreign and sector cases; keep acceptance gates and scope approvals separate.
-
----
-
-## 2026-11-02 â€” SEC submissions and registered-share evidence (latest)
-
-Branch: feat/sec-submissions-evidence, based on local e5ba25c checkpoint.
-Code commit: 2a2cd8d53f60fb306af9f249348ba6696a9adcf6 (local only).
-Final checkpoint commit is in delivery CHECKPOINT.txt. No remote commit/PR/Actions
-links: target metadata freshly returned 404; main, open PRs and Actions could not
-be inspected. No repository-create/archive tool exposed; legacy project untouched.
-No remote push, PR, merge or Actions execution. Version 9 checkpoint matched the
-clean local baseline before branching; no concurrent local changes were present.
-
-Completed v0.11.0: bounded SEC submissions adapter with exact CIK/origin checks,
-strict complete column alignment, duplicate accession rejection, explicit annual
-report-end selection, safe primary-document URLs, raw entity/SIC labels and
-original source bytes/hash/time. Six-hour SQLite metadata cache persists original
-observations across restarts. Corrupt entries refresh safely. Additional history
-pointers are counted but not queried; recent-window absence is not global absence.
-10-K/20-F/40-F kept distinct; amendments do not create a new annual period. Legacy
-non-HTML documents are labelled unsupported, never fed to an HTML parser.
-Acceptance time labels are preserved raw, never used as intraday/backtest truth.
-
-Added a narrow original-filing cover parser: exact issuer, document date/type,
-and same-context registered symbol/common-title/exchange evidence, including
-share-class contexts. DEI namespace is checked; supported inline English date
-transformation is explicit. Non-common notes/preferred/depositary/units sharing
-a ticker cannot supply common-share evidence. Raw checkbox labels are retained
-without interpreting their rendered glyphs as booleans. This is corroboration,
-not fund exclusion, legal-type approval, sector-model approval or a scope grant.
-
-Real metadata collection: all 100 candidate CIK responses were downloaded and
-retained as compressed fixtures on 2026-11-02. First pass: 99 parsed and TTE
-invalid_data due to a legacy .paper document in older recent-window history.
-After the narrow unsupported-format correction, repeated collection used 99
-original-observation cache entries and one new TTE transport GET. All 100 then
-matched exact symbols/CIKs; 98 have explicit annual report-end dates. Two have
-no base annual in the returned recent window; they remain unresolved and older
-pages were not tried. No annual start or reporting currency was inferred.
-Evidence: sample100-submissions-{first-pass,live}.json and 100 raw fixtures.
-This is metadata validation only; no new 100-company financial values or source
-financial acceptance. Entity type operating/other and SIC descriptions are raw
-labels; BDC/REIT/fund distinctions need further primary evidence/model review.
-
-Prepared an unapproved 98-company/196-instant-query draft using only the explicit
-annual ends. USD is a requested unit, not inferred reporting currency. Duration
-starts remain unknown, two candidates remain queued, all scope statuses pending.
-No draft financial query was executed in this run. Evidence:
-sample-annual-end-plan.json, scripts/prepare_annual_end_plan.py.
-
-Registered security corroboration: existing AAPL/MSFT/NVDA quarterly filing bytes
-were replayed; all three yielded one exact common-share title/symbol/exchange
-match. MSFT notes sharing its ticker were excluded from the common-title join.
-Exact quarterly dates: AAPL 2026-06-27, MSFT 2026-09-30, NVDA 2026-07-26.
-These differ from prior annual balance-sheet comparison dates. Original source
-URL/hash/retrieval/fixture provenance is included in registered-share-replay.json.
-No new live filing download or additional company financial acceptance is claimed.
-
-Tests: 239/239 local tests passed on Python 3.12.14 (209 regressions + 30 new
-contracts). Coverage includes source identity, column drift, unsafe documents,
-future periods, unsupported legacy files, exact-end annual selection, snapshot
-cache restart/expiry/corruption, per-class cover joins, wrong issuer/date/form,
-inline dates, nil/conflicting facts, three original filings, all 100 recorded
-metadata responses and the 98-company instant-only plan. git diff --check passed.
-Evidence: submissions-tests.json. Local tests are not Actions or final acceptance.
-
-Failed attempts: TTE legacy paper metadata initially rejected; fixed and retried
-with new response, retaining first-pass evidence. Initial cover trial used annual
-comparison dates against quarterly documents and was rejected; corrected to each
-document's explicit quarterly date, never relabelled annual. Network collection
-continued independently of this parser work. No fabricated zero, secret, paid
-service, new privilege or real-money action. Existing remote/key blockers unchanged.
-
-Acceptance: stage 1 offline verified/remote CI pending; stage 2 partial (Finnhub
-live still unverified; limited field coverage). All 100 still require legal-type
-corroboration; 98 report ends are not a completed financial analysis. Stages 3â€“8,
-100-company financial acceptance, scoring/backtests/full universe remain unaccepted.
-
-Next concrete task: collect bounded original annual-document evidence for the
-candidate queue, corroborate registered common classes and fund/legal-type flags,
-and extract explicit fiscal start/end pairs from appropriate filing contexts.
-Retain foreign-accounting/financial/REIT/BDC cases for sector-specific treatment.
-Then execute exact-period financial batches with missing-data reconciliation;
-do not mark stage 4 accepted before preceding source/model acceptance gates.
-
----
-
-## 2026-11-02 â€” Primary listing evidence for the 100-candidate queue (latest)
-
-Branch: feat/listing-scope-evidence, based on local 15dbb18 checkpoint.
-Code commit: 0a48728484ec062d218c6c6bb3b20e8e9336e753 (local only).
-Final checkpoint commit is in delivery CHECKPOINT.txt. Remote commit/PR/Actions
-URLs unavailable; no remote push, PR, merge or Actions execution occurred.
-
-Session checks: target repository metadata freshly returned 404. Main, PRs and
-Actions cannot be inspected. Available GitHub tools still lack repository-create
-and archive operations; radar-agent remains untouched. Library version 8 status
-matched the clean local baseline before the separate feature branch was opened.
-No concurrent local change was present. Existing repository/Finnhub-key blockers
-are unchanged and do not prevent this concrete offline/live code work.
-
-Completed v0.10.0: explicit validated HTTP Accept media type (JSON default,
-text/plain for directories, HTML optional), official Nasdaq Trader HTTPS mirror
-fallback, exact-source URL/hash/time preservation and separately recorded attempts.
-Fallback stops after the first valid parse. Otherlisted's observed empty legacy
-seven-field footer is accepted narrowly; eight-field data rows stay strict.
-Fund terms in the issuer portion of a name now remain pending classification,
-even when its security suffix says Common Stock.
-
-Added scope.audit_sample and opt-in live/offline replay script. Sample symbol/CIK,
-ETF/test flags, primary exchange, vendor-provided aliases, SEC identity, source
-freshness and ambiguity are checked separately. Stale exclusions are not promoted
-to current scope decisions. Complete listing evidence remains legal-type pending;
-no approved scope, financial acceptance or investment score can be emitted.
-
-Actual live requests on 2026-11-02: FTP-host HTTPS files still returned 503.
-Official www.nasdaqtrader.com/dynamic/SymDir endpoints initially returned 406
-with application/json. The same explicit endpoints succeeded with text/plain.
-Nasdaq-listed response: 5,616 rows, sha256 b160a2f2814e5df68d7e414fba70f808f7ad3d20cbbdd167a8a2e38a10044168.
-Other-listed response: 7,670 rows, sha256 ee0a872edece98430f3ba5a1ed6e9c683d7a1bb4b2980bdc9743c6995f264398.
-Fresh SEC directory retrieval also succeeded; exact original response bytes,
-URLs/timestamps and attempt outcomes are preserved in scope-primary-snapshots.json
-and compressed fixtures. Both file creation labels are 1030202618:01 (2026-10-30),
-with no timezone inferred. They satisfy the explicit four-calendar-day freshness
-policy at the 2026-11-02 observation; intraday tradability is not verified.
-
-All 13,286 listing rows were retained and partitioned: 4,886 common-share
-candidates, 3,245 excluded instruments, 405 pending classification, 266 pending
-identity, 37 test issues and 4,447 out-of-scope-exchange rows. Candidates are not
-an approved active common universe. All 100 unique-CIK sample candidates matched
-positive listing flags and SEC identity; all 100 remain
-listing_evidence_complete_legal_type_pending. Fund legal status and affirmative
-share-class corroboration are still required. No financial requests were made
-for the additional 97 candidates in this run; no 100-company financial acceptance.
-
-Tests: 209/209 local tests passed on Python 3.12.14 (193 regressions + 16 contracts).
-New tests cover Accept/header injection, both source endpoints and stopping,
-malformed primary fallback, strict legacy footer variant, full recorded directory
-partition without lost rows, 100 exact identities, stale/colliding/mismatched
-scope and fund-word quarantine. Offline replay at the recorded observation time
-matched the live sample and partition counts. git diff --check passed. Evidence:
-scope-tests.json, sample100-scope-audit.json, sample100-scope-replay.json.
-No synthetic fixture is counted as live-source evidence. No remote CI run.
-
-Failed attempts retained: primary endpoint 503, initial mirror 406, and first
-full otherlisted parse invalid_data because the vendor footer has one fewer
-empty column than its data/header. The parser was corrected only for that
-observed case, then both live files and recorded-response tests passed. No
-missing data was fabricated or replaced by zero. No credential or paid service.
-
-Acceptance: stage 1 remains offline-verified/remote CI pending. Stage 2 remains
-partial (Finnhub live unverified and limited financial mappings). Stage 4 is not
-accepted: listing prechecks are not full financial validation. Stages 3â€“8,
-scoring/backtest/full universe/final acceptance remain unaccepted.
-
-Next concrete task: add SEC submissions/annual-filing evidence for legal issuer
-and registered common-share class, with fund/BDC/REIT distinctions retained and
-unknown evidence quarantined. Extract explicit fiscal periods for the remaining
-97 candidates from validated source records, then prepare bounded financial
-collection. Do not infer legal type from ETF=N or fiscal dates from a calendar.
-
----
-
-## 2026-11-02 â€” Resumable multi-company evidence runner (latest)
-
-Branch: feat/resumable-batch, based on local 3de8418 checkpoint.
-Code commit: b7a4bfc8acff78df20d3c273ccd0cab0bc07c615 (local only).
-Final checkpoint commit is in delivery CHECKPOINT.txt; remote commit/PR/Actions
-links unavailable. No GitHub push, PR, merge or Actions run occurred.
-
-Completed: v0.9.0 SQLite per-field evidence checkpoints, exact-query/policy keys,
-original-observation TTL, short missing/error retry delay, checksum plus semantic
-validation, bounded new work, interruption recovery and owner/expiry write leases.
-Added explicit-date research-batch plan/CLI with atomic JSON output and lazy
-identity/provider construction. Source failures and identity/configuration
-failures stay typed; exception text and credential objects are never persisted.
-Out-of-scope work is skipped. Scope-approved status is not implemented; complete
-facts never imply an approved security, score, or 100-company acceptance.
-
-Tests: 193/193 passed on Python 3.12.14 (173 regressions + 20 new contracts).
-Coverage includes persisted restart, KeyboardInterrupt, expiry based on original
-observation, checksum/semantic corruption, concurrent/expired writer rejection,
-policy change, source failure isolation, exact plans and zero-work CLI behavior.
-A synthetic 100-company/200-field test verifies bookkeeping only. No synthetic
-company is counted as real validation. git diff --check passed. Evidence:
-docs/evidence/batch-tests.json. Local tests are not remote Actions.
-
-Real execution: the CLI processed 18 exact-period queries for AAPL/MSFT/NVDA.
-First bounded run saved 3 fields; resumed run reused those 3 and processed 15.
-Results: 16 collected, 2 pending (NVDA exact revenue and capex absent). Yahoo
-was called for Assets; valid existing SEC disk snapshots were reused for SEC
-financial fields. This run does not claim fresh SEC financial HTTP downloads.
-First run made 2 transport GET calls, second 3. The immediate third run reused
-all 18 saved outcomes with zero new fields and zero transport GET calls,
-including zero identity-directory requests. Two pending outcomes remain pending
-and retry after five minutes. All three reports returned exit 2 as expected.
-Evidence: batch-three-{bounded,resumed,reused}.json, batch-resume-live.json.
-Measurement counts HttpTransport.get invocations, not internal HTTP retry attempts.
-No Finnhub financial network call or key was available/used.
-
-Prepared a deterministic 100-unique-CIK audit queue from recorded Nasdaq screener
-and exact SEC ticker joins. Explicit common/ordinary name hints select candidates;
-they are not legal-class, ETF/fund, test/active or current listing proof. All 100
-remain scope-pending, 3 have previously checked exact financial periods, 97 do
-not. No 100-company financial test has run. Reproducible script and hashes:
-scripts/prepare_sample100.py, docs/evidence/sample100-audit-queue.json.
-
-Session checks: target repository metadata still 404; main, open PRs and Actions
-cannot be inspected. No repository-create/archive operations exposed; legacy
-radar-agent unchanged. Restored version 7 checkpoint matched local clean baseline
-before branching; no local concurrent work was present. Existing remote/key
-configuration blockers persist, with no new user action requested.
-
-Acceptance: stage 1 offline-verified, remote CI pending. Stage 2 partial; Finnhub
-live validation and broader source coverage remain unaccepted. Three-company
-field/resume evidence is not completed financial analysis or a verified active
-universe. Stages 3â€“8, including real 100-company acceptance, remain unaccepted.
-
-Failures/limits: no test failure in this run. Two genuine exact-period/tag gaps
-remain; no zero or substitute tag inserted. Batch field cache is current-evidence
-only; not a point-in-time backtest. Same-file leases do not coordinate separate
-checkpoint files; a hard kill can require lease expiry (15 minutes). Financial
-models/scoring and sector-specific acceptance are still absent. Operational
-checkpoint DB is preserved separately inside delivery archive; provider raw-cache
-files are not included, so expired evidence may require new source requests.
-
-Next concrete task: verify affirmative active listing/common-share/ETF/test
-exclusion evidence for the 100-candidate audit queue using primary-source free
-directories or filing corroboration; keep unresolved names quarantined. Fetch
-and retain explicit fiscal-period evidence for remaining candidates, then run
-bounded batches and reconcile missing fields. Do not label stage 4 complete
-before earlier financial/source acceptance gates and real validation pass.
-
----
-
-## 2026-11-02 â€” Nasdaq balance sheets and ordered research CLI (latest)
-
-Branch: feat/nasdaq-financials, based on local 6b8f357 checkpoint.
-Code commit: 757df68e4997e842c51129f76db1d9f7dbf3442d (local only; GitHub URL unavailable).
-Final checkpoint commit is recorded in delivery CHECKPOINT.txt.
-
-Completed: Nasdaq Financials API adapter for exact-date Total Assets and Total
-Liabilities, with separate official per-stock unit-page validation. Explicit
-visible USD Thousands evidence drives Decimal multiplier 1,000; '$' alone is
-never a currency/scale proof. Added safe numeric/period/duplicate/missing handling,
-unit/API/identity URL/hash provenance and separate timestamps through SQLite.
-Extended the narrow original iXBRL instant checker to Liabilities; Assets wrapper
-and prior regressions retained. No income/cash-flow start date or EPS scale inferred.
-
-Added lazy four-source wiring and research-fact command. Provider factories,
-transports and Finnhub environment configuration are touched only when reached
-in Yahooâ†’SECâ†’Nasdaqâ†’Finnhub order. An invalid lower-priority factory cannot block
-an earlier success. Configuration failures remain distinct from data absence.
-The CLI verifies identity before financial collection and emits source attempts,
-cutoff and facts; it does not emit investment scores or approval.
-
-Tests: 173/173 passed on Python 3.12.14. New coverage: 14 Nasdaq financial and
-five lazy pipeline tests, including source-unit captions, symbol/period/currency,
-no guessed zeros, exact original filing replay, cache provenance, lower-source
-stopping and bad credential factory isolation. Diff checks passed; no test failed.
-Evidence: docs/evidence/nasdaq-financial-tests.json. Remote Actions not run.
-
-Real verification: AAPL, MSFT and NVDA Nasdaq JSON and their official financial
-HTML pages fetched successfully. API values lack explicit unit scale; all three
-pages explicitly declared USD Thousands. Six instant values (Assets/Liabilities)
-matched original SEC filing contexts after scaling, with exact report dates
-retained (AAPL 2025-09-27, MSFT 2026-06-30, NVDA 2026-01-25). Unit/header/source
-checks and all original response bytes are recorded in
-nasdaq-financial-live.json and the six compressed Nasdaq fixtures. These are
-three limited company balance-sheet checks, not full financial analyses.
-
-Live end-to-end CLI: AAPL research-fact returned Yahoo period_mismatch â†’ SEC valid
-and 359241000000 USD Assets for 2025-09-27. It stopped before Nasdaq/Finnhub
-financial client construction; valid SEC disk snapshot reused. Identity metadata
-lookup is distinct from a lower-priority financial query. Sanitized output:
-docs/evidence/ordered-cli-live.json. No Nasdaq period was calendar-aligned to Yahoo.
-
-GitHub: target metadata fresh check still 404. Main/PR/Actions inaccessible;
-no remote push, PR or merge. Creation/archive capabilities remain absent; legacy
-project untouched. Worktree clean and Library version 6 matched local status
-before branching. Existing repository/key configuration actions are unchanged.
-No new paid service, access permission or real-money action requested.
-
-Acceptance: stage 1 offline-verified/remote CI pending. Stage 2 partial: SEC
-sample financials, Yahoo Assets and Nasdaq two instant fields have live sample
-evidence; Finnhub still lacks existing-key runtime configuration/live response
-acceptance. Whole Nasdaq/whole-source financial models not accepted. Active
-common universe, 100-company, financial models/scoring, backtest, expansion and
-final acceptance remain unaccepted. Later stages are not marked complete.
-
-Limitations: Nasdaq supports only two instant fields. No publication timestamp
-in the payload; availability uses completed observation evidence. Distinct
-API/unit times remain preserved. Memory TTL only for Nasdaq; persistent cache,
-filing-triggered refresh and broader mappings pending. Unit captions cannot be
-reused for EPS/ratios or other currencies/pages. SEC/Finnhub/Nasdaq still require
-sector-appropriate financial model validation. Directory HTTP 503 and legal
-fund/activity corroboration gaps remain; discovery rows are not approved scope.
-
-Next concrete task: build a resumable multi-company evidence/readiness runner
-with explicit scope status and per-field missing/unsupported/error results.
-Start from the three verified samples, then prepare a 100-company sample with
-positive listing/common-share identity evidence and separate unresolved scope
-queue. Persist completed observations and avoid re-querying accepted source
-facts or lower-priority providers. This is coverage/preflight, not 100-company
-acceptance until scope, sources and financial checks are actually met. Retry
-transient Trader directory access later, and run Finnhub real validation when
-its existing key is configured. Import onto target main through feature PR/CI
-when available, without force-pushing unrelated local history.
-
-## 2026-11-02 â€” Finnhub reported-financial contracts (latest)
-
-Branch: feat/finnhub-reported, based on local cb06e2e checkpoint.
-Code commit: 5a4ef5b1440cf85c4f63ad1aa8b6a9b022837238 (local only; no GitHub URL).
-Final documentation checkpoint is recorded in delivery CHECKPOINT.txt.
-
-Completed: existing-key configuration via FINNHUB_API_KEY/FINNHUB_TOKEN,
-credential-hidden repr/conflict validation, Finnhub-only token header transport,
-no credential-bearing source URLs, echoed-token body rejection and typed
-access/quota errors. Added reported-financial adapter contracts for six exact
-GAAP concepts, CIK/period/unit/frequency/filing validation, explicit unsupported
-unitless/segmented/scaled records, conservative availability and memory caching.
-Added finnhub-fact CLI with no-network not_configured response when key absent.
-Prepared a manual GitHub Finnhub single-field workflow using the target repo
-FINNHUB_API_KEY secret; inputs are quoted via environment variables and output
-is sanitized. YAML was parsed and checked locally; workflow has NOT run remotely.
-The strict per-concept array parser is a contract prototype, not a verified
-current API report shape: the vendor report schema is loosely typed.
-
-Tests: 154/154 passed on Python 3.12.14, including 21 new synthetic Finnhub/header/
-configuration/CLI/priority/cache/provenance/period tests and all prior source
-replays. Diff checks passed. No unit test failed. Diagnostics now exit nonzero when
-no valid fact is collected, so access errors cannot yield a green smoke job.
-Final runtime code commit: 43b288e4eac1f0811e50e3c59d0370c39445f98a. Test evidence:
-docs/evidence/finnhub-tests.json. Production runtime still has no added dependency.
-Official SDK/OpenAPI references were reviewed; a temporary dev script inspected
-the schema, without copying the SDK into the project.
-
-Real preflight: neither supported environment variable is configured in this
-execution environment. Finnhub network calls=0, transport_created=false,
-status=not_configured, confirmed_absent=false. Evidence:
-docs/evidence/finnhub-preflight.json. Do not describe this as a failed network
-request, an absent financial metric, an account without a key, or live acceptance.
-The user's prior key may exist elsewhere; no legacy secret was read, copied,
-printed or requested in plaintext. An existing key must be made available to
-this new project's runner before real Finnhub validation can happen. No paid
-subscription or new permission was requested or enabled.
-
-Other live checks: both Nasdaq Trader files retried once with bounded HTTP and
-still returned HTTP 503. Safe URL/status/reason evidence is in
-nasdaq-directory-retry.json. Treat as transient and keep the previously separate
-6,954-row discovery snapshot; do not promote it to active-common-share acceptance.
-
-GitHub: target metadata fresh check remains 404; main/open PR/Actions inaccessible.
-No remote push, PR or merge. Creation/archive capabilities remain unavailable;
-legacy project untouched. Worktree was clean; Library version 5 matched local
-status before branching. Existing repository blocker has not changed.
-
-Acceptance: stage 1 offline-verified/remote CI pending. Stage 2 remains partial:
-SEC small-sample financials, Yahoo Assets, Nasdaq discovery and Finnhub synthetic
-contracts. Finnhub live/account response and Nasdaq financial connection are
-unaccepted. Active common universe, 100-company, financial models/scoring,
-backtest, expansion and final acceptance (stages 3â€“8) remain unaccepted. No
-investment score, recommendation, valuation or trade produced.
-
-Limitations: Finnhub's live statement row shape, entitlement and units cannot
-be established without the existing key in this runner. Contract parser rejects
-unsupported legacy maps instead of guessing currency/scale. Memory TTL only;
-Finnhub disk cache and filing refresh pending. Naive acceptedDate is not guessed
-as UTC; conservative filing-date availability remains. Token header support is
-confirmed in the official SDK, but this run performed no authenticated call.
-
-Next concrete task: implement a bounded Nasdaq financial-statement fetcher and
-inspect real period/currency/scale/issuer metadata. Add field mapping only where
-that evidence is sufficient; preserve unsupported/unconfigured states elsewhere.
-Retry transient Trader files on a later run and corroborate active/common/fund
-scope before the 100-company sample. When an existing Finnhub key is accessible,
-run a small real reported-financial reconciliation and adjust the strict parser
-from observed evidence, without upgrading services. Do not ask for a new key or
-new permission when an existing runner configuration suffices. Import onto target
-main via a feature PR/CI when available, never force-push unrelated root history.
-
-## 2026-11-01 â€” Nasdaq discovery and universe contracts (latest)
-
-Branch: feat/nasdaq-universe, based on local 28d98db checkpoint.
-Code commit: 6ff7771419446159ab80a46466f23709f04f2c45 (local only, no GitHub URL).
-Delivery CHECKPOINT.txt records the final documentation checkpoint.
-
-Completed: strict Nasdaq Trader listed/otherlisted directory parsers, source
-footer/date/provenance retention, documented exchange and flag handling,
-conservative instrument-name rules, exact SEC identity/exchange corroboration,
-cross-directory collision protection and exhaustive row partitioning. Unknown
-types/flags/identity stay pending. No final active Security is fabricated from
-membership/name evidence; candidates still require independent scope checks.
-Added bounded, pagination-checked Nasdaq screener discovery adapter and CLI.
-Added safe enumerated HTTP/DNS/TLS/network/timeout diagnostics with HTTP codes.
-
-Tests: 133/133 passing on Python 3.12.14, including the original financial/live
-fixture regressions, 16 Trader parser/universe contract tests, discovery count/
-pagination/duplicates/schema bounds, real 6,954-row replay, padded symbol
-collision checks, error sanitization and CLI configuration guard. Diff checks
-passed. Evidence: docs/evidence/nasdaq-tests.json. No remote CI result exists.
-
-Real data: Nasdaq public screener returned 6,954 records; complete count and
-unique-symbol checks passed. 6,560 symbols matched SEC exactly; 394 remain
-unmatched (not silently discarded). Raw ETX/ECC symbols had ASCII padding;
-trimmed only the surrounding padding while retaining raw_symbol and original
-bytes. Response source label was 'Last price as of Oct 29, 2026'; this is not
-verified listing freshness. Snapshot URL/time/SHA: nasdaq-discovery-live.json;
-compressed full response: tests/fixtures/nasdaq-discovery-diagnostic.json.gz.
-
-Real blockers/failures: both Nasdaq Trader files failed on the web directory
-and documented file-host HTTPS paths. A diagnostic file-host retry, after
-improved error reporting, identified HTTP 503. Nasdaq screener API worked as a
-separate weaker fallback; no IP/header/auth circumvention was attempted.
-First full screener parse rejected two padded symbols, and one replay test
-failed. Diagnosed the saved raw response, implemented reversible ASCII trim
-with normalization-collision rejection, then the complete 133-test suite passed.
-No field value, period date or share-class punctuation was guessed.
-
-GitHub: target metadata still 404. No main/PR/Actions inspection, remote push,
-PR or merge possible. Creation/archive tools remain unavailable and legacy repo
-unchanged. Local worktree was clean; Library version 4 matched local status
-before branching. Existing repository blocker is unchanged; no repeated request.
-
-Acceptance: stage 1 offline-verified, remote CI pending. Stage 2 remains partial:
-SEC small sample + Yahoo Assets + Nasdaq discovery; Nasdaq financial extraction
-and Finnhub are not accepted. Trader file access remains unverified. The public
-screener lacks explicit exchange, ETF/test flag, activity and security-type
-metadata, so none of its 6,954 rows is automatically a verified active-common
-share. The complete active US universe is NOT accepted. 100-company and stages
-3â€“8 remain incomplete. No score, valuation, ranking or trade was produced.
-
-Limitations: Trader name rules create candidates, not legal fund-type proof;
-funds may use common-share descriptions. No complete halt/delisting or historical
-universe dataset. Screener labels/total counts do not solve those gaps. Its
-symbol padding normalization preserves raw evidence. Nasdaq financial data is
-still absent from the field resolver, explicitly unconfigured rather than tried.
-
-Next concrete task: add Finnhub provider contracts and explicit existing-key
-configuration with sanitized access/quota handling; probe only if already
-configured, without buying services or granting new access. Also implement a
-small Nasdaq financial-statement adapter only if period/unit/identity evidence
-is sufficient. Retry transient Trader files on a later run; do not substitute
-screener discovery for active-common-share acceptance. Reconcile pending scope
-and SEC identities before building the 100-company research sample. When target
-repo exists, import onto main via feature PR and CI, without force-pushing the
-unrelated local root history.
-
-## 2026-11-01 â€” Yahoo Assets and ordered live fallback (latest)
-
-Branch: feat/yahoo-sec-fallback, based on local 4c7e9fc checkpoint.
-Code commit: 522f003ee07d53a2f014bef1d122f123e471bb46 (local only; no GitHub URL).
-Final checkpoint commit is recorded in delivery CHECKPOINT.txt.
-
-Completed: Yahoo annualTotalAssets adapter with exact date/currency/symbol and
-fresh SEC symbol/CIK binding. Facts retain vendor field, Yahoo response checksum,
-identity proof URL/time/hash and conservative first-observed availability.
-Yahoo duration and other financial concepts explicitly report unsupported_field.
-Added period_mismatch status for same-month wrong-day observations. Successful
-Yahoo snapshots are reused in memory; identity proof survives SQLite roundtrip.
-
-Fixed live collection chronology: the earlier fixed-cutoff API rejected newly
-fetched responses when retrieval followed request creation. Added cutoff-free
-FactQuery and resolve_current: prepare only the next source, set cutoff after
-its response, validate, and stop before preparing later sources on success.
-The fixed historical FactRequest path never advances its cutoff. SEC adapter
-and SEC diagnostic CLI use the live preparation boundary without eager lower
-priority source fetches. Existing historical protections remain tested.
-
-Tests: 106/106 passed on Python 3.12.14. Tests cover first-valid stopping before
-SEC prepare/fetch, cutoff timing, unchanged fixed historical cutoff, provider
-failures, period mismatch, identity evidence, currency/numerics, unsupported
-fields, cache reuse and full three-case recorded Yahooâ†’SEC integration replay.
-Original SEC/filing regression evidence is retained. Diff checks passed.
-Evidence: docs/evidence/yahoo-tests.json and docs/evidence/yahoo-sec-live.json.
-
-Real validation: three Yahoo requests succeeded. AAPL Yahoo date 2025-09-30 did
-not match requested SEC period 2025-09-27, and NVDA similarly had a different day;
-both fell back to SEC. MSFT matched exact date 2026-06-30 and stopped at Yahoo.
-All three numeric Assets values matched earlier original-filing checks. SEC
-fallback used existing valid disk snapshots, with zero additional SEC HTTP
-requests. This validates three Assets cases, not a complete company analysis
-or every Yahoo financial field. Original response bytes are in the Yahoo *.gz
-fixtures with date/URL/hash in the evidence report.
-
-Failed attempts/corrections: raw GitHub-source browsing returned DisabledError;
-the upstream GitHub page worked. The initial live-report comparison used string
-representations, falsely flagging MSFT scientific versus integer formatting as
-a mismatch; corrected to Decimal equality and covered by real-response replay.
-No source values were changed. AAPL/NVDA period differences were deliberately
-not corrected, calendar-aligned or silently accepted. No unit test failed.
-
-GitHub: target repo fresh metadata check still 404; main/PR/Actions inaccessible.
-No remote push, PR or merge. Creation/archive tools remain absent; legacy repo
-untouched. Local worktree was clean and Library version 3 matched status before
-branching. Existing repository blocker is unchanged, not a new user request.
-
-Acceptance: stage 1 offline-verified/remote CI pending. Stage 2 partial: SEC
-small-sample financial extraction plus Yahoo Assets with ordered fallback;
-Nasdaq/Finnhub and broader Yahoo mappings pending. 100-company and stages 3â€“8
-remain unaccepted. No score, ranking or investment recommendation produced.
-
-Limitations: Yahoo endpoint is undocumented; no credential/cookie/proxy bypass
-was used. Only assets supported; no inferred duration start, accounting alias
-or calendar date adjustment. Yahoo publication time is unknown, so retrieval
-is used as first-observed availability. Yahoo cache is memory-only; SEC retains
-its six-hour disk cache. Identity requires a fresh SEC snapshot (one day).
-No complete live universe or historical vintage dataset has been accepted.
-
-Next concrete task: implement Nasdaq source integration and verify active
-common-share universe metadata without admitting ETFs/funds/warrants/preferred
-or unknown instrument types. Test source error handling and record real endpoint
-results. Then extend exact Yahoo mappings only with reliable period/definition
-evidence; keep unsupported fields explicit and verify Nasdaq/Finnhub before
-calling stage 2 complete. Import checkpoint onto target main via feature PR
-when repository becomes available, without force-pushing unrelated history.
-
-## 2026-11-01 â€” SEC companyfacts and source-filing reconciliation (latest)
-
-Branch: feat/sec-companyfacts, based on local 6aae3302 checkpoint.
-Code commit: 8b72d157b7fcc1678a42d07f2ce3c0c0dde0384c (local only; GitHub URL unavailable).
-Final checkpoint commit is recorded in the delivery archive CHECKPOINT.txt.
-
-Completed: six exact US-GAAP financial mappings, instant/duration and currency
-validation, filing accession/date/raw SHA provenance, precise Decimal JSON,
-conservative availability, current-vintage historical rejection, and atomic
-six-hour company snapshot disk/memory cache with integrity verification.
-Existing field resolver preserves Yahoo priority and reports it unconfigured
-in SEC-only diagnostics. Added sec-fact CLI and SQLite filing-metadata roundtrip.
-Added narrow original-iXBRL Assets verifier and compressed recorded fixtures.
-
-Tests: 88/88 passed on Python 3.12.14, including original regression suite,
-period/unit/identity/future/missing/unsupported handling, cache restart/expiry/
-corruption, priority tests, replay of three full companyfacts snapshots and
-three original filing documents. Diff check passed. Cached live-data CLI check
-passed without another SEC download. Evidence: docs/evidence/companyfacts-tests.json
-and docs/evidence/sec-fact-cli.json. No failed test attempt in this session.
-
-Live data: AAPL, MSFT and NVDA companyfacts retrieved successfully. Exact selected
-periods yielded 16/18 requested monetary fields; two NVDA annual concepts
-(revenue excluding assessed tax and the selected property/plant/equipment cash
-payment tag) had no exact observation. No substitute, zero or fabricated value
-was introduced. Assets for all three companies matched their original SEC
-iXBRL filing contexts. Some contexts are comparative balances in later 10-Qs;
-these are identified by the actual accession, not mislabeled as original 10-Ks.
-Other extracted fields have NOT been independently reconciled to original filings.
-Timestamps/URLs/hashes/values are in docs/evidence/companyfacts-live.json;
-original response/document bytes are in tests/fixtures/*.gz. There are three
-limited real-data checks, not three fully accepted company investment analyses.
-
-GitHub: new repository metadata again returned 404. Main/PR/Actions unavailable;
-no remote branch, push, PR or merge. Creation/archive capabilities remain absent.
-Legacy project untouched. Local worktree was clean before branching and current
-Library version 2 matched its status file, so no divergent checkpoint was used.
-Previously reported repository action remains unchanged; no repeated request.
-
-Acceptance: stage 1 offline-tested/remote CI pending. Stage 2 partially
-implemented: SEC directory plus financial extraction verified on a small sample;
-Yahoo/Nasdaq/Finnhub financial adapters are still pending. All four sources are
-not accepted. Stages 3â€“8, 100-company acceptance and final system completion
-remain unaccepted. No score, valuation or investment recommendation produced.
-
-Limitations and unsuccessful lookups: two exact NVDA annual fields unresolved;
-only three Assets values independently checked. No general XBRL engine, no
-IFRS/financial-sector model, no tag-equivalence guessing, no exact intraday SEC
-acceptance timestamp, no historical vintage dataset. Filing date is conservatively
-mapped to the next day at 05:00 UTC. Cache refresh uses TTL or explicit refresh;
-filing-triggered invalidation and conditional GET remain pending. These limits
-must not be interpreted as financial distress or exclusion from the universe.
-
-Next concrete task: implement and test the first-priority Yahoo financial
-adapter with exact issuer/period/definition provenance and explicit access/quota
-failure classification; verify on a small real sample, then integrate ordered
-Yahooâ†’SEC fallback. Keep unconfigured sources explicit. Evaluate unresolved
-NVDA concepts using documented semantic mappings, without silently substituting
-incompatible tags. Retain SEC asset reconciliation as regression evidence.
-When the repo is available, import onto its main in a feature branch, run CI,
-open PR and merge verified work without force-pushing unrelated local history.
-
-## 2026-11-01 â€” SEC identity and HTTP transport (latest)
-
-Branch: feat/sec-identity-transport, based on local 8bbd132 checkpoint.
-Code commit: 07155884e4c3d81c604293dcd13c5f3faad9cbea (local, no GitHub commit URL available).
-Documentation checkpoint hash is recorded in archive CHECKPOINT.txt.
-
-Completed: HTTPS source-host restrictions, redirect refusal, identifying
-User-Agent, per-socket timeout and between-read deadline checks, 2 requests/sec
-in-process shared limiter, bounded retries/response sizes, Retry-After handling,
-access/quota/timeout/API failure separation and sanitized errors. Added strict
-SEC directory schema/identity parser, exact class-symbol matching, checksums,
-CLI lookup, and real-response replay fixture.
-
-Tests: 60/60 passing, Python 3.12.14. Evidence:
-docs/evidence/sec-transport-tests.json; original 37 regression tests retained.
-Unit/synthetic integration + full recorded-response replay passed. Diff check
-passed. Remote CI has not run. First transport test run 58/58; CLI and
-recorded-response tests increased the final total to 60/60. No failing tests.
-
-Real validation: direct Python HTTPS succeeded at 2026-11-01T17:56:42Z.
-SEC returned 522,995 bytes and 10,430 directory entries. AAPL, MSFT, NVDA,
-BRK-B CIK identities checked against expected identifiers. Raw response checksum
-and results: docs/evidence/sec-directory-live.json. Original response:
-tests/fixtures/sec-directory-recorded.json. The SEC's own access policy and
-schema were checked on its official site before implementation. No financial
-metric was collected. These 10,430 entries are NOT an active-common-share count.
-Security type and active status are not inferred from the SEC directory.
-
-GitHub: fresh new-repository check still returned 404. Creation/archive tools
-remain unavailable; main, PRs and Actions cannot be inspected for this target.
-No remote push, PR or merge. Previously reported repository blocker is unchanged;
-no repeat user action request. Legacy repository untouched. The workspace
-was clean before the new branch; no other local changes were detected.
-
-Stage 1 remains offline-verified with remote CI pending. Stage 2 has one
-live-tested identity adapter, not four accepted financial connections.
-Financial-model, 100-company, score, backtest, expansion and final acceptance
-stages remain incomplete. Financial companies validated: 0.
-
-Limitations: socket-operation timeout is not a hard wall-clock process kill;
-read deadline checked between buffered reads. Share the same limiter across
-concurrent SEC clients; independent processes need central orchestration.
-The directory is not guaranteed complete/accurate by SEC and needs independent
-listing/type corroboration. Current snapshot is dated, not a historical universe.
-
-Next concrete task: implement SEC companyfacts ingestion and canonical
-accounting-tag/period/unit mappings with fixture tests. Connect the existing
-first-valid resolver without skipping Yahoo priority; add a controlled live
-metric reconciliation for a few known CIKs, clearly short of the 100-company
-acceptance gate. Also integrate filing-aware caching to prevent repeated full
-downloads. When target repo becomes available, import onto its main in a feature
-branch, run CI and create a normal PR without force-pushing unrelated history.
-
-## 2026-11-01 â€” offline foundation checkpoint
-
-Branch: feat/auditable-foundation. Repository target: fatalvayn-dot/us-equity-research.
-
-### Completed
-
-Inspected the provided starter ZIP and retained its seven regression tests.
-Added packaging metadata, immutable identity/fact/request models, exact
-accounting-period/currency/identity matching, publication/retrieval cutoffs,
-ordered provider resolution with typed failures, SQLite accepted-fact cache,
-score weights/readiness policy, CLI status, architecture/scope/resume docs,
-and a GitHub Actions test matrix. Tests: 37/37 passed on Python 3.12.14,
-including synthetic resolver-to-cache integration. CLI status and diff check passed.
-Evidence: docs/evidence/foundation-tests.json. Fixture tests are not live evidence.
-
-### GitHub and commits
-
-GitHub connection succeeded. get_repo returned 404 for the new repository;
-owner repository listing returned only radar-agent. The connected tools expose
-neither repository creation nor archive-setting operations; gh CLI is absent.
-No new repository main, PR or Actions results could be inspected. No remote
-branch, PR, commit push or merge occurred. Foundation commit: 0cbdc14db5862a9dd721f2dd598ed1187301f535 (local only).
-Final checkpoint commit is recorded in CHECKPOINT.txt in the delivery archive. The archive includes a Git bundle.
-
-radar-agent remains private, unarchived and unchanged by this session. Admin
-permission was visible, but no available archive operation was exposed.
-
-### Acceptance gates
-
-1. Architecture/models/test infrastructure: offline tests passed; remote CI pending.
-2. Four live connections: not implemented/accepted.
-3. Financial models: not implemented/accepted.
-4. 100-company real test: 0 companies; not started.
-5. Scoring/ranking: weights only, no scores.
-6. Historical testing: protective cutoff only, no backtest.
-7. 500/1,000/full universe: not started.
-8. Final regression/performance/live acceptance: not accepted.
-
-### Failed attempts and limitations
-
-- New repository metadata: 404; cannot distinguish nonexistent from inaccessible
-  with absolute certainty. Accessible repository inventory contains only old repo.
-- Initial Library attribute application omitted workspace_path; corrected with
-  complete required fields and succeeded. Starter content was preserved.
-- One documentation patch was rejected before writing due to duplicate README
-  operations; reapplied as valid separate operations.
-- No real network financial response was requested. No live source was counted
-  as connected or tested. No numerical acceptance threshold is validated yet.
-- Cache is standalone; incremental provider integration and revision tracking pending.
-- Original core API is deprecated and must not feed the new live pipeline.
-
-### Next concrete task
-
-Create the private target repository with an initial README using an available
-repository-creation operation, then import this checkpoint into a feature branch.
-Run CI, open/review PR and merge only after verification. If creation remains
-unavailable, ask only for repository creation; preserve completed local work.
-Next code task: implement a bounded, rate-limited HTTP transport and SEC issuer
-mapping adapter with recorded-response contract tests, then run real identity
-checks. Full-source connection acceptance follows only with real evidence.
-
-### Scheduled continuation
-
-The previous development automation was paused successfully. A separate enabled
-hourly US Equity development automation was created successfully, using timezone
-Africa/Mogadishu. New task: 6ae7781d799c8191a98d1442d0d6ec58. Its prompt
-references persistent checkpoint libfile_c2f0ce03b15481918f6006f57cf4e7aa.
-No future run has been observed yet. Each trigger is a separate session, not
-continuous execution. Suppress identical blocker notifications. Repository
-creation remains the only requested user action; offline development can continue.
-
-## 2026-11-24 â€” Skor modeli v3: etiketli alternatif tanÄ±mlar (NVDA/AMZN/GOOGL ilk adÄ±m)
-
-KÃ¶k neden (canlÄ± run 45178797946 ve Ã¶zgÃ¼n 10-K denetimi): NVDA sÃ¶zleÅŸme geliri ve PP&E alÄ±mÄ±nÄ± yayÄ±mlamÄ±yor; yalnÄ±zca `Revenues` ve `PaymentsToAcquireProductiveAssets` var.
-Karar (sahip onaylÄ±): `operating-sector-research-batch-v3`. Zorunlu kavram yoksa ve yalnÄ±zca o zaman, `revenue`â†’`revenue_total`, `capital_expenditure`â†’`productive_asset_cash_payments` kullanÄ±lÄ±r.
-Her kullanÄ±m satÄ±rda `alternate_definitions` ve `alternate_definitions_used_not_equivalent_to_required_concepts` ile etiketlenir; bÃ¼yÃ¼me Ã¶nceki yÄ±l aynÄ± kavramla hesaplanÄ±p SEC ile doÄŸrulanÄ±r; zorunlu kavram varsa alternatif yok sayÄ±lÄ±r.
-v2 (`ACTIVE_MODEL_VERSION`) davranÄ±ÅŸÄ± deÄŸiÅŸmedi; Ã¼retim replay raporlarÄ± aynÄ±. BeÅŸli akÄ±ÅŸ (`unified_us_five_scoring.py`) v3 kullanÄ±r.
-Kapsam dÄ±ÅŸÄ± (sonraki PR): AMZN literal `Liabilities` yok (tÃ¼rev etiketli taÅŸÄ±nacak), GOOGL A/B/C sÄ±nÄ±f deÄŸerleme modeli (B, A ekonomik hakkÄ±na endeksli varsayÄ±m). Bu PR'dan sonra beklenen canlÄ± sonuÃ§: NVDA skorlanabilir, AMZN ve GOOGL hÃ¢lÃ¢ puansÄ±z. CanlÄ± doÄŸrulama merge sonrasÄ± run'da yapÄ±lÄ±r; yatÄ±rÄ±m onayÄ± yoktur.
-
-## 2026-11-24 â€” Tavsiye defteri ve sonuÃ§ doÄŸrulamasÄ±
-
-`src/equity_research/advice_ledger.py` + `scripts/advice_ledger.py`: hash zincirli, yalnÄ±zca ekleme; `AL` katÄ±lÄ±m doÄŸrulanmadan reddedilir; sonuÃ§ kÄ±yas endeksine gÃ¶re, Â±1 puan belirsiz bandÄ±; 25'ten az Ã¶rnekte oran yok. 11 birim test. HenÃ¼z kayÄ±t yok; ilk kayÄ±tlar skorlu ÅŸirketlerden ve gÃ¼nlÃ¼k Ã¶zetin fiyat gÃ¶zlemlerinden eklenecek. GÃ¼nlÃ¼k veri toplama zaten `adaptive-analyst-daily.yml` ile GitHub Actions'ta Ã§alÄ±ÅŸÄ±r.
-
-## 3 AralÄ±k 2026 â€” Fresh100 puansÄ±z satÄ±r onarÄ±mÄ± doÄŸrulandÄ±
-
-PR #228, gÃ¼ncel head `9700052aea4c90a0210236b3dc1bc929436e16c0`: Ã¼retim skor raporundaki dÃ¶rt puansÄ±z satÄ±rÄ±n (XOM, VLO, GEHC, CAVA) kaynaÄŸÄ±nÄ± mevcut deÄŸerleme `price_check.evidence` veya `source_observations` URL/SHA kanÄ±tÄ±ndan bulacak ÅŸekilde dÃ¼zeltildi. Ä°ÅŸ akÄ±ÅŸÄ±ndaki onarÄ±m komutunun satÄ±r devamlarÄ± tek ters eÄŸik Ã§izgiyle bitiyor; YAML ayrÄ±ÅŸtÄ±rmasÄ±nda kabuk komutu doÄŸru birleÅŸtirildi.
-
-CanlÄ± run #8â€™in Ã¶zgÃ¼n artifact girdileri kullanÄ±larak aÄŸsÄ±z yerel replay yapÄ±ldÄ±. DÃ¶rt sembol Ã¶n puan aldÄ±; sonuÃ§ 8 tam + 92 Ã¶n = 100 puan, 0 puansÄ±z oldu. AynÄ± kabul komutu 100 satÄ±rÄ± ve aday SHA-256 `da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34` eÅŸleÅŸmesini doÄŸruladÄ±. Bu yerel replay canlÄ± kabul deÄŸildir; run #8â€™in Ã¶zgÃ¼n canlÄ± sonucu 8 tam + 88 Ã¶n + 4 puansÄ±z olarak kalÄ±r. OdaklÄ± yerel testler 12/12 geÃ§ti. PRâ€™Ä±n Ã¶nceki headâ€™i `f98b587` iÃ§in 3.11/3.12/3.13 CI baÅŸarÄ±lÄ±ydÄ±; yeni belge ve tek-seferlik run isteÄŸi eklenen head iÃ§in CI sonucu bekleniyor.
-
-Tek sonraki iÅŸ: yeni headâ€™in CIâ€™Ä± yeÅŸilse PR #228â€™i birleÅŸtir; gÃ¼ncel aynÄ±-kohort Fresh100 canlÄ± Actions runâ€™Ä±nÄ±n baÅŸlamasÄ±nÄ± ve sonuÃ§ artifactâ€™lerini doÄŸrula. CanlÄ± kabul, 100 satÄ±rlÄ± Ã§Ä±ktÄ± ve kohort hash eÅŸleÅŸmesi gÃ¶rÃ¼lmeden #136 kapanmaz.
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×n7ï„èµ©hºÚn¶X§zÍHÈÈH\˜[1,ZÈŒˆ8 %œ™\ÚL[ˆˆ[™Ù™ˆ™HÚÛÜˆš[˜Ú\šH˜qgØ\±,[1,B‚–Y[šHœ™\ÚLÜ[ˆŒLMÍNM×JÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒLMÍNMÊKXZ[ˆŒÍÌ˜ÙNL™XYMÌNYXLMXXÙLML˜0ï™\š[™HKŒL‹ŒŒˆMø $ÌNÈUÈ\˜\ñ,[™H[X[[[™1,KˆHÛñgÝH\ÚÚH[‰ñ,[ˆ™K\[ˆqgÛ[ZHq'Ú[\ŽÈ^\±,H\Ú]ZÛ[Y[H[‰Ù1,\‹ˆš[˜[œØ[q'Ù\›[YKØ\±gñ,[qgÝ1,\›XKÚÛÜ‹^[±,KZÛÚÜ[™Ù™ˆ™H0íœ\Y˜XÝpïÛ[YHY1,[q,[±,[ˆ[X[q,H˜qgØ\±,[1,Y1,\‹‚‚‹HØ[›1,Hš[˜[œØ[Ùq'Ù\›[YNˆLY^NÈN1gÚ\šÙ]Hš[˜[œØ[˜XÝÈNÈØX[Y[ZqgÈ˜XÝÈLÌLÒRË\Ù[X›ÛqgÛqgÛY\ÚNÈLÙpéÙ\›Hš^X]ˆ^Hñ,[±,Y±,HÎ1gÚ\šÙ]H\šZHñ'Ü[[™1,KNHÙpéÙ\œÚ^ˆ™\šH™HÈpéñ,ZÛ[›q,qgÈ^HYYHZÜÚq'ÚHØ[1,KˆÙpéÛZqgÈš^X]ÎÙpéÙ\›KŒˆ˜qgÛ[XY1,K‚‹H^[±,K\[ˆ[™Ù™ˆXZØ^NˆÛÛ\[šY\ÏLLÛÚÜÛX]Ú]YXÈY^HÒKLMˆLÙŒY˜ŽLMŒ˜NMÎ™N™ØÍØMÌÍX˜™ŽM˜ÌÍÌÎLÙYMM™YLXLÍÈš[˜[œØ[˜]ÚÌMLØÎŒ˜MX™MÌ™LÌÙŒLØMYŒ™™LÙŒLÌMØÌLÙXŒL™Œ˜MÌM˜ØÈš[˜[œØ[Ø^[˜ZÈX[šY™\ÝHMN™YN˜˜ŒØÌØÌXÎMYMÌ™™˜LXŒÍNLÙ™ÎNMÌÙØY˜N˜™ŽYŒ˜Èq'Ù\›[YH˜\ÜH™ÙŒÌ™LLÙ™YXYŽY˜™NYY™™Y™LY˜ÎXÍÍLŒYŽYŽMŽÍYXLØ˜Èq'Ù\›[YHØ^[˜ZÈX[šY™\ÝHXŒÙYLMÌŒYYLÌMLYŒLYŽLŽMÙŒ˜ÍØÌÙÎXLLŽMÙXLŒ™ŒŒY‚‹H\Y˜XÝ	Û\ŽˆØ[›1,HØ[±,]
+ŠŒMMÌŒÌLÍJŠˆ
+ÚLMŽ˜ÌÎNLÙYM™YŒÌLŒŒŒMNMNÙLL˜YLŒØLÍÌ˜ŽYŒMÍL˜NÌŒŒÎ
+NÈš[˜[œØ[Ý]H
+ŠŒMMÌŒMŒŽM
+ŠŽÈš[˜[œØ[]šY[˜ÙH
+ŠŒMMÌNÍÎLŠŠŽÈq'Ù\›[YHÝ]H
+ŠŒMMÌMÌÍÌMŠŠ‹ˆ[›\ˆ[ˆŒLMÍNMÉÞYH˜q'Û1,H™Hðï™\ÚHÛX[q,qgÝ1,\‹‚‹H\™1,qgñ,ZÈÚÛÜˆÜ[ˆŒNLŽLŽJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒNLŽLŽ
+H^[±,Hš[˜[œØ[™Hq'Ù\›[YH[ˆÚ[[q'ÚH
+ŠŒLMÍNMÊŠˆ[H˜qgØ\±,[1,HÛKˆÚÛÜˆ\Y˜XÝ	ÚH
+ŠŒMMÌŒŽLÍJŠ‹YÙ\ÝÚLMŽÌMØŒLÙÌLNXÍLØÍYX™YMÍÙÙŒMÍŒYÍ˜ÙLÌØ˜ŒŒ™XNM˜ÙŒØˆÚÛÜˆ0ï™][Z[™HY[šH\Ýq'ÚH	Ù1,\‹‚‹HX[›[˜[ˆ\˜qgÝ1,\›XH\Ý^šNˆUÈŽNÈSÓHMNÈPÓÈLNÈ’PUˆLÈÐÐÈNÈÐÕHÈPÓNÈTÈŽKˆX[›\ˆX]1,\±,[HÛ˜^q,Hq'Ú[\‹‚‹HX[›[›X^X[ˆLŽˆLH\ÝZÛ[›Y^Y[‹ðíž™[ÙZÝ0íœˆ[Ù[KŒˆ[X[[[›X[q,qgÈš[˜[œØ[[˜Ù[[YKMq'Ù\›[YKÜ^HØ[±,]1,KHÜš]ZÈš[˜[œØ[[˜Ù[[YKˆÜš]ZÈNˆÕËÕTËÐ•VUSK‹ˆq'Ù\›[YKÜ^H[™Ù[HMˆP“KÓKQTTRVTË‘QÓ‹S‘KÓ”Ë‘KÐUK“KˆS‘H™H“IÙHpéñ,ZÛ[›q,qgÈ^HYYH[ÚÎÈq'Ù\ˆL‰ÙH^HØ[±,]1,HÙpéÙ\œÚ^‹ˆHØ]YÛÜš[\ˆÚÛÜˆ˜\Ü[™ZÚHÛÛˆ›ØÚÙ\ˆñ,[±,Y›\±,Y1,\ˆ™HÜ[q,HL1gÚ\šÙ]HØ\Ø\‹‚‹HØX[ˆ]œØXØÙ\YY˜[ÙX[™™YØXÝ]™WØÛÛ[[Û—ÜÚ\™\×ØXØÙ\YY˜[ÙXX]1,\±,[HÛ˜^q,H[ÚËˆÌLÍˆØ[]HØ\1,\ñ,HØ\[›XY1,H™HÌLÍÉÞYHÙpéÚ[YYKˆ˜[šØKÜÚYÛÜH™^XHØ]1,[1,[Hñ,[±,\±,Hq'ÚqgÝ\š[YYK‚‹HØ[›1,KÞY\™[^\±,[q,NˆŒLMÍNMÈ™HŒNLŽLŽÙ\°éÙZÈÚ]XˆXÝ[ÛœÈ0éØ[1,qgÛX[\±,Y1,\‹ˆHÝ\[YHY[šHØq'Û^q,Xñ,H\˜[X\ñ,H0éØ[1,qgÝ1,\±,[XY1,NÈX[±,^ˆXÝ[ÛœÈÙÛ\±,H™H\Y˜XÝpéÙ\šq'ÚH[™\š[KÛÚÝ[™K‚‹HZÈÛÛœ˜ZÚHqgÎˆMq'Ù\›[YKÜ^H[™Ù[[šH1gÚ\šÙ]˜^±,[™H[ËYÙpéÙ\›HØ^[˜ZÈñ,\˜\ñ,^[H0éðížŽÈLˆÙpéÙ\œÚ^ˆ^HØ[±,]1,[±,H]H0ï°ï™Hðíœ™KS‘KÖ“HZÜÚZÈ^Hš[\š[Z[šH^\±,H[H[ˆY[šY[ˆ0ïHL1gÚ\šÙ]H\˜[XK‚‚ˆÈÈÌØ\ñ,[HŒˆ8 %œ™\ÚL[™Ù™ˆ\Y˜XÝ	ÚHq'Üñ,^ˆÝ\\±,[1,B‚ˆÌLÍˆØ^[˜ZÈ[ˆÍŒMMÍL×JÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒMMÍLÊK\Y˜XÝ
+ŠŒMLLÎMNJŠ‹ÒKLMˆŒØÌLNL™LÍXÎÌN™MMNÌÌMXNŒLXLÍNYYŒÌŒYMÙŒÍXXØL˜ˆˆÌŒŒ0ï™[Y\ÚHXZ[‰ÙNÈˆXYÒHÍŒÌLÍWJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒÌLÍJKY\™ÙHÛÛœ˜\ñ,HXZ[ˆÒHÍŒÎÌJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒÎÌ
+HÙpéÝKˆ\[HÜÞX\ñ,HˆÌŒŒHÍŒLNLŽMÌJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒLNLŽMÌ
+H™HY\™ÙHÛÛœ˜\ñ,HÍŒMNM×JÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒMNMÊH\Ý\š[™[ˆÙpéÝNÈXZ[ˆPQŒÌM™˜Í™MY˜Ì™MŒŽYYÎŒÎYLŒØŒÍ‚‚HÝ\[YHMLLÎMNH\Y˜XÝ	ÚH[™\š[H™HXZ[‰ÙZÚH™XÛÝ™\—Ùœ™\ÚLÜØÛÜ™WÚ[™Ù™‹œX[HY\™[Øq'Üñ,^ˆÛ\˜ZÈÝ\\±,[1,KˆØ^[˜ZÈ[š[™HX[±,^ˆÙpéÚXÚHY\™[X[šY™\ÝH[‹Ø\Y˜XÝÚ[[ZÛ\šK\Y˜XÝYÙ\Ý	ÚH™HØ^[˜ZÈX[šY™\ÝÒHq'Ù\›\šH™\š[K‚‚‹HLY^Kš[˜[œØ[˜]ÚY]Y]H™H˜[X][Ûˆ˜\Ü[[ˆÒRË\Ù[X›ÛðïY[\šH^[±,K‚‹Hš[˜[œØ[Ø^[˜ZÈX[šY™\ÝNˆÎNðíž›[NÈ™˜MÌMÌLYØÎLÎ˜ŒN˜NM˜Ì™YÍ˜ØÍM˜Y™˜ÍŽMÌY˜ÍMØXÍÙˆ˜[X][ÛˆØ^[˜ZÈX[šY™\ÝNˆMÈðíž›[NÈÎ™ŽL™˜YÍØ™MÌÍ˜MŒŽMØÙLÌLÍ™LØLMÍ™YŒLYL™™XŒÌÍÍŽÍØ‚‹HNHÛÛ\[žQ˜XÝÈðíž›[Z[™[ˆMÈÙpéÙ\›HZÚ[Û˜\ÚÝˆÙpéÙ\œÚ^ˆðíž›[H[[™Kˆ˜]ÚÒKLMˆMLØ™XØYXXØÙ™X˜ÍŒÍ™M˜LXXŒLÎNMŒLXYMNÙ™MÙŒ™YLˆ™XÛÝ™\žHXZØ^[™Hq'È\Ýq'ÚHY[šHÚÛÜˆX]1,\±,[HÛ˜^q,H[ÚË‚‹HHÝ\\›XHY\™[\Ý\ŽÈ0ï™][[ˆY\™[ÜÞX[\ˆXÝ[ÛœÈ\Y˜XÝ	Ú[™HpïÛ[›YYKˆX[ˆØ[±,]1,H0í›˜ÙZÚH\Y˜XÝ	Ý[ˆÌLÈLˆX[œñ,^‹ˆ]œØXØÙ\YY˜[ÙX[™™YØXÝ]™WØÛÛ[[Û—ÜÚ\™\×ØXØÙ\YY˜[ÙXÈÌLÍˆpéñ,ZÈ™HÛÛœ˜ZÚHqgØ[XHØX[Y[YYK‚‹H˜qgØ\±,\ñ,^ˆ˜[X][Ûˆ[ˆÍŒŽLŒMMLJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒŽLŒMML
+K\ÚÚH\[H[ˆÍŒLÍLŽŒJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍŒLÍLŽŒ
+H[˜Ù[[YH\ÝYq'ÚHpéÚ[ˆ\ÚÚH\[XH0í››YY[ˆ\™NÈ\Y˜XÝ0ï™]YYKˆHY]˜Ý][™Ù™ˆÝ\\›X\ñ,[™[ˆ^\±,Hš\ˆÛñgÝY\‹‚‹HÛÛœ˜ZÚHZÈqgÎˆ™Ú]X‹ÝÛÜšÙ›ÝÜËÙœ™\ÚLZ[™Ù™‹\™XÛÝ™\žKž[[™H™XÛÝ™\žH[š[šHŒMMÍLÈÈMLLÎMNIÙHÙpéÚ\™\™ZÈ^[±,Hq'Üñ,^ˆÝ\\›X^q,HXÝ[ÛœÈ\Y˜XÝ	ÚHÛ\˜ZÈX^q,[[NÈY[šY[ˆÑPËÖXZÛÈ\˜[X\ñ,H˜qgÛ]XK‚‚ˆÈÈˆØ\ñ,[HŒˆ8 %™qgÈš[[°éÛÈpéñ,q'ñ,H^X\±,\ñ,[±,[ˆ™\ÛpëˆÑPÈÜÞX[\±,^[H[˜Ù[[›Y\ÚB‚’Ø\Ø[KØ[›1,H[K[[Ù[[ˆÍMŽLLLNL×JÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍMŽLLLNLÊH\Y˜XÝ	ÚH
+ŠŒMLNMÌÌ
+ŠˆpéÚ[™ZÚH™qgÈÜš]XØ[Ùš[˜[˜ÚX[Ü™]šY]Ø˜^\˜q'ñ,Y1,\ŽˆÕËÕTËÐ•VUSK‹ˆ™qgÚHHX[±,^ˆ˜[[˜ÙWÙYšXÚ]ÛÛ›Û0ï™[ˆÙ[^[Ü™Kˆ\ˆ1gÚ\šÙ][ˆZHðï˜Ù[[ˆÛÛˆ\šqgÚ[Xš[\ˆ™\ÛpëˆÑPÈ˜\Ü[™ZÚHÚ[[ZË0í›™[K˜ZÚ]ñ,\ØH˜Y[H˜\›1,ZËÞpïðï[0ï0ïËðèœˆ™H˜X[^Y]˜ZÙH[˜Ù[[™KˆHØ[[ÚÝ[\ˆ0éØ[1,qgÛXHY[šHØ[›1,H\˜[XKY[šHX[‹[Ù[Ú\™\ÚH™^XHX]1,\±,[HØ\˜\±,Hq'Ú[\ŽÈ˜\ÜˆÜÞX[\±,[±,[ˆÒKLMˆ\±gÚ]ˆñ'Ü[[X\ñ,HX\1,[XY1,q'ñ,[™[ˆ]\›\ˆš[˜[œØ[˜]Ú	ÙHZÝ\±,[XY1,K‚‚‹H
+Š“ÕÊŠˆ8 %ÒRÈŒÎÈLTHXØÙ\ÜÚ[ÛˆŒËL‹LLÌ0í›™[HÌŒLŒŒ‹ˆ
+Z[[ÛˆTÑ
+HÜ[H˜\›1,ZÈM‹ŒÍKpïðï[0ï0ïÈŒËŒË0ížšØ^[˜ZÈpéñ,q'ñ,H‹È0í›˜ÙZÚHÌŒKŒŒˆpéñ,q'ñ,HKŽLMÈYKˆ0í›™[ˆ˜\›1,ZÈŒŒŽÈñ,\ØH˜Y[Hpïðï[0ï0ïÈŒKŽ
+Ø\šHÜ˜[ˆXZÛqgñ,ZÈKLŠNÈH^[1,ZÈ™]ðèœˆKŽNK˜X[^Y]˜ZÙHŽLˆH˜\Üˆš[[°éÛÈpéñ,q'ñ,[±,[ˆðï0éðï0ï1'ðï°ï™HÞš]Yˆ˜X[^Y]˜ZÙ[šHðíœÝ\š^[ÜŽÈZÈ˜qgñ,[˜Hq'ñ,\ˆñ,Zñ,[1,HØ[±,]1,Hq'Ú[‚‹H
+Š“ÕTÊŠˆ8 %ÒRÈMÎLÌÍNÈLTHXØÙ\ÜÚ[ÛˆMÎLÌÍKL‹LLØ0í›™[HÌŒKŒŒ‹ˆ
+Z[[ÛˆTÑ
+H˜\›1,ZÈLKŒÌLpïðï[0ï0ïÈM‹Ž0ížšØ^[˜ZÈpéñ,q'ñ,HKÌÈ0í›™[ˆ˜\›1,ZÈ‹ŽLNÈñ,\ØH˜Y[Hpïðï[0ï0ïÈŒLˆ
+XZÛqgñ,ZÈŠKˆH^[1,ZÈ[˜HÜZÛ1,q'ØHZ]™]ðèœˆKŒN‹˜X[^Y]˜ZÙHKŒMËˆŒˆX^q,\ÉÝHZ˜péÈY[[ˆÌZ[[ÛˆTÑ›Ü°éË\˜[1,ZÈŒˆ˜Y[H]\›ÈZš[\š[ˆÙ\šH0í™[Y\Ú[šHš[˜[œÙH]Y^YHpí›™[ZÝ\‹ˆZÚY]H™H˜YH^›[ZHÙ\™ZÚ\ŽÈ˜\˜\‹Û™YØ]Yˆ˜ZÚ]Zñ,qgñ,Hðíœ°ï›pï[Ü‹‚‹H
+Š”Ð•V
+Šˆ8 %ÒRÈŽLŒÈLRÈXØÙ\ÜÚ[ÛˆŽLŒL‹LMŒ˜X[Hq,[ÛÛHËŒKŒŒ‹ˆ
+Z[[ÛˆTÑ
+H˜\›1,ZÈŽŒÎKKpïðï[0ï0ïÈÍ‹ŒLKË0ížšØ^[˜ZÈpéñ,q'ñ,HËŽKNÈ0í›™[ˆ˜\›1,ZÈËÌKÈñ,\ØH˜Y[Hpïðï[0ï0ïÈLŒLLË
+XZÛqgñ,ZÈÍŠKˆŒˆX[Hq,[1,[™H˜X[^Y]˜ZÙHŽN™H™]ðèœˆ‹L‹Kˆš[[°éÛÈpïðï[0ï0ïÛ\š[™H˜X[^Y]Ú\˜[\±,HËÎL‹™H\[[›ZqgÈÙ[\ˆKN‹ˆ^\±,HØ[[[\™\ŽÈpéñ,q'ñ,[ˆ\šZÙ[Ù\šH[1,[[\™[ˆ]Ú[[™q'ÚHðíœ°ï1gðïZÈ˜qgñ,[˜HHÜÞXY[ˆ0éñ,ZØ\±,[[X^‹ˆØY™HØ\]XKÞY[šY[ˆX\1,[[™1,\›XHX[^Y]\šH™HqgÛ]YH0í›°ï1gðïpï\š[ˆš\ÚÈ[˜[^š[™H^›[›Y[K‚‹H
+Š–USJŠˆ8 %ÒRÈLLŒNÈLTHXØÙ\ÜÚ[ÛˆLLŒKL‹LŒL0í›™[HÌŒKŒŒ‹ˆ
+Z[[ÛˆTÑ
+H˜\›1,ZÈÍŽKpïðï[0ï0ïÈMŽLÌË0ížšØ^[˜ZÈpéñ,q'ñ,H‹ŒMNÈ0í›™[ˆ˜\›1,ZÈËŒÌHÈñ,\ØH˜Y[Hpïðï[0ï0ïÈËÌH
+XZÛqgñ,ZÈMŠK˜ZÚ]‹ŒLˆH^[1,ZÈ˜X[^Y]˜ZÙHKŒÎNˆ™]ðèœˆ‹ŽL^ž˜H]Ø]1,qgñ,[™[ˆØ^[˜ZÛ1,HKŽÈ™\™ÚH0í›˜Ù\ÚHØ^˜[°éÈpéÙ\š\ŽÈH]\ˆZÜ˜\›^X[ˆðèœˆÚXšHÚÝ[›X[X[1,KˆÜ[H›Ü°éÈXZÛqgñ,ZÈLKHZ[X\‹1gÚ\šÙ][ˆš[\š[[ˆÜH˜Y[HYYšHXZÛqgñ,ZÈ™]Ø[1,\˜péÝ1,\‹ˆpïÜÙZÈ›Ü°éÈ™HØ]1,qgËZØ^˜[˜ñ,H^\±,qgÝ1,\›X\ñ,Hš\ÚÈZÚXšY\‹ZÈ˜qgñ,[˜Hq'ñ,\ˆñ,Zñ,[1,HØ[±,]1,Hq'Ú[\‹‚‹H
+Š‘ŠŠˆ8 %ÒRÈLŽŽNÈLTHXØÙ\ÜÚ[ÛˆLŽŽKL‹L0í›™[H‹ŒKŒŒ‹ˆ
+š[ˆTÑ
+H˜\›1,ZÈKÍ‹ŒÍÌË0ížšØ^[˜ZÈpéñ,q'ñ,HËŽMMKŒNÈ0í›™[ˆ˜\›1,ZÈLM‹ÍÍHÈñ,\ØH˜Y[Hpïðï[0ï0ïÈKŽÎKLˆŒŽKŒÍH˜ZÚ]Ù\˜™\Ý˜ZÚ]È^\±,XØHMËŽMNñ,\ñ,]1,H˜ZÚ]™HMËŽNÈ™ZÛ[H›ÛHñ,\ñ,]1,H˜\›1,q'ñ,H˜\™1,\‹ˆÚÝ^ˆ^[1,ZÈ™]ðèœˆËÍˆ›Ü°éÈ›Ý\±,HXZÛqgñ,ZÈHZ[X\ˆTÑ›Ü˜Ý[ˆKÌÈZ[X\±,[±,[ˆŒÈ™ZÛ[™[ˆ0í™[YH\šZH™Y[š^[Hñ,\ØH˜Y[Hñ,[±,Y›[™1,q'ñ,[±,NÈ[Ú[H›ÝÙ\š[\šHpéÚ[ˆ0í›™[YH[˜\\˜H0í™[Y\Ú[šH\[[YH\Ý\š[š[ˆØq'Û[™1,q'ñ,[±,Hš[\š^[Ü‹ˆ1gš\šÙ]ŒÈ™ZÛ[™[ˆ0í™[YH\šZ[™[ˆ0í›˜ÙH™Yš[˜[œÛX[ˆ™ZÛ^[ÜŽÈX\[X^œØH[ˆ^ˆHpï™HX[ˆZÈ˜Z^ˆ™HY[šÝ[ñ,^[Y]qgÝ\š[ZqgÈ˜ZÚ]Zñ,qgñ,[±,[ˆ›Ü˜ØHpí››[™\š[Y\ÚHš\ÚÚH™[\[ZqgËˆH
+Š™Ù\°éÙZÈš\ˆ™Yš[˜[œÛX[‹ÛZÚY]H^›[ZJŠˆÙ\™ZÝ\š\ŽÈY]˜Ý]˜\ÜˆZÈ˜qgñ,[˜H[Y\œ°ïØq'ñ,\ˆñ,Zñ,[1,HÛÛXÝ[HØ[±,][X^‹‚‚ŠŠ°å›ˆX[›[XHØ\˜\±,NŠŠˆH™qgÈ1gÚ\šÙ][ˆpéØš\šHX[±,^ˆ™YØ]Yˆ0ížšØ^[˜ZÈ˜^\˜q'ñ,^[HÝÛX]ZÈ™YY[Y[Y[Kˆ™qgÚHH[ZÚH™\š[\›HËˆqgØ[XH0í›ˆq'Ù\›[™\›Y\Ú[™HØ[Xš[\ŽÈˆZHpïÜÙZÈ™Yš[˜[œÛX[ˆš\ÚÚ^[KÕTËÔÐ•VÖUSH\ÙHIÚ[ˆ[1,[™ZÚHØ\šHÜ˜[›\±,^[Hpéñ,ZÈš\ÚÈ›ÝHqgñ,[X[1,KˆØ]1,[1,[H^YÝ[›q'ÝH^\±,Hš\ˆZÜÙ[™\ˆ™HH[™][HÛHq'ÚqgÝ\›YYKˆHÛÛpéÈY[šHš\ˆÚÛÜˆq'Ú[\ˆ™HZÜÚZËÜÝ[H\ÜÙK\ñ,[±,Y±,Kq'Ù\›[YH™^XHÙZÝ0íœˆ[Ù[H[™Ù[\š[šH0éðíž›Y^‹‚‚ŠŠØ[›1,KÞY\™[^\±,[q,H™HØX[ŠŠˆÑPÉÛš[ˆ0íž™ðïˆ˜\ÜˆS	Û\šHØ[ÚÝ[\ˆ\˜qgÝ1,\›XHpéÚ[ˆpéñ,[1,NÈY\™[\ÝY[šHXÝ[ÛœËØ[›1,HØq'Û^q,Xñ,HÛÜ™Ý\ÝKš[˜[œØ[[\Ü™HÒHqgÛ[Y\ÚHX\1,[XY1,KˆÛ^q,\ñ,^[H
+ŠžY[šHX[ˆ
+Š‹Y]˜Ý][K[[Ù[ÛÛXÝH
+ŠŒÌL
+Š‹Ý[[±,Xñ,^XHZ]^\±,H0í›ˆX[‹ÚØ]1,[1,[HZÜ˜[±,H
+ŠŒØX[ÈÍÈ™]ÈÈ™ZÛJŠˆÛ\˜ZÈØ[1,\ŽÈLÌL^\±,[1,[1,HX[›[XH[ÚÝ\‹ˆÌLÍˆpéñ,ZÈ™HØX[Y[YYK‚‚ŠŠ•ZÈÛÛœ˜ZÚHqgÎŠŠˆËˆqgØ[XYZÚHY]˜Ý]LØ]1,\›1,ZÈ0í›ˆX[‹ÚØ]1,[1,[H0éñ,ZÝ1,\ñ,[±,H1gÚ\šÙ]˜^±,[™HˆqgØ[XH\š[ˆ\˜qgÝ1,\›XHÝ^\q'Ý[˜H˜q'ÛNÈY]˜Ý]\Y˜XÝ	ÝZÚHÜš]ZÈZÜÚZÛ\šH0éðíž°ï[Y^Y[ˆ1gÚ\šÙ]\šHX[±,^ˆ\š[ˆ[˜[^ˆ1,qgñ,[™H±,\˜Zñ,\Ø[[›\±,H[\›]ˆY[šH[K[[Ù[0éØ[1,qgÝ1,\›X\ñ,KØ^[˜ZÈ\Ú	ÛHðï˜Ù[™\š[\ˆ^±,\ˆÛ[˜HØY\ˆ˜qgÛ]1,[X\ñ,[‹‚‚ˆÈÈˆØ\ñ,[HŒˆ8 %Ý[[±,Xñ,H[±,[[1,HqgØ[X[1,HZñ,qgÈ™HY]˜Ý]\Y˜ZÝ[™][ZB‚’Ý[[±,Xñ,K0ï°ïˆqgÛ^ZqgÚ[šHqgØ[XHÛ\˜ZÈðï˜Ù[YNˆpïZðïˆÛq'Ý[˜ØHÙ[šqgÈ1gÚ\šÙ]ÙqgÙšNÈØ]1,[1,[H^YÝ[‹Ü™]Ø™[\œÚ^ˆ™H0éðíž°ï[Y^Y[™H1gØ\1,HØX[ÈY]˜Ý]š[˜[œØ[™\šKÚX™\›HZÜÚZÈÜš]ZÈÛX^X[ˆÚ\™[\šHÛ\™HY[ˆ0í›ˆX[ŽÈØ[[›\ˆpéÚ[ˆ^\±,H\š[ˆ	L8 $ÉLLX[ŽÈ\šZÙ[˜XÚÝ\Ý[ÚÎÈ\šqgÚ[Xš[\ˆ0ïH1gÚ\šÙ]Ù›Û‹ÚX™\‹ÚYYˆØ^[˜ZÛ\±,^[H0íž™]H\˜qgÝ1,\›XNÈ˜\Ü›H1gÚ\šÙ]HSÕUÔÐUÐ‘RÓH0éñ,ZÝ1,\ñ,NÈHØ\˜\›\±,[ˆ\šZ[›ZqgÈñ,\ØKÛÜKÝ^[ˆ˜Y[H[\š^YH0í›°ïÈZÚXšKˆ0å›ˆX[ˆ[H\š[ˆX[ˆ˜\šÛ1,H0ï°ïˆ[[›\±,Y1,\‹ˆZÜÚZÈ™\šHñ,Y±,\˜H0éÙ]œš[Y^‹ˆØ]1,[1,[H™Hðï™[›ZÈñ,[±,\›\±,HÛÜ[\‹‚‚‘Ú]Xˆpí›™][ZNˆÌLÍ	ÙHH0ï°ïˆZñ,qgñ,HZÛ[™Kˆ\šZÙ[Y\›ÝH˜XÚÝ\Ý\Ýq'ÚHÛ[ˆÌLÎÝ[[±,Xñ,HØ\˜\±,^[H›ÝÜ[›™YØ\]1,[1,NÈH\Ý˜qgØ\±,\ñ,H™^XHqgØ[XHØX[0ïØ^q,[q,^[Ü‹ˆÌLÍˆpéñ,ZÈØ[1,H™HËˆqgØ[XH0í›ˆX[±,H[HˆqgØ[XH\š[ˆX[±,[±,H^q,\˜XØZÈ1gÙZÚ[Hðï˜Ù[[™KˆÌLÍÈ™HÛÛœ˜ZÚHqgÛ\ˆpéÚ[ˆØX[YX\ñ,H[ÚË‚‚“Y]˜Ý]Ù\°éÙZÈ\Y˜ZÝ[™][ZNˆØ[›1,HÚÛÜˆ[ˆÍMŽLLLNL×JÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍMŽLLLNLÊK\Y˜XÝMLNMÌÌYÙ\ÝÚLMŽÌ™Ì™™LXMYŽLMXL™ÌYŽL˜ÌYŽ™YNY™™YNŒY˜™N˜ÍÌNLØ™\šHÙ\Ú[ZHŒ‹LLKLUŒŒÎŒÍLŽ‹ˆLY^K\š[ˆ[Ù[X[±,KLX[œñ,^‹ˆ[™Ù[\ˆ0íœ0ï1gðï[ÜŽˆLH\ÝZÛ[›Y^Y[ˆÙZÝ0íœˆ[Ù[Kq'Ù\›[YHØ^[˜ZÈ[™Ù[H
+ˆ\ÚÚHÛÛ\[žQ˜XÝÈ^H™\š\ÚH
+Èˆq'Ù\ˆØ[±,]
+KHÜš]ZÈš[˜[œØ[[˜Ù[[YKˆHY]˜Ý][K[[Ù[ÛÛXÝK0í›ˆX[›[X[±,[ˆ\›X\ñ,HÙ\™ZÝq'ÚH[›[q,[˜HÙ[Y^‹‚‚\±gÚ]ˆ™\^H[ˆÍMŽLÎMŽÌ—JÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍMŽLÎMŽÌŠK\Y˜XÝMLNMLÍŒ‹YÙ\ÝÚLMŽŽLYŽYXŒØÎMÌŽX˜Ì™LNX˜MØÎLLÌNY˜ŒXÌÌMLÙŽ™MMLNLMYXX[±,^˜ØHŒ‹LLKLŒÕMŒLÎMˆ\šZH\±gÚ]ˆpéÚ[ˆq'Üñ,^ˆZÜ˜\ˆ0ï™][ZY\ŽˆKÌL\±gÚ]ˆX[±,KLHX[œñ,^ŽÈðï˜Ù[\˜[XKÚØ\˜\ˆq'Ú[\‹ˆÝ[[±,Xñ,[±,[ˆ^\±,HL1gÚ\šÙ]0í›ˆX[‹ÚØ]1,[1,[H˜\Ü[™HŒØX[ÍÈ™]È™ZÛHðíœ°ï°ïŽÈHØ^q,HØ[›1,H\š[ˆ[Ù[ÛÛXÝ[™[ˆ^\±,Y1,\‹‚‚HÝ\[YHY[šHÑPËÙš[˜[œØ[Ø[›1,H\˜[XKY[šHÚÛÜ‹Y[šHX]1,\±,[HØ\˜\±,H™^XHÛÙq'ÚqgÚZÛq'ÚHX\1,[XY1,Kˆ0áØ[1,qgÛXHY]˜Ý]Ú]XˆXÝ[ÛœÈ\Y˜ZÝ1,[±,HØ[ÚÝ[\ˆ[˜Ù[YNÈ\Ý0éØ[1,qgÝ1,\±,[XY1,KˆX\1,[[ˆq'ÚqgÚZÛZÛ\ˆÚðïX[\Þ[Û‹Ú\ÜÝYHØ\Ø[q,[±,HÝ[[±,Xñ,H[±,[q,[˜H^Y\\‹‚‚•ZÈÛÛœ˜ZÚHqgÎˆY]˜Ý]L1gÚ\šÙ]0í›ˆX[‹ÚØ]1,[1,[H0éñ,ZÝ1,\ñ,[™[ˆ\š[ˆ\˜qgÝ1,\›XHñ,\˜\ñ,[±,HÝ[[ŽÈ1gÚ\šÙ]˜^±,[™HÜš]ZÈ[™Ù[\šH0éðíž°ï[Z^[ÜœØHX[±,^ˆÈY^q,H0éñ,ZØ\ˆ™Hq'Ù\›\šHpéÚ[ˆ\šqgÚ[Xš[\ˆ™\š[\›H]^[1,HX[‹Ü˜\Üˆ0ï™][Z[šH[\›]ˆ˜XÚÝ\Ý˜qgÛ]XK‚‚ˆÈ]™[ÜY[Ý]\Â‚ˆÈÈHØ\ñ,[HŒˆ8 %œ™\ÚL\±gÚ]ˆÙ\Ú[H˜[X[±,H™Hðï˜Ù[[˜[^ˆ^\±,[1,B‚”ˆÌŒLÈ
+Y\™ÙHXMÍX™ÍŽ˜ÌØ™ŒŽ™LÍXŒLÍXYMÙ˜˜ØŽYŽ
+HÛÛœ˜\ñ,H™XÛÝ™\žH[ˆMŽLMŒÌLH˜qgØ\±,[1,Y1,\ŽÈ0íœ\Y˜XÝX^q,[[[™1,KLÚ[[ZÈÛÚÜHñ'Ü[[™1,KˆÝÛX]ZÈš\œÝ[]™K\ØÛÜ™H[ˆMŽLLLNLÈZÛšZÈÛ\˜ZÈ˜qgØ\±,[1,H˜ZØ]ÌL[HX[ˆ0ï™]ZqgÝ\‹ˆšZZH[È[™Ù[\ŽˆˆÝ[WÜÚ\™WØÛÛ\[žY˜XÝËˆq'Ù\ˆq'Ù\›[YHØ[±,]1,KLHÙZÝ0íœˆ[Ù[KHÜš]ZÈš[˜[œØ[[˜Ù[[YKˆ0å›ˆ[[YYZÚHÚÝ^ˆ1gÚ\šÙ][ˆ[X[q,HŒÈØ\ñ,[HÛ˜\ÚÝ	Û\š[š[ˆHØ\ñ,[HÙ\Ú[Z[™H[1,HØX]ñ,[±,\±,[±,HqgÛX\ñ,H™Y[š^[H\›]qgÝ\‹‚‚‘0ï™[YNˆ™XÛÝ™\žH\1,ZÈ0íž™ðïˆÚÛÜˆX[šY™\Ý[š[ˆÒH[H˜q'Û1,HŒ‹LLKLŒÕMŒLÎMŒÍÍN
+ÌŒÙ\Ú[Z[™H^\±,KØq'Û^q,Xñ,H\šqgÚ[\Ú^ˆ\±gÚ]ˆ™\^H˜\ÜH0ï™]\‹ˆ0åž™ðïˆXZÛø¡¤”ÑPÈ0í›˜Ù[q'ÚKðíž›[H\šZ\šK1gÚ\šÙ]Ú[[ZÛ\šH™H°ï0ï›0ïÈØ\1,[\±,HÛÜ[\‹ˆðï˜Ù[ÚÛÜˆZñ,qgñ,H™XÛÝ™\žHÛ^q,[™[ˆ]ZÛ[›Y^ŽÈX[Y[™XÛÝ™\žHZÙ]HHðï˜Ù[ÚÛÜˆÚ\™\ÚHÛ\˜ZÈ™YY[\‹ˆ[1,HØX]ñ,[±,\±,HÙ]±gÙ][YYKˆSÓX\šÙÝÛ‹Ò”ÓÓˆ™HXZØ^ˆ\±gÚ]ˆš][q'Ú[šHpéñ,ZðéØHðíœÝ\š\‹‚‚‘Ù\°éÙZÈ\±gÚ]ˆ’TÒKLMˆq'Ù\šHØXš]YÙ\Ý[HqgÛqgÝNˆ™ÍÍL˜ÙY˜M™ÍŽLÌÌNYŒÌÙ™MLŽ˜LŽMLŒÍÌMÌMŒKˆY\™[Ù\°éÙZËX\Y˜XÝY[šY[ˆ\Ø\[X\ñ,[™HKÌLX[‹0ïHñ,\˜[[XH™H1gÚ\šÙ]ÜX[ˆqgÛqgÛY[\šH0íž™ðïˆ˜\Ü›H^[±,Y1,\ŽÈLHX[œñ,^ˆØ[1,Kˆ1,ÈqgÚ]ZÈÛÛ›Û0ï™HXÚ[X[Ò”ÓÓˆY][ˆ[\Ú[˜\šñ,HXZØ[[™1,NÈq'Ù\›\ˆq'ÚqgÝ\š[YY[ˆÝ[™\”ÓÓˆÛÙ[X\ñ,^[HØ\±gñ,[qgÝ1,\›XH0ï™[[KˆŒÈÙZÛ1,H™YÜ™\Þ[Û‹Ø°ï0ï›0ïËØ^\±,[H\ÝHÙpéÝKˆš^\™H\Ý\šHØ[›1,HØX[q'Ú[\‹ˆÚ]XˆÒH™HY[šH™XÛÝ™\žHÛÜšÙ›ÝÈÛÛXÝH[°ïˆñ'Ü[[›XY1,NÈðï˜Ù[X]1,\±,[H0éñ,ZÝ1,\ñ,H™^XHÌLÍˆØX[0ï[ÚÝ\‹‚‚”ñ,\˜YZÚHZÈqgÎˆˆÒHÛÛœ˜\ñ,Hñ'Ü[[›q,qgÈ0ï™[Y^ZHXZ[‰ÙH[XZÈ™HZÈY[šH™XÛÝ™\žHÛÜšÙ›Ý×Ù\Ü]Ú[Hœ™\ÚLX\˜Ú]™Y\ØÛÜ™K\™\^H\Y˜XÝ	Ú[šHñ'Ü[[XZËˆZHÛÛœ˜ZÚHðï˜Ù[[˜[^‹Ù\™ZÛH^X\ØH™HÑPÈØ^[˜ZÛ\±,[±,[ˆY[šHðíž›[[\š[šHÙ\™ZÝ\š\‹‚‚‚ˆÈÈHØ\ñ,[HŒˆ8 %Ý\\›XHÛÜšÙ›ÝÈY1,[H0éñ,ZÝ1,\ñ,H0ï™[Y\ÚB‚Ø[›1,H[ˆMŽLNÎÍˆXZ[ˆ0ï™\š[™H˜qgØ\±,\ñ,^ŽˆÛÝ\˜ÙHY1,[q,HÙ[™HÒUP—ÓÕUUq'Ù\š[šH^[±,HY1,[YH0ïÙ]q'ÚHpéÚ[ˆ\Y˜XÝÚ[[q'ÚH›ñgÈØ[1,H™HÚ\H0í›™0ï™0ïˆ^˜ZÈ\Y˜XÝñ'Ü[[X\ñ,HÛÛœ˜ZÚHY1,[XHqgñ,[™1,NÈ›ñgÈT•QPÕÒQpéñ,ZÈ]^[H™YY[\‹ˆÚ[[ZËÙYÙ\ÝÔÒHØ\1,[\±,HÛÜ[™Kˆ0íœÙZÛ1,HÛÜšÙ›ÝÈ\ÝHY\™[HÙpéÝNÈØ[›1,HÝ\\›XH™HY[šHÚÛÜˆ[°ïˆñ'Ü[[›XY1,KˆÛÛœ˜ZÚHqgÎˆˆÒHñ'Ü[[X\ñ,H\™1,[™[ˆXZ[ˆ0ï™\š[™HZÈY[šHÛÜšÙ›Ý×Ù\Ü]Ú™H\Y˜XÝÜÚÛÜˆÛÛ›Û0ï‚‚‚ˆÈÈHØ\ñ,[HŒˆ8 %ÌLÍˆY]˜Ý]œ™\ÚL\Y˜XÝ8 &Z[™[ˆq'Üñ,^ˆ]š\ˆÝ\\›X\ñ,B‚”ˆÈÌŒLWJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚÜ[ÌŒLJKœ™\ÚL[ˆÍLNÌNLÍWJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍLNÌNLÍJH\˜Y±,[™[ˆ0ï™][ZqgÈY]˜Ý]\Y˜XÝ8 &ZHY[šHÑPËÙq'Ù\›[YH\Ýq'ÚHX\XY[ˆñ'Ü[^X[ˆÝ\\›XH[Û[HZÛYKˆØ^[˜ZÈ\Y˜XÝÚ[[q'ÚHMMÍÍÚ]XˆYÙ\Ý8 &ZHÚLMŽ™ÍÍL˜ÙY˜M™ÍŽLÌÌNYŒÌÙ™MLŽ˜LŽMLŒÍÌMÌMŒX™HØ^[˜ZÈXYXÌM™LLØÌŽØÍ™Ž™ÌÌÍŒLYXLÙØØXš][™K‚‚–Y\™[Ù\°éÙZËX\Y˜XÝñ'Ü[[X\ñ,[™HL1gÚ\šÙ]Ú[[q'ÚKÎNš[˜[œØ[™HŒHq'Ù\›[YHðíž›[ZH[H0ïH\°éØKØ›ÙHÒHš[˜Ú\šHÙpéÝKˆ0åž™ðïˆ\±gÚ]ˆž]x &[\±,[™[ˆMÈÙpéÙ\›HÛÛ\[žQ˜XÝÈ0í›˜™[q'ÚHY[šY[ˆÝ\[KˆÑPÈ1gÙ[X\ñ,[˜H^[X^X[ˆZÚHÛÛ\[žQ˜XÝÈðíž›[ZHÝÛX]ZÈ˜XÝÜÚÛÜˆÚ\™\ÚHX\1,[XY1,KˆÝ\\›XHXZØ^H™]ÛÜš×Ü™\]Y\ÝÏLØÛÜ™\×ÙÙ[™\˜]YL[™\ÝY[Ø\›Ý™YY˜[ÙXØ^Y]KˆÙZÛ1,H™YÜ™\Þ[ÛˆZÙ]HŒÌŒ˜qgØ\±,[1,Y1,\‹‚‚”ˆXYLÎMÍŒXX™™ØMÎLŽŒNMXŒÎÎÍÍÎØpéÚ[ˆ›Ý[™][Ûˆ[ˆMŒNNMØ]ÛˆËŒLKÌËŒL‹ÌËŒLÈ˜qgØ\±,[1,Y1,\‹ˆÜ]X\ÚY\™ÙHÍÙÌŽYÎLMMXÌLŒÙŒÎNØXŽL˜ÌÍLMØNXˆ\ÚÚH[ˆ™K\[ˆY[YYKZÚ[˜ÚHÜ^q,Xñ,H™HY[šHÑPÈ\˜[X\ñ,H˜qgÛ]1,[XY1,K‚‚Ø[›1,KÞY\™[^\±,[q,H™H[™Ù[ˆÝ\\›XHÛÙHÙ\°éÙZÈ\Y˜XÝ0ï™\š[™HY\™[H™HˆÒx &YHñ'Ü[[™1,NÈY[šHœ™\ÚL^[±,KZÛÚÜ\Y˜XÝÝ\\›XXXÝ[ÛœÈÛñgÝ\ÝH[°ïˆ˜qgÛ[XY1,Kˆ˜q'Û1,HÚ]Xˆ\šqgÚ[ZHÛÜšÙ›ÝÈ\Ü]ÚqgÛ[ZHÝ[›]^[Üˆ™H[]\˜^q,Xñ,HÚ]XˆÝ\[]HÚ\šqgÜÚ^™\‹ˆðï™[›ZÈØ\1,\ñ,[±,HÙ]±gÙ]YZÈ™^XH\Ú[HÛ^[1,H]ZÛ[YHZÛ[YZÈY\š[™HØ[›1,HØ[]HØ\1,\ñ,Hpéñ,ZÈ±,\˜Zñ,[1,KˆÛÛˆðíž›[™[ˆÙ\°éÙZÈÛÛpéÈq'ÚqgÛYYNˆKÌLX[›1,KLKÌLX[œñ,^ŽÈY[šHÚÛÜˆ[ÚÝ\ˆ™HÌLÍˆØX[Y[YYK‚‚”ñ,\˜YZÚHZÈqgÎˆXZ[¸ &YHœ™\ÚL^[±,KZÛÚÜ\Y˜XÝÝ\\›XXÛÜšÙ›Ýø &][Hš\ˆÙ^ˆ[—Ø][\LXÛ\˜ZÈ0éØ[1,qgÝ1,\›XZÎÈ0ï0éÈÝ[™\\Y˜XÝ8 &Z[ˆ^[±,HLÚ[[ZËÔÒHš[˜Ú\š[šHqgñ,Y1,q'ñ,[±,H™HÝÛX]ZÈZÈš\œÝ[]™K\ØÛÜ™XÛÛXÝ[Hñ'Ü[[XZË‚‚‚ˆÈÈØ\ñ,[HŒˆ8 %ÌLÍˆœ™\ÚLÚÛÜˆ]š\ˆÚ\šqgÈ›ÚÝ\ñ,H0ï™[[B‚Ø[›1,Hœ™\ÚL[ˆÍLNÌNLÍWJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍLNÌNLÍJH[X[[[™1,H˜ZØ]Ù[™[ÛÛpéÈ˜qgØ\±,\ñ,^™1,\‹ˆÙ\°éÙZÈÜ[XHY1,[[\±,HLY[šHÒRÊÜÙ[X›ÛpéÚ[ˆ0éØ[1,qgÝ1,NˆN1gÚ\šÙ]HÑPÈš[˜[œØ[˜XÝLÌLÙpéÙ\›Hš^X]ÎKÌLñ'Ü[[›q,qgÈ\šZH^Hñ,[±,Y±,H™HKÌL[H\˜qgÝ1,\›XHX[±,Hðíž›[™KˆX[œñ,^ˆLH1gÚ\šÙ][ˆ[˜H™Y[›\šNˆNHš[˜[œØ[[˜Ù[[YKŒÈ\ÝZÛ[›Y^Y[ˆÙZÝ0íœ‹Ý˜\›1,ZÈ0ï°ïÚÝ^‹[[Ù[š[˜[œØ[˜XÝZÜÚZÛq'ÚH™HH^X\ØKÜ^HØ[±,]1,HZÜÚZÛq'ÚKˆHKÌLÛÛXÝH0í›˜ÙZÚHØX[Ø^q,\ñ,[±,H\1,\›X^‹‚‚‘]š\ˆY1,[q,HØ[›1,H™\šY[ˆÛÛœ˜H[Ù[S›Ý›Ý[™\œ›ÜŽˆ›È[Ù[H˜[YY	ÜØÜš\ÉØ[H\™KˆH™Y[›H]™KXXØÙ\[˜ÙK\Ý]X]™KXXØÙ\[˜ÙKY]šY[˜ÙX™H˜[X][Û‹\ÛÝ\˜ÙK\Ý]X\Y˜XÝ	Û\šHX^q,[[[›XY1,NÈ˜q'Û1,Hš\œÝ[]™K\ØÛÜ™X˜qgÛ[XY1,KˆÛÜ[˜[ˆØ[±,]\Y˜XÝ	ÚHMMÍÍ’TYÙ\Ý	ÚHÚLMŽ™ÍÍL˜ÙY˜M™ÍŽLÌÌNYŒÌÙ™MLŽ˜LŽMLŒÍÌMÌMŒX‚‚”ˆÈÌŒJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚÜ[ÌŒ
+Kñ'ÜY[ˆ0éØ[1,qgÝ1,\±,[[ˆ]š\ˆ™]q'Ú[š[ˆØ\™qgÈ[Ù0ïpéÙHZÝ\±,[q,[±,H0ï™[H™H^[±,H0éØq'Ü±,^q,HØ\Ø^X[ˆ™YÜ™\Þ[Ûˆ\ÝHZÛYKˆY\™[ÙZÛ1,H\Ý\ˆ‹Íˆ˜qgØ\±,[1,KˆÙ\Ú[ˆXYÎY˜˜ÎMNXNNMÍŒÎNM™YXÍÍXMLXNL™˜péÚ[ˆ›Ý[™][Ûˆ[ˆLÎLÍLÎMÌX]ÛˆËŒLKÌËŒL‹ÌËŒLÈ˜qgØ\±,[1,Y1,\‹ˆÜ]X\ÚY\™ÙH˜ÌÍNYLÍ™ØØØØØYM˜YÎLLÍNM˜ÙMØØØÈXZ[ˆ›Ý[™][Ûˆ[ˆLÎMNŽX^[±,H0ï0éÈðï°ïYH˜qgØ\±,[1,Y1,\‹‚‚Ø[›1,KÞY\™[^\±,[q,NˆYÈ0ï™[Y\ÚHÒH™HY\™[\ÝHñ'Ü[[™1,NÈ0ï™[YHÛÛœ˜\ñ,HY[šHØ[›1,HÑPÈ\˜[X\ñ,H™^XHY[šHÚÛÜˆ0ï™][YYKˆ\ÚÚHÛñgÝH™K\[ˆY[YYKZÚ[˜ÚHÜ^q,Xñ,H˜qgÛ]1,[XY1,KˆÌLÍˆØ[]HØ\1,\ñ,H[°ïˆØX[Y[YYK‚‚”ñ,\˜YZÚHZÈqgÎˆY]˜Ý][ˆLNÌNLÍXØ[±,]1,[±,HY[šY[ˆ[™\›YY[ˆÝ\\˜Xš[[‹q'È\Ýq'ÚHX\X^X[ˆÛÛ›Û0ïš\ˆ\Y˜XÝ\™XÛÝ™\žH[ÛH\Ø\›^q,\\Ý]YZÎÈ^[±,HLÚ[[ZÈ™HÒHš[˜Ú\š[™[ˆ0ï0éÈÝ[™\]š\ˆ\Y˜XÝ	Ú[šH0ï™]\X[±,^ˆ\™1,[™[ˆZÈš\œÝ[]™K\ØÛÜ™XÛÛXÝ[Hñ'Ü[[XZË‚‚‚ˆÈÈŒÈØ\ñ,[HŒˆ8 %ÌLÍˆ^[±,KZÛÚÜØ[›1,Hñ'Ü[[X\ñ,H˜qgÛ]1,[1,B‚”ˆÌNNœ™\ÚL[]™K\™\]Y\ÝšœÛÛ˜ÜÞX\ñ,[±,B˜œ™\ÚL\ØÛÜ™KZ[™Ù™‹LŒŒLLŒËLXZË\ÙY™\›ZÈ\ÝZÈÚ[[q'Ú^[B™ðï˜Ù[YKˆ1,1gÈZñ,qgñ,HX[±,^ˆÚ]X‹œ[—Ø][\OHXÛq'Ý[™BÜ[XHX\\ŽÈ\ÚÚHÛñgÝ[\±,[ˆ™K\[ˆqgÛ[ZH™\šHÜ[X^q,H˜qgÛ][X^‹‚‘\ÚÚHš[˜[œØ[ÚXÚÜÚ[Ù\]Y[˜ÙHñ,[±,\±,KØ^[˜ZÈñ,\˜\ñ,KÚÛÜˆ[Ù[KšØ]1,[1,[H\[]H™HX]1,\±,[HØ\˜\±,Hq'ÚqgÝ\š[YYK‚‚±,ÈˆÒH[ˆLNŒLŽ\ÝÜÞX\ñ,[˜HÙ\°éÙZÈØ]1,\ˆÛÛHY\š[™B˜˜Y]šHX^±,[1,q'ñ,HpéÚ[ˆ]Ûˆðíž™^š[Z[™H˜qgØ\±,\ñ,^ˆÛNÈØ[›1,B”ÑPÈY1,[q,[˜HÙpéÚ[YYKˆ^[±,H[HÜÞX[\ˆXZ[ˆX˜[±,[™[ˆY[šY[‚°ï™][KˆÙ\Ú[ˆXY˜L˜LXŒNNMMØÍLÍŒN˜ŒÌ™ØMŒ™NÙ˜péÚ[ˆ›Ý[™][Ûˆ[‚˜LNŒX]ÛˆËŒLKÌËŒL‹ÌËŒLÈ˜qgØ\±,[1,HÛKˆÜ]X\ÚY\™ÙB˜XÌM™LLØÌŽØÍ™Ž™ÌÌÍŒLYXLÙØÈXZ[ˆ›Ý[™][Ûˆ[‚˜LNÌMÎMX^[±,H0ï0éÈðï°ïYH˜qgØ\±,[1,Y1,\‹‚‚Ø[›1,KÞY\™[^\±,[q,NˆØ[›1,Hœ™\ÚL[ˆLNÌNLÍX˜qgÛ]1,[1,K‚ŒLY[šHÚ[[ZËÌ\ÚÚHÚ[[ZÈØ\1,\ñ,HÙpéÝNÈHØ^q,]X^±,[1,\šÙ[ˆÑPÂ™š[˜[œØ[Ü[XHY1,[q,H0éØ[1,qgñ,^[Ü™Kˆ[°ïˆ0ï0éÈÝ[™\ÚÛÜ‹Y]š\‚˜\Y˜XÝ	ÚK˜q'Û1,Hš\œÝ[]™K\ØÛÜ™XÛÛXÝH™^XHY[šHÚÛÜ‚™ðíž›[›YYKˆÛÛˆØX[Y[[ˆÛÛpéÈKÌLX[›1,KLKÌLX[œñ,^™1,\ŽÂˆÌLÍˆØX[Y[YYK‚‚”ñ,\˜YZÚHZÈqgÎˆ[ˆLNÌNLÍX[X[[[±,[˜ØB˜]™KXXØÙ\[˜ÙK\Ý]X]™KXXØÙ\[˜ÙKY]šY[˜ÙX™B˜˜[X][Û‹\ÛÝ\˜ÙK\Ý]X\Y˜XÝ	Û\š[š[ˆ^[±,H[ˆ™H[HLÒRÊÜÙ[X›ÛÛÚÜ[Hqgñ,Y1,q'ñ,[±,Hñ'Ü[[XZÎÈ\™1,[™[ˆX[±,^ˆÝÛX]ZÂ]ZÛ[™[ˆZÈš\œÝ[]™K\ØÛÜ™XÛñgÝ\Ý[[ˆÛÛXÝ[H™H1gÚ\šÙ]˜^›1,B™[™Ù[\šHØ^Y]YZË‚‚‚ˆÈÈŒÈØ\ñ,[HŒˆ8 %ÌLÍˆœ™\ÚL^[±,KZÛÚÜÚÛÜˆ]œšH^±,\‚‚”ˆÌNM‹ZÝYˆÛÛ[[ÛŒL\Ý\Ú[š[ˆš[˜[œØ[˜]Úq'Ù\›[YH˜\ÜH™B˜Y^HÜÞX\ñ,[™ZÚHLÒRÊÜÙ[X›Û0ïš\™Xš\ˆñ'Ü[^X[‚˜™\\™WÙœ™\ÚLÜØÛÜ™WÚ[™Ù™‹œX\˜Xñ,[±,HZÛYKˆ^[±,Hœ™\ÚLÛñgÝ\ÝB˜\1,ZÈX[±,^ˆÚÛÜˆpéÚ[ˆÙ\™ZÙ[ˆ0ï0éÈñ,[±,\›1,H\Y˜XÝ	ÚHX^q,[[^XXš[\Ž‚˜]™KXXØÙ\[˜ÙK\Ý]X]™KXXØÙ\[˜ÙKY]šY[˜ÙX™B˜˜[X][Û‹\ÛÝ\˜ÙK\Ý]Xˆš[˜[œØ[[ˆqgØ\™]H^[±,HÒUP—Ô•S—ÒQ™q'Ù\šY\ŽÈ\ÚÚHÙ\]Y[˜ÙKLLHÚXÚÜÚ[	ÚHY[šHÛÚÜHqgñ,[›X^‹‚‚˜š\œÝ[]™K\ØÛÜ™Kž[[X[±,^ˆXZ[‰ÙZÚHœ™\ÚLqgÈZñ,qgñ,[±,[ˆ[Â˜[—Ø][\LXÛÛXÝ[HØX[Y\‹ˆ\ÚÚHÛÛ[Z]™K\[ˆqgÛ[[\šH™H˜\šÛ1,BšÛÚÜ\ˆ˜Z[XÛÜÙYØ[1,\‹ˆØ^[˜ZÈñ,\˜\ñ,KX[Hq'Ù\›\‹ÚÛÜˆq'ñ,\›1,ZÛ\±,K˜PVÔ‘U’QUÑQÔÑTUQSÑXØ]1,[1,[H\[]H™HX]1,\±,[HØ\˜\±,Hq'ÚqgÛYYK‚‚–Y\™[\ˆ\ÝˆKÍH˜qgØ\±,[1,KˆˆXY˜LYMŽÌ˜ŒY™XÙMMYLMŒŒYXØL˜˜NØÎYYXÈ›Ý[™][Ûˆ[‚˜LMÎMMM˜]ÛˆËŒLKÌËŒL‹ÌËŒLÈ˜qgØ\±,[1,KˆY\™ÙB˜NML™MÍ˜™YMM˜˜ŒŒ˜LØÙÙÍÎML˜ÈXZ[ˆ›Ý[™][Ûˆ[‚˜LMÎLŒLLŒ˜^[±,H0ï0éÈðï°ïYH˜qgØ\±,[1,K‚‚Ø[›1,KÞY\™[^\±,[q,NˆHÝ\[YHY[šHL1gÚ\šÙ]ÑPËÙq'Ù\›[YH\˜[X\ñ,B˜˜qgÛ]1,[XY1,H™HY[šH\Y˜XÝÜÚÛÜˆ0ï™][YYKˆÛÛˆÙpéÙ\›HØ[›1,HÛÛpéÂŽKÌLX[›1,KLKÌLX[œñ,^™1,\‹ˆÌLÍˆØX[Y[YYKˆ^[±,Hðïšðï˜TÈš]™H\ÜÝY\ˆ]šY[˜ÙH^[œÚ[Û˜[ˆLMÎÎMÎM˜˜qgØ\±,\ñ,^›1,q'ñ,K”ˆÌNMIÚ[ˆ‹ÍHØX[0ïYqgÚ[ðíœÝ\›Y[YH[XpéÛ1,H˜Z[XÛÜÙYÛÛXÝY\ˆ™HBŒL1gÚ\šÙ]]š\ˆ]1,[±,[ˆÒHÛÛXÝHq'Ú[\‹‚‚”ñ,\˜YZÚHZÈqgÎˆœ™\ÚL[]™K\™\]Y\ÝšœÛÛ˜q'Ù\š[šHY[šKpéñ,ZÈš\‚ZË\ÙY™\›ZÈ[\Û\˜ZÈðï˜Ù[^Z\[È[™[YHœ™\ÚLÛñgÝ\Ý[H˜qgÛ]XZÎÂ°ï0éÈ\Y˜XÝ	Ú[ˆ^[±,H[‹ÌLÚ[[ZÈš[˜Ú\š[šH™H\™1,[™[ˆZÈÚÛÜ›[XBœÛÛXÝ[Hñ'Ü[[XZË‚‚‚ˆÈÈŒÈØ\ñ,[HŒˆ8 %™qgÈ1gÚ\šÙ]Ø[›1,H[Hš[˜Ú\ˆØX[0ïpéÚ[ˆX[›1,qgË\Þš]YˆÚY\›YB‚˜ØÜš\ËØ]Y]Ý\×Ùš]™WÛ]™WÜ[‹œX™qgÈ1gÚ\šÙ][ˆÙ\°éÙZÈÑPÈ˜]ÚÚÛÜ›H˜\Ü‹ZÜÚZÈÐPT™HÛÛˆØX[\±gÚ]›\š[š[ˆ^[±,HÚ]XˆXÝ[ÛœÈ0éØ[1,qgÛX\ñ,[™H0ï™][Y\Ú[šHpéñ,ZðéØHÛÛ›ÛY\‹ˆZÜÚZÈÜÞXKKÍH1,qgñ,[™HX[‹[X[[[›X[q,qgÈØ\±gñ,[qgÝ1,\›XH™^XHpéñ,ZÈØ^[˜ZÈ›ñgÛq'ÝHpéÚ[ˆXZÚ[™HÚÝ[˜Xš[\ˆ\ËYš]™K\ÝYÙKX]Y]šœÛÛ˜ÜÞX\ñ,H0ï™]\ˆ™HqgÈZñ,qgñ,[±,H˜qgØ\±,\ñ,^ˆÛÛ›[™1,\±,\‹ˆ0å›˜ÙZÚHqgÈZñ,qgñ,[™ZÚHZÜÚZÈÑP×ÕTÑT—ÐQÑS•Ú^›\Ú[š[ˆ˜qgØ\±,^[H][›X\ñ,H[™Ù[[š\‹ˆÙpéÛZqgÝ[ˆÙ[[ˆ™H™qgÛH[ÝpéÚ[ˆÙpéÙ\›HÛX^X[ˆØ[›1,H\ÝØ^q,[\±,HY[šHX[ˆ^YHðíœÝ\š[Y^‹‚‚ŠŠ•\ÝÚØX[Ø[±,]1,NŠŠˆˆÒK[˜H[Ø[›1,HÛñgÝ[H™H[›\±,[ˆ\±gÚ]›\šH^\±,H^\±,H˜\Ü›[˜XØZËˆHq'ÚqgÚZÛZÈZÈ˜qgñ,[˜H•‘KÐSV“‹ÑÓÓÑÓš[˜[œØ[Ø\Ø[HÈÓÓÑÓ0éÛÚÛH\ÜÙHñ,[±,Y±,H[Ù[[šH0éðíž›Y^‹ˆ\˜qgÝ1,\›XHÙ[šqgÛ[Y\Ú^[HX]1,\±,[H^YÝ[›ZÈÛ˜^q,H^[±,H1gÙ^Hq'Ú[\ŽÈpéØš\ˆÝÛX]ZÈ[Z\‹ÚØ]1,[1,[HÛ˜^q,HZÛ[›YYK‚‚ŠŠ”ÛÛœ˜ZÚH0í›˜Ù[ZÎŠŠˆØ[›1,H[ˆ\Y˜ZÝ\±,[™[ˆ[ˆ\ˆÙ\°éÙZÈ[™Ù[H0ï™[ÈÙ\™ZÜÚ^ˆM[[ˆÜ[XKÚØ\±gñ,[qgÝ1,\›XHZÜ˜\›\±,[±,H0í››NÈ™qgÛZÈÜš]ZÈØ^[˜ZÈ™HÚÛÜˆš[˜Ú\šHØ[±,][›XY[ˆIÚ[ˆØX[0ï°ï[[ˆ]YK‚‚ˆÈ]™[ÜY[Ý]\Â‚ˆÈÈŒÈØ\ñ,[HŒˆ8 %Ù[™[ÑPÈZÜÚZË]™\šHqgðéÚ\ÚK\˜qgÝ1,\›XHØ[±,]1,H
+ˆÈÒHñ'Ü[[X\ñ,H™ZÛ[š^[ÜŠB‚‘Ù[™[[—ÛZ\ÜÚ[™×Ùš[˜[˜ÚX[Ù]KœX0éñ,ZÝ1,\ñ,[™ZÚHP‘ÔÑPÈZÜÚZÛ\š[šHñ,[±,\›1,HÒRÈÜ\\±,H[[™H\˜qgÝ1,\˜[ˆ[—ÜÙX×ÙØ\Ü™XÛÝ™\žKœXZÛ[™KˆY]˜Ý]ÙXÐÛÛ\[žQ˜XÝØ™Hñ,\ñ,]1,Hqgñ,^q,Xñ,\ñ,HÝ[[±,[1,\ŽÈ1gÚ\šÙ]˜qgñ,[˜Hš\ˆÛÛ\[žQ˜XÝÈÛ˜\ÚÝ	ñ,K\ÚÚHðíž›[[\šHZÜ˜\ˆ[™\›Y[YZÈpéÚ[ˆÔS]HØ^q,]\±,K0íž™ðïˆX[±,]ÒKLM‰Üñ,KXØÙ\ÜÚ[Û‹Ùš[[™È\šZ\šH™H^XÝÜØÛÜKÛZ\ÜÚ[™È\[[\±,H[[\‹ˆH[ÈqgðéÚHÑPÈØ^[˜ZÛ\±,[±,HÛÜ™Ý[\‹˜ZØ]q'Ù\›\šHÚÛÜˆ[ÝÜ[˜HX^›X^ŽÈ’TÕÑUHqgðéÚ[\šH[°ïˆ[ÚÝ\‹ˆ[šYšYYÝ\×Ùš]™WÜÛÝ\˜ÙWÙØ\ËœXØ^q,\[[±,[ˆ0í›™[H˜qgÛ[™ñ,péËØš]qgÚ[šHY[šY[ˆqgñ,\‹ˆ[šYšYY]\ËYš]™K\›ÛÙ‹ž[[[˜H[Ø[›1,H˜\Ü[™[ˆÛÛœ˜H\˜qgÝ1,\›XHØ[±,]1,[±,KØ\Y˜XÝ	Ú[šHØZÛ^XXØZË‚‚ŠŠ’ØX[\[]NŠŠˆHÛÛ[Z]péÚ[ˆˆÒH™HÙ\°éÙZÈ[˜H[ÑPÈ0éØ[1,qgÝ1,\›X\ñ,H[°ïˆñ'Ü[[›X[q,qgÝ1,\ŽÈØ[›1,HKÍKL1gÚ\šÙ]™^XHÝÛX]ZÈ[X[[[XHYX\ñ,H[ÚËˆÚ]XˆXÝ[ÛœÈÙpéÚXÚH0éØ[1,qgÛXH\ÚÚ[™ZÚHÔS]KÛÛœ˜ZÚHXÝ[ÛœÈÝ\[][˜HÝÛX]ZÈÙ\šHpïÛ[›Z^[ÜŽÈqgÈZñ,qgÛ\±,H\˜\ñ,HØ[1,Xñ,HÚXÚÜÚ[péÚ[ˆ^\±,H™\ÝÜ™JÚØ[±,]™^XHÛ˜^[1,HØ[1,Xñ,H\È›Ü[›Kˆ\Ý\™Hq'Üñ,^ˆØZHÛÛ\[žQ˜XÝÈX[±,]1,HÝ[[±,[1,NÈHØ[›1,HØ^[˜ZÈñ'Ü[[X\ñ,Hq'Ú[\‹‚‚ŠŠ•ZÈÛÛœ˜ZÚH0í›˜Ù[ZÎŠŠˆˆÒH˜qgØ\±,KY\™ÙHÛÛœ˜\ñ,HØ[›1,HÑPÈ]šY[˜ÙH\Y˜XÝÈÛÛœ˜HÛÛ›Û0ïÚXÚÜÚ[™\ÝÜ™H™HØ^[˜ZÛ1,H^XÝ˜XÝ	Û\š[ˆðï°ï[0ïñ'Ü[[XHðíž›qgÛY\ÚKˆØ]1,[1,[H™HÙ\°éÙZÈ[Z\ˆØ\[1,K‚‚ˆÈÈŒˆØ\ñ,[HŒˆ8 %ÌLÍˆÛÚÜØ\1,\ñ,HØ[›1,Hš[˜Ú\™Hñ'Ü[[™1,B‚ŒŒHØ\ñ,[H˜[X[›[›q,qgÈÙq'Ù\›[YH[ˆLMÎ×JÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍLMÎÊB˜˜qgØ\±,^[H[X[[[™1,H™H˜[X][Û‹\ÛÝ\˜ÙK\Ý]X\Y˜XÝMÌMLMŽ°ï™][NÈÚ]XˆYÙ\Ý	ÚB˜ÚLMŽLØÌÙNXYÎYX™ŒÌÍØÍMÍX™Ž˜Ù™LXMŽLÎLÌ˜ÍÌMYŒLLNLMÍŽLØ‚HZÙ]š[˜[œØ[Ø^[˜ZÈÛ\˜ZÈ[ˆLÍÍN˜Ú[[q'Ú[šHqgñ,Y1,K‚‚˜q'Û1,HÜÚÛÜˆ[ˆLŽÌŒÌŒŽWJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍLŽÌŒÌŒŽJB™Ù\°éÙZÈ\Y˜XÝ	Û\šH[™\™KˆˆÌMŒˆ[HZÛ[™[ˆÛÚÜØ\1,\ñ,K˜š[˜[œØ[LLq'Ù\›[YOLLq'Ù\›[YYWÙZÜÚZÏLL˜q'Ù\›[YYWÙ˜^›OLLÛÛXÝ^[H˜Z[XÛÜÙY\™KˆÑPÈÝYÚ[™Ë™0í›™[H[±,KØ\±gñ,[qgÝ1,\›XKÚÛÜ›[XH™Hq'Ù\›[YH›ñgÛZÈ[™][ZHY1,[[\±,[±,[‚[X[q,H][™1,KˆY[šHÚÛÜˆ™^XHÙpéÙ\œÚ^ˆÌL˜\ÜH0ï™][YYNÈÚÛÜˆ\Y˜XÝ	ÚBž[ÚËˆKY\™[š^\™Hq'Ú[Ù\°éÙZÈÚ]XˆXÝ[ÛœËØ\Y˜XÝš[˜Ú\šB™ñ'Ü[[X\ñ,Y1,\‹‚‚”ÛÛˆÙpéÙ\›HØ[›1,HÛÛpéÈq'ÚqgÛYYNˆZÝYˆY[šHÛÚÜHKÌLX[›1,KŽLKÌLX[œñ,^ŽÈLH[Ù[1,qgñ,HÙZÝ0íœ‹Œˆš[˜[œØ[[˜Ù[[YKŒLÈq'Ù\›[YHØ[±,]1,H™HHÜš]ZÈš[˜[œØ[[˜Ù[[YH[™Ù[KˆÌLÍˆØX[Y[YYK‚HÝ\[YHY[šHÑPÈ\Ýq'ÚKÜ^q,Xñ,K[Ý\‘XÚÈX^±,[q,K0ïÜ™]HÙ\š\Â™HX]1,\±,[HqgÛ[ZH[ÚÝ\‹‚‚”ñ,\˜YZÚHZÈqgÎˆZÝYˆÛÛ[[ÛŒLÒRÊÜÙ[X›ÛðïY\Ú^[Hš\™Xš\ˆqgÛqgÙ[‚žY[šHš[˜[œØ[Ý]KÙ]šY[˜ÙH0ï™][H[Û[KÙ\]Y[˜ÙHñ,[±,\±,[±,H™^XH\ÚÚB˜ÚXÚÜÚ[	ÚHÙ]±gÙ]YY[ˆ\Ø\›^q,\\Ý]YZÎÈ[˜ØZÈ[™[ˆÛÛœ˜H^[±,BšÛÚÜHZ]q'Ù\›[YH™HZÈØ[›1,HÚÛÜ›[XH0éØ[1,qgÝ1,\±,[Xš[\‹‚‚‚ˆÈÈŒHØ\ñ,[HŒˆ8 %ÌLÍˆ\ÚÚHš[˜[œØ[ÛÚÜ˜Z[XÛÜÙYØ\1,\ñ,B‚ˆÌLÍˆpéÚ[ˆ0í›˜ÙZÚHØ[›1,H][±,[ˆðíšÈ™Y[šHÚÛÜˆ0í›˜Ù\Ú[™HØ\]1,[1,KˆY[šB˜ØÜš\ËÝ™\šYžWÜØÛÜ™WÚ[œ]ØÛÚÜœXš[˜[œØ[˜]Ú[Hq'Ù\›[YH˜\Ü[[‚[HÒRÈ
+ÈÙ[X›ÛðïY\Ú[šHØ\±gñ,[qgÝ1,\±,\ŽÈ›ñgËZ[™[[™[‹ÙpéÙ\œÚ^ˆ™^XH˜\šÛ1,BšÛÚÜHÚÛÜˆ˜qgÛ[XY[ˆ]H™\š\‹ˆš\œÝ[]™K\ØÛÜ™Kž[[H[™][ZB™š[˜[œØ[™Hq'Ù\›[YH\Y˜XÝ	Û\šH[™\š[ZÝ[ˆ[Y[ˆÛÛœ˜H0éØ[1,qgÝ1,\±,\‹‚’Ø^[˜ZÈñ,\˜\ñ,Kš[˜[œØ[˜XÝqgÛ[Y\ÚKÚÛÜˆq'ñ,\›1,ZÛ\±,H™HX]1,\±,[HØ\˜\±,B™q'ÚqgÛYYK‚‚–Y\™[ˆ]Ûˆ[H[š]\Ý]ˆ\ÝËÝ\ÝÝ™\šYžWÜØÛÜ™WÚ[œ]ØÛÚÜœXËÌÂ˜˜qgØ\±,[1,KˆÚ]XŽˆˆÌMŒ‰Ûš[ˆÛÙXY	ÚHM™˜™˜˜ÍÍ™MLMØ˜ÍŒNNLNYLYŒÙMNYX‘›Ý[™][Ûˆ[ˆLÍÌMŽÈ]ÛˆËŒLKÌËŒL‹ÌËŒLÈ˜qgØ\±,[1,KˆHÝ\[YB˜Ø[›1,HÑPËÙq'Ù\›[YH\˜[X\ñ,K[Ý\‘XÚÈX^±,[q,H™^XHY[šHÚÛÜˆX\1,[XY1,K‚”ÛÛˆñ'Ü[[›q,qgÈØ[›1,HÛÛpéÈq'ÚqgÛYYNˆY[šHZÝYˆÛÚÜHKÌLX[›1,KŽLHX[œñ,^ŽÈLH[Ù[1,qgñ,HÙZÝ0íœ‹Œˆš[˜[œØ[[˜Ù[[YKLÈq'Ù\›[YHØ[±,]1,KHÜš]ZÈš[˜[œØ[[˜Ù[[YH[™Ù[K‚‚”ñ,\˜YZÚHZÈqgÎˆ^[±,HZÝYˆL1gÚ\šÙ]ðïY\Ú[™HZ]š[˜[œØ[™Hq'Ù\›[YB˜\Y˜XÝ	Û\š[šHÜZÈØ^[˜ZÈš[˜Ú\š[™H0ï™]\HØ\1,Y[ˆÙpéÚ\›YZÎÈ\™1,[™[‚ZÈØ[›1,HÚÛÜ›[XH[H1gÚ\šÙ]˜^›1,HØ[[ˆÌLÍˆ[™Ù[\š[šHñ'Ü[[XZË‚‚‚ˆÈÈŒØ\ñ,[HŒˆ8 %ÌLÍHØ[›1,HÚÛÜ›[XHØ^[˜ZÈØ\1,\ñ,HØX[Y[B‚‘[ˆ0ï1gðïÈpéñ,ZÈš[˜Ú\ˆØ\1,\ñ,HÌLÍIÚ[ˆÛÛˆÛñgÝ[HÙ\°éÙZÈš\œÝ[]™K\ØÛÜ™Kž[[°éØ[1,qgÛX\ñ,[™Hñ'Ü[[™1,KˆÔ[ˆNMÍÌNWJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍNMÍÌNJB™Ù[™[ÛÛpéÝH˜qgØ\±,\ñ,^ˆÛØHH0í›˜ÙHØXš][›ZqgÂ˜ÙXË\ÝYÙLK[ÜšYÚ[˜[\˜]ËY]šY[˜ÙX\±gÚ]š[šH[™\™NÈ\Y˜XÝÚ[[q'ÚK’T™YÙ\Ý	ÚKZÚHÒRËØXØÙ\ÜÚ[Ûˆ™H0íž™ðïˆÑPÈÛÛ\[žPÛÛ˜Ù\ÒKLMˆq'Ù\šB˜˜qgØ\±,^[Hñ'Ü[[™1,KˆÚÛÜˆX[šY™\Ý[™ZÚHÝ\[Y[[ÜÙX×Ù]šY[˜ÙX‚Œˆ0íž™ðïˆØ^[˜ZÈñ'Ü[[™1,KÕÒÔÈpéÚ[ˆHÙpéÚ[ZqgÈš[˜[œØ[˜XÝqgÛqgÝK“•‘HÙpéÚ[ZqgÈ0í›™[[H^]qgÛXY1,q'ñ,HpéÚ[ˆq'ÚqgÝ\š[YYNÈš[˜[˜ÚX[Ù˜XÝ×ÜÝXœÝ]]YL˜›ÝšY\—ÛÜ™\—ØÚ[™ÙYY˜[ÙXØÛÜš[™×ÝÙZYÚ×ØÚ[™ÙYY˜[ÙX˜[™\ÝY[Ø\›Ý™YY˜[ÙXˆØ[±,]\Y˜XÝMMŒÍÌÌMŒLX’TÒKLM‚˜ÍÎ™˜NLÍLŽXŽNM™XLXXNN™XL˜Y™™MY™Œ˜M™LNXÌÌÌ™NNXŒÍÌØ‚‚Ø[›1,KÞY\™[^\±,[q,NˆHÛÛpéÈÙ\°éÙZÈÚ]XˆXÝ[ÛœÈ™HÙ\°éÙZÈ\±gÚ]ˆ[™\›YBšØ[±,]1,Y1,\ŽÈHÝ\[YHY[šHY\™[š^\™H\ÝH™^XH[Ý\‘XÚÈX^±,[q,H[ÚÝ\‹‚ˆÌLÍIÚ[ˆ[HÑPÈ8¡¤ˆÛÛ›Û0ïÝYÚ[™È8¡¤ˆš[˜[œØ[˜]Ú™\^H8¡¤ˆØ[›1,HÚÛÜ‚”ÒHØ\1,\ñ,Hš[˜Ú\šHØX[Y[ZqgÝ\‹‚‚^[±,H[‰ñ,[ˆÛÛœ˜ZÚH]Y]ÜØÛÜ™WÝ˜[X][Û—ÙØ\ËœXY1,[q,B˜ÚÛÜˆ™Hq'Ù\›[YH1gÚ\šÙ]Ú[[ZÛ\šH^]qgÛ]^[Ü˜]\ñ,^[H\™Kˆ™Y[šK˜ZÝYˆL1gÚ\šÙ]q'ÚqgÝ\š[ZÝ[ˆÛÛœ˜HY[šHq'Ù\›[YHÛÚÜ[[ˆ\ÚÚBŒL1gÚ\šÙ]ZÈš[˜[œØ[˜]Ú[HqgÛqgÝ\š[Y\ÚY\‹ˆ˜\ÜˆÌL0ï™]ZqgÝ\ŽÂ˜HY[šHÚÛÜˆ™^XH™\šHØ[]\ÚHÛÛXÝHq'Ú[\ˆ™HØX[Y[Y^‹‚–Y[šH˜q'ñ,[\ñ,^ˆÛÚÜ[ˆMMÍL˜\ÙH\Y˜XÝ˜MMÌÍÌpéÚ[™HKÌLX[ˆ0ï™]ZqgÝ\ŽÈH^\±,H\ÝÌLÍ‹ÈÌLÍÂšØX[0ïq'Ú[\‹‚‚”ñ,\˜YZÚHZÈqgÎˆÌLÍˆØ\Ø[q,[™HZÝYˆY[šHLÛÚÜpéÚ[ˆš[˜[œØ[™B™q'Ù\›[YH\Y˜XÝÚ[[ZÛ\š[šH^[±,HØ^[˜ZÈš[˜Ú\š[™H˜q'Û[XZÎÈ\ÚÚB˜ÚXÚÜÚ[	ÚHY[šHÛÚÜHqgñ,[XY[ˆÚ[[ZÈqgÛqgÛY\Ú[šH\Ý]YZÈ™HÛÛœ˜BZÈØ[›1,HÚÛÜ›[XH0éØ[1,qgÝ1,\›XZË‚‚‚ˆÈÈNHØ\ñ,[HŒˆ8 %KˆqgØ[XHÑPÈÙ\°éÙZÈ[HÒH™HX[›[XHØ^[˜ZÈÛÜ[X\ñ,B‚ŠŠ‘Ù\°éÙZÈØ^[˜ZÈØ[±,]1,NŠŠˆˆÌMLÒH]ÛˆËŒLKÌËŒL‹ÌËŒLÈ˜qgØ\±,[1,K›XZ[ˆÛÛ[Z]LØØXŒŽXÙLŒŒY˜ÌÙLŒXÙ˜ÌNMÍŒŒYŒMÙX‚[˜H[1,[ˆpéñ,ZÈ\ÝZÈÜÞX\ñ,H[HÑPÈÛÛ\[žPÛÛ˜Ù\	Ù[ˆZÚHñ'ÜY[‚›ÜšZš[˜[”ÓÓˆ[™\›Y\ÚHÑÚ]Xˆ[ˆMÍLBŠÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍMÍL
+BŠŠœÝXØÙ\ÜÊŠ‹ˆÙXË\ÝYÙLK[ÜšYÚ[˜[\˜]ËY]šY[˜ÙX\Y˜XÝQ˜MLÎMLLLØš\YÙ\Ý˜ÚLMŽŽYNLŒŒXLÙN˜XXLLŒŽLÎŒYŽÙ˜XNY™LNN˜N™˜ŽYXYŒÌŒÍMÍ˜‚ÒRÈLNLLRÈLNLL‹LŒXŒ‹LKLK“XXš[]Y\ÈKLLŒŒTÑˆÑPÈ[HX[±,]LNL˜^]”ÒKLMˆNXŒÌÌŒMÙŒÍÍLNMÙÙ™™XN˜MLŽÙÌNMLXÌØ‚ÒRÈLËLRÈLËL‹LMXŒ‹LLL‹“XXš[]Y\ÈËÌŒKŒLŒTÑˆNN˜^]”ÒKLMˆNNX™M˜LXNLNXŽYŒXLXŒNMÍŽL˜ØLÌNÎŒ˜ŒÎLXØ˜˜LÍÎX‚”ÑPÈØ^[˜ZÈðí™[\š[š[ˆÚ[[ZËØXØÛ‹Ù0í›™[KÙš[[™ËÝ]\ˆqgÛqgÛY\ÚBŠŠšZÚHÙ^ˆ^[±,H\±gÚ]™[ŠŠˆ˜qgØ\±,^[Hñ'Ü[[™1,KˆKÑPÂÛÛ\[žPÛÛ˜Ù\X[±,]1,H\Ú	ÚY\‹0ïHLRÈS\Ú	ÚHq'Ú[\‹‚‚ŠŠ•™\š]X˜[±,NŠŠˆÝ[[±,Xñ,HÛ˜^q,^[KX[±,^ˆHˆØ[]\Ø[Ø^q,]˜^WÙ‹›XZ[‹œÙX×Ù]šY[˜ÙWÜÝYÚ[™ØpéÚ[™HÛÝ\˜ÙWÝ™\šYšYY™H0íž™ðïˆÒKLMˆ[Hðï˜Ù[[™NÈÑSPÕZÚHØ^Y1,Hñ'Ü[Y1,K‚’ÚqgÚ\Ù[Ü°ížKØ[˜Z\ˆ™HÙ\°éÙZÈ[Z\ˆ[ÚË‚‚ŠŠ”X[›[XHÛÜ[X\ñ,NŠŠˆˆÌML[HÙX×Ø]\Ý][Û‹œX™B˜Z[ØÝ\œ™[ÜØÛÜ™\ËœX\Ýq'ÙH˜q'Û1,H™\ÛpëˆÑPÈ[HØ^[˜ZÂ™qgÛqgÝ\›Y\Ú[šHZÛYNÈÙpéÚ[ZqgÈXXš[]Y\ØY]˜Ý]˜XÝ	ÚB[HXØÙ\ÜÚ[Û‹Ù0í›™[KÝ]\ˆqgÛqgÚ\œÙHÛÛ›ÛY\‹0éÙ[qgÚ\œÙB˜˜qgÛ[XY[ˆ\\‹ˆpéØš\ˆY[šHX[H˜XÝZØ[YHY[Y^‹–XZÛÈˆÑPÈˆ˜\Ù\Hˆš[›šXˆñ,\˜\ñ,H™Hq'ñ,\›1,ZÛ\ˆq'ÚqgÛY^‹‚”ˆÌMLH
+H[
+Kñ'Ü[[›q,qgÈ\±gÚ]ˆQÙYÙ\Ý	ÚHY]˜Ý]˜š\œÝ[]™K\ØÛÜ™Kž[[Zñ,qgñ,[˜H˜q'Û\ˆ™H\ÚÚHÙ\°éÙZÈL1gÚ\šÙ]™š[˜[œØ[ZÙ][™HZÚHÙ^ˆq'Üñ,^ˆ™\^HpéÚ[ˆ^\±,HÛ˜^[1,HqgÈZñ,qgñ,[±,B›ÛqgÝ\\‹ˆ
+ŠÒH™HÙ\°éÙZÈš[˜[œØ[˜]Ú™\^HÛÛXÝH[°ï‚™ñ'Ü[[›XY[ˆØX[Y[ZqgÈØ^[XKŠŠˆLÌLX[ˆ™^XHØ]1,[1,[B^YÝ[›q'ÝHÝÛX]ZÈÛ˜^Hq'Ú[\‹‚‚”ÛÛœ˜ZÚHZÈqgÎˆˆÌMLHÒNÈ˜qgØ\±,[1,^\ØHY\™ÙH™HÝ[[±,Xñ,HY]Ú[B˜š\ˆY˜[1,ZÈÙXË\ÝYÙLKYš[˜[˜ÚX[\™\^K\™\]Y\ÝšœÛÛ˜°éØ[1,qgÝ1,\›X\ñ,NÈÜšZš[˜[š[˜[œØ[ÙpéÚ[HØ]1,\›\ˆqgÛqgÝq'Ú[™BšØ[±,]Ù[™Ù[\šH\ÜÝYHÌLÍIÙHØ^Y]‚‚‚ˆÈÈNHØ\ñ,[HŒˆ8 %ËˆqgØ[XH0ïšðéÙHØ\˜\ˆ\ÝZÈðíœ°ï°ïpï
+ÒH™ZÛ^[ÜŠB‚ˆÌMH\˜qgÝ1,\›XH0í›ˆ^±,\›1,q'ñ,NˆY]˜Ý]ØÛÜš[™ØØÛÜ™WÚ[™H0ïšðéÙH˜\Üˆ0éñ,ZÝ1,[\±,HÛÜ[˜\˜ZÈ^\±,Hš\ˆØ[±,]ZÛÜ^]XÝB˜XÚ\Ú[Û—Ü™\ÜœXZÛ[™Kˆš[˜[œØ[Ø°ïpïYKÚðèœ›1,[1,ZËÛ˜ZÚ]˜š[qgÙ[›\šKq'Ù\›[YKš\ÚËØ]1,[1,[H[™][ZH™HÙ\°éÙZÈ^›X[‚šØ\˜\±,H^\±,H[[›\˜HX^±,[1,\‹ˆØ]1,[1,[H\˜qgÝ1,\›XHØ\1,\ñ,B›Û˜^[[›XY1,^\ØHš[[›Z^[Ü˜ÛñgÝ[HÙpéÛZqgÜÙHÙ\YšZØB™q'Ú[ˆØ\˜\ˆ[[±,H[X]1,\±,[H™HÝÛX]ZÈ[Z\ˆ˜[ÙX‚•™\š[Y[ZqgÈÛÛZ\Þ[Û‹UTˆÙ]\š\ÚH™H[™ZÜÈ™\š\ÚHñ,Y±,\‚œØ^q,[X^‹ˆX[œñ,^›\±,[ˆ[™Ù[\šH™H0íž™ðïˆØ^[˜ZÈ™Y™\˜[œÛ\±,BšÛÜ[\ŽÈY[šHÚÛÜ‹^X\ØH\Ýq'ÚH™^XH[Z\ˆ[ÚË‚‚˜ØÜš\ËÙ^ÜÙXÚ\Ú[Û—Ü™\ÜœX™\š[[ˆY\™[˜[X[ˆ[YØ[1,Bœ˜\Ü™[ˆØ[[ÚÝ[\ˆ0ïšðéÙHX\šÙÝÛˆ0ï™]\‹Ø^[˜ZÈÒKLM‰Üñ,[±,B›XZØ^˜HÛÞX\‹ˆ\ÝËÝ\ÝÙXÚ\Ú[Û—Ü™\ÜœXÙ[]ZÈØ\˜\‚œðíž›qgÛY\Ú[šH™HZH\ÚÚH\šZHØ^YY[ZqgÈL1gÚ\šÙ]œÚÛÜˆ\±gÚ]š[š[ˆðíœ°ï°ïpï°ïñ,[˜\‹ˆ\ÚÚH\±gÚ]š[ˆNX[±,H[BŒNHØ\ñ,[HØ[›1,HŒËÌLÛÛXÝHØ\±,qgÝ1,\±,[X[X[1,K‚ˆÌLÍx $ÈÌM0ï™][HØX[0ïpéñ,ZËÌMHØ\[›XY1,K‚”ˆ™HÒH\[]H^\±,Hñ'Ü[[˜XØZË‚‚‚ˆÈÈNHØ\ñ,[HŒˆ8 %qgØ[XHˆØ]1,[1,[H\˜qgÝ1,\›XHš[™\ÚH
+ÒH™ZÛ^[ÜŠB‚ˆÌMØ\Ø[q,[™H˜[šØKÜÚYÛÜHØ[1,Xñ,H1,qgÛ[XHÛÜ[\šÙ[ˆ˜X[^Y]š\ÜÙH0ï°ï™H›Ü°éËÙ˜Z^ˆÙ]\š[H˜ZÚ]Ý^YÝ[œÝ^ˆÙ[\ˆÜ˜[›\±,HpéÚ[‚ŠŠ°ï0éÈ\[[JŠˆØ^[˜ZÈ[™][H›ÝÝ\HÙ[qgÝ\š[K‚˜Ü˜ËÙ\]Z]WÜ™\ÙX\˜ÚÜ\XÚ\][Û—ÜØÜ™Y[‹œX˜\šÛ1,H^X\Ø[\™B[HØ^[˜ZÈÚ[[q'ÚK˜\Üˆ0í›™[ZKÑPËÒÐTÓRH\Ú[H[[±,K[Y\Ý[\[Hš[˜[œØ[^KÜ^YH[±,[q,H™HÒKLMˆ™Y™\˜[œñ,[±,HÛÛ›ÛY\‹‚’Ø^[˜ZÈÚ[[q'ÚH™^XHÝ[™\ÚÜš]\ˆZÜÚZÜÙHš[[›Z^[Ü˜Ø[±,]1,BžX\ØZÈqgËÙš[˜[œØ[qgÚZÈqgñ,[q,H˜\œØH^YÝ[œÝ^˜0ïHÝ[[±,Xñ,XØBœØq'Û[˜[ˆq'Ù\›[™\›YHÝ\˜[\±,HÙpéÙ\œÙHX[±,^‚˜ÛÜÝ[WÙ\ÚZ×ÙÙXÚ\ÚXÛÛXÝH™\š\‹ˆKØ]1,[1,[H^YÝ[›q'ÝHÙ\YšZØ\ñ,K™[™ZÜÈ0ïY[q'ÚH™^XHY[šHS^›šHq'Ú[\‹ˆ0ç™][HÚÛÜB™HÙ\°éÙZÈ[1,[K\Ø]1,[H]œ™\ÚHq'ÚqgÛYYK‚‚”ØXš]X]1,\±,[HÝ[™\™1,HÜ˜[±,H
+Šž[ÚÝ\ŠŠŽÈ\ÝËÝ\ÝÜ\XÚ\][Û—ÜØÜ™Y[‹œXšpéÚ[™ZÚH[Y\šZÈ0íœ›™ZÛ\ˆ0ïpï[HÙ[]ZÝ\‹ˆÙ\°éÙZÈ1gÚ\šÙ]^YÝ[›ZÈÛ˜^q,Kˆ™\šHØq'Û^q,Xñ,HTIÜÚ[™Hq'È0éØq'Ü±,\ñ,HX\1,[XY1,K‚˜ØÜËÜ™]šY]ÜËÔT•PÒTUSÓ—ÑÐUWÔÕQÑM—ÌŒ—ÌLWÌNK›Y˜péñ,ZÈØX[Ø\1,[\±,[±,H™Hpí›[HÙ\™ZÜÚ[š[[\š[šH\Ý[\‹‚‚°å›ˆÛñgÝ[ÌLÍx $ÈÌLÎHpéñ,ZËÌM0ï™][HpéÚ[ˆØ\]1,[[X^‹‚H‰Ûš[ˆÒKÛY\™ÙHØ^Y1,H^\±,XØHñ'Ü[[›X[1,Y1,\‹‚”ÛÛœ˜ZÚHZÈqgÎˆ[±,[[1,HX^q,[›[›q,qgÈš\ˆØ]1,[1,[HÝ[™\™1,[±,H™B°íœ›™ZÈ1gÚ\šÙ]ÜšZš[˜[˜X[^Y]Ùš[˜[œØ[˜\Ü›\±,[±,HØ[±,]^X\˜ZÂ˜\˜qgÝ1,\›XHš[™\Ú[šHÙ\°éÙZÈØ^[˜q'ØH˜q'Û[XZË‚‚‚ˆÈÈNHØ\ñ,[HŒˆ8 %qgØ[XHH’TÕÐ]œ\HØ^[˜ZÈ™H0íš^ˆ[™][ZH
+ÒH™ZÛ^[ÜŠB‚ˆÌLÎH^±,\›1,q'ñ,K0í›ˆÛñgÝ[\ˆpéñ,ZÚÙ[ˆ\˜qgÝ1,\›XHÙ]š^Y\Ú[™HX\1,[1,K‚’ÐT™\Ûpëˆ1gÚ\šÙ]0íž™]\š[™HTÑSËT”Ë’SPTÈÚ[[ZÈ˜q'Û[1,[\±,NÂ]œ\H™\Ûpëˆ1gÚ\šÙ]Ø^[˜ZÛ\±,[™HÐTQ–HX]1,\±,[Xñ,H[qgÚÚ[\šNÂ‘TÓPHTÑQˆ™HPÐˆVˆÝ\ˆðíž›qgÛY\ÚH[˜Ù[[™K‚›ÜœØH1,Ý[˜[š^X]\±,H\Ø[œÛ1,Hq'ñ,]1,Xñ,H™H]TÝÜ™H1gØ\\±,[˜HXšY\‹‚˜Ü˜ËÙ\]Z]WÜ™\ÙX\˜ÚÜ™YÚ[Û˜[Ù]šY[˜ÙKœX[1,HØ[]\Ø[Ø^[˜ZÂœØ^Y˜\ñ,[±,[ˆ[HY™\ÈÚ[[q'Ú[šH™HPÐˆ™Y™\˜[œÈÔÕ‰ÜÚ[š[ˆTÑÕ–KQUT‚œÙ\šHÚ[[q'Ú[šK\šZ[šK]\±,[±,H™H[H˜^]0íž™][šH0éÙ]œš[Y1,qgñ,B™[™]\‹ˆHØ^[˜ZÛ\ˆX]1,\±,[HX[±,K^YÝ[›ZÈ™^XH\šZÙ[Ù]\šB°ï™]Y^ŽÈ™\ÛpëˆZÚ[š[[°éÛËðíž™ðïˆV”“Ø[±,]1,H^\±,XØHÙ\™ZÚ\‹‚”™YÜ™\Þ[Ûˆ\Ý\šH\ÝËÝ\ÝÜ™YÚ[Û˜[Ù]šY[˜ÙKœXÈØ\Ø[H›ÝB˜ØÜËÜ™]šY]ÜËÔ‘QÒSÓSÔÓÕTÑT×ÔÕQÑMWÌŒ—ÌLWÌNK›Y‚HÛÙpéÚ[ˆ[°ïˆÙ\°éÙZÈPÐˆ0íš^ˆX[±,]1,HXHH1gÚ\šÙ]š[˜[œØ[šØ[[ZHØ[›1,Hñ'Ü[[›XY1,Kˆ‹ÒH™HY\™ÙH^\±,Hñ'Ü[[›X[1,Y1,\‹‚‚qgØ[XHÈÑPÈY[š[[YH[ˆLÍÍN˜NHØ\ñ,[HLËŒUÉÙBš[°ïˆðï°ï[Ü™KˆÌLÍx $ÈÌLÎØX[0ï[X[[[›XY1,q'ñ,[™[ˆÌLÎBŠŠ°ï™][HpéÚ[ˆÙpéÙ\›JŠˆØ^q,[X^‹ˆZÈÛÛœ˜ZÚHqgÎˆ[ÈÐT™HTÑQ‚°íž™ðïˆš[\š[[\š[™HØ^[˜ZË^X^q,[ˆ[±,Hñ'Ü[[X\ñ,KÛÝH™H\Ø[œÂœÛ]ZØ\ñ,HpéÚ[™HØ[ÚÝ[\ˆ[±,[[XNÈÛÛœ˜Hš[˜[œØ[ñ,[±,Y›[™1,\›XK‚‚‚ˆÈÈNHØ\ñ,[HŒˆ8 %š[˜[œØ[Ü[XHÙ\]Y[˜ÙKLLHÛÛ›Û0ïY[šY[ˆpéÛXH
+‹ÐÒH™ZÛ^[ÜŠB‚[˜HqgÎˆÌLÍˆš[˜[œØ[™Hq'Ù\›[YHØ^[˜ZÛ\±,[±,[ˆØ\ñ,[IÙ[ˆY[šHÑPÈš[\š[[\š[™Hðï˜Ù[[™Xš[Y\ÚK‚ˆÌLÍIÝZÚH[HÑPÈ™H[Ý\‘XÚÈpéÝ[ˆXØHØX[0ï[°ïˆpéñ,ZÎÈqgØ[XHÈ0ï™][HØX[0ï[ÚË‚‚‘š[˜[œØ[Ý]H[™XYÙNˆ›ÛÝ[ˆŒŒŒÍL˜Ù\]Y[˜ÙKLLÛÛˆñ'Ü[[›q,qgÂœ[ˆMMÍŒN[[]]X›H]™KXXØÙ\[˜ÙK\Ý]X\Y˜XÝ˜LÍŒŽLLMŒ˜Ú]XˆÒKLM‚˜XŒLXLXŒMÙLÍMØØŽLÍÌÌMØYMNMŒŽLÌŽMÍØŽÙ™™L˜˜XL™‚ŒNHØ\ñ,[IÙHÚ]Xˆ\Y˜XÝ
+Š™^\™YY˜[ÙJŠˆÛ\˜ZÈñ'Ü[[™1,KˆK›ÜšZš[˜[š[˜[œØ[Ø^[˜ZÛ\±,[ˆ
+žY[šJˆÛq'ÝH[›[q,[˜HÙ[Y^ŽÂ™š[˜[œØ[™\šHÙ\Ú[ZHØ\ñ,[KˆNHØ\ñ,[HX[ˆ[ˆMLNMMØˆL˜Y^Y[ˆŒÈ\˜qgÝ1,\›XHX[±,H
+ÍÈX[œñ,^ŠKˆÕÒÔÈLRÈLØ\ñ,[H\šZK™\ÚÚHš[˜[˜ÚX[Ý]IÙH[ÚË‚‚’ÛÙˆPVÔ‘U’QUÑQÔÑTUQSÑXq'Ù\š[šH
+ŠŒLJŠˆ[Hñ,[±,\›NÈñ,\˜KLL™]˜[q,[±,HX[±,^˜ØH]ZØ\±,YZÚH0íž™ðïˆ[ˆ™H\Y˜XÝ\Ú	ÚH[Hñ'Ü[NÂžY[šHš\›qgÝ\›YHÛÛœ˜\ñ,HØÜËÛÜ\˜][ÛœËÙš[˜[˜ÚX[XÛÛXÝ[Û‹\™\]Y\ÝšœÛÛ˜˜[˜H[HØ^YY[\œÙHš\ˆY˜[1,ZÈ\Ú0éØ[1,qgÛX\ñ,H˜qgÛ\ñ,[‹ˆ˜]K[[Z]”ÑPÈ\Ù\‹PYÙ[ÒKLM‹ÔS]H°ï0ï›0ï1'ðïÚ\˜HÛÛ›Û0ï™HØ^q,\Ø›ÞZÂ˜\Y˜XÝ	Ý[ˆÙ\š^YH0í›°ï1gÈX\Øq'ñ,Hq'ÚqgÛY^‹ˆ1,1gÈZñ,qgñ,HÛÛXÝH™HÒB™ñ'Ü[[›XY[ˆHÙ[qgÝ\›YHš]ZqgÈØ^q,[X^‹ˆÙ\]Y[˜ÙKLLHÛÛœ˜\ñ,BžY[šH™\šHÜ[XHZ[™H›ÚÙHÛXØZÝ1,\ŽÈ0í›˜ÙHY[šHZÙ]H[™]K‚‚”ñ,\˜YZÚHZÈqgÎˆÒH™H[˜Ù[[YH˜qgØ\±,[1,^\ØH[˜H[HY\™ÙKpéñ,ZÂ™š[˜[œØ[0éØ[1,qgÝ1,\›XH\Ýq'ÚNÈÙ\°éÙZÈL1gÚ\šÙ]˜\Ü[™ZÚHY[šHØ[±,]œZÙ]\šH™HX[œñ,^ˆÙ\™ZðéÙ[\š[šH[˜Ù[KÛÛœ˜HÌLÍÈqgØ[XHÈÙpéÚqgÚ[šHq'Ù\›[™\‹‚‚‚ˆÈÈNHØ\ñ,[HŒˆ8 %ÙZÚ^ˆqgØ[X[1,Hðíœ™]ˆš[˜Ú\šH™HÑPÈ™\šHðíœ°ïðï‚‘Ú]XˆÌLÍ[˜Hðíœ™]ˆ™HÌLÍx $ÈÌMˆñ,\˜[1,H[ðíœ™]›\ˆpéñ,[1,Kˆ]Ú[ˆðï›0ïÂ˜\˜qgÝ1,\›XHÝÛX\Þ[ÛH^[±,Hš[˜Ú\™Hpí››[™\š[NÈY[šH\˜[[ÝÛX\Þ[ÛˆZÛ[›YYK‚‚ˆÌMÈq'ÚqgÚZÛq'ÚNˆØ[ÚÝ[\ˆš\™XÜ˜]Û[^[™šXH[™]0éÚ\Ú[šHÝ[[˜\˜ZÈÑPÂœÝYÚ[™ÈÔÕ‰ÜÚH™HÒKLMˆX[šY™\ÝH0ï™]YK0éÙ[qgÚÚKÚÚ[[ZËÑPÒSPS\ÜØ\Ú^Y]BšÛÛ›Û0ïˆ0ç0éÈ]Ûˆðï°ïpï™HÒHÙpéÝH™HXZ[‰ÙHš\›qgÝH
+ŒÌÍØÎX
+K‚“[Ý\‘XÚÈ^WÙ‹›XZ[‹œÙX×Ù]šY[˜ÙWÜÝYÚ[™ØMHðï[›H1gÙ[X\ñ,Hñ'Ü[[™1,NÂœØ[ÚÝ[\ˆÛÜ™ÝYHØ^q,]˜\™1,KˆÔÕˆ^±,\ˆÛX\ñ,H™\š]X˜[±,[˜HZÝ\±,[B™^XHX]1,\±,[HÚÛÜH[›[q,[˜HÙ[Y^‹‚‚‘š\™XÜ˜]Û[^[™šXHÑPÈÛÛ\[žPÛÛ˜Ù\0ï™\š[™[ˆ•‘HXXš[]Y\ØŠŒ‹LKLKKLLZ[[ÛˆTÑXØÙ\ÜÚ[ÛˆLNLL‹LŒJH™B”ÕÒÔÈXXš[]Y\Ø
+Œ‹LLL‹ËÌŒKHZ[[ÛˆTÑŒLËL‹LMJHØ[›1,HÚÝ[™Kˆ[›\ˆ0ï0éðï˜ðï\˜YˆØq'Û^q,Xñ,[±,[‚”ÑPËZØ^[˜ZÛ1,HX\1,[[™1,\±,[q,qgÈÛÛpéÛ\±,Y1,\ŽÈ0íž™ðïˆÑPÈðí™\ÚKÚ\ÚšÛÛ›ÛY[YYKˆ^[±,H0íœ›™ZÛ\ˆŽHš[˜[œØ[[™Ù[[ˆ0éðíž°ï0ï1'ðï°ïØ[±,][X^‹‚‚H[HÌM0íž™ðïˆÑPÈÛÛ\[žXÛÛ˜Ù\”ÓÓˆ˜^]\±,[±,H\Ú	Û^Z\Ø]œ˜[K™0í›™[Kš\š[KXØÙ\ÜÚ[Ûˆ™H]\±,Hš\™Xš\ˆØ\±gñ,[qgÝ1,\˜[ˆØ[ÚÝ[\ˆš\‚˜\˜péÈ™Hq'Üñ,^ˆ™YØ]Yˆ\Ý\ˆ^±,\›[™1,KˆÒH™HXZ[ˆY\™ÙHÛÛXÝH^\±,XØB™ñ'Ü[[›XY[ˆ[X[[[™1,H[›Y^YXÙZËˆÙ\°éÙZÈ[Ý\‘XÚÈS”ÑT•péÚ[ˆpéñ,ZÂ™\š]X˜[±,HX^›XHÛ˜^q,HÙ\™ZÛKˆÛÛˆñ'Ü[[›q,qgÈ0ï™][HÚÛÜH0è›0èˆŒÌLÂŒL^YÝ[ˆ1gÚ\šÙ]ZÈØX[™HÛÛœ˜ZÚHqgØ[X[\ˆpéñ,ZË‚‚”ÛÛœ˜ZÚH0í›˜Ù[ZÈÌLÍIÚ[ˆÙ\°éÙZÈ[HÑPÈ™\š\ÚHñ'Ü[[X\ñ,[±,H0éØ[1,qgÝ1,\›XZËš^š[›H[Ý\‘XÚÈpïÛ[Y\ÚH™HZÜ˜\‹Yðíž›[H[™][Z[šHX\XZÎÈÌLÍ‰ÞXB˜[˜ØZÈØX[Ø\1,\ñ,[™[ˆÛÛœ˜HÙpéÛYZË‚‚‚ˆÈÈNØ\ñ,[HŒˆ8 %LY^HpéÚ[ˆ[H^X\ØHÜ[XH°ï0éÙ\ÚB‚”ˆÌLÈÛÛœ˜\ñ,[™H[˜H[XÎLŒY˜LÙ™ŽYMNØÎXÌÍÌMLÌØXØMÎLŒLM˜‚‘Ù\°éÙZÈØ^[˜ZÈZÜ˜\±,[™HŒÚÛÜˆ™HÍHq'Ù\›[YH[™Ù[H˜\ŽÈŒY^q,[ˆš^X]žX[±,]1,H\ÚÚHØ[1,Kˆðï›0ïÈLÑUñ,[±,\±,K›ñgÈ0í›˜™[ZÝHLY^HpéÚ[ˆÙ\™ZÙ[‚ŒHÚ[[ZÈ
+ÈL0åÈHØ^[˜ZÈ\Ýq'Ú[š[ˆ[X[q,[±,HØ\±gñ,[[q,^[Ü™K‚‚‘ðï›0ïÈ™H[H˜\œØ^q,[[ˆ°ï0éÙKY]˜Ý]Ü^q,Xñ,[±,[ˆ˜][ˆ^š[ˆ™\™q'ÚBLHÑU0ïÝñ,[±,\±,[˜H[1,[™1,Kˆðï0éðïÈ™Hñ,Y±,\ˆ°ï0éÙ[Hpéñ,ZÈÙpéÚ[[\ˆÛÜ[\‹‚”ñ,\˜Y[ˆÛÙÝÛÜšÙ›ÝÈq'ÚqgÚZÛq'ÚH™\šHÜ[X^q,H˜qgÛ]X^‹ˆX[±,^ˆXZ[‰ÙZÚB˜ØÜËÛÜ\˜][ÛœËÝ˜[X][Û‹XÛÛXÝ[Û‹\™\]Y\ÝšœÛÛ˜q'ÚqgÚZÛq'ÚKÝ[[±,Xñ,[±,[‚š\ÝYq'ÚH[Y[ˆ0éØ[1,qgÝ1,\›XH[ÛY\‹ˆðï›0ïÈ›ÙÜ˜[KZÈ0éØ[1,qgÛXHÚ[YKšØ^[˜ZÈÙpéÚXÚ[\šK]˜[H°ï0ï›0ï1'ðï™HMHZÚZØ[1,ZÈØ[›1,H0í›˜™[ZÈÛÜ[\‹‚–Y[šH^š[‹0ïÜ™]HÙ\š\È™^XH\˜HqgÛ[ZH[ÚÝ\‹‚‚ŒŒÈYY›H\ÝÙpéÝKˆ1,ÚHY[šHÙ[]ZÈ[YÜ˜\Þ[Û‹Ù\°éÙZÈÚ[[ZËÚ\ÜÙKÙš^X]Â™ÙpéÛZqgÈ^\±,qgÝ1,\±,Xñ,[\±,^[HLY^q,Hñ,[˜Y1,NˆLHÑU°ï0ïˆØ^[˜ZÈ˜\Ø[XZÛ\±,[±,B[X[[Y1,NÈLÑU˜^±,HY^[\±,H™ZÛ]KˆHØ[›1,H™\šH˜qgØ\±,\ñ,Hq'Ú[\‹‚ÒH™HÙ\°éÙZÈÜ[XHÛÛXÝH[°ïˆ™ZÛ[š^[ÜŽÈLÚÛÜ‹ÓU”ØX[0ï™\š[YYK‚”ÛÛœ˜ZÚHqgËH\ÝZÛH˜qgÛ^X[ˆÙ\°éÙZÈq'Ù\›[YH™H˜q'Û1,HÚÛÜˆÛÛXÝ[H[˜Ù[[YZË‚‚ˆÈÈNØ\ñ,[HŒˆ8 %ÜHX[›[XYHš^X]Ø[±,]1,[±,[ˆZÝ\±,[YH\ÚÚ[Y\ÚB‚”ÛÛˆÙ\°éÙZÈÚÛÜˆÍŽMÎNMŒq'Ù\›[YHÍŒLÍÌ™Hš[˜[œØ[˜MMÍŒNØ^q,]\±,H[˜Ù[[™KˆÚÛÜˆ’TÒKLMˆq'Ù\šHXÝ[ÛœÂ›XZØ^^[HqgÛqgÝKˆÍÈY^YHq'Ù\›[YHš^X]qgØ[X\ñ,HÝ[WÜ™\ÜÛœÙX‚PTX[±,]1,HNŒLËŒÈUËX[ˆÙ\Ú[ZHNŒÌ‹ŒÈUËˆØ[›1,HÜ^q,Xñ,[±,[‚ŒMHZÚZØ[1,ZÈX[±,]0í›˜™[q'ÚKÜH\˜qgÝ1,\›XH˜\ÜHpéÚ[ˆHÝ[[±,[1,^[Ü™K‚‚–Y[šHÜ\˜][™Ë\ÙXÝÜ‹\™\ÙX\˜ÚX˜]Ú]Œ˜š^X]™H^X\ØHÙpéÛZqgÚHpéÚ[‚ŒZÚZØ[1,ZÈpéñ,ZÈX[±,]Xqgñ,HÛ]ZØ\ñ,HÝ[[±,\‹ˆØ[›1,HÜ^q,Xñ,H™B™\ÚÚHZÚH[Ù[MHZÚZØYHØ[1,\‹ˆ0åž™ðïˆš^X]Ù\šqgÚ[H\šZ\šH™H\Ú	Û\‹ðï›0ïÈÙX[œÈš^X]1,HXqgñ,K1gÚ\šÙ]Ù0íš^‹ÜÙZÝ0íœ‹Ùš[˜[œØ[ÛÛ›Û\ˆÛÜ[\‹‚’SX\šÙÝÛˆ™H”ÓÓˆHÜH\˜qgÝ1,\›XHÛ]ZØ\ñ,[±,Hpéñ,ZðéØHðíœÝ\š\‹‚‚ŽLMÎLMY\™[\Ý™HÙ\Ú[ˆÛÙXYMÍ™MÌLŒÌÍÍLŽXL™MX™™NLÙŒÍÎMÙL˜ŽXšpéÚ[ˆÒHÎÎMLMMÎX0ï0éÈ]Ûˆðï°ïpï™HÙpéÝKˆ1,È[H\ÝHðíœ°ï[‚“X\šÙÝÛˆØ^[˜ZÈ\šZHðíœÝ\š[H]\ñ,H0ï™[[KˆˆÌLÈÙ\°éÙZÈØ^[˜ZÂ™[™[Y\ÚHÎÍNLX^[±,HNØ\ñ,[HNŒÌˆUÈÙ\Ú[Z[™HLY^q,Bœñ,Y±,\™[ˆŒX[˜H0éñ,ZØ\™1,KˆÚ\™HXZØ^›\±,H™HØ^[˜ZÈZÙ]H0íž™]\šHqgÛqgÝK‚H\šZHY[šY[ˆ\Ø\[XY1,\ŽÈY[šHš[˜[œØ[™\šH™^XHØ[›1,Hš^X]Y[š[[Y\ÚHq'Ú[\‹‚‚’Ø[[ˆˆÍHq'Ù\›[YHØ[±,]1,KŽH[Hš[˜[œØ[[˜Ù[[YKÙZÜÚZÈ[[‹ŒLHØ[1,Xñ,Hš[˜[œÈÙZÝ0íœ°ï1,qgÛ[X\ñ,KˆÜš]ZÈš[˜[œØ[[˜Ù[[YKŒˆ\ÝZÛ[›Y^Y[ˆÙZÝ0íœˆ™HHÛÛˆq,[1,ZÈ0í›™[H^ZYKˆÍHq'Ù\›[YB™[™Ù[[š[ˆŒ	ÜÚ[™H\ÚÚHX[±,]ðï™\ÚH0è›0èˆqgñ,[q,qgÝ1,\ŽÈY[šHØ^[˜ZÈÜ[XB˜°ï0éÙ\Ú[š[ˆØ\Ø[X\ñ,H^\±,XØH0éðíž°ïY[Y\‹ˆŽHš[˜[œØ[[™Ù[[ˆ0í›™[[B˜°í›0ïpï™HZÜÚZÈpïðï[0ï0ïÈ]ZÙ]H˜\™1,\‹ˆ˜[šØKÜÚYÛÜHY^[\±,HØX[šYYš[™HØ^q,[X^‹ˆ[HU”ØX[0ïpéñ,ZË‚‚’Ø[±,]ˆØÜËÙ]šY[˜ÙKØ˜]Ú[X\šÙ]Yœ™\Ú™\ÜËLŒ‹LLKLNšœÛÛ˜‚”ÛÛœ˜ZÚH0í›˜Ù[ZÎˆÍHq'Ù\›[YHY^q,[±,[ˆZÜÚZËÙ\ÚÚHØ^[˜ZÛ\±,[±,H[X[[[XZÎÂ˜\™1,[™[ˆŽHš[˜[œØ[ZÜÚZÈpéÚ[ˆ0íž™ðïˆq,[1,ZÈ™[ÙYZÚHÙ\Ú[ˆØ]œ˜[[\±,HqgÛ[YZË‚‚‚ˆÈÈNØ\ñ,[HŒˆ8 %q'Ù\›[YH]˜[q,[±,H˜qgØ\±,\ñ,^ˆY[šY[ˆ[™[YY[ˆÝ\\›XB‚“XZ[ˆYLÌNM˜ÌÙÙMÌNŒLMØX˜ŽXYŒÌLØ™Ø
+ÌLJK‚”ÛÛˆÚÛÜˆŒÎLÍNØ\ñ,[HHUÈÙ\Ú[Z[™HX[‹ŒLX[œñ,^ŽˆHq'Ù\›[YKLHØ[1,Xñ,Hš[˜[œÈÙZÝ0íœ°ï1,qgÛ[X\ñ,KŒˆÜš]ZÈš[˜[œÈ[˜Ù[[Y\ÚH™HˆÙZÝ0íœˆ[Ù[H[™Ù[Kˆš[˜[œØ[Ø^[˜ZÂ˜MMÍŒNˆ’T™H˜\ÜˆÜÞXH0íž™]\šHñ'Ü[[™1,K‚‚˜ŒÍÎNLÍ˜[™[YHH˜qgØ\±,[1,KÜ[XKØ^[˜ZÈ]˜[[1,[1,q'ñ,B™H\Y˜XÝX^q,[±,HÙpéÝKˆ[™[YHˆY]˜Ý]Y[šY[‹Y[™[YHÛÜ[X\ñ,[™BÜ[XH˜qgÛ[XY[ˆ\™H™H[ˆÛÛXÝ[H˜qgØ\±,\ñ,^˜H0éÙ]š\™K‚˜ŽLŽMMÌH™Y[›H]˜[HZÙ][šH™Y]Kˆ0ï™[YHX[±,^‚š[˜Ù[[™[ˆ[‹ØÛÛ[Z]Ø\Y˜XÝÙYÙ\Ýš[qgÚ[Z[šK[È[™[Y[š[‚˜˜qgØ\±,\ñ,[±,K[HqgÈ\Ý\Ú[šH™HÛÛœ˜ZÚH[™[YYHÜ[X[±,[ˆ][™1,q'ñ,[±,B™ñ'Ü[\‹ˆ^[±,HY[šHÜ^q,Xñ,^q,HZÜ˜\ˆ0éØ[1,qgÝ1,\›XHÛÜ[X\ñ,Hðï™\‹‚‚‘Ù\°éÙZÈÚ]XˆY]Y]IÜñ,^[Hq'Üñ,^ˆÙpéÚXÚH[YÜ˜\Þ[ÛHÛÛˆZÙ]B˜ŒÍÎNLÍ˜Û\˜ZÈÙpéÝKˆ°ïpïÈq'Ù\›[YH’T	ÚHLLˆZPˆ[™\›YB˜\˜Xñ,Hñ,[±,\±,[˜HZñ,[1,KˆHÝ\[YHÔS]KÜÛÝ\˜ÙHðí™[\šHZÜ˜\‚™ñ'Ü[[˜[XY1,Kˆ›Ü›X[XÝ[ÛœÈ[™\›Y\Ú[™[ˆÛÛœ˜ZÚH°ï0ï›0ïÈY1,[q,B°éØ[1,qgÛXY[ˆY[šH0ï™][HØX[0ï™\š[Y^‹ˆŽÜšX›HY^q,HpéÚ[ˆY]˜Ý]™š[˜[œØ[\±gÚ]ˆ™H\ÈØ^[˜ZÛ\±,H^\±,H[™][HÝ^\q'Ý[˜H[1,[™1,K‚‚ˆÈÈMÈØ\ñ,[HŒˆ8 %LY^HØ\±gñ,[qgÝ1,\›XH°ï0éÙ\ÚHpéÚ[ˆˆ
+ÒH™ZÛ^[ÜŠB‚±,ÈÙ\°éÙZÈÚÛÜˆqgÈZñ,qgñ,[™ZÚHK[X^[][HMñ,[±,\±,KY]˜Ý]M1gÚ\šÙ]ZÂ™q'Ù\›[YH[˜Ù[[YHÜX[˜Hðíœ™HØXš][›ZqgÝKˆY^H]œ™[šHLÛØHBšØ\±gñ,[qgÝ1,\›XH[›^q,Xñ,\ñ,HZH˜^›H^YÝ[ˆ1gÚ\šÙ]H[[q,^[Ü™Kˆ^\±,H[BšqgÈZñ,qgñ,Hñ,[±,\±,HL	ÙH0éñ,ZØ\±,[1,H™HM	ðïqgØ[ˆ^YÝ[ˆY^[\›H™YÜ™\Þ[Û‚\ÝHZÛ[™Kˆ˜\ˆÛ[ˆÑPÈØ^[˜ZÈ\Ú	ÚK[H0í›™[KÒPËÙš[˜[œÈ1,qgÛ[XKœ^X\ØHØ[±,]1,H™HHš[˜[œØ[[[ˆØ\1,[\±,H
+Š™q'ÚqgÝ\š[YYJŠ‹‚‚Hq'ÚqgÚZÛZÈY]˜Ý]LÈX[±,H\1,\™1,q'ñ,H™^XHZÜÚZÈ[[›\±,H[X[[Y1,q'ñ,B˜[›[q,[˜HÙ[Y^‹ˆ‹ÐÒH™HY[šHÙ\°éÙZÈÚÛÜˆ0éØ[1,qgÛX\ñ,H[X[[[›XY[‚ŒL1gÚ\šÙ]ZÈU”ØX[Y[Y^‹ˆ1,qgÈÜšX›Hq'Ù\›\šHØ^[˜ZÈØ[±,]1,BžY\š[™HÙpéÛY^‹ˆÛÛœ˜ZÚHZÈqgÎˆ˜qgØ\±,[1,HÒHÛÛœ˜\ñ,H^[±,HLY^q,[‚šØ^[˜ZÛ1,HY[šY[ˆX[›[X\ñ,H™HX[œñ,^›\±,[ˆ™Y[›\š[šH˜\Ü›[XK‚‚ˆÈÈMÈØ\ñ,[HŒˆ8 %ÕÒÔÈX[Hq,[Ø[±,]1,B‚˜qgÛ[™ñ,péÈXZ[ˆXMNYŒØL™Œ™™˜YXŒYXØXŽMÎ™ÍMMÌÎM
+ÌLŒŠK‚”ÛÛˆ›Ý[™][ÛˆMLLÎ˜qgØ\±,[1,Kˆpéñ,ZÈÜšX›HÌLŒH™BœØq'Û^q,Xñ,KÙq'Ù\›[YH‰Û\±,HHÑPÈ\˜qgÝ1,\›X\ñ,^[H0éØZñ,qgÛXY1,K‚‚”ÕÒÔÈÒRÈLØLRÈXØÙ\ÜÚ[ÛˆLËL‹LMX‚”ÑPÈØX[0ïLØ\ñ,[HŒKŒMËŒNUËˆ0åž™ðïˆV”“™HÛÛ\[žQ˜XÝË˜^[±,HXØÙ\ÜÚ[Û‹TÑ™H˜q'Û[YHŒKLLL8 $ÌŒ‹LLLˆ™BŒŒLKLŽ8 $ÌŒKLLLÈ0í›™[[\š[™HL‹ÌM[[±,Hš\™Xš\ˆñ'Ü[Y1,K‚±,ÚH0í›™[Hñ,\˜\ñ,^[HLˆ™HLÈYKˆ›Ùš]ÜÜØ™B˜^[Y[ÕÐXÜ]Z\™T›ÙXÝ]™P\ÜÙ]ØZÚH0í›™[Z[ˆH[H˜q'Û[q,[™Bž[ÚËˆ™][˜ÛÛYSÜÜØ™HXYH\˜[ˆ˜\›1,ZÈ[1,[H0í™[Y[\šH^\±,BšØ]œ˜[[\™1,\‹ˆ\ñ,[]	LËLK˜X[^Y]˜ZÚ]Zñ,qgñ,H	MMËÌÈ^˜[1,K‚’YH˜\šñ,H™Y[š^[H[›\ˆš[\š[[ˆq,[1,ZÈ]\›\±,[ˆ[BšØ\±gñ,[qgÝ1,\›X\ñ,Y1,\‹ˆY\™[Ø\±gñ,[qgÝ1,\›XH[±,HØX[0ï™H[B™]ZÙ]qgÛqgÝ\›Y\ÚHÙpéÝKˆ0ç™][H\±gÚ]šH™HÚÛÜ›\ˆq'ÚqgÛYYK‚‚”ÛÛœ˜ZÚH0í›˜Ù[ZÈÕÒÔÈpéÚ[ˆØ^[˜ZÈñ,\˜\ñ,HÛÜ[˜\˜ZÈZÈY^[1,B˜Y^H™\šHZÙ]HÛqgÝ\›XZÈ™H[X[[[XH0í›˜Ù\ÚHX[ˆÚ\™[\š^[B^][][Hñ'Ü[[XZËˆØ]1,[1,[H^YÝ[›q'ÝH™HÛÝH0í›0éðïpïY]˜Ý]q'Ú[‚‚–ðåž™ðïˆÑPÈ™[Ù\ÚWJÎ‹ËÝÝÝËœÙXË™ÛÝ‹Ð\˜Ú]™\ËÙYØ\‹Ù]KÍLËÌLÌŒMKÜÝÚÜËLŒŒL‹šJB‚ˆÈÈMˆØ\ñ,[HŒˆ8 %ÑPÈš[\š[[\šH™Hš[˜[œØ[Y[š[[YHØ\Ø[q,B‚˜qgÛ[™ñ,péÈXZ[ˆMÙLLÙMNLL™™ÌÙLÌÎ˜ÍMÍM˜ÙMMLÍX‚ŒMˆØ\ñ,[HÚÛÜˆÛñgÝ\ÝHÎŒLŽÍLM˜LY^H™HLÈÚÛÜˆpéÙ\š^[Ü‹‚”ÚÛÜˆ\±gÚ]šHÒKLMˆ™HpéÈÜÞXH0íž™]\šHñ'Ü[[™1,KˆØ^[˜ZÂ›XZØ^[™ZÚHš[˜[œØ[˜]Ú0íž™]KMMÍŒN\±gÚ]š[™ZÚBŽØ\ñ,[HËŒHUÈÙ\Ú[Z^[HqgÛqgÝKˆÎNLÍMŒŒÛñgÝ\ÝBÜ[XHY1,[q,[±,H]Y1,H™HY[šHš[˜[œØ[ZÙ]0ï™]YYK‚‚ŽØ\ñ,[HÙ\Ú[Z[™[ˆÛÛœ˜KQÐT‰ñ,[ˆKLLˆ™HLÈØ\ñ,[B™ðï›0ïÈ[™ZÜÛ\šH\ÚÚH]œ™[™ZÚHÙZÝ0íœˆš[™\Ú[™[ˆÙpéÙ[‚ŽHÒRÈ[HqgÛqgÝ\š[KˆLHØ\ñ,[HQÐTˆ][KˆMˆØ\ñ,[B™[™ZÜÚH[™[YHñ,\˜\ñ,[™HLÈ0í›™0ï™0ï™HØ\Ø[XH[1,[›XY1,K‚ŒLÈ1gÚ\šÙ]HMˆÙpéÚ[H›Ü›H[[™Kˆ[›\™[ˆZÈ0í›™[\Ù[˜š[\š[HÕÒÔÉÛš[ˆLËL‹LMXØ^q,[1,HLRÉÜñ,K‚”ÑPÈØX[0ïLØ\ñ,[HŒKŒMËŒNUË0í›™[HÛÛHˆZÚ[HŒ‹‚’Ø^q,]1,Hq,[1,ZÈÚ\™[\š[ˆ0í›™[HÛÛHÈZÚ[HŒKˆq'Ù\ˆMB™›Ü›HRÈ™^XHRËÐH™HÛ^H[˜Ù[[Y\ÚHpéÚ[ˆ^\±,H][K‚‚•^YÝ[[XHÛÙKÚÛÜˆ™H0ï™][H\±gÚ]šHq'ÚqgÛYYKˆÛÛœ˜ZÚHZÈqgË”ÕÒÔÉÛš[ˆLRÉÜñ,[±,HÝ[[˜\˜ZÈMš[˜[œØ[[[±,H™Hq,[1,ZÂšØ\±gñ,[qgÝ1,\›XH0í›™[Z[šH^\±,Hš\ˆY^H0éØ[1,qgÛX\ñ,[™Hñ'Ü[[XZË‚’Ý[[±,[HÜ˜[±,H0í›0éðï[YYK‚‚ˆÈÈMHØ\ñ,[HŒˆ8 %ðï›0ïÈ0íž™][H\˜qgÝ1,\›XHZÙ][šHñ'Ü[[XB‚“XZ[ˆ˜qgÛ[™ñ,Xñ,HYØÎYMÌ˜YMYM™™YÎŒLÍMMMYMLMÍØ‚‘ðï›0ïÈ0íž™]ÍÌLMÌŽX˜qgØ\±,[1,Kˆ\±gÚ]ˆ0íž™]™HÔÂ™ñ'Ü[[X\ñ,[™[ˆÙpéÝKˆŒÈš^X]1,[ˆ[X[q,HLÈØ\ñ,[HÙX[œñ,[˜HZ]ŠP‘LË’TÕ‹]œ\H
+Kˆ\™ZÙ]\˜qgÝ1,\›XHÝ^\q'Ý[™K‚”ÛÛˆZÚHðï›0ïÈ0íž™]]\ñ,H\ÚÚHÙ[qgÝ\›YH[1,[˜HZ]™HqgÈY1,[q,BšØ^q,]\±,H0í››YYKˆðï˜Ù[XZ[‰ÙH^[±,H˜qgØ\±,\ñ,^›1,ZÈðíž›[›YYK‚‚\˜qgÝ1,\›XHZÙ][™ZÚHš^X]™^XH\˜qgÝ1,\›XHÝ^\q'ÝK^[±,HØ^[˜ZÂž˜[X[±,[±,Hqgñ,\ØHZHq'ÚqgÝ\š[Xš[^[Ü™Kˆ[˜[\Ý]œšH\1,ZÈðï›0ïÂ°íž™][ˆY]˜Ý]pí›[[HY[šY[ˆ0ï™][[ˆZÙ]H[HqgÛqgÛYH\˜\‹‚ŒŒˆY\™[\ÝÙpéÝKˆÙ\°éÙZÈ\±gÚ]›Hðï›0ïÈÚ\šqgÈÛÛ]]H0íž™ðïˆ”ÓÓ‚™HX\šÙÝÛˆ0éñ,ZÝ1,\ñ,[±,Hš\™Xš\ˆ0ï™]Kˆ[š^Øš[™X[˜[\ÝZ[™Ù™‹\ÛÝ\˜ÙX‚‚”ÚÛÜˆÛñgÝ\ÝHÍÌÎNMÌMØ\±gÚ]š[™HLY^H™HLÈX[ˆ˜\‹‚‘š[˜[œØ[ZÙ]MMÍŒN™\šHÙ\Ú[ZHØ\ñ,[HŒˆËŒHUË‚‘ðï›0ïÈš^X]0íž™][š[ˆ˜qgØ\±,[1,HÛX\ñ,Hš[˜[œØ[Y[š[[YH™^XHØ]1,[1,[B^YÝ[›q'ÝHØ[±,]1,Hq'Ú[\‹ˆX]1,\±,[HØ\˜\±,H™H\™›Ü›X[œÈ0ï™][YYK‚’ÛÝH0í›0éðïpï\šqgÚ[Xš[\ˆq'Ú[ˆÛÛœ˜ZÚH0í›˜Ù[ZËðï˜Ù[š[˜[œØ[˜š[\š[[\šHØ^q,]1,Hš[˜[œØ[Ù\Ú[[HØ\±gñ,[qgÝ1,\˜\˜ZÈY[š[[YHØ\Ø[q,[±,H™[\›[YZË‚‚ˆÈÈMØ\ñ,[HŒˆ8 %\˜qgÝ1,\›XKÙÙ[qgÝ\›YHðíœ™]ˆ^[qgñ,[q,B[˜HqgÈY[šH0éØ[1,qgÛXHÛ]ZØ\ñ,[±,HØ[1,Xñ,[qgÝ1,\›XZÝ1,\‹ˆ˜qgÛ[™ñ,péÈXZ[Ž‚™XM˜ÍMLMXXÎŒMMŽXÍÙLMÌŒŒYŽX‹ˆpéñ,ZÈŽˆÌL‹ÌLLKÌLL‹‚”ÛÛˆÙZÚ^ˆXÝ[ÛœÈ0éØ[1,qgÛX\ñ,H˜qgØ\±,[1,NÈHY]Y]H™\šHØX[0ïq'Ú[\‹‚”ÛÛˆÚÛÜˆÛñgÝ\ÝNˆÍMŽŒ
+Œ‹LLKLMŽNL–ŠK‚”ÛÛˆ˜qgØ\±,\ñ,^ˆ0íœ›™ZÛ\ŽˆÌŒÍLÌH™HÌŒÍNMMÈ
+ðï›0ïÈ0íž™]
+KÌŒNMÌM
+ÌLˆ›Ý[™][ÛŠKˆðíšÈ™Y[›\šHHÝ\[YHñ'Ü[[›XY1,K‚‚–Y[šHÛ]ZØHP‘Ð’TÕÐ]œ\H\˜qgÝ1,\›X\ñ,[±,K˜[šØKÜÚYÛÜH1,qgÛ[X\ñ,[±,KžX]1,\±,[H^›X[±,[˜HØ\˜\ˆ]œš[šH™HÝ\[H˜qgñ,[˜HZÈ[˜HqgÚH™[\›\‹‚‘\ÚÚH“Ò‘PÕÐ”’QQˆØ\Ø[q,[˜Hðï˜Ù[Û]ZØH˜q'Û[1,\ñ,HZÛ[™K‚’ÛÙ™Hš[˜[œØ[ÛÛpéÈq'ÚqgÝ\š[YYNÈY[šH™\šH™^XHÙpéÛZqgÈ\™›Ü›X[œÂ°ï™][YYKˆ[ˆØÜËÜ™\ÙX\˜Ú[Ü\˜][™Ë\ÛXÞKLŒŒLLM‚”‹ÐÒKØš\›qgÝ\›YHÛÛXÝH0íž™[Ý\[H˜\Ü[™HØ^YY[XÙZÝ\‹‚’ÛÝH0í›0éðïpï\šqgÚ[Xš[\ˆq'Ú[ˆÛÛœ˜ZÚHZÈðíœ™]Žˆðï›0ïÈ™\šH0íž™]BšqgÈZñ,qgñ,[±,[ˆÛÛˆ˜qgØ\±,\ñ,^›1,q'ñ,[±,[ˆðï˜Ù[XZ[ˆ0ï™\š[™Hðï°ïðï›YYq'Ú[šB™H[ˆY[šH™\šHZÙ][š[ˆðï˜Ù[q'Ú[šHñ'Ü[[XZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %ZÜÚZÈÚÛÜˆÚ\™[\š[šH0íž™ðïˆq,[1,ZÈ™[ÙY[ˆ^q,\›XB‚˜qgÛ[™ñ,péÈXZ[ˆ˜™ÍÙŒØÎYY˜LŒYNMØŒÌNMLYÙŒÙŽŒÙX
+ˆÎLŠK˜[˜H[ÒHÍŽLŒÎØ˜qgØ\±,[1,KˆÛÛˆš[˜[œØ[0ï™][HMMÍŒNšðíšÈŒŒŒÍL˜Ù\]Y[˜ÙHLˆLY]Y]KLYH\ÜÙHY^q,KŽNš[˜[œØ[1gÚ\šÙ]MŒHØX[Y[[ˆq'Ù\ˆ™HÌ\Ø\[XK‚”ÑPÈÍMLŒŽLX™\šHÜ[X^q,H]Y1,KˆÛÛˆ[™][[Hq'Ù\›[YB˜ÍŒŒŒÚÛÜˆÍÌÍˆHX[‹ÌˆÙZÝ0íœˆ[Ù[KŒNHq'Ù\›[YKˆ[H™HˆÜš]ZÈš[˜[œØ[[˜Ù[[YH[™Ù[K‚‚™ZÛ^Y[ˆÚÛÜˆÚ\™\ÚH[™][ZKÙ[\ˆ™HXYH\˜[ˆ˜\›1,ZÈ\˜Ø[X\ñ,B™ZÜÚZÜÙH0íž™ðïˆLRÈpéÚ[™ZÚH\Ý[™[ˆ™H[qgÚÚ[H]ZÙ]\šH^\±,H˜\Ü›\‹‚‘0í›™[KØ^[˜ZÈT“	ÜÚK[1,[›XH\šZH™HÒKLMˆ0éñ,ZÝ1,YHY\ˆ[1,\‹‚±,qgÚÚ[HØ]œ˜[[\ˆÚÛÜˆÚ\™\ÚH™^XHØq'Û^q,Xñ,HØ^˜[˜[±,HX\1,[X^‹‚‚ÈYY›H\ÝÙpéÝKˆÙ\°éÙZÈ0ï™][H\[][[ˆ’TÒKLMˆq'Ù\šB‘Ú]X‰ÙZÚHXŒLXLXŒMÙLÍMØØŽLÍÌÌMØYMNMŒŽLÌŽMÍØŽÙ™™L˜˜XL™™q'Ù\š^[HqgÛqgÝKˆ’TÔËX[šY™\Ý™HÔS]H°ï0ï›0ïÈÛÛ›Û\šHÙpéÝK‚q'Üñ,^ˆ•‘H[™][Z[™HÈY]˜Ý]ÚÛÜˆÚ\™\ÚHñ'Ü[[™1,Kˆ0åž™ðïˆLRÂ˜LNLL‹LŒX
+YŒM™LÍÌ˜ÌÙNŽYŽXNYMŒÍÌŒ™L˜ŒXÍX˜˜ÙYLMMÌÙØYLÌ™ŽX
+BŒŒKLKLø $ÌŒ‹LKLHÙ\Ú[Z[™HZÚH\ˆ]ZÙ]Hš[\›Z^[Ü‹‚±,qgÚÚ[H™]™[Y\ØŒMKŽLÎŒŒTÑ^[Y[ÕÐXÜ]Z\™T›ÙXÝ]™P\ÜÙ]Ø‹Œ‹ŒŒTÑˆY[šHÚÛÜˆ™^XHš[˜[œØ[q'Ù\ˆ0ï™][YYK‚‚•ZÜ˜\ŽˆUÓ”U\Ü˜È]ÛˆØÜš\ËÝ™\šYžWÜ[™[™×ÜØÛÜ™WÚ[œ]ËœHK\Ý]KY\ˆ0éñ,ZØ\±,[q,qgËY\[OˆK\[‹ZYMMÍŒN•‘X‚”ÛÛœ˜ZÚHqgË\ˆ\˜Ø[XH[±,[q,HpéÚ[ˆ^\±,Hq,[1,ZÈØ[±,]\˜[XZÈ™HÜ[B™Ù[\›HZÚH0í›™[[H[Ù[ÙpéÙ[™q'Ú[šH^\±,Hš\ˆ[Ù[[˜Ù[[Y\Ú[™Hq'Ù\›[™\›YZË‚•[HU”ØX[0ïpéñ,ZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %q'Ù\›[YHX^q,[±,H0í›˜Ù\ÚHØ^[˜ZÈ]˜[[1,[1,q'ñ,B‚˜qgÛ[™ñ,péÈXZ[ˆŒM™NMÌYLŒM˜ÍMMLMÎMÎMMYNØXYŽX
+ˆÎLJKXZ[ˆÒB˜ÍNMŒÌÌÍX˜qgØ\±,[1,KˆÑPÈÍMLŒŽLXÜ[XHY1,[q,[±,H]Y1,K‚”ÛÛˆš[˜[œØ[0ï™][HMMÍŒNÙ\]Y[˜ÙHLˆLY]Y]KŒLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒHq'Ù\ˆ™HÌ\Ø\[XK‚‚‘q'Ù\›[YHÍŒŒŒLHØ^[˜ZÈ\Ýq'ÚKLÚ[[ZÈqgÛqgÛY\ÚKŒÍ\šZH\ÜÙHñ,[±,Y±,KLˆÙpéÙ\›Hš^X]™HHÙpéÙ\›HÙpéÛZqgÂœ˜\Ü›Y1,Kˆ0å›˜Ù[ZÈ[[ZHT•“Ô“KS•K“ÕÈ™HÓ”ÈÛK‚‘q'Ù\›[YH\Y˜XÝ	ÚHLÍÍÍLÌL˜ÚÛÜˆÍÌÍÚÛÜ‚˜\Y˜XÝ	ÚHLÍÍLLØˆ’TÒKLMˆ™HÔÈÙpéÝKˆ™qgÈÚÛÜˆ˜\‹‚ŽMHX[œñ,^ˆY^q,[ˆÌ‰ÜÚHÙZÝ0íœˆ[Ù[KNIÝHq'Ù\›[YKZÚ\ÚH[KšZÚ\ÚHÜš]ZÈš[˜[œØ[[˜Ù[[YH™ZÛ^[Ü‹‚‚‘q'Ù\›[YH0í›˜ÙY[ˆñ'Ü[[›q,qgÈØ^[˜ZÈðíž›[[\š[š[ˆT“ÒKLM‚™H˜[X[ˆ0ï0éÛ0ï\š[šHÜ[XH0í›˜Ù\Ú[™HØ^YY\‹ˆX^q,[ˆ0í›˜Ù\Ú[™BžY[šHÔS]KØ^[˜ZÈZÙ]H™HHðíž›[[\š[ˆ[X[q,Hñ'Ü[[±,\‹‚˜qgØ\±,\ñ,^ˆñ'Ü[[XHÚÛÜˆš[˜Ú\š[™HÙpéÚqgÚH\™\\‹[˜Ù[[YHpéÚ[‚™\[HZÙ]HÛÜ[\‹ˆŒˆY\™[\Ý™H˜\Úðíž™^š[ZHÙpéÝK‚‚“•‘H0íž™ðïˆLRÈXØÙ\ÜÚ[ÛˆLNLL‹LŒXØ^[˜ZÈÒKLM‚˜YŒM™LÍÌ˜ÌÙNŽYŽXNYMŒÍÌŒ™L˜ŒXÍX˜˜ÙYLMMÌÙØYLÌ™ŽX‚‘0í›™[HŒKLKLø $ÌŒ‹LKLKTÑˆÙ[\ˆ\ËYØX\”™]™[Y\ØŒŒMKŽLÎZ[[ÛˆTÑˆ\ËYØX\”^[Y[ÕÐXÜ]Z\™T›ÙXÝ]™P\ÜÙ]Ø‹ŒˆZ[[ÛˆTÑ]\±,[™H™HXYHÛX^X[ˆ˜\›1,ZÛ\±,HHpéÙ\š^[Ü‹‚‘\ˆXYH\˜[ˆ˜\›1,ZÈ\˜Ø[X\ñ,H[[±,[˜H[1,[›XY1,KˆÛÛœ˜ZÚHqgÈÙ[\‚[±,[q,[±,[ˆØ^[˜q'ØHØY1,ZÈšpéÚ[YH[Ù[H[H[1,[›X\ñ,[±,Hq'Ù\›[™\›YZÂ™H\ˆÙ\›X^YH\˜Ø[X\ñ,HpéÚ[ˆ˜q'ñ,[\ñ,^ˆq,[1,ZÈØ[±,]\˜[XZË‚•[HU”ØX[0ïpéñ,ZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %ÚÛÜˆpéÚ[ˆ[ˆðï˜Ù[q'Ù\›[YHZÙ][šHñ'Ü[[XB‚˜qgÛ[™ñ,péÈXZ[ˆÎMMŽNØ™˜MÍŒÌM™ŒÍYMNMLLÌ™MŒÙŒXÍX
+ˆÎL
+KXZ[ˆÒB˜ÍMŒMMŒØ˜qgØ\±,[1,KˆÑPÈÍLÎLÍN˜Ù\]Y[˜ÙHñ,[±,\±,[™H™\šBÜ[XY1,KˆÛÛˆš[˜[œØ[0ï™][HMMÍŒNÙ\]Y[˜ÙHL‚ŒLY]Y]KLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒHØX[™Y[[ˆq'Ù\ˆ™HÌ\Ø\[XK‚‚‘q'Ù\›[YHÍLÎNMÍÎXLHØ^[˜ZÈÑUX\1,KˆLÚ[[ZÈqgÛqgÛY\ÚKŒˆ\šZH\ÜÙHñ,[±,Y±,KLÙpéÙ\›Hš^X]™HLÙpéÙ\›HÙpéÛZqgÂšØ^q,]1,Kˆ\Y˜XÝLÍÌÍÌŒŒŒŒÈÚÛÜˆÍMÌŽÌ˜\Y˜XÝ˜LÍÌÍMÌMÍ˜ˆ1,ÚH’T	Ú[ˆÒKLMˆ™HÔÈ[™][ZHÙpéÝKˆÚÛÜˆXZØ^B™q'Ù\›[YH˜\ÜH™HØ^[˜ZÈX[šY™\Ý^[HqgÛqgÝKˆ[1,HÚÛÜˆ0ï™][K‚ŽMX[œñ,^ˆY^q,[ˆÌ‰ÜÚHÙZÝ0íœˆ[Ù[KNIÝHq'Ù\›[YHØ[±,]1,Kš\šB[Hš[˜[œØ[[˜Ù[[YH™HZÚ\ÚHÜš]ZÈš[˜[œØ[[˜Ù[[YH™ZÛ^[Ü‹‚‘q'Ù\›[YHˆÎL0í›˜Ù\ÚHÛÛ[Z]	ÝH0éØ[1,qgÝ1,NÈY[šH0í›˜Ù[ZÈ[[XÚ[š[‚˜Ø[›1,H]Ú\ÚHHÛñgÝ^[Hñ'Ü[[›XY1,K‚‚”ÚÛÜˆqgÈZñ,qgñ,H[™\›YY[ˆ0í›˜ÙHÜZÈq'Ù\›[YHÙpéÚXÚ\Ú^[HØ^[˜ZÂšÚ[[q'Ú[šHðï˜Ù[™Hðï™[›H[˜H[0ï™][Z[™HØ\±gñ,Hñ'Ü[\‹‚ŒNHYY›H\Ý™H˜\Úðíž™^š[ZH[™][ZH˜qgØ\±,[1,KˆÙ\°éÙZÈXÝ[ÛœÂ›Y]Y]H[YÜ˜\Þ[ÛHY[šHq'Ù\›[YH[ˆÚ[[q'Ú[šHØX[]H™B°í›˜ÙZÚHÚ[[q'ÚH™Y]Kˆñ,\˜YZÚHqgÈÛq'Ø[ˆq'Ù\›[YHÛñgÝ\Ý[™B°í›˜Ù[ZÈ[[XÚ[šHñ'Ü[[XZÈ™H•‘IÛ±,[ˆZÜÚZÈq,[1,ZÈÙ[\ˆ[BœÙ\›X^YH\˜Ø[X\ñ,HØ[±,]1,[±,H[˜Ù[[YZËˆ[HU”ØX[0ïpéñ,ZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %Ø[›1,Hq'Ù\›[YH]œšH™H0í›˜Ù[ZÈñ,\˜\ñ,B‚˜qgÛ[™ñ,péÈXZ[ˆŽXŒÎNYMYŒMÌXÌÍÌŽ™XMÍNÌÌÌX
+ˆÎJKXZ[ˆÒB˜ÍŒŽ˜qgØ\±,[1,KˆÑPÈÍŽLÍŒ˜Ù\]Y[˜ÙHñ,[±,\±,[™BÜ[X^q,H]Y1,Kˆq'Ù\›[YHÍÌMMŒØñ'Ü[[›q,qgÈÑPÂ˜MMÍŒNØ[±,]1,[±,H™H0í›˜ÙZÚHq'Ù\›[YH\[][HÝ[[™1,K‚LHY[šHØ^[˜ZÈÑU0éØq'Ü±,\ñ,HX\1,KˆLÚ[[ZÈqgÛqgÛY\ÚKÈ\šZBš\ÜÙHñ,[±,Y±,KMÙpéÙ\›Hš^X]™HLÈÙpéÙ\›HÙpéÛZqgÈØ^Y1,H˜\Ü›[™1,K‚[›\ˆLðï˜Ù[ZÝYˆYH\ÜÙHØX[0ïq'Ú[\‹‚‚–Y[šHq'Ù\›[YH\Y˜XÝ	ÚHLÍÌÌNMŒY[šHÚÛÜˆÍÍMLŒ˜œÚÛÜˆ\Y˜XÝ	ÚHLÍÌÌŒÍÌLØˆ1,ÚH’T	Ú[ˆÒKLMˆ™HÔÈ[™][ZB™ÙpéÝKˆÚÛÜˆ\±gÚ]šHLY^H™H™qgÈX[ˆpéÙ\š^[Ü‹ˆMHX[œñ,^ˆY^q,[‚Ì‰ÜÚHÙZÝ0íœˆ[Ù[KMÉÜÚHq'Ù\›[YHØ[±,]1,K0íœ™0ï[Hš[˜[œØ[š[˜Ù[[YH™HZÚ\ÚHÜš]ZÈš[˜[œØ[[˜Ù[[YH™ZÛ^[Ü‹ˆ^X\ØHØ[±,]1,B˜™ZÛ^Y[ˆLØ\±gñ,[qgÝ1,\›XHY^q,[±,[ˆ[X[q,HHÛñgÝYHÛÜ™Ý[[›XY1,K‚‘š[˜[œØ[0ï™][HÙ\]Y[˜ÙHLLY]Y]KLYH\ÜÙHY^q,KŽNš[˜[œØ[1gÚ\šÙ]MŒHq'Ù\ˆ™HÌ\Ø\[XK‚‚LHÑU°ï0éÙ\Ú^[HMY^[1,ZÈ0í›˜Ù[ZÈ\Ý\Ú[š[ˆ™qgÚHÙpéÚ[^[Ü™K‚°å›˜Ù[ZÈñ,\˜\ñ,H\1,ZÈ›Ü›X[\˜[XH[[XÚ[™[ˆ˜q'ñ,[\ñ,^ˆØ^YY[\‹‚^[±,HY^H\Ý\Ú^[Hñ,[±,\›1,H[[[\ˆñ,\˜^[H[\›\‹ˆñ,Y±,\‚˜°ï0éÙ[HZÜ˜\ˆ[[XÚHq'ÚqgÝ\›Y^‹ˆÌˆYY›H\ÝÙpéÝK‚”ñ,\˜YZÚHqgÈY[šHØ[›1,HÛñgÝ[\™H0í›˜Ù[ZÈ[[Z[š[ˆq'ÚqgÝq'Ú[šH™BŒLY^HpéÚ[ˆ^X\ØHØ[±,]1,HØ\Ø[q,[±,[ˆ\1,q'ñ,[±,Hñ'Ü[[XZËˆ[B“U”ØX[0ïpéñ,ZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %q'Ù\›[YYHðï˜Ù[ÑPÈ]˜[HZÙ][šHÙpéÛYB‚˜qgÛ[™ñ,péÈXZ[ˆŽMMYLŒYNLŒXLÎYM˜ÍÙÍÙ˜MÍØŒŒY™Ø
+ˆÎ
+K‚”ˆXYÒHÍLŒÌMØ™H[˜H[ÒHÍŽMLÎX˜qgØ\±,[1,K‚˜ÌÍMÌÌÍØ™HÌŒÎNLŽÍØY[šHÑPÈØ[±,]1,H0ï™]YYKˆðíž›[™[‚œÛÛˆÙ\°éÙZÈš[˜[œØ[0ï™][HMMÍŒNÙ\]Y[˜ÙHLˆ\[H\Y˜XÝ	ÚB˜LÍŒŽLLMŒ˜Ø[±,]\Y˜XÝ	ÚHLÍŒÍMM˜ˆLY]Y]KLYH\ÜÙB˜Y^q,KNš[˜[œØ[1gÚ\šÙ]MŒHq'Ù\ˆ™HÌ\Ø\[XHØ^q,]1,K‚”ÛÛˆÚÛÜˆÌMÌLMLÌ˜™qgÈX[‹ŒHq'Ù\›[YKÌˆÙZÝ0íœˆ[Ù[H™BšZÚHÜš]ZÈš[˜[œØ[[˜Ù[[YH[™Ù[HpéÙ\š^[Ü‹‚‚‘q'Ù\›[YH\ˆÚ\šqgÝHY]˜Ý]ÑPÈ\[HÙpéÚXÚ\Ú[š[ˆ[q'ÝH[ˆY[šB˜˜qgØ\±,[1,HÛñgÝ[[ˆZËðï™\ÚHÛX[q,qgÈØ[±,]ZÙ][šHÝ[[±,\‹ˆØ^q,\™^XHÝ\\›XHÙ\™ZÝ\™[ˆY[šH\[H\ÚÚHZÙ]H0í›°ï1gðï[™Ù[\‹‚“X[Y[Ø^[˜ZÈÚ[[q'ÚH^[±,H[ˆY[šHÛñgÝ^]Hñ'Ü[\‹ˆØ^[˜ZÈÜ[X\ñ,B™H°ï0éÙH^X\›\±,HÛÜ[\‹‚‚ˆYY›H\Ý™H˜\Úðíž™^š[ZHÛÛ›Û0ïÙpéÝKˆ1,ÚH][˜[ˆÑPÂšÛñgÝ\Ý[[ˆ™HÛÛˆñ'Ü[[›q,qgÈ0ï™][Z[ˆÙ\°éÙZÈXÝ[ÛœÈY]Y]IÜñ,^[B˜q'Üñ,^ˆ[YÜ˜\Þ[ÛˆMMÍŒN™HqgÛqgÙ[ˆZÚHZÙ]HÙpéÝK‚”ñ,\˜YZÚHqgÈ[˜H[H›Ü›X[q'Ù\›[YH™HÚÛÜˆš[˜Ú\š[š[ˆY[šB°ï™][HØ[±,]1,[±,H[˜Ù[[YZËˆH[™[YHY[šH™\šHÜ[XHØ^q,[X^‹‚‚ˆÈÈLØ\ñ,[HŒˆ8 %][˜[ˆq'Ù\›[YHqgÚ[™[ˆðï™[›H]˜[B‚˜qgÛ[™ñ,péÈXZ[ˆYYXÍØNYLÙXMXŒYMÎŒMÌŒÌŒŒX
+ˆÎÊK‚’Ù\Ú[ˆXY›Ý[™][ÛˆÌNÎMŒX0ï0éÈ]Ûˆðï°ïpï™H˜qgØ\±,[1,K‚‘Ù\°éÙZÈ\±gÚ]›\›HLY^H™H™qgÈX[ˆ0éÙ]œš[Y1,qgñ,HY[šY[ˆ0ï™][K‚›ñgÈØ\±gñ,[qgÝ1,\›XH[YÜ˜\Þ[ÛH0ïHLY^q,HÙ\™ZðéÙ[\š^[H˜\Ü›Y1,K‚‚”[›1,HÑPÈÌÍMÌÌÍØÙ\]Y[˜ÙHñ,[±,\±,[™ZÚH\±gÚ]šHZÜ˜\‚š[™\›YYH™H™\šHÜ[XY1,Kˆq'Ù\›[YHÌÍÍLX[B˜ÌÍMMŒMŽØ^[˜ZÈÙpéÙ\šÙ[ˆ\™KˆÚ]X‹ÌŒLÍÎXpéÚ[‚ZÈ™H[X[Y[ˆ][˜[ˆÛÛXÝqgÚ[šHY1,[H\Ý\ÚHÛXY[ˆ0í›™0ï™0ï‚–Y[šHÙpéÚXÚHH\[]KX[±,^ˆÛñgÝH™HqgÈš\›ZÝH][›q,qgÜØH™B˜\Y˜XÝ\Ý\ÚHZÜÚZÜÚ^ˆ™H›ñgÜØHÙpéÙ\‹ˆZÜÚZÈ™^XH™[\œÚ^‚™\[HZÙ]H™HÝ\\›XH\±gÚ]šH0è›0èˆ[˜Ù[[YHÙ\™ZÝ\š\‹‚‚ŒLHYY›H\Ý˜qgØ\±,[1,KˆÙ\°éÙZÈXÝ[ÛœÈY]Y]H[YÜ˜\Þ[Û[™B™\ÚÚHÙpéÚXÚH]^q,HY[šY[ˆ0ï™]Kˆ0ï™[YHÛÛˆñ'Ü[[›q,qgÈq'Ù\›[YB˜ÌMÌMÍX™H\Y˜XÝLÍÌNMÍMXØ^Y1,[±,HÙpéÝK‚‘š[˜[œØ[0ï™][HMMÍŒNÙ\]Y[˜ÙHLLY]Y]KLYH\ÜÙB˜Y^q,KNš[˜[œØ[1gÚ\šÙ]MŒHq'Ù\ˆ™HÌ\Ø\[XKˆÛÛˆÙ\°éÙZÈÚÛÜ‚˜ÌMÌLMLÌ˜™qgÈÚÛÜ‹ŒHq'Ù\›[YKÌˆÙZÝ0íœˆ[Ù[H™HZÚHÜš]ZÂ™š[˜[œØ[[˜Ù[[YH[™Ù[HpéÙ\š^[Ü‹ˆñ,\˜YZÚHqgÈÛq'Ø[ˆ[˜H[q'Ù\›[YBšÛñgÝ\Ý[™H]˜[HZÙ][š[ˆÝ[[±,[1,q'ñ,[±,H™HÙ\°éÙZÈÜ[XHÛÛXÝ[B™ñ'Ü[[XZËˆ[HU”ØX[0ïpéñ,ZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %LY^q,[ˆ›ÝÝ\˜Y\ˆ0éñ,ZÝ1,\ñ,B‚˜qgÛ[™ñ,péÈXZ[ˆ˜Ø™˜ÍXLÍNNŒMNNLMØYLŒLÌÍ™˜ŒÙNŒX
+ˆÎŠK‚“XZ[ˆ›Ý[™][ÛˆÛñgÝ\ÝHÌŒŽNØ˜qgØ\±,[1,KˆÙ\°éÙZÈÚÛÜˆÛñgÝ\ÝB˜ÌMÌLMLÌ˜q'Ù\›[YHÛñgÝ\ÝHÌMÌMÍX™HÙ\]Y[˜ÙHLš[˜[œØ[šÛñgÝ\ÝHMMÍŒN[HqgÛqgÚ^[Ü‹ˆÚÛÜ‹q'Ù\›[YH™Hš[˜[œØ[\±gÚ]›\š[‚š[™\š[[ˆÜÞXHÒKLMˆq'Ù\›\šHXÝ[ÛœÈØ^q,]\±,^[HØ\±gñ,[qgÝ1,\±,[1,K‚ŒLY]Y]KLYH\ÜÙHY^q,KN1gÚ\šÙ][ˆMŒHš[˜[œØ[q'Ù\ˆ™BÌ\Ø\[XH˜\‹ˆ[ˆLY^q,Hq'Ù\›[™\™K™qgÚ[šHØ\±gñ,[qgÝ1,\›X^XB˜[1,H™HM1gÚ\šÙ]ZÈ0ïÝñ,[±,\˜H[qgÛXY1,KˆS•HÎTÔˆÎ“ÕÈŒ‹”Ó”ÈLËÓˆLKHX[ˆ[1,Kˆq'Ù\ˆMHY^q,[ˆÌ‰ÜÚ[™HÙZÝ0íœˆ[Ù[KŒŒIÚ[™Hq'Ù\›[YHØ[±,]1,HZÜÚZËZÚ\ÚHÜš]ZÈš[˜[œØ[[˜Ù[[YYK‚‚’Ø\±gñ,[qgÝ1,\›X^XH^YÝ[ˆY^H[[›XY1,q'ñ,[™H0ï™][HZñ,qgñ,H\1,ZÈ›ñgÂšØ\±gñ,[qgÝ1,\›X[\±,Hpéñ,ZðéØHØ^YY\0ïHY^[\±,[ˆÙ\™ZðéÙ[H˜Y\ˆ˜\Ü[BžX^q,[[\‹ˆ1,ÚH0í›™[Y[ˆX[±,^ˆš\šHZÜÚZÜÙHÚ\šqgÈ™YY[\‹ˆ1,È[BžY\™[Y[šY[ˆ\Ø\[XH™[ZÈñ,[±,\±,[™H\™KˆØ^[˜ZÈZÙ][š[‚™ñ'Ü[[›q,qgÈÙpéÚXÚHÛÜX\ñ,HÜÞXYH][^[Üˆ™HX[›^q,Xñ,H\ˆT“	Ûš[‚žX[±,^ˆÛÛˆÙpéÙ\›HX[±,]1,[±,H™[ZÝHØZÛ1,^[Ü‹ˆÍÈYY›H\Ý˜qgØ\±,[1,K‚±,1gÈZñ,qgñ,[±,[ˆPSS™H˜\Úðíž™^š[ZHHñ'Ü[[™1,K‚‚”ÛÛœ˜ZÚHY1,[K^X\ØH™^XH0íž™ðïˆ\ÜÙHØ[±,]1,H™ZÛ^Y[ˆPTTÑ•UK”‹SPU‹T•“Ô“KÕÒÔÈ™HS	ÞZHÛq'Ø[ˆq'Ù\›[YH]1,[™BžY[šY[ˆq'Ù\›[™\›YZËˆHÝ\[YHY[šHÜ^q,Xñ,H˜qgÛ]1,[XY1,K‚ŒLX[›1,H\ÜÙH™H[HU”ØX[0ïpéñ,ZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %Ù\]Y[˜ÙHñ,[±,\±,[™ZÚH^[±,HZÙ]HZÜ˜\ˆ[™\›Y[YB‚˜qgÛ[™ñ,péÈXZ[ˆMXÎLMŒYX˜XÍŽY˜Œ˜ÌMÍ˜Í˜ŒMÌŽL™
+ˆÎJK‚’Ù\Ú[ˆˆÒHÌNMŽNMMN0ï0éÈðï°ïYH˜qgØ\±,[1,KˆY\™[H[HŽB™H^][[[ZÈÎM\ÝHÙpéÝK‚‚”[›1,HÑPÈÛñgÝ\ÝK[ˆY[šH\[]HY]˜Ý]ÙpéÚXÚ^[H[\‹ˆX[±,^‚°í›˜ÙY[ˆ˜q'ñ,[\ñ,^ˆ[™][›ZqgÈ[ˆMMÍŒN™H\Y˜XÝ˜LÍŒŽLLMŒ˜Ø^q,]1,HÒKLMˆ™HÙ\]Y[˜ÙHL[HqgÛqgÚ\œÙBœZÙ]HZÜ˜\ˆ[™\›YY[ˆ\\‹ˆX[Y[0éØ[1,qgÛXYH™^XHqgÛqgÛYB™q'ÚqgÝq'Ú[™H[HÔS]H™HØ^[˜ZÈ[™][ZH0éØ[1,qgñ,\‹ˆÝ\\›XBœZÙ]H™^XHZÜÚZÈ\Y˜XÝ\Ý\ÚHÙpéÚ[ZH\™\\‹ˆØÚY[H™B›X[Y[Ú\šqgÛ\ˆðï™\‹\ÚZÈ0ï™][HÛñgÝ\ÝH˜qgÛ]X^‹‚‚ŒÎYY›H\Ý˜qgØ\±,[1,KˆÙ\°éÙZÈXÝ[ÛœÈZÙ]Y]Y]IÜñ,^[B˜q'Üñ,^ˆÙpéÚXÚH[™[Y\ÚK[›1,HÛñgÝYH[™\›Y^ZH]Y1,H™H^[±,BœZÙ]HX[Y[ÛñgÝYH[H[™][YH±,\˜ZÝ1,KˆÛÛˆš[˜[œØ[\[BŒLY]Y]KLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒHq'Ù\‚™HÌ\Ø\[XKˆÛÛˆñ'Ü[[›q,qgÈ›ÝÝ\ÌMÌLMLÌ˜HÚÛÜ‹ŒŒHq'Ù\›[YKÌˆÙZÝ0íœˆ[Ù[H™HˆÜš]ZÈš[˜[œÈ[˜Ù[[Y\ÚB™[™Ù[HpéÙ\š^[Ü‹ˆñ,\˜YZÚHY1,[KÛq'Ø[ˆ[˜H[ÛñgÝ\Ý[™HÙpéÚXÚB°éñ,ZÝ1,\ñ,[±,H™H˜q'Û1,Hq'Ù\›[YHZÙ][šHñ'Ü[[XZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %q'ñ,\ˆ\±gÚ]ˆ\Ý\š[š[ˆZÜ˜\±,[±,H^˜[XB‚˜qgÛ[™ñ,péÈXZ[ˆØÌYN™ÍLMØNLÍÍÍÌ™ŒÎXØÎNYMŒŒMŒX
+ˆÎ
+K‚’Ù\Ú[ˆˆÒHÌNLLLÎ]ÛˆËŒLKËŒLˆ™HËŒLÉÝH˜qgØ\±,[1,K‚–Y\™[HŽH\ÝÙpéÝKˆñ'Ü[[›q,qgÈ0ï™][HÚÛÜˆ’T	Ú[™[ˆ0éñ,ZØ\±,[[‚•0ïšðéÙHSX[šY™\Ý0íž™]^[HqgÛqgÝH™HLY^H[HHÚÛÜˆpéÙ\š^[Ü‹‚‚ÒH[H\ÝH]ÛˆËŒL‰ÙHðï™0ï°ï‹ˆ]ÛˆËŒLH™HËŒLÉÝB˜\±gÚ]ˆZÜ˜\±,[˜H^\±,[q,qgÈÚÝ^ˆÜÞXH\špéÈ^[±,HÙqgÚYˆØ\Ø[q,B°éØ[1,qgñ,\‹ˆ°ï0ïˆðï°ï[\™H\[HÛÛ]]H0éØ[1,qgñ,\‹ˆ\Ý\ˆÚ[[›YYK‚‚”ÛÛˆ›ÝÝ\Ù\Ú[ZHÌMÌLMLÌ˜ˆHÚÛÜ‹ŒHq'Ù\›[YKÌˆÙZÝ0íœˆ[Ù[H™HˆÜš]ZÈš[˜[œÈ[˜Ù[[Y\ÚH[™Ù[KˆÛÛ‚™š[˜[œØ[0ï™][HMMÍŒNÙ\]Y[˜ÙHLˆLY]Y]KŒLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒHØX[Y[[ˆq'Ù\‚™HÌ\Ø\[XKˆñ,\˜YZÚHØY[qgÝ\›YKñ'Ü[[›q,qgÈ^[±,HZÙ][‚œÙ\]Y[˜ÙHñ,[±,\±,[™HZ[™[[™[ˆ[™\›YH™H\˜[X\ñ,[±,H^˜[XZÝ1,\‹‚‚ˆÈÈLØ\ñ,[HŒˆ8 %0áØ[1,qgØ[ˆ›ÝÝ\[ˆ\Û[ZH™Hq'Ù\›[YHZñ,qgñ,[±,[ˆØY[qgÛY\ÚB‚˜qgÛ[™ñ,péÈXZ[ˆÙÙ™™YLÌMÌÍØLYLMØ™XÙ˜Í˜ÍŒXØ
+ˆÎÊK‚’Ù\Ú[ˆˆÒHÌLŒNX™HXZ[ˆÒHÌLÍŽŒX˜qgØ\±,[1,K‚”ÚÛÜˆÌMÌLMLÌ˜
+\Y˜XÝLÍÌMÍŒŽNMØ
+H™Hq'Ù\›[YB˜ÌMÌMÍX˜q'Û1,KˆÚÛÜˆ’T0íž™]Hñ'Ü[[™1,KˆLØ\ñ,[H‹ŒÂšÙ\Ú[Z[™HS•KTÔ‹“ÕËÓ”È™HÓˆX[›[™1,KˆŒHq'Ù\›[YKÌˆÙZÝ0íœˆ[Ù[H™HˆÜš]ZÈš[˜[œÈ[˜Ù[[Y\ÚH[™Ù[HØ^YY[K‚”ÑPÈÌMŒMXZÙ]0ï™]YYKˆÛÛˆš[˜[œØ[0ï™][HMMÍŒNšðíšÈŒŒŒÍL˜Ù\]Y[˜ÙHLˆLY]Y]KLYH\ÜÙHY^q,KŽNš[˜[œØ[1gÚ\šÙ]MŒHØX[Y[ZqgÈq'Ù\ˆ™HÌ\Ø\[XK‚‚”‘PQQIÙZÚHZÈÛÛ]]ñ'Ü[[›q,qgÈ0ï™][H’T	Ú[™[ˆ0ïšðéÙHS°éñ,ZØ\±,\‹ˆÙ\°éÙZÈÚÛÜˆZÙ]^[Hq'Üñ,^ˆ[™[™KˆX[›1,qgÈ0íž™]™B˜\ˆÛ[ˆ0éñ,ZÝ1,HÜÞX\ñ,H™YY[\‹ˆ›ÝÝ\\Û[ZH[HU”šØX[0ï™[ˆ^\±,H][K‚‚•0ï™][ZqgÈ1gÚ\šÙ][™Ù[0íž™]HÝÛX]ZÈq'Ù\›[YHZñ,qgñ,[™[ˆ^\±,[1,K‚‘Ù\™ZÝq'Ú[™HY]˜Ý][™][HÛÛ]]^[H0ï™][Xš[\‹ˆðï›0ïËÑPÂœÛÛœ˜\ñ,H™HX[Y[Ü[XH[Û\±,Hðï™\‹ˆZñ,qgÈÜÞX\ñ,Hq'ÚqgÚZÛq'ÚBZÈ˜qgñ,[˜HY[šHš\ˆÜ^q,Xñ,H˜qgÛ]X^‹ˆØ^[˜ZÈ™H\[B˜°ï0ï›0ï1'ðïÚ\˜KÙ\]Y[˜ÙH™H\ÝZÈ°ï0éÙ\ÚHÛÛ›Û\šHÛÜ[\‹‚‚‘š[˜[œØ[[™ZÚHM[[±,[ˆ0ïpïY]˜Ý]˜\Ü‹\Ø\™^XHš\ÚÂ˜Zñ,qgñ,[™HÝ[[±,[1,\‹ˆXZÛÈÙpéÛZqgÈ\Ýq'Ú[š[ˆ0í›™0ï™0ï1'ðï^\±,B[Y]0ïÛ^[\±,HÚÝ[›X^‹ˆ^[±,H\Ýq'Ú[ˆ0ï™[[ZqgÈØ\[±,qgñ,K™š^X]1,KXÛZH™H°í›0ï›Y[\šHÝ[[±,[1,\‹ˆ[Y]0ïÛ^[\±,H^\±,B˜š\ˆq'È0éØq'Ü±,\ñ,HX\˜]X^‹ˆñ,\˜YZÚHØY[qgÝ\›YKq'ñ,\ˆ\±gÚ]‚\Ý\š[šH1,^›1,HˆÛÛ›Û\š[™[ˆ^q,\›XZÝ1,\‹‚‚ˆÈÈLØ\ñ,[HŒˆ8 %q'Ù\›[YHØ^[˜ZÈ[™Ù[[š[ˆ™Y[š[šHÛÜ[XB‚˜qgÛ[™ñ,péÈXZ[ˆØÌYŽLØØMŒÎNMÌ™YLYYL™Y™Î˜
+ˆÎŠK‚’Ù\Ú[ˆˆÒHÌMŽÌ˜™HXZ[ˆÒHÌŒŒX˜qgØ\±,[1,K‚”ÛÛˆq'Ù\›[YHÌÎLÍLLØ
+\Y˜XÝLÍÌLÎLL˜
+HLHÑUŒKŒŒØ^[˜ZÈðíž›[ZKLÚ[[ZÈqgÛqgÛY\ÚKˆ\šZH\ÜÙHñ,[±,Y±,KŒMHÙpéÙ\›Hš^X]™HLHÙpéÙ\›H^X\ØHÙpéÛZqgÚHØ^Y]Kˆ1,[péÂ”‘IÙ[ˆU‰ÞYH[\›YKˆq'Ù\›[YH™HÚÛÜˆ’TÒKLMˆ0íž™]\šHqgÛqgÝK‚‚’Ø^[˜ZÈÜ[XH˜\ÜKY]˜Ý]\ÜÙH™Hš^X]™]™Y[›\š[šB˜˜Z[\™WÙ]Z[[[±,[™HÛÜ\‹ˆÙpéÙ\›Hš^X][[›XY1,q'ñ,[™B™ÙpéÛZqgÚ[ˆ™Y[ˆ˜qgÛ[XY1,q'ñ,[±,H^\±,XØHØ^YY\‹ˆÚÛÜˆ[™Ù[H^›[YBœ˜\ÜHH™Y[šHqgñ,\‹ˆÍHYY›H\ÝÙpéÝKˆÛÛˆZÙ][ˆ0íž™ðï‚”ÔS]HX[±,]\±,^[HX\1,[[ˆñ,Y±,\ˆq'È[YÜ˜\Þ[Û[™HÔ•Ñ	Ûš[‚œñ,[±,Y˜H0íž™ðï[Ù[Ù\™ZÜÚ[š[ZH™HQIÛš[ˆñ'Ü[[›q,qgÈ\ÜÙHñ,[±,Y±,BžY[šY[ˆ0ï™][Kˆ1,ÚH1gÚ\šÙ][ˆÛÛˆÙ\Ú[Z[™Hš^X]°ï0éÙH™ZÛYK‚‘\ÚÚHÚÛÜˆ[™Ù[H0éñ,ZÝ1,\ñ,HÙ[™Hñ'Ü[[›q,qgÈZÙ]^[Hš\™Xš\ˆqgÛqgÝK‚‚”ÛÛˆÚÛÜˆÌŽM˜
+\Y˜XÝLÍÌMÌÌ
+KLØ\ñ,[HKŒBšÙ\Ú[Z[™HS•KTÔ‹“ÕËÓ”È™HÓ‰ÝHX[›Y1,KˆŒHq'Ù\›[YKÌˆÙZÝ0íœˆ[Ù[H™HˆÜš]ZÈš[˜[œÈ[˜Ù[[Y\ÚH[™Ù[H˜\‹‚”ÑPÈÌÍÎLŒMØY[šHZÙ]0ï™]YYKˆÛÛˆš[˜[œØ[0ï™][B˜MMÍŒNðíšÈŒŒŒÍL˜Ù\]Y[˜ÙHLˆLY]Y]KŒLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒHØX[Y[[ˆq'Ù\‚™HÌ\Ø\[XKˆñ,\˜YZÚHqgËÛq'Ø[ˆÛñgÝYHQHpéÚ[ˆš^X]™B™ÙpéÛZqgÚH^[±,HÙ\Ú[YHñ'Ü[[XZÈ™HÔ•Ñ	Ûš[ˆñ,[±,Y‹Ø°í›0ï›YBšØ[±,]\±,[±,H[Ù[ÛñgÝ[\±,^[HØ\±gñ,[qgÝ1,\›XZË‚‚ˆÈÈLØ\ñ,[HŒˆ8 %q'Ù\›[YH]˜[q,[±,[ˆ0ï™][HØ[±,]1,H™HØ^[˜ZÈðï™ZÛ[q'ÚB‚˜qgÛ[™ñ,péÈXZ[ˆM˜Í™MLXLYY˜ŽY™ÍÎXÌÎ˜Œ˜LLÍMØ
+ˆÎJK‚’Ù\Ú[ˆˆÒHŽŒÌÍÎŒX™HXZ[ˆÒHŽŽMLLLLØ˜qgØ\±,[1,K‚”ˆÎHÛÛœ˜\ñ,[™Hq'Ù\›[YHŽLLÌLX™HŽNMÌNN™Ù\°éÙZÝ[ˆÜ[XHX\1,Kˆ\ˆÛñgÝHLHY[šHÑUØ^Y]K‚”ÛÛˆÛñgÝ[[ˆñ'ÜY[ˆ0ïÝZÙ]HŽLLÌLXXÝ[ÛœÈqgÈØ^Y1,[™B™ñ'Ü[[™1,KˆZÙ]\ˆLÍÌNMLŒX™HLÍÌLLÌÍØÚ]X‚”ÒKLMˆ0íž™]\š^[HqgÛqgÝKˆÛÛˆZÙ]H0ïÝÛñgÝ[[ˆKŒMN”ÔS]Hðíž›[ZHÛÜ[™KLHðíž›[HZÛ[™K‚‚”Ø[ÚÝ[\ˆ\[H[™][Z[™HK\™]š[Ý\Ë\Ý]XZÛ[™K‚±,ÚHZÙ][ˆÔS]H™HØ^[˜ZÈX[šY™\Ý\šH˜q'ñ,[\ñ,^ˆñ'Ü[[±,\‹‚š\ˆðíž›[Z[ˆT“ÒKLMˆ™^XH[1,[›XH˜[X[±,Hq'ÚqgÝ\š[\œÙBÜ[HØ^q,]Ø^q,\ñ,HqgÚ]ÛØHš[H]˜[Hñ'Ü[[X\ñ,H\\‹‚Ž\[H™HLˆq'Ù\›[YHqgÈZñ,qgñ,H\ÝHÙpéÝK‚‚QIÛš[ˆHØ\ñ,[HŒŒLÈUÈÙ\Ú[Z[™Hñ,[±,Y±,Kš^X]1,H™HÙpéÛZqgÚB™ñ'Ü[[™1,KˆÛÛˆÙ\Ú[YHÛÛ\[žQ˜XÝÈðíž›[ZH0íž™ðïˆ\šZ^[HÛÜ[™K™š^X]Y[š[[Y\ÚH™HÙpéÛZqgÈ°ï0éÙH™ZÛYKˆÔ•Ñ	Ûš[ˆñ,[±,Yˆ[™Ù[Hðï°ï[Ü‹‚”ÛÛˆÚÛÜˆÌŒMNŒX
+\Y˜XÝLÍÌLNMÍLÌŒØ
+KHØ\ñ,[HŒNŒLˆUÂšÙ\Ú[Z[™HS•KTÔ‹“ÕËÓ”È™HÓ‰ÝHX[›Y1,Kˆ[™Ù[\ˆŒB™q'Ù\›[YKÌˆÙZÝ0íœˆ[Ù[H™HˆÜš]ZÈš[˜[œÈ[˜Ù[[Y\ÚKˆÚÛÜ‚›X[šY™\ÝH™H˜q'Û1,Hq'Ù\›[YH˜\ÜHñ'Ü[[™1,K[™Ù[0éñ,ZÝ1,\ñ,HqgÛqgÝK‚‚”ÛÛˆš[˜[œØ[0ï™][HMMÍŒNðíšÈŒŒŒÍL˜Ù\]Y[˜ÙHL‚ŒLY]Y]KLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒHØX[™Y[ZqgÈq'Ù\ˆ™HÌ\Ø\[XKˆÑPÈŽNMLÎØÜ[XHY1,[q,[±,B˜]Y1,Kˆñ,\˜YZÚHqgËQHpéÚ[ˆ^[±,HÚÛÜˆÙ\Ú[Z[™H^X\ØHØ[±,]1,[±,B[X[[[XZÈ™HÔ•Ñ	Ûš[ˆñ,[±,Yˆ[H°í›0ï›YH^][][H[˜Ù[[YZË‚‚ˆÈÈHØ\ñ,[HŒˆ8 %q'Ù\›[YH]˜[q,[±,HqgÈ˜qgÛ[XY[ˆØ\[˜[ˆÛñgÝY[ˆÝ\\›XB‚˜qgÛ[™ñ,péÈXZ[ˆMÌŒÌLXÍŽXM˜ÌYŒLÎ˜ŽX˜˜Ø™LŒŒX
+ˆÎ
+K‚’Ù\Ú[ˆˆÒHÍNM™HXZ[ˆÒHÍÌMÍMŽ˜qgØ\±,[1,K‚”ÑPÈŽLÎMNÌ˜Ù\]Y[˜ÙHñ,[±,\±,[™HÜ[X^q,H]Y1,Kˆq'Ù\›[YB˜ŽMLNNÍ˜ÙpéÚ[HY1,[q,[™H\™H™HZÙ]0ï™]YYKˆÚÛÜ‚˜ŽMMÍÍ˜][™1,K‚‚’ðíšÈ™Y[ŽˆÌMÍŒÌŒ˜[È[™[YYHÚ]XˆpéÈÝ[XÝH]\ñ,^[BšØ\[™1,KˆÚ]Xˆ]HÚ[[q'ÚHXŒXÙNYNMØKNÌKLLYMÙNYØ‚•0ïH[™[Y[\ˆpéÚ[ˆqgÈ\Ý\ÚH›ñgÝK\Y˜XÝØ^q,\ñ,Hñ,Y±,\™1,K‚”ÙpéÚXÚHX[±,^ˆH[‹ÛÛ[Z]™H[™[YH[X\˜\ñ,HqgÛqgÝq'Ú[™H™BœZÙ][HqgÈ[[›XY1,q'ñ,[™HÛñgÝ^]HÙpéÙ\‹ˆ˜qgÛ[q,qgÈ™^XH™[\œÚ^‚šÛñgÝ[\ˆ[HÝ\\›XHZÙ]HpéÙ\™[ˆZÙ]Ø^q,\\±,H\™\[\‹‚‘Ù\°éÙZÈXÝ[ÛœÈX[±,]\±,[±,[ˆq'Üñ,^ˆZÜ˜\±,[™HÛÛˆ0ï™][Hq'Ù\›[YBšÛñgÝ\ÝHMÌÌØ
+\Y˜XÝLÍŽLNMLLL˜
+HÙpéÚ[K‚ŒŒHYY›H\Ý˜qgØ\±,[1,K‚‚”ÛÛˆš[˜[œØ[0ï™][HMMÍŒNðíšÈŒŒŒÍL˜Ù\]Y[˜ÙHL‚ŒLY]Y]KLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒHØX[™Y[ZqgÈq'Ù\ˆ™HÌ\Ø\[XKˆÛÛˆñ'Ü[[›q,qgÈÚÛÜˆMŽLÎHX[‹ŒHq'Ù\›[YH[™Ù[KÌˆÙZÝ0íœˆ[Ù[H[™Ù[H™HˆÜš]ZÂ™š[˜[œÈ[˜Ù[[Y\ÚHpéÙ\š^[Ü‹ˆÙ\]Y[˜ÙHñ,[±,\±,Hq'ÚqgÛYYK‚”ñ,\˜YZÚHY1,[KÛq'Ø[ˆXÝ[ÛœÈÛñgÝ\Ý[[ˆ]˜[HZÙ][šH™HY[šBœZÙ]ÛqgÝ\œØHQH[HÔ•ÑØ[±,]\±,[±,Hñ'Ü[[XZË‚‚ˆÈÈHØ\ñ,[HŒˆ8 %Ô•Ñš[[°éÛÈ\ÜÙHñ,[±,Y›\±,[±,H0íž™ðïˆ™[ÙY[ˆ[™][YB‚˜qgÛ[™ñ,péÈXZ[ˆMŒÌŒÌ™YLLÌŒÍXÙLNMÌŽYÍŽXMŽNYL™Œ
+ˆÍÎJK‚’Ù\Ú[ˆˆÒHÍLMŽX]ÛˆËŒLKËŒLˆ™HËŒLÉÝH˜qgØ\±,[1,K‚”ÛÛˆš[˜[œØ[0ï™][HMMÍŒNðíšÈŒŒŒÍL˜Ù\]Y[˜ÙHL‚ŒLY]Y]HØ^Y1,KLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒBšØX[Y[ZqgÈq'Ù\ˆ™HÌ\Ø\[XKˆÛÛˆØq'Û[Hq'Ù\›[YB˜MÌÌØ[HÚÛÜˆMŽLÎÙ\Ú[Z[™HHÚÛÜ‹ŒŒHq'Ù\›[YKÌˆÙZÝ0íœˆ[Ù[H™HˆÜš]ZÈš[˜[œÈ[˜Ù[[Y\ÚH[™Ù[H˜\‹‚‚‘q'Ù\›[YH’TÒKLMˆ™HÔS]KÚØ^[˜ZÈZÙ]HKŒLÈðíž›[YHñ'Ü[[™1,K‚Ô•Ñ	Ûš[ˆ0íž™ðïˆLTH™[Ù\ÚHÌH[[]^ˆŒˆš[[°éÛÜÝ[™Kš[ˆ\ÜÙBš\ÜØ\Ú^Y][™KÛ\ÜÈHpéÚ[ˆKŒŒËŽKŒY]™HÛ\ÜÈˆpéÚ[ˆpéñ,ZðéØBœñ,Y±,\ˆš[\š^[Ü‹ˆ˜\Ù\IÝHÛ\ÜÈHØ^q,]1,KˆŒq'Ý\ÝÜÈ\šZB˜›Þ]]Ý^ˆØ\ZÈØ^q,[q,H˜\šÛ1,H\šZY\‹ˆY[šH0éÙ]œš[Y1,qgñ,H[™][H[ÙB˜š[[°éÛÈÙ\Ú[Z[šK\ÜÙHš\š[Z[šKñ,[±,YˆZÜÙ[š[šH™Hpéñ,ZÈñ,Y±,\ˆ0í›°ï1gðïpï°ï™ñ'Ü[\‹ˆØ^[˜ZÈ˜q'Û[1,\ñ,K™[ÙH0íž™]H™H˜q'Û[HÚ[[ZÛ\šB˜ØÜËÙ]šY[˜ÙKØÜÙX˜[[˜ÙK\ÚY]\Ú\™KXÛ\ÜÙ\ËLŒ‹LLKLKšœÛÛ˜péÚ[™K‚ŒÌYY›H\Ý™Hñ'Ü[[›q,qgÈ0ï™][H™[Ù\Ú^[H[YÜ˜\Þ[Ûˆ˜qgØ\±,[1,K‚Ô•ÑpéÚ[ˆ0ï™][Hq'Ù\›[YH™HÚÛÜˆØ\1,[\±,HØ\[1,KˆQIÛš[‚ÛÛ\[žQ˜XÝÈ™Hš^X][™[Y[\šHÛÛˆØq'Û[HZÙ]H°ï0éÙH™ZÛ^[Ü‹‚‚”ÛÛœ˜ZÚHqgËY[šHñ'Ü[[›q,qgÈZÙ]HQHÚ\™[\š[šH[™][YZÈ™BÔ•ÑpéÚ[ˆÛ\ÜÈ‰Ûš[ˆÝ]0ïðïq'Ù\›[YH\šZ[™ZÚH^HYYH™B•[[]^ˆ°í›0ï›Y\Ú[š[ˆš^X]ÙÙpéÛZqgÈ^][][Hš\›ZÝH[˜Ù[[YZË‚‚ˆÈÈHØ\ñ,[HŒˆ8 %ÚÛÜˆ[™Ù[\š[šH0ï™][HZÙ][™H˜q'Û[XB‚˜qgÛ[™ñ,péÈXZ[ˆMLMÌMÍŒYM™ŒŒXL˜YŒMNÙÎL˜
+ˆÍÎ
+K‚’Ù\Ú[ˆˆÒHMÍÍŽÍÌ˜™HXZ[ˆÒHNÎMÎØ˜qgØ\±,[1,K‚”ÑPÈÌLLM˜Ü[XHY1,[q,[±,H]Y1,Kˆq'Ù\›[YHÌMÍŒÌŒ˜˜˜qgØ\±,\ñ,^ˆÛÛpéÛ[™1,H™HXÝ[ÛœÈTIÙHqgÈ™^XH\Y˜XÝðíœ°ï›YYK‚”ÚÛÜˆÌMŒŒLX][™1,KˆHÛñgÝ[\ˆY[šH™\šHØ^q,[XY1,K‚‚”ÛÛˆš[˜[œØ[0ï™][HMMÍŒNðíšÈŒŒŒÍL˜Ù\]Y[˜ÙHL‚ŒLY]Y]KLYH\ÜÙHY^q,KNš[˜[œØ[1gÚ\šÙ]MŒHØX[™Y[[ˆq'Ù\ˆ™HÌ\Ø\[XHØ^q,]1,KˆÙ\]Y[˜ÙHÈÛñgÝ\ÝHŒÌNLŒM˜˜˜qgØ\±,[1,H™HZÚH0ï™][HZÙ]HY]˜Ý]ˆ0å›˜ÙZÚH˜q'ñ,[\ñ,^ˆ[™][YHÎBœÛÜ™Ý[[ˆLÉðï[™[›ZqgË‰Üñ,HZÜÚZÈØ[q,qgÝ1,K‚‚”ÚÛÜˆ[™Ù[\šH[™][ZH\1,ZÈ™ZÛ[™[ˆZÚH[ˆÚ[[q'Ú[šKÚÛÜ‚›X[šY™\Ý[š[ˆ0íž™][šKñ,Zñ,qgÝ1,\±,[q,qgÈÚÛÜˆ˜\Ü[H™Hq'Ù\›[YH˜\Ü[[‚°íž™ðïˆÒKLMˆ0íž™][šHñ'Ü[\‹ˆX[›1,qgÈ[ˆ™^XHq'ÚqgÝ;ã~ø¶‰žËkºwµçKšœÛÛ‹ˆØØ[\ÝÈ\™H›ÝXÝ[ÛœÈÜˆ]™H›Ý\‹\›ÝšY\ˆ\ÝË‚‚YYØÜš\ËØZ[ØÚXÚÜÚ[œHÈ™]™[\ØY\ÛÝ\˜ÙH]™]\ÙNˆÛX[‚˜ÛÛ[Z]YÛÜšÝ™YH™\]Z\™Y[š\]YHÝ]]\™XÝÜžKÛÛ\]H™\šYšYYÚ][™KšÛ›ÝÛˆX›XÈÔS]H˜XÚÝ\Ú[YÜš]HÚXÚÜË^Û\Ú]™H’TÜ™X][Û‹[ÔÈ[™˜ÛÛ[Z][X\šÙ\ˆ™\šYšXØ][Û‹\È^\›˜[ÒKLMˆX[šY™\Ýˆš[˜[\˜Ú]™H\ÝÂ˜[™™]Z[™YXÛÜH™\šYšXØ][Ûˆ\[ˆY\ˆ\ÈÝ]\ÈÛÛ[Z][™\™HÙ\\˜]B™œ›ÛHHÌH[š]Ü™YÜ™\ÜÚ[Ûˆ™\Ý[Ëˆ™\Ù\™HH[[]]X›H\ØY]È™\šYžBœ™]Z[™Yž]\È™Y›Ü™H\][™ÈHÛÛ™[šY[˜ÙH[šËˆÈ›Ý[™™\ˆ’TX[ÛÛ[B™œ›ÛH\ÝÈÙˆHØØ[]ÛˆÛÝ\˜ÙKˆ]\™HÙ\ÜÚ[ÛœÈ]\Ý™]Z[ˆ\È›ØÙY\™K‚‚‘˜Z[\™\ËÛ[Z]ÎˆÛÜœ\]\Ý’T]XÝY[™^XÚ]H™]Z[™Y\ÈH˜Z[Y˜][\È™XZ[[™Èœ›ÛH˜[YÛÝ\˜ÙKÑÚ]]›ÚYÈÚ[[H›ÜYØ][™È]ˆ›È\Ý™˜Z[\™KˆÛ›HÑPÈš[™[™ÜÈ›ÜˆH™]È]\˜[ÛÛ˜Ù\È™\šYšYYžH™XÛÜ™Y]NÂ›Ý\ˆX\[™ÜÈ[™š[›šXˆ]™H™[XZ[ˆ[˜XØÙ\Yˆœ›ØY\ˆX™[ÈÈ›Ý\ÝX›\Ú˜ÛÛ[[Û‹\Ú\™H›Ùš]]šX][Û‹^Üˆ	‘K[Û›HØÛÜKˆSV“ˆ\™XÝÝ[›XXš[]Y\ÈÝ[[œ™\ÛÛ™Y\š]Y]XÈØ[™Y]H[˜\›Ý™Yˆ›È™]ÈZYÙ\šXÙKœš]š[YÙKÜ™Y[X[^ÜÝ\™K™X[[[Û™^HXÝ[ÛˆÜˆ\Ù\ˆ™\]Y\Ýˆ^\Ý[™È™[[ÝB˜[™š[›šXˆÛÛ™šYÝ\˜][Ûˆ›ØÚÙ\œÈ[˜Ú[™ÙY‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™H™\šYšYYÜ™[[ÝHÒH[™[™ÎÈÝYÙHˆ\X[ˆ›ÈÙXÝÜ‚›[Ù[ÜØÛÜš[™ËLXÛÛ\[žHš[˜[˜ÚX[XØÙ\[˜ÙKYØ[XÝ]™H[š]™\œÙK˜XÚÝ\Ý™[][š]™\œÙHÜˆš[˜[XØÙ\[˜ÙKˆ\X[™]ÈšY[ÈÈ›ÝÛÛ\]HÝYÙ\Èø $Î‚‚“™^ÛÛ˜Ü™]H\ÚÎˆÛÛœÝ[YH^XÚ]HÙ[XÝYXØÛÝ[[™ÈÜXÚYšXØ][ÛœÈ[‚œÙXÝÜ‹X]Ø\™Hš[˜[˜ÚX[Ø[Ý[][ÛœËÚ]^XÝYYš[š][Û‹Ü\š[ÙÛÛ\\˜Xš[]B˜ÚXÚÜÈ[™›È[\XÚ][\›˜]KYšY[ÝXœÝ]][Û‹ˆš\œÝ[\[Y[[™\ÝBœÛX[Ø[Ý[][Ûˆ[Ù[ÛˆH™\šYšYYØ[\HÚ[HÙY\[™ÈÛÝ\˜ÙKÛ[Ù[Ø]\Â[˜XØÙ\YˆÛÛ[YHY™š\›X]]™HYØ[]\H™]šY]ËSV“ˆXXš[]K\ØÛÜH™]šY]Â˜[™›Ý[™Y^[œÚ[Ûˆœ›ÛHHL[œÝ\Y[›X[ØÝ[Y[Ëˆ[Ø^\ÈZ[Ý\ØY™œ›ÛHH[š\]YH™\šYšYYÚXÚÜÚ[][™˜[Y]HH™]Z[™YÛÜK‚‚‹KKB‚ˆÈÈŒ‹LLKLˆ8 %ÜšYÚ[˜[\˜][Ûˆ™XÛÛ˜Ú[X][Ûˆ[™XØÛÝ[[™ËXÛÛ˜Ù\XYÛ›ÜÝXÜÈ
+]\Ý
+B‚œ˜[˜Úˆ™X]ÛÜšYÚ[˜[XÛÛ˜Ù\YXYÛ›ÜÝXÜË˜\ÙYÛˆØØ[ÌÌNMÈÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆM™˜LNÙÎNMŒÌ™MMÌ™MMÌM™YŒY˜ÍÍÈ
+ØØ[Û›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È[ˆ[]™\žHÒPÒÔÒS•ˆœ™\Ú\™Ù]Ú]X‚›Y]Y]HÚXÚÈ™]\›™YÈXZ[‹œÈ[™XÝ[ÛœÈØ[››Ý™H[œÜXÝYˆ›Âœ™\ÜÚ]ÜžKXÜ™X]KØ\˜Ú]™HÜ\˜][Ûˆ^ÜÙYÈYØXÞH˜Y\‹XYÙ[[ÝXÚY‚“›È\ÚÔ‹ÛY\™ÙKÐXÝ[ÛœÈ^XÝ][ÛŽÈ™[[ÝH]šY[˜ÙH[šÜÈ[˜]˜Z[X›Kˆ™\œÚ[ÛˆLÂ˜ÚXÚÜÚ[X]ÚYÛX[ˆØØ[Ý]\È™Y›Ü™Hœ˜[˜Ú[™ÎÈ›ÈÛÛ˜Ý\œ™[Ú[™ÙH›Ý[™‚‚ÛÛ\]YŒŒMKŒˆ\ÛÛ]YÜšYÚ[˜[V”“ÛÛ˜Ù\[™[ÜžH[™\˜][ÛˆÚXÚÙ\‹‚’]™\]Z\™\È]\˜[Ý[™\™ÛÛ˜Ù\Y[]KÒRË^XÝÝ\Ù[™Üˆ[œÝ[››Û‹Y[Y[œÚ[Û˜[ÛÛ^[™^XÚ]TÑ[š]Û˜[Y\ÜXÙKˆÛ›ÝÛˆ[Y\šXÈ˜[œÙ›Ü›B›˜[Y\ÜXÙ\ËXÚ[X[ØØ[KÜÚYÛ‹ÝšXÝÜ›Ý\[™È[™™XÚ\Ú[Ûˆ\™H˜[Y]Y‚ÛÛ™›XÝ[™ÈÛÛ^Ý[š]QËZ\ÜÚ[™ÈQËš[Ù\Ú[œÝ\ÜY™\Ù[][Û‹[šÛ›ÝÛˆ˜[œÙ›Ü›H˜[Y\ÜXÙ\ÈÜˆÛÛ\][™È˜[Y\ÈØ[››ÝÚ[[HZY[H[X™\‹‚[ˆ[œÝ\ÜY™\]Y\ÝYXÛÛ^\XØ]HØ[››Ý™HY[ˆžHÛ™H\œÙXX›H˜XÝ‚XœÙ[ÛÛ˜Ù\[Y[œÚ[Û˜[[Û›K\š[ÙÜØÛÜHZ\ÛX]Ú[™[œÝ\ÜY[Y\šXËÝ[š]˜Ø\Ù\È™[XZ[ˆ\Ý[˜ÝˆXYÛ›ÜÝXÈ[\›˜]]™\È™]™\ˆ[\ˆH™\ÛÛ™\ˆ\Âœ™\]Y\ÝY\]Z]˜[[˜XÝËˆ›ÈXØÙ\Y]H˜[YHÜˆØÛÜš[™È[HØ\ÈÚ[™ÙY‚‚XÝX[ÜšYÚ[˜[\™\ÜÛœÙH™\^Nˆ[È™]š[Ý\ÛHÛÛXÝY\˜][Ûˆ˜[Y\ÂŠ™]™[YKÛ™][˜ÛÛYKÛÜ\˜][™ÈØ\Ú›ÝËØØ\^
+H›ÜˆHZYÚXÛÛ\[žHØ[\HX]ÚY™^XÝÜšYÚ[˜[[›X[˜XÝËˆÙˆÌˆ\˜][Ûˆ™\]Y\ÝËš]™H™[XZ[ˆ[˜ÛÛXÝYÂ\™H\™H™\›È[Y\šXÈZ\ÛX]Ú\È[™™\›È[œ™\ÛÛ™YÜšYÚ[˜[ÛÛ\\š\ÛÛœÈ›Ü‚HÈÛÛXÝY˜[Y\ËˆÛÛXš[™YÚ]H™]š[Ý\ÈMH[œÝ[˜[[˜ÙHX]Ú\ËˆÙˆHÈÛÛXÝYØ[\H˜[Y\È›ÝÈ]™H\™XÝÜšYÚ[˜[YØÝ[Y[[Y\šXÂ›X]Ú\ËˆH™[XZ[š[™ÈSV“ˆ\™XÝXXš[]Y\ÈÚXÚÈ™[XZ[œÈ[œ™\ÛÛ™Yˆ\ÙB˜\™H[Y\šXÈÚXÚÜË›ÝÛÛ\]Hš[˜[˜ÚX[Û[Ù[ÛYØ[]\HXØÙ\[˜ÙK‚‘]šY[˜ÙNˆÜšYÚ[˜[XÛÛ˜Ù\YXYÛ›ÜÝXÜËšœÛÛ‹\˜Ú]™Y[›X[š^\™\Ë^XÝÛÝ\˜ÙB•T“ËÚ\Ú\ËÛÜšYÚ[˜[™]šY]˜[]\È[˜ÛYYˆ›È™]Èš[˜[˜ÚX[™\]Y\ÝØ\Â›XYNˆ[XYÛ›ÜÝXÜÈ™]\ÙH™]š[Ý\ÛH™XÛÜ™YÜšYÚ[˜[ÛÝ\˜ÙHž]\È[™]\Ë‚‚•Hš]™HØ\È\™H›ÝÈ\Ý[™ÝZ\ÚY\Ú[™ÈÜšYÚ[˜[ÛÛ^Îˆ•‘HÙ\È›Ýœ™\Ù[H™\]Y\ÝY^ÛY[™Ð\ÜÙ\ÜÙY^™]™[YHÜˆ	‘K[Û›HØ\ÚØ\^ÛÛ˜Ù\Âš[ˆHÜšYÚ[˜[[›X[ØÝ[Y[È]Ù\È™\Ù[]\˜[™]™[Y\È[™”^[Y[ÕÐXÜ]Z\™T›ÙXÝ]™P\ÜÙ]È˜XÝËˆÓÓÑÓ	ÜÈ™\]Y\ÝY^ÛY[™Ð\ÜÙ\ÜÙY^œ™]™[YH\X\œÈÛ›H[ˆ[Y[œÚ[Û˜[ÛÛ^ÎÈÛÛœÛÛY]Y™]™[Y\È\ÈÙ\\˜]K‚SV“ˆ\È›ÙXÝ]™P\ÜÙ]È^[Y[Ë›ÝH™\]Y\ÝY	‘K[Û›HÛÛ˜Ù\ˆU‘ÓÂš\È›Ùš]ÜÜË›ÝH™\]Y\ÝY™][˜ÛÛYSÜÜËˆ^XÝØ[™Y]H[[Ý[ËØÛÛ^’QËÝ^Û›Û^HY[]Y\È\™H™]Z[™YÚ]Ý]\ÜÙ\[™ÈÙ[X[XÈ\]Z]˜[[˜ÙHÜ‚œ™\XÚ[™ÈHš]™H[™[™ÈšY[Ëˆ\È\È›Ý›ÛÙˆÙˆÛØ˜[]HXœÙ[˜ÙNÂ›Ý\ˆ[œ]Y\šYYÛÝ\˜Ù\ÈÜˆÝ\ÝÛH^Û›ÛZY\ÈX^HÛÛZ[ˆY][Û˜[]šY[˜ÙK‚‚SV“ˆ˜[[˜ÙHXYÛ›ÜÝXÎˆÜšYÚ[˜[XXš[]Y\Ð[™ÝØÚÚÛ\œÑ\]Z]HZ[\ÈÜšYÚ[˜[”ÝØÚÚÛ\œÑ\]Z]HÚ]™\ÈŽMÍÌTÑ\]X[ÈHÛÛXÝY˜\Ù\H[[Ý[‚›ÝÜ\˜[™È\™H\™XÝ^XÝ›Û‹Y[Y[œÚ[Û˜[TÑ[œÝ[˜XÝÈ›ÜˆŒKLL‹LÌK‚•H™\Ý[\È^XÚ]H[ˆ\š]Y]XÈØ[™Y]H™\]Z\š[™ÈØÛÜKÛY^ž˜[š[™H™]šY]Ë››ÝH\ØÛÜÙY\ËYØX\“XXš[]Y\È˜XÝ\›Ý™Y\š]˜][ÛˆÜˆÛX\™YÜšYÚ[˜[“XXš[]Y\ÈX]ÚˆZ\ÜÚ[™ÈÝ[X[ÛÛ\Û™[È\™H™]™\ˆ\ÜÝ[YY™\›Ëˆš[Ü‚ŒMKÌMˆ\™XÝ˜[[˜ÙH™\Ü™[XZ[œÈ[˜Ú[™ÙYÈ›È™]›ØXÝ]™HÝXØÙ\ÜÈX™[‚‚•\ÝÎˆŽM‹ÌŽMˆØØ[\ÝÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒM
+Ž™YÜ™\ÜÚ[ÛœÈ
+ÈMˆ™]Â˜ÛÛ˜XÝÊK[˜ÛY[™È^XÝØØ[KÜÚYÛ‹Ü™XÚ\Ú[Û‹[Y[œÚ[Û˜[Ù›Ü™ZYÛ‹Z\ÜÝY\‚š\ÛÛ][Û‹›È[\›˜]KXÛÛ˜Ù\X\[™ËÛÛ˜YXÝÜžH[™[œÝ\ÜY\XØ]\Ë›š[ØÛÛ[X][Û‹Ý[š]Ý˜[œÙ›Ü›H™Z™XÝ[Û‹˜[Y\ÜXÙKÒQ[YÜš]K[œÝ[Ù\˜][Û‚œÙ\\˜][Û‹[ZYÚ[ÜšYÚ[˜[\ÛÝ\˜ÙH™\^H[™[˜XØÙ\Y\š]Y]XÈØ[™Y]K‚™Ú]Y™ˆKXÚXÚÈ\ÜÙYˆ]šY[˜ÙNˆÛÛ˜Ù\YXYÛ›ÜÝXË]\ÝËšœÛÛ‹ˆ›ÈXÝ[ÛœÈÜ‚›™]È]™Hš[˜[˜ÚX[ÜÛÝ\˜ÙHXØÙ\[˜ÙHÛZ[YY‚‚‘˜Z[\™\ËÛ[Z]Îˆ›È\Ý˜Z[\™Kˆš]™H™\]Y\ÝYšY[È™[XZ[ˆ[™[™ÈžH\ÚYÛ‚˜™XØ]\ÙH[\›˜]]™HÛÛ˜Ù\È\™H›Ý\ÝX›\ÚY\]Z]˜[[ËˆSV“ˆ\™XÝÝ[œ™[XZ[œÈ[œ™\ÛÛ™Y\Ü]HX]Ú[™È\š]Y]XÈØ[™Y]KˆÛ›HÛÛœÝ˜Z[™YTÑ•TËQÐPT[Y\šXÈ˜[œÙ›Ü›\È\™HÝ\ÜYÈQ””ËØÝ\ÝÛH^Û›ÛZY\ËÛÛ[X][ÛœË›Û™È˜[œÚ][Ûˆ\š[ÙËYØ[\H[™ÙXÝÜˆ[Ù[ÈÝ[™\]Z\™HÛÜšËˆÝ\œ™[˜ÛÛXÝYÛÝ[™[XZ[œÈËÍˆ›ÈTH][ÝKÙ\œ›Üˆ™\ÜÛœÙHØ\È˜XœšXØ]Y\ÈXœÙ[˜ÙK‚‘^\Ý[™È™[[ÝKÑš[›šXˆÛÛ™šYÝ\˜][Ûˆ›ØÚÙ\œÈ[˜Ú[™ÙYÈ›È™]È\Ù\ˆXÝ[Û‹œZYÙ\šXÙK\›Z\ÜÚ[Û‹ÙXÜ™]^ÜÝ\™HÜˆ™X[[[Û™^HÜ\˜][Û‹‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™H™\šYšYYÜ™[[ÝHÒH[™[™ÎÈÝYÙHˆ\X[ˆ›Ý\‹\ÛÝ\˜ÙB›]™HXØÙ\[˜ÙKÑš[›šXˆ[™œ›ØYX\[™ÜÈ™[XZ[ˆ[™[™Ëˆ›ÈLXÛÛ\[žHš[˜[˜ÚX[˜XÝ]™H\›Ý™Y[š]™\œÙKÙXÝÜ‹[[Ù[ÜØÛÜš[™ËØ˜XÚÝ\ÝÙ[][š]™\œÙHÜˆš[˜[˜XØÙ\[˜ÙKˆÜšYÚ[˜[[Y\šXÈX]Ú\ÈÈ›ÝÛÛ\]HÝYÙ\Èø $Î‚‚“™^ÛÛ˜Ü™]H\ÚÎˆ[›ÙXÙH^XÚ]H\Ý[˜ÝXØÛÝ[[™ÈšY[ÜXÚYšXØ][ÛœÂ™›ÜˆÛÛœÛÛY]Y™]™[Y\Ë›Ùš]ÜÜÈ[™›ÙXÝ]™P\ÜÙ]ÈØ\Ú^[Y[ËÚ]Ý]˜[X\Ú[™È[HÈH^\Ý[™È˜\œ›ÝÙ\ˆšY[Ëˆ\ÝÜ›ÝšY\‹Xš[™[HÚ]ÛÝ\˜ÙBœ›Ý™[˜[˜ÙH[™ÙXÝÜ‹[[Ù[™XY[™\ÜÈ[\È™Y›Ü™H\Ú[™È[H[ˆ[˜[\Ú\Ëˆ™]šY]ÂSV“ˆXXš[]HØÛÜKÛY^ž˜[š[™H]šY[˜ÙH™Y›Ü™H[žH\›Ý™Y\š]™YXXš[]K‚ÛÛ[YH›Ý[™Y[›X[\ÛÝ\˜ÙH^[œÚ[Ûˆ[™Y™š\›X]]™H[™ÛYØ[]\HÚXÚÜË‚‚‹KKB‚ˆÈÈŒ‹LLKLˆ8 %^XÝ˜]Èš[˜[˜ÚX[™\ÜÛœÙH\˜Ú]™H[™ÜšYÚ[˜[˜[[˜ÙHÚXÚÜÈ
+]\Ý
+B‚œ˜[˜Úˆ™X]Ü˜]Ë\™\ÜÛœÙKX\˜Ú]™K˜\ÙYÛˆØØ[MLˆÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆÎNMLÍM™ÙŒ™˜Í˜ÌØ™LÍ™˜LXÍŒŒØH
+ØØ[Û›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È[ˆ[]™\žHÒPÒÔÒS•ˆœ™\Ú\™Ù]Y]Y]B˜ÚXÚÈ™]\›™YÈXZ[‹Ü[ˆœÈ[™XÝ[ÛœÈ™[XZ[ˆ[˜XØÙ\ÜÚX›Kˆ›È™\ÜÚ]ÜžB˜Ü™X]KØ\˜Ú]™HÜ\˜][Ûˆ^ÜÙYÈ˜Y\‹XYÙ[[ÝXÚYˆ›È\ÚÔ‹ÛY\™ÙKÐXÝ[ÛœÂ™^XÝ]YÈ™[[ÝH]šY[˜ÙH[šÜÈ[˜]˜Z[X›Kˆ™\œÚ[ÛˆLˆÚXÚÜÚ[X]ÚYÛX[‚›ØØ[Ý]\È™Y›Ü™Hœ˜[˜Ú[™Ëˆ›ÈÛÛ˜Ý\œ™[ØØ[Ú[™Ù\ÈÙ\™HØœÙ\™Y‚‚ÛÛ\]YŒŒMŒˆ™\ÜÛœÙP\˜Ú]™HÝÜ™\ÈÛÛ[XY™\ÜÙY˜]ÈX›XÈ™\ÜÛœÙB˜ž]\È\ÈÙ\\˜]H^XÝT“Ú\ÚÛÜšYÚ[˜[][YHØœÙ\˜][ÛœÈ[ˆ˜[œØXÝ[Û˜[”ÔS]Kˆ[YÜš]H\ÈÚXÚÙYÛˆ™XY[™\XØ]HÜš]\ÎÈ[Y\Ý[\\ÜXÚYšXÂ›ÛÚÝ\Ø[››ÝÝXœÝ]]HH]\ˆØœÙ\˜][Û‹ˆ\˜Ú]™Y˜[œÜÜØ\\™\ÈÝXØÙ\ÜÙ[˜›Ý[™Y[˜]][XØ]Y™\ÜÛœÙ\ÈÚ]Ý]™\]Y\ÝXY\œËˆ]][XØ]YÛY[Ë››Û‹\X›XÈÜšYÚ[œÈ[™Ü™Y[X[X™X\š[™È]Y\žH˜[Y\È\™H™Z™XÝY™Y›Ü™HKÓË‚\˜Ú]™HÜš]H˜Z[\™H›ÝÈ\È\Ý[˜Ý]šY[˜ÙWÙ\œ›ÜˆÝ]\Ë›ÝTWÑT”“Ô‹‚‘š[›šX‹Ø]][XØ]YØ\\™H\È›ÝXØÙ\YÜˆÚ[[H[˜X›Y‚‚“Ü[Û˜[\˜Ú]™HÚ\š[™È™\Ù\™\È^žHXZÛø¡¤”ÑPø¡¤“˜\Ù\x¡¤‘š[›šXˆ™\ÛÛ][Ûˆ[™™š\œÝ]˜[YÝÜ[™Ëˆ\˜Ú]™YÛÛ\[žQ˜XÝÈ™XÛÜ™ÈÜšYÚ[˜[\ÚËÛY[[ÜžHÑPÂœÛ˜\ÚÝÈÛËÚ]›È\YšXÚX[™]šY]˜[™Yœ™\ÚÜˆ^˜H™\]Y\Ý‚•HYØXÞKÙY˜][™\ÛÛ™\ˆ™Z]š[Üˆ\È™]Z[™YÚ[ˆ›È\˜Ú]™H\ÈÝ\YY‚”ØÜš\È^ÜÛÛ[XY™\ÜÙYÛÛ\™\ÜÙY›ÙY\È[™ÛÛ\]HØœÙ\˜][ÛœÎÂ››ÈTHÜ™Y[X[Üˆ™\]Y\ÝXY\ˆ\È[ˆ\ÙH\Y˜XÝË‚‚XÝX[]™HÜ™\™YØ[\Nˆœ™\Úš[˜[˜ÚX[ÛÛXÝ[Ûˆ›ÜˆHØ[YHZYÚ˜ÛÛ\[šY\ÈYØZ[ˆZY[YÈÛÛXÝYÍ™\]Y\ÝYšY[Ëš]™H[™[™È\È™Y›Ü™K‚[ÈXØÙ\Y˜XÝÈ›ÝÈ]™H^XÝ\˜Ú]™YXZ[ˆš[˜[˜ÚX[™\ÜÛœÙKY[]B˜[™
+Ú\™H™\]Z\™Y
+H[š]]šY[˜ÙH]HÜšYÚ[˜[ØœÙ\˜][Ûˆ[œÝ[Ëˆš[™]Y[‚œX›XÈØœÙ\˜][ÛœÈ^ÜYÚ]˜]Èž]\ËˆÜšYÚ[˜[ÑPÈØXÚYØœÙ\˜][ÛœÂÙ\™H[\ÜYÚ]Ý]Ú[™Ú[™ÈZ\ˆ[Y\Ý[\ÎÈXZÛËÓ˜\Ù\HÝ\œ™[™\ÜÛœÙ\ÂÙ\™HØ\\™Y\È™\]Y\ÝYˆ\È›Ý™\ÈÛÝ™\˜YÙH›Üˆ\È™]È[‹›Ý™]›ØXÝ]™Bœ™XÛÝ™\žHÙˆ]™\žHZ\ÜÚ[™È˜]Èž]Hœ›ÛHš[Üˆ[œËˆš[˜[˜ÚX[™\Ü™]Z[œÈ]Â˜XÝX[™K\™[X\ÙHÛXÞH™\œÚ[ÛŽÈš[˜[XÚØYÙH\ÈŒŒMŒˆ›È[Y\šXËÜØÛÜš[™Âœ[HÜˆZ\ÜÚ[™ËY]HÝ[™\™Ø\È™[^YÈØZ[ˆÛÝ™\˜YÙK‚‘]šY[˜ÙNˆ\˜Ú]™YYZYÚYš[˜[˜ÚX[šœÛÛ‹š[˜[˜ÚX[\™\ÜÛœÙK^ÛX[šY™\ÝÛÝ™\˜YÙ_KšœÛÛ‹‚[\™Y™\™[˜ÙHÛÝ™\˜YÙH\ÈYH›ÜˆÈ˜XÝÎÈ\È\È›ÝÈ[™\[™[š[[™Â˜[YHÚXÚÜËH\ÝÜšXØ[]˜Z[Xš[]H]X˜\ÙHÜˆš[˜[˜ÚX[[Ù[XØÙ\[˜ÙK‚‚’[™\[™[ÜšYÚ[˜[[›X[V”“˜[[˜Ù\ÎˆMˆ\ÜÙ]ËÓXXš[]Y\ÈÛÛ\\š\ÛÛœÈ›Ü‚™ZYÚÛÛ\[šY\ËMH^XÝXÚ[X[X]Ú\È[™Û™H[œ™\ÛÛ™YÜšYÚ[˜[XÛÛ˜Ù\˜ÚXÚËˆSV“ˆXXš[]Y\È
+˜\Ù\HÛÛXÝYŽMÍÌTÑŒKLL‹LÌJHÛÝ[›Ý˜™H^˜XÝYžHH˜\œ›ÝÈÜšYÚ[˜[\ËYØX\“XXš[]Y\È\œÙ\‹ˆ\È\È[˜[YÙ]Bš[ˆHÜšYÚ[˜[XÚXÚÈ]›ÝH›Ý™[ˆ[Y\šXÈZ\ÛX]ÚÜˆ[ˆXØÙ\YX]Ú‚“›ÈXØÛÝ[[™ËZY[]H™XÛÛœÝXÝ[Û‹YÈÝXœÝ]][Û‹™\›ÈÜˆ[™[Y˜[YBØ\È\ÙYˆ^XÝÜšYÚ[˜[ÛÝ\˜ÙHT“Ú\ÚÝ[YKÙš^\™HXØÛÛ\[šY\ÈXXÚÚXÚË‚‘]šY[˜ÙNˆZYÚ[ÜšYÚ[˜[X˜[[˜Ù\ËšœÛÛ‹ˆš]™HYYÛÛ\[šY\È›ÝÈ]™H[Z]Y›ÜšYÚ[˜[˜[[˜ÙH]šY[˜ÙNÈ[˜ÛÛYKØØ\ÚY›ÝËYØ[\H[™ÙXÝÜˆ[Ù[ÚXÚÜÂœ™[XZ[ˆ[˜XØÙ\Yˆ[™\[™[ÛÛ\\š\ÛÛˆ™]\Ù\È^\Ý[™Èš[[™Èž]\È[™Ù\Â››Ý]Y\žHÝÙ\‹\š[Üš]Hš[˜[˜ÚX[›ÝšY\œÈY\ˆHÝXØÙ\ÜÙ[šY[™\Ý[‚‚•\ÝÎˆŽÌŽØØ[\ÝÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒM
+Èš[Üˆ™YÜ™\ÜÚ[ÛœÈ
+ÈLÂ˜ÛÛ˜XÝÊKˆÛÝ™\˜YÙNˆ™\Ý\Ù^XÝ][YH™]šY]˜[›ÙHY\XØ][Û‹Ú[YÜš]K˜Ü™Y[X[ÛÜšYÚ[‹ÚXY\ˆ^Û\Ú[ÛœË\˜Ú]™H˜Z[\™HÛ\ÜÚYšXØ][Û‹ØXÚYÑPÂ˜Ø\\™HÚ]Ý]™]ÛÜšËÝ[YH™Yœ™\Ú]™\žH^XÝ™\ÜÛœÙH™Y™\™[˜ÙH›ÜˆÈ˜XÝË˜[™Ù\\˜]H[œ™\ÛÛ™Y˜[[˜ÙH™\Ý[ˆÚ]Y™ˆKXÚXÚÈ\ÜÙYˆ]šY[˜ÙN‚œ˜]Ë\™\ÜÛœÙK]\ÝËšœÛÛ‹ˆ›È™[[ÝHXÝ[ÛœÈÜˆš[˜[XØÙ\[˜ÙH[‹‚‚‘˜Z[\™\ËÛ[Z]ÎˆÛ™HÜšYÚ[˜[XÛÛ˜Ù\ÚXÚÈ[œ™\ÛÛ™Y\ÈX›Ý™NÈš]™Hš[˜[˜ÚX[™šY[ÈÝ[XÚÈ^XÝXØÙ\Y˜[Y\È[™š[›šXˆ™[XZ[œÈ[˜ÛÛ™šYÝ\™YÛ]™B[™\šYšYYˆ˜Z[Y™\ÜÛœÙH›ÙY\È\™H›ÝØ\\™YÈ]][XØ]Y\ÛÝ\˜ÙB˜Ø\\™H™YYÈÙ\\˜]H[™[™È[™\È[X™\˜][H[˜]˜Z[X›Kˆ\˜Ú]™H\È[‚™]šY[˜ÙHÝÜ™K›Ý›ÝšY\ˆœ™\Ú™\ÜÈØXÚHÜˆHÚ[Z[‹][YKØ˜XÚÝ\Ý]X˜\ÙK‚‘^\Ý[™ÈÚ]X‹Ñš[›šXˆÛÛ™šYÝ\˜][Ûˆ›ØÚÙ\œÈ[˜Ú[™ÙYˆ›ÈZYÙ\šXÙK™]Âœ\›Z\ÜÚ[Û‹™X[[[Û™^HXÝ[ÛˆÜˆ™]È\Ù\ˆ™\]Z\™[Y[‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™H™\šYšYYÜ™[[ÝHÒH[™[™ÎÈÝYÙHˆ\X[ˆ[ŒLXÛÛ\[žKYØ[XÝ]™K][š]™\œÙKÙXÝÜ‹[[Ù[ØÛÜš[™ËØ˜XÚÝ\ÝÙ[][š]™\œÙB˜[™š[˜[Ø]\È™[XZ[ˆ[˜XØÙ\YˆZYÚXÛÛ\[žHÛÛXÝ[Ûˆ[™MHX]Ú\ÈÂ››ÝÛÛ\]HÝYÙ\Èø $Îˆ›È\X[ÝXØÙ\ÜÈ\ÈX™[Y[ÛÛ\][Û‹‚‚“™^ÛÛ˜Ü™]H\ÚÎˆ[™\ÝYØ]HÜšYÚ[˜[SV“ˆXXš[]H\ØÛÜÝ\™H[™Hš]™B[œ™\ÛÛ™Y^XÝ]YÈšY[ÈÚ]^XÚ]XØÛÝ[[™ËYYš[š][Û‹Ý[š]]šY[˜ÙK‚‘^[™ÜšYÚ[˜[Yš[[™È[Y\šXÈÚXÚÜÈ™^[Û™[œÝ[˜[[˜Ù\ËÙY\[™È[œÝ\ÜY›ÜˆÝ\ÝÛH^Û›ÛZY\ÈÙ\\˜]KˆÛÛ[YH›Ý[™Y[›X[\ÛÝ\˜ÙH^[œÚ[Ûˆœ›ÛHBŽL[œÝ\YØÝ[Y[È[™Y™š\›X]]™H[™ÛYØ[]\HÛÜœ›Ø›Ü˜][ÛŽÈ™\Ù\™B˜XØÙ\[˜ÙHÜ™\ˆ[™È›Ý˜XœšXØ]HØÛÜ™\È›Üˆ[˜ÛÛ\]HÛÛ\[šY\Ë‚‚‹KKB‚ˆÈÈŒ‹LLKLˆ8 %™\Ý[XX›H[›X[ØÝ[Y[È[™ZYÚXÛÛ\[žHš[˜[˜ÚX[[ˆ
+]\Ý
+B‚œ˜[˜Úˆ™X]Ü™\Ý[XX›KYš[[™ËYØÝ[Y[Ë˜\ÙYÛˆØØ[MXÎLNHÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆØLŽXÍÌ˜ÍLØYŽMØÙØÎLNØLØ™ÎN
+ØØ[Û›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È[ˆ[]™\žHÒPÒÔÒS•ˆ\™Ù]Y]Y]Hœ™\ÚBœ™]\›™YÈXZ[‹Ü[ˆœÈ[™XÝ[ÛœÈØ[››Ý™H[œÜXÝYˆ™\ÜÚ]ÜžKXÜ™X]B˜[™\˜Ú]™HÜ\˜][ÛœÈ™[XZ[ˆXœÙ[È˜Y\‹XYÙ[[ÝXÚYˆ›È\ÚÔ‹ÛY\™ÙKÂXÝ[ÛœÈØØÝ\œ™YÈ™[[ÝH]šY[˜ÙH[šÜÈ[˜]˜Z[X›Kˆ™\œÚ[ÛˆLHÚXÚÜÚ[X]ÚYHÛX[ˆØØ[˜\Ù[[™H™Y›Ü™Hœ˜[˜Ú[™ÎÈ›ÈÛÛ˜Ý\œ™[ØØ[Ú[™ÙHØœÙ\™Y‚‚ÛÛ\]YŒŒLËŒˆš[[™ÔÝÜ™KÑØÝ[Y[[›™\ˆÚ]^XÝ\ÜÝY\‹Ùš[[™ËÜ]Ù]B˜[Y][Ûˆ™Y›Ü™H™]ÛÜšÈKÓË˜]ËXž]KÜÛÝ\˜ÙKZ\ÚÛÜšYÚ[˜[][YHÔS]HÚXÚÜÚ[ËœÚ^ZÝ\ˆœ™\Ú™\ÜÈ[™H›Ý[™Y™]Ë\™\]Y\ÝYÙ]ˆ]ÛZXÈ\‹YØÝ[Y[Ý]ÛÛY\Â˜\™H™\œÚ[Û™Y[™Ø]™YÙ\\˜][Hœ›ÛH˜]ÈÛÝ\˜Ù\ËˆÝ\œ™[\œÙ\œÈ™XÛÛ\]B™œ›ÛHØXÚYž]\ÎÈ›ÈÛ\š]™YÝXØÙ\ÜÈÚ[[Hž\\ÜÙ\ÈÚ[™ÙYÛÙKˆØ[YKYš[Bœ™[™]ØX›HX\Ù\È›ØÚÈÛÛ˜Ý\œ™[ÛÜšÈ[™^\™Y[ÝÛ™\ˆÜš]\ËˆÙ^X›Ø\™[\œ\šÙY\ÈX\›Y\ˆÛÛ[Z]YÛÝ\˜Ù\ËÛÝ]ÛÛY\ÎÈ\™Ú[ÈX^H™\]Z\™HX\ÙH^\žK‚“Z\ÜÚ[™È[›X[Y]Y]K[œÝ\ÜY›Ü›X]Ë[œÝ\Y›ØœËÛÝ\˜ÙH\œ›ÜœÈ[™š[™\[™[\š[ÙÜÚ\™H\œÙ\ˆÝ]ÛÛY\È™[XZ[ˆÙ\\˜]Kˆ˜Z[YÝ]ÛÛY\Â˜\™H\œÚ\ÝY]›Ý™]\ÙY\ÈÝXØÙ\ÜÙ[˜]ÈÛÝ\˜Ù\Ë‚‚XÝX[ÜšYÚ[˜[[›X[ÛÛXÝ[ÛŽˆÈ^\Ý[™ÈÛÝ\˜ÙHš^\™\ÈÙ\™H[\ÜYÚ]›ÜšYÚ[˜[\Ú\ËÝ[Y\Ë[ˆH™]È[›X[™\ÜÈÙ\™HÝÛ›ØYYˆHZYÚ˜ÛÛ\[šY\È\™H•‘KPTTÑ•ÓÓÑÓSV“‹U‘ÓËQUH[™ÓKˆ[ZYÚZY[™^XÚ][›X[\š[ÙZ\œÈ[™^XÝÛÛ[[Û‹\Ú\™HÛÛ^Ëˆ[[YYX]H™\X]Ú]X^[™]ËYØÝ[Y[ÏL™]\ÙY˜]ÈÛÝ\˜Ù\ËXYH™\›È˜[œÜÜÑUÈ[™œ™XÛÛ\]Y›Ý\œÙ\œËˆ[LXØ[™Y]H]Y]YH™[XZ[œÈš\ÚX›NˆÛÝ\˜ÙB˜ÚXÚÜËL[›X[ØÝ[Y[È›ÝÝ\YˆÚ]Ý][›X[[ˆ™XÙ[Y]Y]K‚“›ÈYØ[Ù[™]\H\›Ý˜[›ÛÝÜÈœ›ÛHÜÙHZYÚÛÛ[[Û‹]]HÚXÚÜË‚‘]šY[˜ÙNˆ[›X[YØÝ[Y[^Ø˜]Ú™\Ý[Y_KšœÛÛˆ[™ÛÛ[XY™\ÜÙYÛÝ\˜ÙHš^\™\Ë‚“™]ËYØÝ[Y[ÛÝ[YX\Ý\™\ÈÑU[›ØØ][ÛœÈ[˜ÛY[™È˜Z[\™\Ë^ÛY[™È[\›˜[’™]šY\ÎÈ[œ]Y\šYYØÝ[Y[È\™H™]™\ˆX\šÙY][\Y‚‚”™X[š[˜[˜ÚX[ÛÛXÝ[Ûˆ\Ú[™È^XÚ][›X[\š[ÙÎˆšY[™\]Y\ÝÈ›Ü‚ŽÛÛ\[šY\ÎÈÈÛÛXÝY[™H[™[™ËˆÛÝ\˜Ù\ÈÙˆXØÙ\Y˜XÝÎˆÑPÈÍË–XZÛÈ\ÜÙ]ÈK˜\Ù\HKˆ]™\žH˜XÝ™]Z[œÈ^XÝ\ÜÝY\‹Ù]KÙYš[š][Û‹Ý[š]œÛÝ\˜ÙHT“Ú\Ú[™ØœÙ\˜][Û‹ÜX›XØ][Ûˆ›Ý™[˜[˜ÙKˆ[™[™ÈšY[Îˆ•‘Bœ™]™[YKØØ\^ÓÓÑÓ™]™[YKSV“ˆØ\^U‘ÓÈ™]Ú[˜ÛÛYKˆ[ˆ[š]™KÑPÈ^XÝYËÜ\š[ÙØœÙ\˜][ÛœÈÙ\™HXœÙ[XZÛËÓ˜\Ù\H[œÝ\ÜY[™š[›šXˆ›Ý˜ÛÛ™šYÝ\™Yˆ\È\È[œ™\ÛÛ™Y]K›Ý›ÛÙˆ][ÛÝ\˜Ù\ÈXÚÈ]ˆ›È™\›ËœÝXœÝ]]HYË[™[YØÛÜ™HÜˆÛÛ\]KXÛÛ\[žH\›Ý˜[Ø\ÈÝ\YY‚•Hš[˜[˜ÚX[ÓH™]\›™Y^]‹\È^XÝY›Üˆ[™[™ÈšY[Ë‚‚’[[YYX]Hš[˜[˜ÚX[™\Ý[YH™]\ÙY[Ý]ÛÛY\ËÚ]™]ÈšY[È[™‘ÑUÈ[™\ˆHÝX\™]ÛÝ[˜Z\ÙHÛˆ[žH™\]Y\Ý
+›ÈÝXœÝ]]H™\ÜÛœÙ\ÊK‚“ÜšYÚ[˜[]šY[˜ÙH[Y\È™]Z[™Yˆ]šY[˜ÙNˆ[›X[YZYÚYš[˜[˜ÚX[Ë\™\Ý[Y_KšœÛÛ‹™ZYÚYš[˜[˜ÚX[\™\Ý[YK\›ÛÙ‹šœÛÛˆ[™[›X[YZYÚ\[‹šœÛÛ‹ˆHš]™HZ\ÜÚ[™Â›Ý]ÛÛY\È\ÙHH^\Ý[™ÈÚÜ™]žH[^NÈ^H\™H›Ý\›X[™[^Û\Ú[ÛœË‚‘ZYÚÑPÈÜšYÚ[˜[™\ÜÛœÙH›ÙY\ËÚ\Ú\ËÝ[Y\È\™H™]Z[™Y[ˆ^[™Yš^\™\Ë‚‘^[™YXZÛËÓ˜\Ù\H˜XÝÈ]™HT“Ú\Ú›Ý™[˜[˜ÙK]›Ý]™\žH™]È˜]È›ÙBØ\ÈØ\\™Y\š[™È\È[ŽÈÛÛ\]H˜]È™\^HÛÝ™\˜YÙH›ÜˆÜÙHØœÙ\˜][ÛœÂš\ÈH™^\ÚËˆ›È[™\[™[ÜšYÚ[˜[Yš[[™È[Y\šXÈ™XÛÛ˜Ú[X][Ûˆ›ÜˆB™š]™HYYÛÛ\[šY\È\ÈÛZ[YYˆ\È\ÈÛÛXÝ[Ûˆ]šY[˜ÙK›Ýš[˜[˜ÚX[[[Ù[›Üˆ™X[LXÛÛ\[žHXØÙ\[˜ÙK‚‚•\ÝÎˆËÌÈØØ[\ÝÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒM
+LÈ™YÜ™\ÜÚ[ÛœÈ
+ÈM™]Â˜ÛÛ˜XÝÊK[˜ÛY[™È›Ý[™Y™\Ý\[\œ\[Û‹ÛÜœ\ÜÝ[HÛÝ\˜ÙHØXÚKœ\œÚ\ÝY\YŽKXÝ]™HX\ÙKÙ^\™YÜš]\ˆ™Z™XÝ[Û‹]ÛÜšYÚ[‹Ù]\™B˜[Y][Û‹Z\ÜÚ[™ÈY]Y]HœÈ[œÝ\ÜYØÝ[Y[›ÈØÛÜH›Û[Ý[Û‹ZYÚœ™XÛÜ™YÛÝ\˜ÙH™\^\È[™\]Y\žH[ˆ™XY[™\ÜËˆÚ]Y™ˆKXÚXÚÈ\ÜÙY‚‘]šY[˜ÙNˆØÝ[Y[XÚXÚÜÚ[]\ÝËšœÛÛ‹ˆ›È™[[ÝHXÝ[ÛœÈ[‹‚‚‘˜Z[\™\ËÛ[Z]Îˆ›È™]ÈÙ™›[™H\Ý˜Z[\™Kˆš]™H[œ™\ÛÛ™Yš[˜[˜ÚX[šY[Â˜[™H[˜ÛÛ™šYÝ\™Y˜[˜XÚÈ™[XZ[ˆ\È\ØÜšX™YˆÜšYÚ[˜[ž]\È\™H™]Z[™Y™›Üˆ[[›X[ÛÝ\˜Ù\È[™ÑPÈÛ˜\ÚÝÎÈ^[™YXZÛËÓ˜\Ù\H˜]ÈÛÝ™\˜YÙBœÝ[[˜ÛÛ\]KˆØÝ[Y[˜Z[\™HÝ]ÛÛY\È\™HXYÛ›ÜÝXË›ÝH™]žHØÚY[\ŽÂ˜[œÜÜ˜Z[\™H™]šY\È\ÙHH^\Ý[™È›Ý[™Y˜[œÜÜˆÙ\\˜]H]X˜\ÙB™š[\ÈÈ›ÝÚ\™HHX\ÙKˆ^\Ý[™ÈÚ]X‹Ñš[›šX‹ZÙ^H›ØÚÙ\œÈ[˜Ú[™ÙYÈ›Â›™]È\Ù\ˆXÝ[Û‹ZYÙ\šXÙKš]š[YÙHÜˆ™X[[[Û™^HÜ\˜][Ûˆ™\]Y\ÝY‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™H™\šYšYYÜ™[[ÝHÒH[™[™ÎÈÝYÙHˆ\X[ˆš[›šX‚›]™Kœ›ØYÛÝ\˜ÙHX\[™ÜÈ[™[ÛÝ\˜ÙH™\^H™[XZ[ˆ[˜XØÙ\YˆÝYÙ\Èø $ÎŒLXÛÛ\[žHš[˜[˜ÚX[˜[Y][Û‹YØ[XÝ]™H[š]™\œÙKÙXÝÜˆ[Ù[ËÜØÛÜš[™Ë˜˜XÚÝ\ÝËÙ[][š]™\œÙKÙš[˜[XØÙ\[˜ÙH™[XZ[ˆ[˜XØÙ\Yˆ›È\X[™\Ý[\Â›X™[YÛÛ\]K‚‚“™^ÛÛ˜Ü™]H\ÚÎˆY\˜X›H˜]Ë\™\ÜÛœÙHØ\\™H›Üˆ^[™YXZÛËÓ˜\Ù\B›ØœÙ\˜][ÛœÈ[™[™\[™[ÜšYÚ[˜[Yš[[™È[Y\šXÈÚXÚÜÈ›ÜˆHš]™HYY˜ÛÛ\[šY\Ëˆ[™\ÝYØ]HHš]™H^XÝ]YÈØ\ÈÚ]Ý]ÝXœÝ]][Ûˆ\ÜÝ[\[ÛœË‚ÛÛ[YH[›X[YØÝ[Y[ÛÛXÝ[ÛˆÚ]›Ý[™Y™]ÈÛÜšÈœ›ÛHH™[XZ[š[™ÂŽL™XÛÜ™Ë™]Z[ˆYØ[]\KÙ[™ÜÙXÝÜˆ[˜Ù\Z[K[™Z[H™\šYšYYŒLXÛÛ\[žHØ[\HÛ›HY\ˆÛÝ\˜ÙKÛ[Ù[XØÙ\[˜ÙHØ]\È\ÜË‚‚‹KKB‚ˆÈÈŒ‹LLKLˆ8 %ÜšYÚ[˜[[›X[\˜][ÛˆÛÛ^È
+]\Ý
+B‚œ˜[˜Úˆ™X]Ø[›X[\\š[ÙXÛÛ^Ë˜\ÙYÛˆØØ[ÌNÌÍˆÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆY˜ØNM™ŒXŽYÙLØ˜N˜MÌN™MÍÎLLØŽYYŽÈ
+ØØ[Û›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È™XÛÜ™Y[ˆ[]™\žHÒPÒÔÒS•ˆ›È™[[ÝB˜ÛÛ[Z]Ô‹ÐXÝ[ÛœÈ[šÜÈ^\Ýˆ\™Ù]Y]Y]Hœ™\ÚH™]\›™YÈXZ[‹œÂ˜[™XÝ[ÛœÈ™[XZ[ˆ[˜XØÙ\ÜÚX›Kˆ™\ÜÚ]ÜžKXÜ™X]KØ\˜Ú]™HÜ\˜][ÛœÈ\™HÝ[››Ý^ÜÙYÈ˜Y\‹XYÙ[[ÝXÚYˆ™\œÚ[ÛˆLÚXÚÜÚ[X]ÚYÛX[ˆØØ[œÝ]\È™Y›Ü™Hœ˜[˜Ú[™Ëˆ›ÈÛÛ˜Ý\œ™[ØØ[Ú[™Ù\ÈÙ\™H™\Ù[‚‚ÛÛ\]YŒŒL‹Œˆ^XÝ[›X[\˜][Ûˆ]šY[˜ÙHœ›ÛHÜšYÚ[˜[š[[™ÈÛÛ^Ë‚”™\]Z\™\È›Û‹Y[Y[œÚ[Û˜[\ÜÝY\ˆÒRË^XÝ[›X[ØÝ[Y[\K–H›ØÝ\È[™›X]Ú[™ÈØÝ[Y[\š[Ù[™]H[ˆHØ[YH\˜][ÛˆÛÛ^ˆÛ™H[š\]YH^XÚ]œÝ\Ù[™Z\ˆ™\]Z\™YÈÛÛ\][™ÈÝ\ËZ\ÜÚ[™ÈÝ\Ë]X\\›H›ØÝ\ËÜ›Û™ÂšY[]Kš[Ý[˜Ø]YÙ]\™K[Z\ÛX]ÚYÛÛ^È[™\˜][ÛœÈÝ™\ˆML^\Âœ™[XZ[ˆ[œÝ\ÜYˆ›Èš\ØØ[Ý\\ÈØ[Ý[]Yœ›ÛHHØ[[™\ˆÜˆ™\Ü[™‚“][\H\]Z]˜[[ÛÛ^ÈØ[ˆÛÜœ›Ø›Ü˜]HHØ[YHZ\‹ˆ[›[™H[™Û\Ú]B››Ü›X[^˜][Ûˆ\ÈÚ\™YÚ]H™YÚ\Ý\™Y\ÙXÝ\š]H\œÙ\‹‚‚‘š^Y[ˆØœÙ\™Y™\ÝY›Û“[Y\šXÈYÎˆ[ˆ[˜XÚÙY[›™\ˆÝ\œ™[š\ØØ[YX\‘[™]B˜ÛÜÙYH˜XÚÙYÝ]\ˆØÝ[Y[\š[Ù[™]HÛÈÛÛÛ‹ÜÚ[™È]ÈYX\‹ˆH˜XÝœÝXÚÈ›ÝÈ™]Z[œÈ\™[ØÚ[^ÛÜœ™XÝKˆ[œÝ\ÜYÛÛ[YY]Ù^ÛYB˜ÛÛ[˜Z[È˜]\ˆ[ˆ™Z[™ÈÝY\ÜÙYˆH^\Ý[™È™YH]X\\›Hš[[™Âœ™YÜ™\ÜÚ[ÛœÈ™[XZ[ˆÝXØÙ\ÜÙ[ˆ\È™[XZ[œÈH˜\œ›ÝÈ]šY[˜ÙH\œÙ\‹›ÝB˜ÛÛ\]H”“[™Ú[™HÜˆH[™ÛYØ[]\HÛ\ÜÚYšY\‹‚‚”™X[™\]Y\ÝÎˆ™YHÜšYÚ[˜[[›X[Sš[[™ÜÈÙ\™Hœ™\ÚHÝÛ›ØYYœ›ÛBœÝX›Z\ÜÚ[Û‹Y\š]™YÝÝËœÙXË™ÛÝˆ\˜Ú]™HT“ÎÈ\Ú\Ë™]šY]˜[[œÝ[È[™[˜ÛÛ\™\ÜÙYž]\È™]Z[™Yˆ•‘HLRÎˆŒKLKLÈÈŒ‹LKLNÈPTLRÎ‚ŒŒLKLŽHÈŒKLKLÎÈTÑ•LRÎˆŒKLËLHÈŒ‹L‹LÌˆÛÛ^Ý\Â˜\™H^XÚ][™X]ÚHš[Üˆ™YKXÛÛ\[žH^˜XÝ[Û‰ÜÈ[›X[Ý\Ë‚•\ÙH\™HHØ[YH™YHØ[\HÛÛ\[šY\Ë›Ý™YHY][Û˜[XØÙ\Yš\›\Ë‚‚’[š]X[]™H\œÙNˆ™YH\š[ÙÛÛ^Ë™\›È™YÚ\Ý\™Y\Ú\™HX]Ú\ÎÈB›™\ÝYY]H[˜Ø][ÛˆØ]\ÙY[˜[YÙ]H[ˆÛÝ™\ˆ˜[Y][Û‹ˆÜšYÚ[˜[Ý]ÛÛY\Â˜\™H™]Z[™Y[ˆ[›X[Yš[[™ÜË[]™KšœÛÛ‹ˆY\ˆÛÜœ™XÝ[Û‹™\^Z[™ÈÜÙHØ[YBœ™XÛÜ™Yž]\ÈÚ]ÜšYÚ[˜[›Ý™[˜[˜ÙHZY[Y™YH^XÝ\š[ÙZ\œÈ[™™YH™YÚ\Ý\™YÛÛ[[Û‹\Ú\™HX]Ú\ËÚ]™\›ÈY][Û˜[™\]Y\ÝË‚ÛÜœ™XÝY™\^H\ÈÙ\\˜]Nˆ[›X[Yš[[™ÜË\™\^KšœÛÛ‹ˆ›È™]È]™H™\]Y\Ý\Âš[\YYžH]™\^Kˆ›ÈÛÝ\˜ÙHØ\È™[X™[YÜˆš\ØØ[]H˜XœšXØ]Y‚‚”™\\™Y[›X[]™YK\[‹šœÛÛˆÚ]^XÚ]\˜][ÛœÈ›Üˆ[˜ÛÛYKØØ\ÚY›ÝÈ[™š[œÝ[]\È›Üˆ\ÜÙ]ËÓXXš[]Y\Ëˆ[ØÛÜHÝ]\Ù\È™[XZ[ˆ[™[™Ëˆ›Â™š[˜[˜ÚX[˜[YH™\]Y\ÝÈÙ\™H^XÝ]Y[ˆ\È[ŽÈ›È™]È›Ý\‹\›ÝšY\ˆÜ‚ŒLXÛÛ\[žHš[˜[˜ÚX[XØÙ\[˜ÙKˆ›È[™^Û\Ú[Û‹ÙXÝÜˆ[Ù[Üˆ[™\ÝY[œÝZ]Xš[]H›ÛÝÜÈœ›ÛHHÛÛ[[Û‹\Ú\™H]KÙØÝ[Y[\š[Ù‚‚•\ÝÎˆLËÌLÈØØ[\ÝÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒM
+ŒÎHš[Üˆ™YÜ™\ÜÚ[ÛœÈ[™ŒM™]ÈÛÛ˜XÝÊK[˜ÛY[™È^XÚ]ÙYZËXØ[[™\ˆÝ\ËØ[YKXÛÛ^–KÜ›Û™È\ÜÝY\‹š[Ù[Y[œÚ[Û˜[Ý[˜Ø]YÛÛ[ÛÛ\][™ÈÝ\Ë[œÝ\ÜY˜ÛÛ[X][Û‹™\ÝY]H^™YHÜšYÚ[˜[[›X[ØÝ[Y[È[™[ˆ^XÝœÚ^YšY[[ˆÚ][œÝ[Ù\˜][ÛˆÙ\\˜][Û‹ˆÚ]Y™ˆKXÚXÚÈ\ÜÙY‚‘]šY[˜ÙNˆ[›X[XÛÛ^]\ÝËšœÛÛ‹ˆ\ÙH\™H›Ý™[[ÝHXÝ[ÛœÈ™\Ý[Ë‚‚‘˜Z[Y][\È[™[Z]Îˆ[š]X[™\ÝY]H\œÙH[˜[YÙ]H™]Z[™Y[™™š^Y\ÈX›Ý™KˆÛ›H™YHÙˆN[›X[YØÝ[Y[Ø[™Y]\ÈÙ\™H™\]Y\ÝYÈB›Ý\ˆMHÙ\™H›Ý]Y\šYYˆÛÈX\›Y\ˆØ[™Y]\ÈÝ[XÚÈ˜\ÙH[›X[™XÛÜ™Âš[ˆH™XÙ[ÝX›Z\ÜÚ[ÛœÈÚ[™ÝËˆYØ[[™Ð‘ËÔ‘RUÛ\ÜÚYšXØ][Ûˆ[™œ›ØYœ™YÚ\Ý\™YXÛ\ÜËÙ›Ü™ZYÛ‹XXØÛÝ[[™ÈÝ\Ü™[XZ[ˆ[œ™\ÛÛ™YˆÝ™\‹MMLY^B˜[œÚ][Ûˆ\š[ÙÈ[™[œÝ\ÜY[›[™H˜[œÙ›Ü›X][ÛœÈ™\]Z\™H]\ˆÛÜšË‚‘^\Ý[™È™[[ÝH[™š[›šX‹ZÙ^H›ØÚÙ\œÈ[˜Ú[™ÙYˆ›ÈZYÙ\šXÙK™]ÈXØÙ\ÜËœÙXÜ™]^ÜÝ\™HÜˆ™X[[[Û™^HXÝ[Û‹ˆ›È‹Ü\ÚÛY\™ÙKÐXÝ[ÛœÈ^XÝ][ÛˆØØÝ\œ™Y‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™H™\šYšYYÜ™[[ÝHÒH[™[™ËˆÝYÙHˆ\X[Èš[›šX‚›]™H[™œ›ØY\ˆš[˜[˜ÚX[X\[™ÜÈÝ[[˜XØÙ\Yˆ[›X[Ø[\H]šY[˜ÙB™Ù\È›ÝÛÛ\]HÝYÙ\Èø $ÎÜˆHLXÛÛ\[žHš[˜[˜ÚX[\ÝˆXÝ]™H\›Ý™Y[š]™\œÙKÙXÝÜˆ[Ù[ËØÛÜš[™ËØ˜XÚÝ\ÝÈ[™š[˜[XØÙ\[˜ÙH™[XZ[ˆ[™[™Ë‚‚“™^ÛÛ˜Ü™]H\ÚÎˆ^[™›Ý[™Y[›X[YØÝ[Y[]šY[˜ÙHÛÛXÝ[ÛˆÈBœ™[XZ[š[™ÈØ[™Y]H]Y]YHÚ]\œÚ\ÝY\‹YØÝ[Y[Ý]ÛÛY\ËÜ™]\ÙK[™Yœš[X\žH[™ÛYØ[]\HÛÜœ›Ø›Ü˜][Û‹ˆ\ÙHH˜[Y]Y\š[ÙZ\œÈÈÛÛXÝ™š[˜[˜ÚX[˜XÝÈšXHH^\Ý[™ÈÜ™\™Y™\ÛÛ™\‹™]Z[š[™ÈZ\ÜÚ[™ËÝ[œÝ\ÜY™›Ü™ZYÛˆ[™ÙXÝÜˆØ\Ù\ÎÈÙY\XØÙ\[˜ÙHØ]\È[™ØÛÜH\›Ý˜[ÈÙ\\˜]K‚‚‹KKB‚ˆÈÈŒ‹LLKLˆ8 %ÑPÈÝX›Z\ÜÚ[ÛœÈ[™™YÚ\Ý\™Y\Ú\™H]šY[˜ÙH
+]\Ý
+B‚œ˜[˜Úˆ™X]ÜÙXË\ÝX›Z\ÜÚ[ÛœËY]šY[˜ÙK˜\ÙYÛˆØØ[MX˜LXÈÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆ˜L˜ÙLÙŒ˜ŒÌ˜YŽYŒLÍ˜MŽM˜NXYÙˆ
+ØØ[Û›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È[ˆ[]™\žHÒPÒÔÒS•ˆ›È™[[ÝHÛÛ[Z]Ô‹ÐXÝ[ÛœÂ›[šÜÎˆ\™Ù]Y]Y]Hœ™\ÚH™]\›™YÈXZ[‹Ü[ˆœÈ[™XÝ[ÛœÈÛÝ[›Ý˜™H[œÜXÝYˆ›È™\ÜÚ]ÜžKXÜ™X]KØ\˜Ú]™HÛÛ^ÜÙYÈYØXÞH›Ú™XÝ[ÝXÚY‚“›È™[[ÝH\Ú‹Y\™ÙHÜˆXÝ[ÛœÈ^XÝ][Û‹ˆ™\œÚ[ÛˆHÚXÚÜÚ[X]ÚYB˜ÛX[ˆØØ[˜\Ù[[™H™Y›Ü™Hœ˜[˜Ú[™ÎÈ›ÈÛÛ˜Ý\œ™[ØØ[Ú[™Ù\ÈÙ\™H™\Ù[‚‚ÛÛ\]YŒŒLKŒˆ›Ý[™YÑPÈÝX›Z\ÜÚ[ÛœÈY\\ˆÚ]^XÝÒRËÛÜšYÚ[ˆÚXÚÜËœÝšXÝÛÛ\]HÛÛ[[ˆ[YÛ›Y[\XØ]HXØÙ\ÜÚ[Ûˆ™Z™XÝ[Û‹^XÚ][›X[œ™\ÜY[™Ù[XÝ[Û‹ØY™Hš[X\žKYØÝ[Y[T“Ë˜]È[]KÔÒPÈX™[È[™›ÜšYÚ[˜[ÛÝ\˜ÙHž]\ËÚ\ÚÝ[YKˆÚ^ZÝ\ˆÔS]HY]Y]HØXÚH\œÚ\ÝÈÜšYÚ[˜[›ØœÙ\˜][ÛœÈXÜ›ÜÜÈ™\Ý\ËˆÛÜœ\[šY\È™Yœ™\ÚØY™[KˆY][Û˜[\ÝÜžBœÚ[\œÈ\™HÛÝ[Y]›Ý]Y\šYYÈ™XÙ[]Ú[™ÝÈXœÙ[˜ÙH\È›ÝÛØ˜[XœÙ[˜ÙK‚ŒLRËÌŒQ‹ÍQˆÙ\\Ý[˜ÝÈ[Y[™Y[ÈÈ›ÝÜ™X]HH™]È[›X[\š[ÙˆYØXÞB››Û‹RSØÝ[Y[È\™HX™[Y[œÝ\ÜY™]™\ˆ™YÈ[ˆS\œÙ\‹‚XØÙ\[˜ÙH[YHX™[È\™H™\Ù\™Y˜]Ë™]™\ˆ\ÙY\È[˜Y^KØ˜XÚÝ\Ý]‚‚YYH˜\œ›ÝÈÜšYÚ[˜[Yš[[™ÈÛÝ™\ˆ\œÙ\Žˆ^XÝ\ÜÝY\‹ØÝ[Y[]KÝ\K˜[™Ø[YKXÛÛ^™YÚ\Ý\™YÞ[X›ÛØÛÛ[[Û‹]]KÙ^Ú[™ÙH]šY[˜ÙK[˜ÛY[™ÂœÚ\™KXÛ\ÜÈÛÛ^ËˆRH˜[Y\ÜXÙH\ÈÚXÚÙYÈÝ\ÜY[›[™H[™Û\Ú]B˜[œÙ›Ü›X][Ûˆ\È^XÚ]ˆ›Û‹XÛÛ[[Ûˆ›Ý\ËÜ™Y™\œ™YÙ\ÜÚ]\žKÝ[š]ÈÚ\š[™Â˜HXÚÙ\ˆØ[››ÝÝ\HÛÛ[[Û‹\Ú\™H]šY[˜ÙKˆ˜]ÈÚXÚØ›ÞX™[È\™H™]Z[™YÚ]Ý][\œ™][™ÈZ\ˆ™[™\™YÛ\È\È›ÛÛX[œËˆ\È\ÈÛÜœ›Ø›Ü˜][Û‹››Ý[™^Û\Ú[Û‹YØ[]\H\›Ý˜[ÙXÝÜ‹[[Ù[\›Ý˜[ÜˆHØÛÜHÜ˜[‚‚”™X[Y]Y]HÛÛXÝ[ÛŽˆ[LØ[™Y]HÒRÈ™\ÜÛœÙ\ÈÙ\™HÝÛ›ØYY[™œ™]Z[™Y\ÈÛÛ\™\ÜÙYš^\™\ÈÛˆŒ‹LLKL‹ˆš\œÝ\ÜÎˆNH\œÙY[™Bš[˜[YÙ]HYHÈHYØXÞHœ\\ˆØÝ[Y[[ˆÛ\ˆ™XÙ[]Ú[™ÝÈ\ÝÜžK‚Y\ˆH˜\œ›ÝÈ[œÝ\ÜYY›Ü›X]ÛÜœ™XÝ[Û‹™\X]YÛÛXÝ[Ûˆ\ÙYNB›ÜšYÚ[˜[[ØœÙ\˜][ÛˆØXÚH[šY\È[™Û™H™]ÈH˜[œÜÜÑUˆ[L[‚›X]ÚY^XÝÞ[X›ÛËÐÒRÜÎÈN]™H^XÚ][›X[™\ÜY[™]\ËˆÛÈ]™B››È˜\ÙH[›X[[ˆH™]\›™Y™XÙ[Ú[™ÝÎÈ^H™[XZ[ˆ[œ™\ÛÛ™Y[™Û\‚œYÙ\ÈÙ\™H›ÝšYYˆ›È[›X[Ý\Üˆ™\Ü[™ÈÝ\œ™[˜ÞHØ\È[™™\œ™Y‚‘]šY[˜ÙNˆØ[\LL\ÝX›Z\ÜÚ[ÛœË^Ùš\œÝ\\ÜË]™_KšœÛÛˆ[™L˜]Èš^\™\Ë‚•\È\ÈY]Y]H˜[Y][ÛˆÛ›NÈ›È™]ÈLXÛÛ\[žHš[˜[˜ÚX[˜[Y\ÈÜˆÛÝ\˜ÙB™š[˜[˜ÚX[XØÙ\[˜ÙKˆ[]H\HÜ\˜][™ËÛÝ\ˆ[™ÒPÈ\ØÜš\[ÛœÈ\™H˜]Â›X™[ÎÈ‘ËÔ‘RUÙ[™\Ý[˜Ý[ÛœÈ™YY\\ˆš[X\žH]šY[˜ÙKÛ[Ù[™]šY]Ë‚‚”™\\™Y[ˆ[˜\›Ý™YNXÛÛ\[žKÌNM‹Z[œÝ[\]Y\žH˜Y\Ú[™ÈÛ›HH^XÚ]˜[›X[[™ËˆTÑ\ÈH™\]Y\ÝY[š]›Ý[™™\œ™Y™\Ü[™ÈÝ\œ™[˜ÞKˆ\˜][Û‚œÝ\È™[XZ[ˆ[šÛ›ÝÛ‹ÛÈØ[™Y]\È™[XZ[ˆ]Y]YY[ØÛÜHÝ]\Ù\È[™[™Ë‚“›È˜Yš[˜[˜ÚX[]Y\žHØ\È^XÝ]Y[ˆ\È[‹ˆ]šY[˜ÙN‚œØ[\KX[›X[Y[™\[‹šœÛÛ‹ØÜš\ËÜ™\\™WØ[›X[Ù[™Ü[‹œK‚‚”™YÚ\Ý\™YÙXÝ\š]HÛÜœ›Ø›Ü˜][ÛŽˆ^\Ý[™ÈPTÓTÑ•Ó•‘H]X\\›Hš[[™Èž]\ÂÙ\™H™\^YYÈ[™YHZY[YÛ™H^XÝÛÛ[[Û‹\Ú\™H]KÜÞ[X›ÛÙ^Ú[™ÙB›X]ÚˆTÑ•›Ý\ÈÚ\š[™È]ÈXÚÙ\ˆÙ\™H^ÛYYœ›ÛHHÛÛ[[Û‹]]H›Ú[‹‚‘^XÝ]X\\›H]\ÎˆPTŒ‹L‹LËTÑ•Œ‹LKLÌ•‘HŒ‹LËL‹‚•\ÙHY™™\ˆœ›ÛHš[Üˆ[›X[˜[[˜ÙK\ÚY]ÛÛ\\š\ÛÛˆ]\ËˆÜšYÚ[˜[ÛÝ\˜ÙB•T“Ú\ÚÜ™]šY]˜[Ùš^\™H›Ý™[˜[˜ÙH\È[˜ÛYY[ˆ™YÚ\Ý\™Y\Ú\™K\™\^KšœÛÛ‹‚“›È™]È]™Hš[[™ÈÝÛ›ØYÜˆY][Û˜[ÛÛ\[žHš[˜[˜ÚX[XØÙ\[˜ÙH\ÈÛZ[YY‚‚•\ÝÎˆŒÎKÌŒÎHØØ[\ÝÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒM
+ŒH™YÜ™\ÜÚ[ÛœÈ
+ÈÌ™]Â˜ÛÛ˜XÝÊKˆÛÝ™\˜YÙH[˜ÛY\ÈÛÝ\˜ÙHY[]KÛÛ[[ˆšY[œØY™HØÝ[Y[Ë™]\™H\š[ÙË[œÝ\ÜYYØXÞHš[\Ë^XÝY[™[›X[Ù[XÝ[Û‹Û˜\ÚÝ˜ØXÚH™\Ý\Ù^\žKØÛÜœ\[Û‹\‹XÛ\ÜÈÛÝ™\ˆ›Ú[œËÜ›Û™È\ÜÝY\‹Ù]KÙ›Ü›Kš[›[™H]\Ëš[ØÛÛ™›XÝ[™È˜XÝË™YHÜšYÚ[˜[š[[™ÜË[L™XÛÜ™Y›Y]Y]H™\ÜÛœÙ\È[™HNXÛÛ\[žH[œÝ[[Û›H[‹ˆÚ]Y™ˆKXÚXÚÈ\ÜÙY‚‘]šY[˜ÙNˆÝX›Z\ÜÚ[ÛœË]\ÝËšœÛÛ‹ˆØØ[\ÝÈ\™H›ÝXÝ[ÛœÈÜˆš[˜[XØÙ\[˜ÙK‚‚‘˜Z[Y][\ÎˆHYØXÞH\\ˆY]Y]H[š]X[H™Z™XÝYÈš^Y[™™]šYYÚ]™]È™\ÜÛœÙK™]Z[š[™Èš\œÝ\\ÜÈ]šY[˜ÙKˆ[š]X[ÛÝ™\ˆšX[\ÙY[›X[˜ÛÛ\\š\ÛÛˆ]\ÈYØZ[œÝ]X\\›HØÝ[Y[È[™Ø\È™Z™XÝYÈÛÜœ™XÝYÈXXÚ™ØÝ[Y[	ÜÈ^XÚ]]X\\›H]K™]™\ˆ™[X™[Y[›X[ˆ™]ÛÜšÈÛÛXÝ[Û‚˜ÛÛ[YY[™\[™[HÙˆ\È\œÙ\ˆÛÜšËˆ›È˜XœšXØ]Y™\›ËÙXÜ™]ZYœÙ\šXÙK™]Èš]š[YÙHÜˆ™X[[[Û™^HXÝ[Û‹ˆ^\Ý[™È™[[ÝKÚÙ^H›ØÚÙ\œÈ[˜Ú[™ÙY‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™H™\šYšYYÜ™[[ÝHÒH[™[™ÎÈÝYÙHˆ\X[
+š[›šX‚›]™HÝ[[™\šYšYYÈ[Z]YšY[ÛÝ™\˜YÙJKˆ[LÝ[™\]Z\™HYØ[]\B˜ÛÜœ›Ø›Ü˜][ÛŽÈN™\Ü[™È\™H›ÝHÛÛ\]Yš[˜[˜ÚX[[˜[\Ú\ËˆÝYÙ\Èø $ÎŒLXÛÛ\[žHš[˜[˜ÚX[XØÙ\[˜ÙKØÛÜš[™ËØ˜XÚÝ\ÝËÙ[[š]™\œÙH™[XZ[ˆ[˜XØÙ\Y‚‚“™^ÛÛ˜Ü™]H\ÚÎˆÛÛXÝ›Ý[™YÜšYÚ[˜[[›X[YØÝ[Y[]šY[˜ÙH›ÜˆB˜Ø[™Y]H]Y]YKÛÜœ›Ø›Ü˜]H™YÚ\Ý\™YÛÛ[[ÛˆÛ\ÜÙ\È[™[™ÛYØ[]\H›YÜË˜[™^˜XÝ^XÚ]š\ØØ[Ý\Ù[™Z\œÈœ›ÛH\›ÜšX]Hš[[™ÈÛÛ^Ë‚”™]Z[ˆ›Ü™ZYÛ‹XXØÛÝ[[™ËÙš[˜[˜ÚX[Ô‘RUÐ‘ÈØ\Ù\È›ÜˆÙXÝÜ‹\ÜXÚYšXÈ™X]Y[‚•[ˆ^XÝ]H^XÝ\\š[Ùš[˜[˜ÚX[˜]Ú\ÈÚ]Z\ÜÚ[™ËY]H™XÛÛ˜Ú[X][ÛŽÂ™È›ÝX\šÈÝYÙHXØÙ\Y™Y›Ü™H™XÙY[™ÈÛÝ\˜ÙKÛ[Ù[XØÙ\[˜ÙHØ]\Ë‚‚‹KKB‚ˆÈÈŒ‹LLKLˆ8 %š[X\žH\Ý[™È]šY[˜ÙH›ÜˆHLXØ[™Y]H]Y]YH
+]\Ý
+B‚œ˜[˜Úˆ™X]Û\Ý[™Ë\ØÛÜKY]šY[˜ÙK˜\ÙYÛˆØØ[MY˜ŒNÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆMÌŽXÌŒ™ŒNÍ˜Í˜˜ŒØŒŒNNLÌÍ™MÍLÈ
+ØØ[Û›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È[ˆ[]™\žHÒPÒÔÒS•ˆ™[[ÝHÛÛ[Z]Ô‹ÐXÝ[ÛœÂ•T“È[˜]˜Z[X›NÈ›È™[[ÝH\Ú‹Y\™ÙHÜˆXÝ[ÛœÈ^XÝ][ÛˆØØÝ\œ™Y‚‚”Ù\ÜÚ[ÛˆÚXÚÜÎˆ\™Ù]™\ÜÚ]ÜžHY]Y]Hœ™\ÚH™]\›™YˆXZ[‹œÈ[™XÝ[ÛœÈØ[››Ý™H[œÜXÝYˆ]˜Z[X›HÚ]XˆÛÛÈÝ[XÚÈ™\ÜÚ]ÜžKXÜ™X]B˜[™\˜Ú]™HÜ\˜][ÛœÎÈ˜Y\‹XYÙ[™[XZ[œÈ[ÝXÚYˆXœ˜\žH™\œÚ[ÛˆÝ]\Â›X]ÚYHÛX[ˆØØ[˜\Ù[[™H™Y›Ü™HHÙ\\˜]H™X]\™Hœ˜[˜ÚØ\ÈÜ[™Y‚“›ÈÛÛ˜Ý\œ™[ØØ[Ú[™ÙHØ\È™\Ù[ˆ^\Ý[™È™\ÜÚ]ÜžKÑš[›šX‹ZÙ^H›ØÚÙ\œÂ˜\™H[˜Ú[™ÙY[™È›Ý™]™[\ÈÛÛ˜Ü™]HÙ™›[™KÛ]™HÛÙHÛÜšË‚‚ÛÛ\]YŒŒLŒˆ^XÚ]˜[Y]YXØÙ\YYXH\H
+”ÓÓˆY˜][^ÜZ[ˆ›Üˆ\™XÝÜšY\ËSÜ[Û˜[
+KÙ™šXÚX[˜\Ù\H˜Y\ˆÈZ\œ›Ü‚™˜[˜XÚË^XÝ\ÛÝ\˜ÙHT“Ú\ÚÝ[YH™\Ù\˜][Ûˆ[™Ù\\˜][H™XÛÜ™Y][\Ë‚‘˜[˜XÚÈÝÜÈY\ˆHš\œÝ˜[Y\œÙKˆÝ\›\ÝY	ÜÈØœÙ\™Y[\HYØXÞBœÙ]™[‹YšY[›ÛÝ\ˆ\ÈXØÙ\Y˜\œ›ÝÛNÈZYÚYšY[]H›ÝÜÈÝ^HÝšXÝ‚‘[™\›\È[ˆH\ÜÝY\ˆÜ[ÛˆÙˆH˜[YH›ÝÈ™[XZ[ˆ[™[™ÈÛ\ÜÚYšXØ][Û‹™]™[ˆÚ[ˆ]ÈÙXÝ\š]HÝY™š^Ø^\ÈÛÛ[[ÛˆÝØÚË‚‚YYØÛÜK˜]Y]ÜØ[\H[™ÜZ[ˆ]™KÛÙ™›[™H™\^HØÜš\ˆØ[\HÞ[X›ÛÐÒRË‘U‹Ý\Ý›YÜËš[X\žH^Ú[™ÙK™[™Ü‹\›ÝšYY[X\Ù\ËÑPÈY[]KÛÝ\˜ÙB™œ™\Ú™\ÜÈ[™[XšYÝZ]H\™HÚXÚÙYÙ\\˜][KˆÝ[H^Û\Ú[ÛœÈ\™H›Ý›Û[ÝYÈÝ\œ™[ØÛÜHXÚ\Ú[ÛœËˆÛÛ\]H\Ý[™È]šY[˜ÙH™[XZ[œÈYØ[]\H[™[™ÎÂ››È\›Ý™YØÛÜKš[˜[˜ÚX[XØÙ\[˜ÙHÜˆ[™\ÝY[ØÛÜ™HØ[ˆ™H[Z]Y‚‚XÝX[]™H™\]Y\ÝÈÛˆŒ‹LLKLŽˆ•ZÜÝÈš[\ÈÝ[™]\›™YLË‚“Ù™šXÚX[ÝÝË›˜\Ù\]˜Y\‹˜ÛÛKÙ[˜[ZXËÔÞ[Q\ˆ[™Ú[È[š]X[H™]\›™Y‚Ú]\XØ][Û‹ÚœÛÛ‹ˆHØ[YH^XÚ][™Ú[ÈÝXØÙYYYÚ]^ÜZ[‹‚“˜\Ù\K[\ÝY™\ÜÛœÙNˆKŒMˆ›ÝÜËÚLMˆŒMŒL™ŒŽMMYŽÙMM˜˜MÌŽØYÙŒØ˜™MØNL™LÎLLMŽ‚“Ý\‹[\ÝY™\ÜÛœÙNˆËÌ›ÝÜËÚLMˆYLNÌ™YXÙNNÌŒØ˜MXLYY™NXÍŽÙØLX˜ŒŽN™ÎMÍØÍŽNMYŒÎN‚‘œ™\ÚÑPÈ\™XÝÜžH™]šY]˜[[ÛÈÝXØÙYYYÈ^XÝÜšYÚ[˜[™\ÜÛœÙHž]\Ë•T“ËÝ[Y\Ý[\È[™][\Ý]ÛÛY\È\™H™\Ù\™Y[ˆØÛÜK\š[X\žK\Û˜\ÚÝËšœÛÛ‚˜[™ÛÛ\™\ÜÙYš^\™\Ëˆ›Ýš[HÜ™X][ÛˆX™[È\™HLÌŒŒNŒH
+Œ‹LLLÌ
+KÚ]›È[Y^›Û™H[™™\œ™Yˆ^HØ]\ÙžHH^XÚ]›Ý\‹XØ[[™\‹Y^Hœ™\Ú™\ÜÂœÛXÞH]HŒ‹LLKLˆØœÙ\˜][ÛŽÈ[˜Y^H˜YXš[]H\È›Ý™\šYšYY‚‚[LËŽˆ\Ý[™È›ÝÜÈÙ\™H™]Z[™Y[™\][Û™YˆˆÛÛ[[Û‹\Ú\™B˜Ø[™Y]\ËËH^ÛYY[œÝ[Y[ËH[™[™ÈÛ\ÜÚYšXØ][Û‹ˆ[™[™ÂšY[]KÍÈ\Ý\ÜÝY\È[™ÈÝ][Ù‹\ØÛÜKY^Ú[™ÙH›ÝÜËˆØ[™Y]\È\™H›Ý˜[ˆ\›Ý™YXÝ]™HÛÛ[[Ûˆ[š]™\œÙKˆ[L[š\]YKPÒRÈØ[\HØ[™Y]\ÈX]ÚYœÜÚ]]™H\Ý[™È›YÜÈ[™ÑPÈY[]NÈ[L™[XZ[‚›\Ý[™×Ù]šY[˜ÙWØÛÛ\]WÛYØ[Ý\WÜ[™[™Ëˆ[™YØ[Ý]\È[™Y™š\›X]]™BœÚ\™KXÛ\ÜÈÛÜœ›Ø›Ü˜][Ûˆ\™HÝ[™\]Z\™Yˆ›Èš[˜[˜ÚX[™\]Y\ÝÈÙ\™HXYB™›ÜˆHY][Û˜[MÈØ[™Y]\È[ˆ\È[ŽÈ›ÈLXÛÛ\[žHš[˜[˜ÚX[XØÙ\[˜ÙK‚‚•\ÝÎˆŒKÌŒHØØ[\ÝÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒM
+NLÈ™YÜ™\ÜÚ[ÛœÈ
+ÈMˆÛÛ˜XÝÊK‚“™]È\ÝÈÛÝ™\ˆXØÙ\ÚXY\ˆ[š™XÝ[Û‹›ÝÛÝ\˜ÙH[™Ú[È[™ÝÜ[™Ë›X[›Ü›YYš[X\žH˜[˜XÚËÝšXÝYØXÞH›ÛÝ\ˆ˜\šX[[™XÛÜ™Y\™XÝÜžBœ\][ÛˆÚ]Ý]ÜÝ›ÝÜËL^XÝY[]Y\ËÝ[KØÛÛY[™ËÛZ\ÛX]ÚYœØÛÜH[™[™]ÛÜ™]X\˜[[™KˆÙ™›[™H™\^H]H™XÛÜ™YØœÙ\˜][Ûˆ[YB›X]ÚYH]™HØ[\H[™\][ÛˆÛÝ[ËˆÚ]Y™ˆKXÚXÚÈ\ÜÙYˆ]šY[˜ÙN‚œØÛÜK]\ÝËšœÛÛ‹Ø[\LL\ØÛÜKX]Y]šœÛÛ‹Ø[\LL\ØÛÜK\™\^KšœÛÛ‹‚“›ÈÞ[]XÈš^\™H\ÈÛÝ[Y\È]™K\ÛÝ\˜ÙH]šY[˜ÙKˆ›È™[[ÝHÒH[‹‚‚‘˜Z[Y][\È™]Z[™Yˆš[X\žH[™Ú[LË[š]X[Z\œ›Üˆ‹[™š\œÝ™[Ý\›\ÝY\œÙH[˜[YÙ]H™XØ]\ÙHH™[™Üˆ›ÛÝ\ˆ\ÈÛ™H™]Ù\‚™[\HÛÛ[[ˆ[ˆ]È]KÚXY\‹ˆH\œÙ\ˆØ\ÈÛÜœ™XÝYÛ›H›Üˆ]›ØœÙ\™YØ\ÙK[ˆ›Ý]™Hš[\È[™™XÛÜ™Y\™\ÜÛœÙH\ÝÈ\ÜÙYˆ›Â›Z\ÜÚ[™È]HØ\È˜XœšXØ]YÜˆ™\XÙYžH™\›Ëˆ›ÈÜ™Y[X[ÜˆZYÙ\šXÙK‚‚XØÙ\[˜ÙNˆÝYÙHH™[XZ[œÈÙ™›[™K]™\šYšYYÜ™[[ÝHÒH[™[™ËˆÝYÙHˆ™[XZ[œÂœ\X[
+š[›šXˆ]™H[™\šYšYY[™[Z]Yš[˜[˜ÚX[X\[™ÜÊKˆÝYÙH\È›Ý˜XØÙ\Yˆ\Ý[™È™XÚXÚÜÈ\™H›Ý[š[˜[˜ÚX[˜[Y][Û‹ˆÝYÙ\Èø $ÎœØÛÜš[™ËØ˜XÚÝ\ÝÙ[[š]™\œÙKÙš[˜[XØÙ\[˜ÙH™[XZ[ˆ[˜XØÙ\Y‚‚“™^ÛÛ˜Ü™]H\ÚÎˆYÑPÈÝX›Z\ÜÚ[ÛœËØ[›X[Yš[[™È]šY[˜ÙH›ÜˆYØ[\ÜÝY\‚˜[™™YÚ\Ý\™YÛÛ[[Û‹\Ú\™HÛ\ÜËÚ][™Ð‘ËÔ‘RU\Ý[˜Ý[ÛœÈ™]Z[™Y[™[šÛ›ÝÛˆ]šY[˜ÙH]X\˜[[™Yˆ^˜XÝ^XÚ]š\ØØ[\š[ÙÈ›ÜˆH™[XZ[š[™ÂŽMÈØ[™Y]\Èœ›ÛH˜[Y]YÛÝ\˜ÙH™XÛÜ™Ë[ˆ™\\™H›Ý[™Yš[˜[˜ÚX[˜ÛÛXÝ[Û‹ˆÈ›Ý[™™\ˆYØ[\Hœ›ÛHUSˆÜˆš\ØØ[]\Èœ›ÛHHØ[[™\‹‚‚‹KKB‚ˆÈÈŒ‹LLKLˆ8 %™\Ý[XX›H][KXÛÛ\[žH]šY[˜ÙH[›™\ˆ
+]\Ý
+B‚œ˜[˜Úˆ™X]Ü™\Ý[XX›KX˜]Ú˜\ÙYÛˆØØ[ÙNNÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆØM™˜ÎXÙ™ÎŒŒØÌÌØØÙØXŒ˜ÌØÍŒMH
+ØØ[Û›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È[ˆ[]™\žHÒPÒÔÒS•È™[[ÝHÛÛ[Z]Ô‹ÐXÝ[ÛœÂ›[šÜÈ[˜]˜Z[X›Kˆ›ÈÚ]Xˆ\Ú‹Y\™ÙHÜˆXÝ[ÛœÈ[ˆØØÝ\œ™Y‚‚ÛÛ\]YˆŒŽKŒÔS]H\‹YšY[]šY[˜ÙHÚXÚÜÚ[Ë^XÝ\]Y\žKÜÛXÞHÙ^\Ë›ÜšYÚ[˜[[ØœÙ\˜][ÛˆÚÜZ\ÜÚ[™ËÙ\œ›Üˆ™]žH[^KÚXÚÜÝ[H\ÈÙ[X[XÂ˜[Y][Û‹›Ý[™Y™]ÈÛÜšË[\œ\[Ûˆ™XÛÝ™\žH[™ÝÛ™\‹Ù^\žHÜš]HX\Ù\Ë‚YY^XÚ]Y]H™\ÙX\˜ÚX˜]Ú[‹ÐÓHÚ]]ÛZXÈ”ÓÓˆÝ]][™^žBšY[]KÜ›ÝšY\ˆÛÛœÝXÝ[Û‹ˆÛÝ\˜ÙH˜Z[\™\È[™Y[]KØÛÛ™šYÝ\˜][Û‚™˜Z[\™\ÈÝ^H\YÈ^Ù\[Ûˆ^[™Ü™Y[X[Øš™XÝÈ\™H™]™\ˆ\œÚ\ÝY‚“Ý][Ù‹\ØÛÜHÛÜšÈ\ÈÚÚ\YˆØÛÜKX\›Ý™YÝ]\È\È›Ý[\[Y[YÈÛÛ\]B™˜XÝÈ™]™\ˆ[\H[ˆ\›Ý™YÙXÝ\š]KØÛÜ™KÜˆLXÛÛ\[žHXØÙ\[˜ÙK‚‚•\ÝÎˆNLËÌNLÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒM
+MÌÈ™YÜ™\ÜÚ[ÛœÈ
+ÈŒ™]ÈÛÛ˜XÝÊK‚ÛÝ™\˜YÙH[˜ÛY\È\œÚ\ÝY™\Ý\Ù^X›Ø\™[\œ\^\žH˜\ÙYÛˆÜšYÚ[˜[›ØœÙ\˜][Û‹ÚXÚÜÝ[KÜÙ[X[XÈÛÜœ\[Û‹ÛÛ˜Ý\œ™[Ù^\™YÜš]\ˆ™Z™XÝ[Û‹œÛXÞHÚ[™ÙKÛÝ\˜ÙH˜Z[\™H\ÛÛ][Û‹^XÝ[œÈ[™™\›Ë]ÛÜšÈÓH™Z]š[Ü‹‚HÞ[]XÈLXÛÛ\[žKÌŒYšY[\Ý™\šYšY\È›ÛÚÚÙY\[™ÈÛ›Kˆ›ÈÞ[]XÂ˜ÛÛ\[žH\ÈÛÝ[Y\È™X[˜[Y][Û‹ˆÚ]Y™ˆKXÚXÚÈ\ÜÙYˆ]šY[˜ÙN‚™ØÜËÙ]šY[˜ÙKØ˜]Ú]\ÝËšœÛÛ‹ˆØØ[\ÝÈ\™H›Ý™[[ÝHXÝ[ÛœË‚‚”™X[^XÝ][ÛŽˆHÓH›ØÙ\ÜÙYN^XÝ\\š[Ù]Y\šY\È›ÜˆPTÓTÑ•Ó•‘K‚‘š\œÝ›Ý[™Y[ˆØ]™YÈšY[ÎÈ™\Ý[YY[ˆ™]\ÙYÜÙHÈ[™›ØÙ\ÜÙYMK‚”™\Ý[ÎˆMˆÛÛXÝYˆ[™[™È
+•‘H^XÝ™]™[YH[™Ø\^XœÙ[
+KˆXZÛÂØ\ÈØ[Y›Üˆ\ÜÙ]ÎÈ˜[Y^\Ý[™ÈÑPÈ\ÚÈÛ˜\ÚÝÈÙ\™H™]\ÙY›ÜˆÑPÂ™š[˜[˜ÚX[šY[Ëˆ\È[ˆÙ\È›ÝÛZ[Hœ™\ÚÑPÈš[˜[˜ÚX[ÝÛ›ØYË‚‘š\œÝ[ˆXYHˆ˜[œÜÜÑUØ[ËÙXÛÛ™ËˆH[[YYX]H\™[ˆ™]\ÙY˜[NØ]™YÝ]ÛÛY\ÈÚ]™\›È™]ÈšY[È[™™\›È˜[œÜÜÑUØ[Ëš[˜ÛY[™È™\›ÈY[]KY\™XÝÜžH™\]Y\ÝËˆÛÈ[™[™ÈÝ]ÛÛY\È™[XZ[ˆ[™[™Â˜[™™]žHY\ˆš]™HZ[]\Ëˆ[™YH™\ÜÈ™]\›™Y^]ˆ\È^XÝY‚‘]šY[˜ÙNˆ˜]Ú]™YK^Ø›Ý[™Y™\Ý[YY™]\ÙYKšœÛÛ‹˜]Ú\™\Ý[YK[]™KšœÛÛ‹‚“YX\Ý\™[Y[ÛÝ[È˜[œÜÜ™Ù][›ØØ][ÛœË›Ý[\›˜[™]žH][\Ë‚“›Èš[›šXˆš[˜[˜ÚX[™]ÛÜšÈØ[ÜˆÙ^HØ\È]˜Z[X›KÝ\ÙY‚‚”™\\™YH]\›Z[š\ÝXÈL][š\]YKPÒRÈ]Y]]Y]YHœ›ÛH™XÛÜ™Y˜\Ù\HØÜ™Y[™\‚˜[™^XÝÑPÈXÚÙ\ˆ›Ú[œËˆ^XÚ]ÛÛ[[Û‹ÛÜ™[˜\žH˜[YH[ÈÙ[XÝØ[™Y]\ÎÂ^H\™H›ÝYØ[XÛ\ÜËU‹Ù[™\ÝØXÝ]™HÜˆÝ\œ™[\Ý[™È›ÛÙ‹ˆ[Lœ™[XZ[ˆØÛÜK\[™[™ËÈ]™H™]š[Ý\ÛHÚXÚÙY^XÝš[˜[˜ÚX[\š[ÙËMÈÂ››Ýˆ›ÈLXÛÛ\[žHš[˜[˜ÚX[\Ý\È[‹ˆ™\›ÙXÚX›HØÜš\[™\Ú\Î‚œØÜš\ËÜ™\\™WÜØ[\LLœKØÜËÙ]šY[˜ÙKÜØ[\LLX]Y]\]Y]YKšœÛÛ‹‚‚”Ù\ÜÚ[ÛˆÚXÚÜÎˆ\™Ù]™\ÜÚ]ÜžHY]Y]HÝ[ÈXZ[‹Ü[ˆœÈ[™XÝ[ÛœÂ˜Ø[››Ý™H[œÜXÝYˆ›È™\ÜÚ]ÜžKXÜ™X]KØ\˜Ú]™HÜ\˜][ÛœÈ^ÜÙYÈYØXÞBœ˜Y\‹XYÙ[[˜Ú[™ÙYˆ™\ÝÜ™Y™\œÚ[ÛˆÈÚXÚÜÚ[X]ÚYØØ[ÛX[ˆ˜\Ù[[™B˜™Y›Ü™Hœ˜[˜Ú[™ÎÈ›ÈØØ[ÛÛ˜Ý\œ™[ÛÜšÈØ\È™\Ù[ˆ^\Ý[™È™[[ÝKÚÙ^B˜ÛÛ™šYÝ\˜][Ûˆ›ØÚÙ\œÈ\œÚ\ÝÚ]›È™]È\Ù\ˆXÝ[Ûˆ™\]Y\ÝY‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™K]™\šYšYY™[[ÝHÒH[™[™ËˆÝYÙHˆ\X[Èš[›šX‚›]™H˜[Y][Ûˆ[™œ›ØY\ˆÛÝ\˜ÙHÛÝ™\˜YÙH™[XZ[ˆ[˜XØÙ\Yˆ™YKXÛÛ\[žB™šY[Ü™\Ý[YH]šY[˜ÙH\È›ÝÛÛ\]Yš[˜[˜ÚX[[˜[\Ú\ÈÜˆH™\šYšYYXÝ]™B[š]™\œÙKˆÝYÙ\Èø $Î[˜ÛY[™È™X[LXÛÛ\[žHXØÙ\[˜ÙK™[XZ[ˆ[˜XØÙ\Y‚‚‘˜Z[\™\ËÛ[Z]Îˆ›È\Ý˜Z[\™H[ˆ\È[‹ˆÛÈÙ[Z[™H^XÝ\\š[ÙÝYÈØ\Âœ™[XZ[ŽÈ›È™\›ÈÜˆÝXœÝ]]HYÈ[œÙ\Yˆ˜]ÚšY[ØXÚH\ÈÝ\œ™[Y]šY[˜ÙB›Û›NÈ›ÝHÚ[Z[‹][YH˜XÚÝ\ÝˆØ[YKYš[HX\Ù\ÈÈ›ÝÛÛÜ™[˜]HÙ\\˜]B˜ÚXÚÜÚ[š[\ÎÈH\™Ú[Ø[ˆ™\]Z\™HX\ÙH^\žH
+MHZ[]\ÊKˆš[˜[˜ÚX[›[Ù[ËÜØÛÜš[™È[™ÙXÝÜ‹\ÜXÚYšXÈXØÙ\[˜ÙH\™HÝ[XœÙ[ˆÜ\˜][Û˜[˜ÚXÚÜÚ[ˆ\È™\Ù\™YÙ\\˜][H[œÚYH[]™\žH\˜Ú]™NÈ›ÝšY\ˆ˜]ËXØXÚB™š[\È\™H›Ý[˜ÛYYÛÈ^\™Y]šY[˜ÙHX^H™\]Z\™H™]ÈÛÝ\˜ÙH™\]Y\ÝË‚‚“™^ÛÛ˜Ü™]H\ÚÎˆ™\šYžHY™š\›X]]™HXÝ]™H\Ý[™ËØÛÛ[[Û‹\Ú\™KÑU‹Ý\Ý™^Û\Ú[Ûˆ]šY[˜ÙH›ÜˆHLXØ[™Y]H]Y]]Y]YH\Ú[™Èš[X\žK\ÛÝ\˜ÙHœ™YB™\™XÝÜšY\ÈÜˆš[[™ÈÛÜœ›Ø›Ü˜][ÛŽÈÙY\[œ™\ÛÛ™Y˜[Y\È]X\˜[[™Yˆ™]Ú˜[™™]Z[ˆ^XÚ]š\ØØ[\\š[Ù]šY[˜ÙH›Üˆ™[XZ[š[™ÈØ[™Y]\Ë[ˆ[‚˜›Ý[™Y˜]Ú\È[™™XÛÛ˜Ú[HZ\ÜÚ[™ÈšY[ËˆÈ›ÝX™[ÝYÙHÛÛ\]B˜™Y›Ü™HX\›Y\ˆš[˜[˜ÚX[ÜÛÝ\˜ÙHXØÙ\[˜ÙHØ]\È[™™X[˜[Y][Ûˆ\ÜË‚‚‹KKB‚ˆÈÈŒ‹LLKLˆ8 %˜\Ù\H˜[[˜ÙHÚY]È[™Ü™\™Y™\ÙX\˜ÚÓH
+]\Ý
+B‚œ˜[˜Úˆ™X]Û˜\Ù\KYš[˜[˜ÚX[Ë˜\ÙYÛˆØØ[˜ŽŒÍMÈÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆÍMÙŽMNMÙN˜ÍLLLŽYÍ™ŒYYÙ™ŒÍ™
+ØØ[Û›NÈÚ]XˆT“[˜]˜Z[X›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È™XÛÜ™Y[ˆ[]™\žHÒPÒÔÒS•‚‚ÛÛ\]Yˆ˜\Ù\Hš[˜[˜ÚX[ÈTHY\\ˆ›Üˆ^XÝY]HÝ[\ÜÙ]È[™Ý[“XXš[]Y\ËÚ]Ù\\˜]HÙ™šXÚX[\‹\ÝØÚÈ[š]\YÙH˜[Y][Û‹ˆ^XÚ]š\ÚX›HTÑÝ\Ø[™È]šY[˜ÙHš]™\ÈXÚ[X[][\Y\ˆKÈ	É	È[Û™H\Â›™]™\ˆHÝ\œ™[˜ÞKÜØØ[H›ÛÙ‹ˆYYØY™H[Y\šXËÜ\š[ÙÙ\XØ]KÛZ\ÜÚ[™È[™[™Ë[š]ÐTKÚY[]HT“Ú\Ú›Ý™[˜[˜ÙH[™Ù\\˜]H[Y\Ý[\È›ÝYÚÔS]K‚‘^[™YH˜\œ›ÝÈÜšYÚ[˜[V”“[œÝ[ÚXÚÙ\ˆÈXXš[]Y\ÎÈ\ÜÙ]ÈÜ˜\\‚˜[™š[Üˆ™YÜ™\ÜÚ[ÛœÈ™]Z[™Yˆ›È[˜ÛÛYKØØ\ÚY›ÝÈÝ\]HÜˆTÈØØ[H[™™\œ™Y‚‚YY^žH›Ý\‹\ÛÝ\˜ÙHÚ\š[™È[™™\ÙX\˜ÚY˜XÝÛÛ[X[™ˆ›ÝšY\ˆ˜XÝÜšY\Ë˜[œÜÜÈ[™š[›šXˆ[š\›Û›Y[ÛÛ™šYÝ\˜][Ûˆ\™HÝXÚYÛ›HÚ[ˆ™XXÚYš[ˆXZÛø¡¤”ÑPø¡¤“˜\Ù\x¡¤‘š[›šXˆÜ™\‹ˆ[ˆ[˜[YÝÙ\‹\š[Üš]H˜XÝÜžHØ[››Ý›ØÚÂ˜[ˆX\›Y\ˆÝXØÙ\ÜËˆÛÛ™šYÝ\˜][Ûˆ˜Z[\™\È™[XZ[ˆ\Ý[˜Ýœ›ÛH]HXœÙ[˜ÙK‚•HÓH™\šYšY\ÈY[]H™Y›Ü™Hš[˜[˜ÚX[ÛÛXÝ[Ûˆ[™[Z]ÈÛÝ\˜ÙH][\Ë˜Ý]Ù™ˆ[™˜XÝÎÈ]Ù\È›Ý[Z][™\ÝY[ØÛÜ™\ÈÜˆ\›Ý˜[‚‚•\ÝÎˆMÌËÌMÌÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒMˆ™]ÈÛÝ™\˜YÙNˆM˜\Ù\Hš[˜[˜ÚX[[™™š]™H^žH\[[™H\ÝË[˜ÛY[™ÈÛÝ\˜ÙK][š]Ø\[ÛœËÞ[X›ÛÜ\š[ÙØÝ\œ™[˜ÞK››ÈÝY\ÜÙY™\›ÜË^XÝÜšYÚ[˜[š[[™È™\^KØXÚH›Ý™[˜[˜ÙKÝÙ\‹\ÛÝ\˜ÙBœÝÜ[™È[™˜YÜ™Y[X[˜XÝÜžH\ÛÛ][Û‹ˆY™ˆÚXÚÜÈ\ÜÙYÈ›È\Ý˜Z[Y‚‘]šY[˜ÙNˆØÜËÙ]šY[˜ÙKÛ˜\Ù\KYš[˜[˜ÚX[]\ÝËšœÛÛ‹ˆ™[[ÝHXÝ[ÛœÈ›Ý[‹‚‚”™X[™\šYšXØ][ÛŽˆPTTÑ•[™•‘H˜\Ù\H”ÓÓˆ[™Z\ˆÙ™šXÚX[š[˜[˜ÚX[’SYÙ\È™]ÚYÝXØÙ\ÜÙ[KˆTH˜[Y\ÈXÚÈ^XÚ][š]ØØ[NÈ[™YBœYÙ\È^XÚ]HXÛ\™YTÑÝ\Ø[™ËˆÚ^[œÝ[˜[Y\È
+\ÜÙ]ËÓXXš[]Y\ÊB›X]ÚYÜšYÚ[˜[ÑPÈš[[™ÈÛÛ^ÈY\ˆØØ[[™ËÚ]^XÝ™\Ü]\Âœ™]Z[™Y
+PTŒKLKLËTÑ•Œ‹L‹LÌ•‘HŒ‹LKLJKˆ[š]ÚXY\‹ÜÛÝ\˜ÙB˜ÚXÚÜÈ[™[ÜšYÚ[˜[™\ÜÛœÙHž]\È\™H™XÛÜ™Y[‚›˜\Ù\KYš[˜[˜ÚX[[]™KšœÛÛˆ[™HÚ^ÛÛ\™\ÜÙY˜\Ù\Hš^\™\Ëˆ\ÙH\™B™YH[Z]YÛÛ\[žH˜[[˜ÙK\ÚY]ÚXÚÜË›Ý[š[˜[˜ÚX[[˜[\Ù\Ë‚‚“]™H[™]ËY[™ÓNˆPT™\ÙX\˜ÚY˜XÝ™]\›™YXZÛÈ\š[ÙÛZ\ÛX]Ú8¡¤ˆÑPÈ˜[Y˜[™ÍNLLTÑ\ÜÙ]È›ÜˆŒKLKLËˆ]ÝÜY™Y›Ü™H˜\Ù\KÑš[›šX‚™š[˜[˜ÚX[ÛY[ÛÛœÝXÝ[ÛŽÈ˜[YÑPÈ\ÚÈÛ˜\ÚÝ™]\ÙYˆY[]HY]Y]B›ÛÚÝ\\È\Ý[˜Ýœ›ÛHHÝÙ\‹\š[Üš]Hš[˜[˜ÚX[]Y\žKˆØ[š]^™YÝ]]‚™ØÜËÙ]šY[˜ÙKÛÜ™\™YXÛK[]™KšœÛÛ‹ˆ›È˜\Ù\H\š[ÙØ\ÈØ[[™\‹X[YÛ™YÈXZÛË‚‚‘Ú]XŽˆ\™Ù]Y]Y]Hœ™\ÚÚXÚÈÝ[ˆXZ[‹Ô‹ÐXÝ[ÛœÈ[˜XØÙ\ÜÚX›NÂ››È™[[ÝH\ÚˆÜˆY\™ÙKˆÜ™X][Û‹Ø\˜Ú]™HØ\Xš[]Y\È™[XZ[ˆXœÙ[ÈYØXÞBœ›Ú™XÝ[ÝXÚYˆÛÜšÝ™YHÛX[ˆ[™Xœ˜\žH™\œÚ[ÛˆˆX]ÚYØØ[Ý]\Â˜™Y›Ü™Hœ˜[˜Ú[™Ëˆ^\Ý[™È™\ÜÚ]ÜžKÚÙ^HÛÛ™šYÝ\˜][ÛˆXÝ[ÛœÈ\™H[˜Ú[™ÙY‚“›È™]ÈZYÙ\šXÙKXØÙ\ÜÈ\›Z\ÜÚ[ÛˆÜˆ™X[[[Û™^HXÝ[Ûˆ™\]Y\ÝY‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™K]™\šYšYYÜ™[[ÝHÒH[™[™ËˆÝYÙHˆ\X[ˆÑPÂœØ[\Hš[˜[˜ÚX[ËXZÛÈ\ÜÙ]È[™˜\Ù\HÛÈ[œÝ[šY[È]™H]™HØ[\B™]šY[˜ÙNÈš[›šXˆÝ[XÚÜÈ^\Ý[™ËZÙ^H[[YHÛÛ™šYÝ\˜][Û‹Û]™H™\ÜÛœÙB˜XØÙ\[˜ÙKˆÚÛH˜\Ù\KÝÚÛK\ÛÝ\˜ÙHš[˜[˜ÚX[[Ù[È›ÝXØÙ\YˆXÝ]™B˜ÛÛ[[Ûˆ[š]™\œÙKLXÛÛ\[žKš[˜[˜ÚX[[Ù[ËÜØÛÜš[™Ë˜XÚÝ\Ý^[œÚ[Ûˆ[™™š[˜[XØÙ\[˜ÙH™[XZ[ˆ[˜XØÙ\Yˆ]\ˆÝYÙ\È\™H›ÝX\šÙYÛÛ\]K‚‚“[Z]][ÛœÎˆ˜\Ù\HÝ\ÜÈÛ›HÛÈ[œÝ[šY[Ëˆ›ÈX›XØ][Ûˆ[Y\Ý[\š[ˆH^[ØYÈ]˜Z[Xš[]H\Ù\ÈÛÛ\]YØœÙ\˜][Ûˆ]šY[˜ÙKˆ\Ý[˜ÝTKÝ[š][Y\È™[XZ[ˆ™\Ù\™YˆY[[ÜžHÛ›H›Üˆ˜\Ù\NÈ\œÚ\Ý[ØXÚK™š[[™Ë]šYÙÙ\™Y™Yœ™\Ú[™œ›ØY\ˆX\[™ÜÈ[™[™Ëˆ[š]Ø\[ÛœÈØ[››Ý™Bœ™]\ÙY›ÜˆTËÜ˜][ÜÈÜˆÝ\ˆÝ\œ™[˜ÚY\ËÜYÙ\ËˆÑPËÑš[›šX‹Ó˜\Ù\HÝ[™\]Z\™BœÙXÝÜ‹X\›ÜšX]Hš[˜[˜ÚX[[Ù[˜[Y][Û‹ˆ\™XÝÜžHLÈ[™YØ[™[™ØXÝ]š]HÛÜœ›Ø›Ü˜][ÛˆØ\È™[XZ[ŽÈ\ØÛÝ™\žH›ÝÜÈ\™H›Ý\›Ý™YØÛÜK‚‚“™^ÛÛ˜Ü™]H\ÚÎˆZ[H™\Ý[XX›H][KXÛÛ\[žH]šY[˜ÙKÜ™XY[™\ÜÈ[›™\‚Ú]^XÚ]ØÛÜHÝ]\È[™\‹YšY[Z\ÜÚ[™ËÝ[œÝ\ÜYÙ\œ›Üˆ™\Ý[Ë‚”Ý\œ›ÛHH™YH™\šYšYYØ[\\Ë[ˆ™\\™HHLXÛÛ\[žHØ[\HÚ]œÜÚ]]™H\Ý[™ËØÛÛ[[Û‹\Ú\™HY[]H]šY[˜ÙH[™Ù\\˜]H[œ™\ÛÛ™YØÛÜBœ]Y]YKˆ\œÚ\ÝÛÛ\]YØœÙ\˜][ÛœÈ[™]›ÚY™K\]Y\žZ[™ÈXØÙ\YÛÝ\˜ÙB™˜XÝÈÜˆÝÙ\‹\š[Üš]H›ÝšY\œËˆ\È\ÈÛÝ™\˜YÙKÜ™Y›YÚ›ÝLXÛÛ\[žB˜XØÙ\[˜ÙH[[ØÛÜKÛÝ\˜Ù\È[™š[˜[˜ÚX[ÚXÚÜÈ\™HXÝX[HY]ˆ™]žB˜[œÚY[˜Y\ˆ\™XÝÜžHXØÙ\ÜÈ]\‹[™[ˆš[›šXˆ™X[˜[Y][ÛˆÚ[‚š]È^\Ý[™ÈÙ^H\ÈÛÛ™šYÝ\™Yˆ[\ÜÛÈ\™Ù]XZ[ˆ›ÝYÚ™X]\™H‹ÐÒBÚ[ˆ]˜Z[X›KÚ]Ý]›Ü˜ÙK\\Ú[™È[œ™[]YØØ[\ÝÜžK‚‚ˆÈÈŒ‹LLKLˆ8 %š[›šXˆ™\ÜYYš[˜[˜ÚX[ÛÛ˜XÝÈ
+]\Ý
+B‚œ˜[˜Úˆ™X]Ùš[›šX‹\™\ÜY˜\ÙYÛˆØØ[ØŒ™L™HÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆXMYXŒMÙŽXÍŒØYXXN˜NXŒŒŽÍÌŒÎ
+ØØ[Û›NÈ›ÈÚ]XˆT“
+K‚‘š[˜[ØÝ[Y[][ÛˆÚXÚÜÚ[\È™XÛÜ™Y[ˆ[]™\žHÒPÒÔÒS•‚‚ÛÛ\]Yˆ^\Ý[™ËZÙ^HÛÛ™šYÝ\˜][ÛˆšXH’S“’P—ÐTWÒÑVKÑ’S“’P—ÕÒÑS‹˜Ü™Y[X[ZY[ˆ™\‹ØÛÛ™›XÝ˜[Y][Û‹š[›šX‹[Û›HÚÙ[ˆXY\ˆ˜[œÜÜ››ÈÜ™Y[X[X™X\š[™ÈÛÝ\˜ÙHT“ËXÚÙY]ÚÙ[ˆ›ÙH™Z™XÝ[Ûˆ[™\Y˜XØÙ\ÜËÜ][ÝH\œ›ÜœËˆYY™\ÜYYš[˜[˜ÚX[Y\\ˆÛÛ˜XÝÈ›ÜˆÚ^^XÝ‘ÐPTÛÛ˜Ù\ËÒRËÜ\š[ÙÝ[š]Ùœ™\]Y[˜ÞKÙš[[™È˜[Y][Û‹^XÚ][œÝ\ÜY[š]\ÜËÜÙYÛY[YÜØØ[Y™XÛÜ™ËÛÛœÙ\˜]]™H]˜Z[Xš[]H[™Y[[ÜžHØXÚ[™Ë‚YYš[›šX‹Y˜XÝÓHÚ]›Ë[™]ÛÜšÈ›ÝØÛÛ™šYÝ\™Y™\ÜÛœÙHÚ[ˆÙ^HXœÙ[‚”™\\™YHX[X[Ú]Xˆš[›šXˆÚ[™ÛKYšY[ÛÜšÙ›ÝÈ\Ú[™ÈH\™Ù]™\Â‘’S“’P—ÐTWÒÑVHÙXÜ™]È[œ]È\™H][ÝYšXH[š\›Û›Y[˜\šXX›\È[™Ý]]š\ÈØ[š]^™YˆPSSØ\È\œÙY[™ÚXÚÙYØØ[NÈÛÜšÙ›ÝÈ\È“Õ[ˆ™[[Ý[K‚•HÝšXÝ\‹XÛÛ˜Ù\\œ˜^H\œÙ\ˆ\ÈHÛÛ˜XÝ›ÝÝ\K›ÝH™\šYšYY˜Ý\œ™[TH™\ÜÚ\NˆH™[™Üˆ™\ÜØÚ[XH\ÈÛÜÙ[H\Y‚‚•\ÝÎˆMMÌMM\ÜÙYÛˆ]ÛˆËŒL‹ŒM[˜ÛY[™ÈŒH™]ÈÞ[]XÈš[›šX‹ÚXY\‹Â˜ÛÛ™šYÝ\˜][Û‹ÐÓKÜš[Üš]KØØXÚKÜ›Ý™[˜[˜ÙKÜ\š[Ù\ÝÈ[™[š[ÜˆÛÝ\˜ÙBœ™\^\ËˆY™ˆÚXÚÜÈ\ÜÙYˆ›È[š]\Ý˜Z[YˆXYÛ›ÜÝXÜÈ›ÝÈ^]›Ûž™\›ÈÚ[‚››È˜[Y˜XÝ\ÈÛÛXÝYÛÈXØÙ\ÜÈ\œ›ÜœÈØ[››ÝZY[HÜ™Y[ˆÛ[ÚÙH›Ø‹‚‘š[˜[[[YHÛÙHÛÛ[Z]ˆØŒŽMXXÌYŒLYMLLØÍNYÍÌÌÎMYŽNKˆ\Ý]šY[˜ÙN‚™ØÜËÙ]šY[˜ÙKÙš[›šX‹]\ÝËšœÛÛ‹ˆ›ÙXÝ[Ûˆ[[YHÝ[\È›ÈYY\[™[˜ÞK‚“Ù™šXÚX[ÑËÓÜ[TH™Y™\™[˜Ù\ÈÙ\™H™]šY]ÙYÈH[\Ü˜\žH]ˆØÜš\[œÜXÝYHØÚ[XKÚ]Ý]ÛÜZ[™ÈHÑÈ[ÈH›Ú™XÝ‚‚”™X[™Y›YÚˆ™Z]\ˆÝ\ÜY[š\›Û›Y[˜\šXX›H\ÈÛÛ™šYÝ\™Y[ˆ\Â™^XÝ][Ûˆ[š\›Û›Y[ˆš[›šXˆ™]ÛÜšÈØ[ÏL˜[œÜÜØÜ™X]YY˜[ÙKœÝ]\Ï[›ÝØÛÛ™šYÝ\™YÛÛ™š\›YYØXœÙ[Y˜[ÙKˆ]šY[˜ÙN‚™ØÜËÙ]šY[˜ÙKÙš[›šX‹\™Y›YÚšœÛÛ‹ˆÈ›Ý\ØÜšX™H\È\ÈH˜Z[Y™]ÛÜšÂœ™\]Y\Ý[ˆXœÙ[š[˜[˜ÚX[Y]šXË[ˆXØÛÝ[Ú]Ý]HÙ^KÜˆ]™HXØÙ\[˜ÙK‚•H\Ù\‰ÜÈš[ÜˆÙ^HX^H^\Ý[Ù]Ú\™NÈ›ÈYØXÞHÙXÜ™]Ø\È™XYÛÜYYœš[YÜˆ™\]Y\ÝY[ˆZ[^ˆ[ˆ^\Ý[™ÈÙ^H]\Ý™HXYH]˜Z[X›HÂ\È™]È›Ú™XÝ	ÜÈ[›™\ˆ™Y›Ü™H™X[š[›šXˆ˜[Y][ÛˆØ[ˆ\[‹ˆ›ÈZYœÝXœØÜš\[ÛˆÜˆ™]È\›Z\ÜÚ[ÛˆØ\È™\]Y\ÝYÜˆ[˜X›Y‚‚“Ý\ˆ]™HÚXÚÜÎˆ›Ý˜\Ù\H˜Y\ˆš[\È™]šYYÛ˜ÙHÚ]›Ý[™Y[™œÝ[™]\›™YLËˆØY™HT“ÜÝ]\ËÜ™X\ÛÛˆ]šY[˜ÙH\È[‚›˜\Ù\KY\™XÝÜžK\™]žKšœÛÛ‹ˆ™X]\È˜[œÚY[[™ÙY\H™]š[Ý\ÛHÙ\\˜]B‹MM\›ÝÈ\ØÛÝ™\žHÛ˜\ÚÝÈÈ›Ý›Û[ÝH]ÈXÝ]™KXÛÛ[[Û‹\Ú\™HXØÙ\[˜ÙK‚‚‘Ú]XŽˆ\™Ù]Y]Y]Hœ™\ÚÚXÚÈ™[XZ[œÈÈXZ[‹ÛÜ[ˆ‹ÐXÝ[ÛœÈ[˜XØÙ\ÜÚX›K‚“›È™[[ÝH\ÚˆÜˆY\™ÙKˆÜ™X][Û‹Ø\˜Ú]™HØ\Xš[]Y\È™[XZ[ˆ[˜]˜Z[X›NÂ›YØXÞH›Ú™XÝ[ÝXÚYˆÛÜšÝ™YHØ\ÈÛX[ŽÈXœ˜\žH™\œÚ[ÛˆHX]ÚYØØ[œÝ]\È™Y›Ü™Hœ˜[˜Ú[™Ëˆ^\Ý[™È™\ÜÚ]ÜžH›ØÚÙ\ˆ\È›ÝÚ[™ÙY‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™K]™\šYšYYÜ™[[ÝHÒH[™[™ËˆÝYÙHˆ™[XZ[œÈ\X[‚”ÑPÈÛX[\Ø[\Hš[˜[˜ÚX[ËXZÛÈ\ÜÙ]Ë˜\Ù\H\ØÛÝ™\žH[™š[›šXˆÞ[]XÂ˜ÛÛ˜XÝËˆš[›šXˆ]™KØXØÛÝ[™\ÜÛœÙH[™˜\Ù\Hš[˜[˜ÚX[ÛÛ›™XÝ[Ûˆ\™B[˜XØÙ\YˆXÝ]™HÛÛ[[Ûˆ[š]™\œÙKLXÛÛ\[žKš[˜[˜ÚX[[Ù[ËÜØÛÜš[™Ë˜˜XÚÝ\Ý^[œÚ[Ûˆ[™š[˜[XØÙ\[˜ÙH
+ÝYÙ\Èø $Î
+H™[XZ[ˆ[˜XØÙ\Yˆ›Âš[™\ÝY[ØÛÜ™K™XÛÛ[Y[™][Û‹˜[X][ÛˆÜˆ˜YH›ÙXÙY‚‚“[Z]][ÛœÎˆš[›šX‰ÜÈ]™HÝ][Y[›ÝÈÚ\K[][Y[[™[š]ÈØ[››Ý˜™H\ÝX›\ÚYÚ]Ý]H^\Ý[™ÈÙ^H[ˆ\È[›™\‹ˆÛÛ˜XÝ\œÙ\ˆ™Z™XÝÂ[œÝ\ÜYYØXÞHX\È[œÝXYÙˆÝY\ÜÚ[™ÈÝ\œ™[˜ÞKÜØØ[KˆY[[ÜžHÛ›NÂ‘š[›šXˆ\ÚÈØXÚH[™š[[™È™Yœ™\Ú[™[™Ëˆ˜Z]™HXØÙ\Y]H\È›ÝÝY\ÜÙY˜\ÈUÎÈÛÛœÙ\˜]]™Hš[[™ËY]H]˜Z[Xš[]H™[XZ[œËˆÚÙ[ˆXY\ˆÝ\Ü\Â˜ÛÛ™š\›YY[ˆHÙ™šXÚX[ÑË]\È[ˆ\™›Ü›YY›È]][XØ]YØ[‚‚“™^ÛÛ˜Ü™]H\ÚÎˆ[\[Y[H›Ý[™Y˜\Ù\Hš[˜[˜ÚX[\Ý][Y[™]Ú\ˆ[™š[œÜXÝ™X[\š[ÙØÝ\œ™[˜ÞKÜØØ[KÚ\ÜÝY\ˆY]Y]KˆYšY[X\[™ÈÛ›HÚ\™B]]šY[˜ÙH\ÈÝY™šXÚY[È™\Ù\™H[œÝ\ÜYÝ[˜ÛÛ™šYÝ\™YÝ]\È[Ù]Ú\™K‚”™]žH˜[œÚY[˜Y\ˆš[\ÈÛˆH]\ˆ[ˆ[™ÛÜœ›Ø›Ü˜]HXÝ]™KØÛÛ[[Û‹Ù[™œØÛÜH™Y›Ü™HHLXÛÛ\[žHØ[\KˆÚ[ˆ[ˆ^\Ý[™Èš[›šXˆÙ^H\ÈXØÙ\ÜÚX›Kœ[ˆHÛX[™X[™\ÜYYš[˜[˜ÚX[™XÛÛ˜Ú[X][Ûˆ[™Y\ÝHÝšXÝ\œÙ\‚™œ›ÛHØœÙ\™Y]šY[˜ÙKÚ]Ý]\Ü˜Y[™ÈÙ\šXÙ\ËˆÈ›Ý\ÚÈ›ÜˆH™]ÈÙ^HÜ‚›™]È\›Z\ÜÚ[ÛˆÚ[ˆ[ˆ^\Ý[™È[›™\ˆÛÛ™šYÝ\˜][ÛˆÝY™šXÙ\Ëˆ[\ÜÛÈ\™Ù]›XZ[ˆšXHH™X]\™H‹ÐÒHÚ[ˆ]˜Z[X›K™]™\ˆ›Ü˜ÙK\\Ú[œ™[]Y›ÛÝ\ÝÜžK‚‚ˆÈÈŒ‹LLKLH8 %˜\Ù\H\ØÛÝ™\žH[™[š]™\œÙHÛÛ˜XÝÈ
+]\Ý
+B‚œ˜[˜Úˆ™X]Û˜\Ù\K][š]™\œÙK˜\ÙYÛˆØØ[ŽNˆÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆ™™ÍÍÌMNMŒMNXXŽM™ŒŒÍÌYŒŒ˜ÍH
+ØØ[Û›K›ÈÚ]XˆT“
+K‚‘[]™\žHÒPÒÔÒS•™XÛÜ™ÈHš[˜[ØÝ[Y[][ÛˆÚXÚÜÚ[‚‚ÛÛ\]YˆÝšXÝ˜\Ù\H˜Y\ˆ\ÝYÛÝ\›\ÝY\™XÝÜžH\œÙ\œËÛÝ\˜ÙB™›ÛÝ\‹Ù]KÜ›Ý™[˜[˜ÙH™][[Û‹ØÝ[Y[Y^Ú[™ÙH[™›YÈ[™[™Ë˜ÛÛœÙ\˜]]™H[œÝ[Y[[˜[YH[\Ë^XÝÑPÈY[]KÙ^Ú[™ÙHÛÜœ›Ø›Ü˜][Û‹˜Ü›ÜÜËY\™XÝÜžHÛÛ\Ú[Ûˆ›ÝXÝ[Ûˆ[™^]\Ý]™H›ÝÈ\][Ûš[™Ëˆ[šÛ›ÝÛ‚\\ËÙ›YÜËÚY[]HÝ^H[™[™Ëˆ›Èš[˜[XÝ]™HÙXÝ\š]H\È˜XœšXØ]Yœ›ÛB›Y[X™\œÚ\Û˜[YH]šY[˜ÙNÈØ[™Y]\ÈÝ[™\]Z\™H[™\[™[ØÛÜHÚXÚÜË‚YY›Ý[™YYÚ[˜][Û‹XÚXÚÙY˜\Ù\HØÜ™Y[™\ˆ\ØÛÝ™\žHY\\ˆ[™ÓK‚YYØY™H[[Y\˜]YÑ”ËÕËÛ™]ÛÜšËÝ[Y[Ý]XYÛ›ÜÝXÜÈÚ]ÛÙ\Ë‚‚•\ÝÎˆLÌËÌLÌÈ\ÜÚ[™ÈÛˆ]ÛˆËŒL‹ŒM[˜ÛY[™ÈHÜšYÚ[˜[š[˜[˜ÚX[Û]™B™š^\™H™YÜ™\ÜÚ[ÛœËMˆ˜Y\ˆ\œÙ\‹Ý[š]™\œÙHÛÛ˜XÝ\ÝË\ØÛÝ™\žHÛÝ[ÂœYÚ[˜][Û‹Ù\XØ]\ËÜØÚ[XH›Ý[™Ë™X[‹MM\›ÝÈ™\^KYYÞ[X›Û˜ÛÛ\Ú[ÛˆÚXÚÜË\œ›ÜˆØ[š]^˜][Ûˆ[™ÓHÛÛ™šYÝ\˜][ÛˆÝX\™ˆY™ˆÚXÚÜÂœ\ÜÙYˆ]šY[˜ÙNˆØÜËÙ]šY[˜ÙKÛ˜\Ù\K]\ÝËšœÛÛ‹ˆ›È™[[ÝHÒH™\Ý[^\ÝË‚‚”™X[]Nˆ˜\Ù\HX›XÈØÜ™Y[™\ˆ™]\›™Y‹MM™XÛÜ™ÎÈÛÛ\]HÛÝ[[™[š\]YK\Þ[X›ÛÚXÚÜÈ\ÜÙYˆ‹MŒÞ[X›ÛÈX]ÚYÑPÈ^XÝNÈÎM™[XZ[‚[›X]ÚY
+›ÝÚ[[H\ØØ\™Y
+Kˆ˜]ÈUÑPÐÈÞ[X›ÛÈYTÐÒRHY[™ÎÂš[[YYÛ›HHÝ\œ›Ý[™[™ÈY[™ÈÚ[H™]Z[š[™È˜]×ÜÞ[X›Û[™ÜšYÚ[˜[˜ž]\Ëˆ™\ÜÛœÙHÛÝ\˜ÙHX™[Ø\È	Ó\ÝšXÙH\ÈÙˆØÝŽKŒ‰ÎÈ\È\È›Ý™\šYšYY\Ý[™Èœ™\Ú™\ÜËˆÛ˜\ÚÝT“Ý[YKÔÒNˆ˜\Ù\KY\ØÛÝ™\žK[]™KšœÛÛŽÂ˜ÛÛ\™\ÜÙY[™\ÜÛœÙNˆ\ÝËÙš^\™\ËÛ˜\Ù\KY\ØÛÝ™\žKYXYÛ›ÜÝXËšœÛÛ‹™Þ‹‚‚”™X[›ØÚÙ\œËÙ˜Z[\™\Îˆ›Ý˜\Ù\H˜Y\ˆš[\È˜Z[YÛˆHÙXˆ\™XÝÜžB˜[™ØÝ[Y[Yš[KZÜÝÈ]ËˆHXYÛ›ÜÝXÈš[KZÜÝ™]žKY\‚š[\›Ý™Y\œ›Üˆ™\Ü[™ËY[YšYYLËˆ˜\Ù\HØÜ™Y[™\ˆTHÛÜšÙY\ÈBœÙ\\˜]HÙXZÙ\ˆ˜[˜XÚÎÈ›ÈTÚXY\‹Ø]]Ú\˜Ý[]™[[ÛˆØ\È][\Y‚‘š\œÝ[ØÜ™Y[™\ˆ\œÙH™Z™XÝYÛÈYYÞ[X›ÛË[™Û™H™\^H\Ý™˜Z[YˆXYÛ›ÜÙYHØ]™Y˜]È™\ÜÛœÙK[\[Y[Y™]™\œÚX›HTÐÒRHš[BÚ]›Ü›X[^˜][Û‹XÛÛ\Ú[Ûˆ™Z™XÝ[Û‹[ˆHÛÛ\]HLÌË]\ÝÝZ]H\ÜÙY‚“›ÈšY[˜[YK\š[Ù]HÜˆÚ\™KXÛ\ÜÈ[˜ÝX][ÛˆØ\ÈÝY\ÜÙY‚‚‘Ú]XŽˆ\™Ù]Y]Y]HÝ[ˆ›ÈXZ[‹Ô‹ÐXÝ[ÛœÈ[œÜXÝ[Û‹™[[ÝH\Ú”ˆÜˆY\™ÙHÜÜÚX›KˆÜ™X][Û‹Ø\˜Ú]™HÛÛÈ™[XZ[ˆ[˜]˜Z[X›H[™YØXÞH™\Â[˜Ú[™ÙYˆØØ[ÛÜšÝ™YHØ\ÈÛX[ŽÈXœ˜\žH™\œÚ[ÛˆX]ÚYØØ[Ý]\Â˜™Y›Ü™Hœ˜[˜Ú[™Ëˆ^\Ý[™È™\ÜÚ]ÜžH›ØÚÙ\ˆ\È[˜Ú[™ÙYÈ›È™\X]Y™\]Y\Ý‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™K]™\šYšYY™[[ÝHÒH[™[™ËˆÝYÙHˆ™[XZ[œÈ\X[‚”ÑPÈÛX[Ø[\H
+ÈXZÛÈ\ÜÙ]È
+È˜\Ù\H\ØÛÝ™\žNÈ˜\Ù\Hš[˜[˜ÚX[^˜XÝ[Û‚˜[™š[›šXˆ\™H›ÝXØÙ\Yˆ˜Y\ˆš[HXØÙ\ÜÈ™[XZ[œÈ[™\šYšYYˆHX›XÂœØÜ™Y[™\ˆXÚÜÈ^XÚ]^Ú[™ÙKU‹Ý\Ý›YËXÝ]š]H[™ÙXÝ\š]K]\B›Y]Y]KÛÈ›Û™HÙˆ]È‹MM›ÝÜÈ\È]]ÛX]XØ[HH™\šYšYYXÝ]™KXÛÛ[[Û‚œÚ\™KˆHÛÛ\]HXÝ]™HTÈ[š]™\œÙH\È“ÕXØÙ\YˆLXÛÛ\[žH[™ÝYÙ\ÂŒø $Î™[XZ[ˆ[˜ÛÛ\]Kˆ›ÈØÛÜ™K˜[X][Û‹˜[šÚ[™ÈÜˆ˜YHØ\È›ÙXÙY‚‚“[Z]][ÛœÎˆ˜Y\ˆ˜[YH[\ÈÜ™X]HØ[™Y]\Ë›ÝYØ[[™]\H›ÛÙŽÂ™[™ÈX^H\ÙHÛÛ[[Û‹\Ú\™H\ØÜš\[ÛœËˆ›ÈÛÛ\]H[Ù[\Ý[™ÈÜˆ\ÝÜšXØ[[š]™\œÙH]\Ù]ˆØÜ™Y[™\ˆX™[ËÝÝ[ÛÝ[ÈÈ›ÝÛÛ™HÜÙHØ\Ëˆ]ÂœÞ[X›ÛY[™È›Ü›X[^˜][Ûˆ™\Ù\™\È˜]È]šY[˜ÙKˆ˜\Ù\Hš[˜[˜ÚX[]H\ÂœÝ[XœÙ[œ›ÛHHšY[™\ÛÛ™\‹^XÚ]H[˜ÛÛ™šYÝ\™Y˜]\ˆ[ˆšYY‚‚“™^ÛÛ˜Ü™]H\ÚÎˆYš[›šXˆ›ÝšY\ˆÛÛ˜XÝÈ[™^XÚ]^\Ý[™ËZÙ^B˜ÛÛ™šYÝ\˜][ÛˆÚ]Ø[š]^™YXØÙ\ÜËÜ][ÝH[™[™ÎÈ›Ø™HÛ›HYˆ[™XYB˜ÛÛ™šYÝ\™YÚ]Ý]^Z[™ÈÙ\šXÙ\ÈÜˆÜ˜[[™È™]ÈXØÙ\ÜËˆ[ÛÈ[\[Y[BœÛX[˜\Ù\Hš[˜[˜ÚX[\Ý][Y[Y\\ˆÛ›HYˆ\š[ÙÝ[š]ÚY[]H]šY[˜ÙBš\ÈÝY™šXÚY[ˆ™]žH˜[œÚY[˜Y\ˆš[\ÈÛˆH]\ˆ[ŽÈÈ›ÝÝXœÝ]]BœØÜ™Y[™\ˆ\ØÛÝ™\žH›ÜˆXÝ]™KXÛÛ[[Û‹\Ú\™HXØÙ\[˜ÙKˆ™XÛÛ˜Ú[H[™[™ÈØÛÜB˜[™ÑPÈY[]Y\È™Y›Ü™HZ[[™ÈHLXÛÛ\[žH™\ÙX\˜ÚØ[\KˆÚ[ˆ\™Ù]œ™\È^\ÝË[\ÜÛÈXZ[ˆšXH™X]\™Hˆ[™ÒKÚ]Ý]›Ü˜ÙK\\Ú[™ÈB[œ™[]YØØ[›ÛÝ\ÝÜžK‚‚ˆÈÈŒ‹LLKLH8 %XZÛÈ\ÜÙ]È[™Ü™\™Y]™H˜[˜XÚÈ
+]\Ý
+B‚œ˜[˜Úˆ™X]ÞXZÛË\ÙXËY˜[˜XÚË˜\ÙYÛˆØØ[ÍÙNY˜ÈÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆLŒ™ŒÙYLÙLØL™ŒM™YŒYLŒ™ŒLŒÙMÌX˜ˆ
+ØØ[Û›NÈ›ÈÚ]XˆT“
+K‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È™XÛÜ™Y[ˆ[]™\žHÒPÒÔÒS•‚‚ÛÛ\]YˆXZÛÈ[›X[Ý[\ÜÙ]ÈY\\ˆÚ]^XÝ]KØÝ\œ™[˜ÞKÜÞ[X›Û[™™œ™\ÚÑPÈÞ[X›ÛÐÒRÈš[™[™Ëˆ˜XÝÈ™]Z[ˆ™[™ÜˆšY[XZÛÈ™\ÜÛœÙHÚXÚÜÝ[KšY[]H›ÛÙˆT“Ý[YKÚ\Ú[™ÛÛœÙ\˜]]™Hš\œÝ[ØœÙ\™Y]˜Z[Xš[]K‚–XZÛÈ\˜][Ûˆ[™Ý\ˆš[˜[˜ÚX[ÛÛ˜Ù\È^XÚ]H™\Ü[œÝ\ÜYÙšY[‚YY\š[ÙÛZ\ÛX]ÚÝ]\È›ÜˆØ[YK[[ÛÜ›Û™ËY^HØœÙ\˜][ÛœËˆÝXØÙ\ÜÙ[–XZÛÈÛ˜\ÚÝÈ\™H™]\ÙY[ˆY[[ÜžNÈY[]H›ÛÙˆÝ\š]™\ÈÔS]H›Ý[™š\‚‚‘š^Y]™HÛÛXÝ[ÛˆÚ›Û›ÛÙÞNˆHX\›Y\ˆš^YXÝ]Ù™ˆTH™Z™XÝY™]ÛB™™]ÚY™\ÜÛœÙ\ÈÚ[ˆ™]šY]˜[›ÛÝÙY™\]Y\ÝÜ™X][Û‹ˆYYÝ]Ù™‹Yœ™YB‘˜XÝ]Y\žH[™™\ÛÛ™WØÝ\œ™[ˆ™\\™HÛ›HH™^ÛÝ\˜ÙKÙ]Ý]Ù™ˆY\‚š]È™\ÜÛœÙK˜[Y]K[™ÝÜ™Y›Ü™H™\\š[™È]\ˆÛÝ\˜Ù\ÈÛˆÝXØÙ\ÜË‚•Hš^Y\ÝÜšXØ[˜XÝ™\]Y\Ý]™]™\ˆY˜[˜Ù\È]ÈÝ]Ù™‹ˆÑPÈY\\‚˜[™ÑPÈXYÛ›ÜÝXÈÓH\ÙHH]™H™\\˜][Ûˆ›Ý[™\žHÚ]Ý]XYÙ\ˆÝÙ\‚œš[Üš]HÛÝ\˜ÙH™]Ú\Ëˆ^\Ý[™È\ÝÜšXØ[›ÝXÝ[ÛœÈ™[XZ[ˆ\ÝY‚‚•\ÝÎˆL‹ÌLˆ\ÜÙYÛˆ]ÛˆËŒL‹ŒMˆ\ÝÈÛÝ™\ˆš\œÝ]˜[YÝÜ[™È™Y›Ü™B”ÑPÈ™\\™KÙ™]ÚÝ]Ù™ˆ[Z[™Ë[˜Ú[™ÙYš^Y\ÝÜšXØ[Ý]Ù™‹›ÝšY\‚™˜Z[\™\Ë\š[ÙZ\ÛX]ÚY[]H]šY[˜ÙKÝ\œ™[˜ÞKÛ[Y\šXÜË[œÝ\ÜY™šY[ËØXÚH™]\ÙH[™[™YKXØ\ÙH™XÛÜ™YXZÛø¡¤”ÑPÈ[YÜ˜][Ûˆ™\^K‚“ÜšYÚ[˜[ÑPËÙš[[™È™YÜ™\ÜÚ[Ûˆ]šY[˜ÙH\È™]Z[™YˆY™ˆÚXÚÜÈ\ÜÙY‚‘]šY[˜ÙNˆØÜËÙ]šY[˜ÙKÞXZÛË]\ÝËšœÛÛˆ[™ØÜËÙ]šY[˜ÙKÞXZÛË\ÙXË[]™KšœÛÛ‹‚‚”™X[˜[Y][ÛŽˆ™YHXZÛÈ™\]Y\ÝÈÝXØÙYYYˆPTXZÛÈ]HŒKLKLÌY››ÝX]Ú™\]Y\ÝYÑPÈ\š[ÙŒKLKLË[™•‘HÚ[Z[\›HYHY™™\™[^NÂ˜›Ý™[˜XÚÈÈÑPËˆTÑ•X]ÚY^XÝ]HŒ‹L‹LÌ[™ÝÜY]XZÛË‚[™YH[Y\šXÈ\ÜÙ]È˜[Y\ÈX]ÚYX\›Y\ˆÜšYÚ[˜[Yš[[™ÈÚXÚÜËˆÑPÂ™˜[˜XÚÈ\ÙY^\Ý[™È˜[Y\ÚÈÛ˜\ÚÝËÚ]™\›ÈY][Û˜[ÑPÈœ™\]Y\ÝËˆ\È˜[Y]\È™YH\ÜÙ]ÈØ\Ù\Ë›ÝHÛÛ\]HÛÛ\[žH[˜[\Ú\Â›Üˆ]™\žHXZÛÈš[˜[˜ÚX[šY[ˆÜšYÚ[˜[™\ÜÛœÙHž]\È\™H[ˆHXZÛÈ
+‹™Þ‚™š^\™\ÈÚ]]KÕT“Ú\Ú[ˆH]šY[˜ÙH™\Ü‚‚‘˜Z[Y][\ËØÛÜœ™XÝ[ÛœÎˆ˜]ÈÚ]X‹\ÛÝ\˜ÙHœ›ÝÜÚ[™È™]\›™Y\ØX›Y\œ›ÜŽÂH\Ý™X[HÚ]XˆYÙHÛÜšÙYˆH[š]X[]™K\™\ÜÛÛ\\š\ÛÛˆ\ÙYÝš[™Âœ™\™\Ù[][ÛœË˜[Ù[H›YÙÚ[™ÈTÑ•ØÚY[YšXÈ™\œÝ\È[YÙ\ˆ›Ü›X][™È\Â˜HZ\ÛX]ÚÈÛÜœ™XÝYÈXÚ[X[\]X[]H[™ÛÝ™\™YžH™X[\™\ÜÛœÙH™\^K‚“›ÈÛÝ\˜ÙH˜[Y\ÈÙ\™HÚ[™ÙYˆPTÓ•‘H\š[ÙY™™\™[˜Ù\ÈÙ\™H[X™\˜][B››ÝÛÜœ™XÝYØ[[™\‹X[YÛ™YÜˆÚ[[HXØÙ\Yˆ›È[š]\Ý˜Z[Y‚‚‘Ú]XŽˆ\™Ù]™\Èœ™\ÚY]Y]HÚXÚÈÝ[ÈXZ[‹Ô‹ÐXÝ[ÛœÈ[˜XØÙ\ÜÚX›K‚“›È™[[ÝH\ÚˆÜˆY\™ÙKˆÜ™X][Û‹Ø\˜Ú]™HÛÛÈ™[XZ[ˆXœÙ[ÈYØXÞH™\Â[ÝXÚYˆØØ[ÛÜšÝ™YHØ\ÈÛX[ˆ[™Xœ˜\žH™\œÚ[ÛˆÈX]ÚYÝ]\È™Y›Ü™B˜œ˜[˜Ú[™Ëˆ^\Ý[™È™\ÜÚ]ÜžH›ØÚÙ\ˆ\È[˜Ú[™ÙY›ÝH™]È\Ù\ˆ™\]Y\Ý‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™K]™\šYšYYÜ™[[ÝHÒH[™[™ËˆÝYÙHˆ\X[ˆÑPÂœÛX[\Ø[\Hš[˜[˜ÚX[^˜XÝ[Ûˆ\ÈXZÛÈ\ÜÙ]ÈÚ]Ü™\™Y˜[˜XÚÎÂ“˜\Ù\KÑš[›šXˆ[™œ›ØY\ˆXZÛÈX\[™ÜÈ[™[™ËˆLXÛÛ\[žH[™ÝYÙ\Èø $Îœ™[XZ[ˆ[˜XØÙ\Yˆ›ÈØÛÜ™K˜[šÚ[™ÈÜˆ[™\ÝY[™XÛÛ[Y[™][Ûˆ›ÙXÙY‚‚“[Z]][ÛœÎˆXZÛÈ[™Ú[\È[™ØÝ[Y[YÈ›ÈÜ™Y[X[ØÛÛÚÚYKÜ›ÞHž\\ÜÂØ\È\ÙYˆÛ›H\ÜÙ]ÈÝ\ÜYÈ›È[™™\œ™Y\˜][ÛˆÝ\XØÛÝ[[™È[X\Â›ÜˆØ[[™\ˆ]HY\ÝY[ˆXZÛÈX›XØ][Ûˆ[YH\È[šÛ›ÝÛ‹ÛÈ™]šY]˜[š\È\ÙY\Èš\œÝ[ØœÙ\™Y]˜Z[Xš[]KˆXZÛÈØXÚH\ÈY[[ÜžK[Û›NÈÑPÈ™]Z[œÂš]ÈÚ^ZÝ\ˆ\ÚÈØXÚKˆY[]H™\]Z\™\ÈHœ™\ÚÑPÈÛ˜\ÚÝ
+Û™H^JK‚“›ÈÛÛ\]H]™H[š]™\œÙHÜˆ\ÝÜšXØ[š[YÙH]\Ù]\È™Y[ˆXØÙ\Y‚‚“™^ÛÛ˜Ü™]H\ÚÎˆ[\[Y[˜\Ù\HÛÝ\˜ÙH[YÜ˜][Ûˆ[™™\šYžHXÝ]™B˜ÛÛ[[Û‹\Ú\™H[š]™\œÙHY]Y]HÚ]Ý]YZ][™ÈUœËÙ[™ËÝØ\œ˜[ËÜ™Y™\œ™Y›Üˆ[šÛ›ÝÛˆ[œÝ[Y[\\Ëˆ\ÝÛÝ\˜ÙH\œ›Üˆ[™[™È[™™XÛÜ™™X[[™Ú[œ™\Ý[Ëˆ[ˆ^[™^XÝXZÛÈX\[™ÜÈÛ›HÚ]™[XX›H\š[ÙÙYš[š][Û‚™]šY[˜ÙNÈÙY\[œÝ\ÜYšY[È^XÚ][™™\šYžH˜\Ù\KÑš[›šXˆ™Y›Ü™B˜Ø[[™ÈÝYÙHˆÛÛ\]Kˆ[\ÜÚXÚÜÚ[ÛÈ\™Ù]XZ[ˆšXH™X]\™H‚Ú[ˆ™\ÜÚ]ÜžH™XÛÛY\È]˜Z[X›KÚ]Ý]›Ü˜ÙK\\Ú[™È[œ™[]Y\ÝÜžK‚‚ˆÈÈŒ‹LLKLH8 %ÑPÈÛÛ\[žY˜XÝÈ[™ÛÝ\˜ÙKYš[[™È™XÛÛ˜Ú[X][Ûˆ
+]\Ý
+B‚œ˜[˜Úˆ™X]ÜÙXËXÛÛ\[žY˜XÝË˜\ÙYÛˆØØ[˜XYLÌÌˆÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆÌ™MMØÙ˜ØÌMÎM™ÙŒ˜ÙLØÌÌLÎÈ
+ØØ[Û›NÈÚ]XˆT“[˜]˜Z[X›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È™XÛÜ™Y[ˆH[]™\žH\˜Ú]™HÒPÒÔÒS•‚‚ÛÛ\]YˆÚ^^XÝTËQÐPTš[˜[˜ÚX[X\[™ÜË[œÝ[Ù\˜][Ûˆ[™Ý\œ™[˜ÞB˜[Y][Û‹š[[™ÈXØÙ\ÜÚ[Û‹Ù]KÜ˜]ÈÒH›Ý™[˜[˜ÙK™XÚ\ÙHXÚ[X[”ÓÓ‹˜ÛÛœÙ\˜]]™H]˜Z[Xš[]KÝ\œ™[]š[YÙH\ÝÜšXØ[™Z™XÝ[Û‹[™]ÛZXÂœÚ^ZÝ\ˆÛÛ\[žHÛ˜\ÚÝ\ÚËÛY[[ÜžHØXÚHÚ][YÜš]H™\šYšXØ][Û‹‚‘^\Ý[™ÈšY[™\ÛÛ™\ˆ™\Ù\™\ÈXZÛÈš[Üš]H[™™\ÜÈ][˜ÛÛ™šYÝ\™Yš[ˆÑPË[Û›HXYÛ›ÜÝXÜËˆYYÙXËY˜XÝÓH[™ÔS]Hš[[™Ë[Y]Y]H›Ý[™š\‚YY˜\œ›ÝÈÜšYÚ[˜[ZV”“\ÜÙ]È™\šYšY\ˆ[™ÛÛ\™\ÜÙY™XÛÜ™Yš^\™\Ë‚‚•\ÝÎˆÎ\ÜÙYÛˆ]ÛˆËŒL‹ŒM[˜ÛY[™ÈÜšYÚ[˜[™YÜ™\ÜÚ[ÛˆÝZ]Kœ\š[ÙÝ[š]ÚY[]KÙ]\™KÛZ\ÜÚ[™ËÝ[œÝ\ÜY[™[™ËØXÚH™\Ý\Ù^\žKÂ˜ÛÜœ\[Û‹š[Üš]H\ÝË™\^HÙˆ™YH[ÛÛ\[žY˜XÝÈÛ˜\ÚÝÈ[™™YHÜšYÚ[˜[š[[™ÈØÝ[Y[ËˆY™ˆÚXÚÈ\ÜÙYˆØXÚY]™KY]HÓHÚXÚÂœ\ÜÙYÚ]Ý][›Ý\ˆÑPÈÝÛ›ØYˆ]šY[˜ÙNˆØÜËÙ]šY[˜ÙKØÛÛ\[žY˜XÝË]\ÝËšœÛÛ‚˜[™ØÜËÙ]šY[˜ÙKÜÙXËY˜XÝXÛKšœÛÛ‹ˆ›È˜Z[Y\Ý][\[ˆ\ÈÙ\ÜÚ[Û‹‚‚“]™H]NˆPTTÑ•[™•‘HÛÛ\[žY˜XÝÈ™]šY]™YÝXØÙ\ÜÙ[Kˆ^XÝÙ[XÝYœ\š[ÙÈZY[YM‹ÌN™\]Y\ÝY[Û™]\žHšY[ÎÈÛÈ•‘H[›X[ÛÛ˜Ù\ÂŠ™]™[YH^ÛY[™È\ÜÙ\ÜÙY^[™HÙ[XÝY›Ü\KÜ[Ù\]Z\Y[Ø\Úœ^[Y[YÊHY›È^XÝØœÙ\˜][Û‹ˆ›ÈÝXœÝ]]K™\›ÈÜˆ˜XœšXØ]Y˜[YBØ\È[›ÙXÙYˆ\ÜÙ]È›Üˆ[™YHÛÛ\[šY\ÈX]ÚYZ\ˆÜšYÚ[˜[ÑPÂšV”“š[[™ÈÛÛ^ËˆÛÛYHÛÛ^È\™HÛÛ\\˜]]™H˜[[˜Ù\È[ˆ]\ˆLT\ÎÂ\ÙH\™HY[YšYYžHHXÝX[XØÙ\ÜÚ[Û‹›ÝZ\ÛX™[Y\ÈÜšYÚ[˜[LRÜË‚“Ý\ˆ^˜XÝYšY[È]™H“Õ™Y[ˆ[™\[™[H™XÛÛ˜Ú[YÈÜšYÚ[˜[š[[™ÜË‚•[Y\Ý[\ËÕT“ËÚ\Ú\ËÝ˜[Y\È\™H[ˆØÜËÙ]šY[˜ÙKØÛÛ\[žY˜XÝË[]™KšœÛÛŽÂ›ÜšYÚ[˜[™\ÜÛœÙKÙØÝ[Y[ž]\È\™H[ˆ\ÝËÙš^\™\ËÊ‹™Þ‹ˆ\™H\™H™YB›[Z]Y™X[Y]HÚXÚÜË›Ý™YH[HXØÙ\YÛÛ\[žH[™\ÝY[[˜[\Ù\Ë‚‚‘Ú]XŽˆ™]È™\ÜÚ]ÜžHY]Y]HYØZ[ˆ™]\›™YˆXZ[‹Ô‹ÐXÝ[ÛœÈ[˜]˜Z[X›NÂ››È™[[ÝHœ˜[˜Ú\ÚˆÜˆY\™ÙKˆÜ™X][Û‹Ø\˜Ú]™HØ\Xš[]Y\È™[XZ[ˆXœÙ[‚“YØXÞH›Ú™XÝ[ÝXÚYˆØØ[ÛÜšÝ™YHØ\ÈÛX[ˆ™Y›Ü™Hœ˜[˜Ú[™È[™Ý\œ™[“Xœ˜\žH™\œÚ[ÛˆˆX]ÚY]ÈÝ]\Èš[KÛÈ›È]™\™Ù[ÚXÚÜÚ[Ø\È\ÙY‚”™]š[Ý\ÛH™\ÜY™\ÜÚ]ÜžHXÝ[Ûˆ™[XZ[œÈ[˜Ú[™ÙYÈ›È™\X]Y™\]Y\Ý‚‚XØÙ\[˜ÙNˆÝYÙHHÙ™›[™K]\ÝYÜ™[[ÝHÒH[™[™ËˆÝYÙHˆ\X[Bš[\[Y[YˆÑPÈ\™XÝÜžH\Èš[˜[˜ÚX[^˜XÝ[Ûˆ™\šYšYYÛˆHÛX[Ø[\NÂ–XZÛËÓ˜\Ù\KÑš[›šXˆš[˜[˜ÚX[Y\\œÈ\™HÝ[[™[™Ëˆ[›Ý\ˆÛÝ\˜Ù\È\™B››ÝXØÙ\YˆÝYÙ\Èø $ÎLXÛÛ\[žHXØÙ\[˜ÙH[™š[˜[Þ\Ý[HÛÛ\][Û‚œ™[XZ[ˆ[˜XØÙ\Yˆ›ÈØÛÜ™K˜[X][ÛˆÜˆ[™\ÝY[™XÛÛ[Y[™][Ûˆ›ÙXÙY‚‚“[Z]][ÛœÈ[™[œÝXØÙ\ÜÙ[ÛÚÝ\ÎˆÛÈ^XÝ•‘H[›X[šY[È[œ™\ÛÛ™YÂ›Û›H™YH\ÜÙ]È˜[Y\È[™\[™[HÚXÚÙYˆ›ÈÙ[™\˜[”“[™Ú[™K›Â’Q””ËÙš[˜[˜ÚX[\ÙXÝÜˆ[Ù[›ÈYËY\]Z]˜[[˜ÙHÝY\ÜÚ[™Ë›È^XÝ[˜Y^HÑPÂ˜XØÙ\[˜ÙH[Y\Ý[\›È\ÝÜšXØ[š[YÙH]\Ù]ˆš[[™È]H\ÈÛÛœÙ\˜]]™[B›X\YÈH™^^H]NŒUËˆØXÚH™Yœ™\Ú\Ù\ÈÜˆ^XÚ]™Yœ™\ÚÂ™š[[™Ë]šYÙÙ\™Y[˜[Y][Ûˆ[™ÛÛ™][Û˜[ÑU™[XZ[ˆ[™[™Ëˆ\ÙH[Z]Â›]\Ý›Ý™H[\œ™]Y\Èš[˜[˜ÚX[\Ý™\ÜÈÜˆ^Û\Ú[Ûˆœ›ÛHH[š]™\œÙK‚‚“™^ÛÛ˜Ü™]H\ÚÎˆ[\[Y[[™\ÝHš\œÝ\š[Üš]HXZÛÈš[˜[˜ÚX[˜Y\\ˆÚ]^XÝ\ÜÝY\‹Ü\š[ÙÙYš[š][Ûˆ›Ý™[˜[˜ÙH[™^XÚ]XØÙ\ÜËÜ][ÝB™˜Z[\™HÛ\ÜÚYšXØ][ÛŽÈ™\šYžHÛˆHÛX[™X[Ø[\K[ˆ[YÜ˜]HÜ™\™Y–XZÛø¡¤”ÑPÈ˜[˜XÚËˆÙY\[˜ÛÛ™šYÝ\™YÛÝ\˜Ù\È^XÚ]ˆ]˜[X]H[œ™\ÛÛ™Y“•‘HÛÛ˜Ù\È\Ú[™ÈØÝ[Y[YÙ[X[XÈX\[™ÜËÚ]Ý]Ú[[HÝXœÝ]][™Âš[˜ÛÛ\]X›HYÜËˆ™]Z[ˆÑPÈ\ÜÙ]™XÛÛ˜Ú[X][Ûˆ\È™YÜ™\ÜÚ[Ûˆ]šY[˜ÙK‚•Ú[ˆH™\È\È]˜Z[X›K[\ÜÛÈ]ÈXZ[ˆ[ˆH™X]\™Hœ˜[˜Ú[ˆÒK›Ü[ˆˆ[™Y\™ÙH™\šYšYYÛÜšÈÚ]Ý]›Ü˜ÙK\\Ú[™È[œ™[]YØØ[\ÝÜžK‚‚ˆÈÈŒ‹LLKLH8 %ÑPÈY[]H[™˜[œÜÜ
+]\Ý
+B‚œ˜[˜Úˆ™X]ÜÙXËZY[]K]˜[œÜÜ˜\ÙYÛˆØØ[˜™LÌˆÚXÚÜÚ[‚ÛÙHÛÛ[Z]ˆÌMMNMÌÙXÍŒŽLÙÙLØÍYŒÙ˜XYXØ™XH
+ØØ[›ÈÚ]XˆÛÛ[Z]T“]˜Z[X›JK‚‘ØÝ[Y[][ÛˆÚXÚÜÚ[\Ú\È™XÛÜ™Y[ˆ\˜Ú]™HÒPÒÔÒS•‚‚ÛÛ\]YˆÈÛÝ\˜ÙKZÜÝ™\ÝšXÝ[ÛœË™Y\™XÝ™Y\Ø[Y[YžZ[™Â•\Ù\‹PYÙ[\‹\ÛØÚÙ][Y[Ý][™™]ÙY[‹\™XYXY[™HÚXÚÜËˆ™\]Y\ÝËÜÙXÂš[‹\›ØÙ\ÜÈÚ\™Y[Z]\‹›Ý[™Y™]šY\ËÜ™\ÜÛœÙHÚ^™\Ë™]žKPY\ˆ[™[™Ë˜XØÙ\ÜËÜ][ÝKÝ[Y[Ý]ÐTH˜Z[\™HÙ\\˜][Ûˆ[™Ø[š]^™Y\œ›ÜœËˆYYÝšXÝ”ÑPÈ\™XÝÜžHØÚ[XKÚY[]H\œÙ\‹^XÝÛ\ÜË\Þ[X›ÛX]Ú[™ËÚXÚÜÝ[\ËÓHÛÚÝ\[™™X[\™\ÜÛœÙH™\^Hš^\™K‚‚•\ÝÎˆŒÍŒ\ÜÚ[™Ë]ÛˆËŒL‹ŒMˆ]šY[˜ÙN‚™ØÜËÙ]šY[˜ÙKÜÙXË]˜[œÜÜ]\ÝËšœÛÛŽÈÜšYÚ[˜[ÍÈ™YÜ™\ÜÚ[Ûˆ\ÝÈ™]Z[™Y‚•[š]ÜÞ[]XÈ[YÜ˜][Ûˆ
+È[™XÛÜ™Y\™\ÜÛœÙH™\^H\ÜÙYˆY™ˆÚXÚÂœ\ÜÙYˆ™[[ÝHÒH\È›Ý[‹ˆš\œÝ˜[œÜÜ\Ý[ˆNÍNÈÓH[™œ™XÛÜ™Y\™\ÜÛœÙH\ÝÈ[˜Ü™X\ÙYHš[˜[Ý[ÈŒÍŒˆ›È˜Z[[™È\ÝË‚‚”™X[˜[Y][ÛŽˆ\™XÝ]ÛˆÈÝXØÙYYY]Œ‹LLKLUMÎMŽ–‹‚”ÑPÈ™]\›™YLŒ‹NMHž]\È[™LÌ\™XÝÜžH[šY\ËˆPTTÑ••‘K”’ËPˆÒRÈY[]Y\ÈÚXÚÙYYØZ[œÝ^XÝYY[YšY\œËˆ˜]È™\ÜÛœÙHÚXÚÜÝ[B˜[™™\Ý[ÎˆØÜËÙ]šY[˜ÙKÜÙXËY\™XÝÜžK[]™KšœÛÛ‹ˆÜšYÚ[˜[™\ÜÛœÙN‚\ÝËÙš^\™\ËÜÙXËY\™XÝÜžK\™XÛÜ™YšœÛÛ‹ˆHÑPÉÜÈÝÛˆXØÙ\ÜÈÛXÞH[™œØÚ[XHÙ\™HÚXÚÙYÛˆ]ÈÙ™šXÚX[Ú]H™Y›Ü™H[\[Y[][Û‹ˆ›Èš[˜[˜ÚX[›Y]šXÈØ\ÈÛÛXÝYˆ\ÙHLÌ[šY\È\™H“Õ[ˆXÝ]™KXÛÛ[[Û‹\Ú\™HÛÝ[‚”ÙXÝ\š]H\H[™XÝ]™HÝ]\È\™H›Ý[™™\œ™Yœ›ÛHHÑPÈ\™XÝÜžK‚‚‘Ú]XŽˆœ™\Ú™]Ë\™\ÜÚ]ÜžHÚXÚÈÝ[™]\›™YˆÜ™X][Û‹Ø\˜Ú]™HÛÛÂœ™[XZ[ˆ[˜]˜Z[X›NÈXZ[‹œÈ[™XÝ[ÛœÈØ[››Ý™H[œÜXÝY›Üˆ\È\™Ù]‚“›È™[[ÝH\ÚˆÜˆY\™ÙKˆ™]š[Ý\ÛH™\ÜY™\ÜÚ]ÜžH›ØÚÙ\ˆ\È[˜Ú[™ÙYÂ››È™\X]\Ù\ˆXÝ[Ûˆ™\]Y\ÝˆYØXÞH™\ÜÚ]ÜžH[ÝXÚYˆHÛÜšÜÜXÙBØ\ÈÛX[ˆ™Y›Ü™HH™]Èœ˜[˜ÚÈ›ÈÝ\ˆØØ[Ú[™Ù\ÈÙ\™H]XÝY‚‚”ÝYÙHH™[XZ[œÈÙ™›[™K]™\šYšYYÚ]™[[ÝHÒH[™[™ËˆÝYÙHˆ\ÈÛ™B›]™K]\ÝYY[]HY\\‹›Ý›Ý\ˆXØÙ\Yš[˜[˜ÚX[ÛÛ›™XÝ[ÛœË‚‘š[˜[˜ÚX[[[Ù[LXÛÛ\[žKØÛÜ™K˜XÚÝ\Ý^[œÚ[Ûˆ[™š[˜[XØÙ\[˜ÙBœÝYÙ\È™[XZ[ˆ[˜ÛÛ\]Kˆš[˜[˜ÚX[ÛÛ\[šY\È˜[Y]Yˆ‚‚“[Z]][ÛœÎˆÛØÚÙ][Ü\˜][Ûˆ[Y[Ý]\È›ÝH\™Ø[XÛØÚÈ›ØÙ\ÜÈÚ[Âœ™XYXY[™HÚXÚÙY™]ÙY[ˆY™™\™Y™XYËˆÚ\™HHØ[YH[Z]\ˆXÜ›ÜÜÂ˜ÛÛ˜Ý\œ™[ÑPÈÛY[ÎÈ[™\[™[›ØÙ\ÜÙ\È™YYÙ[˜[Ü˜Ú\Ý˜][Û‹‚•H\™XÝÜžH\È›ÝÝX\˜[YYÛÛ\]KØXØÝ\˜]HžHÑPÈ[™™YYÈ[™\[™[›\Ý[™ËÝ\HÛÜœ›Ø›Ü˜][Û‹ˆÝ\œ™[Û˜\ÚÝ\È]Y›ÝH\ÝÜšXØ[[š]™\œÙK‚‚“™^ÛÛ˜Ü™]H\ÚÎˆ[\[Y[ÑPÈÛÛ\[žY˜XÝÈ[™Ù\Ý[Ûˆ[™Ø[›ÛšXØ[˜XØÛÝ[[™Ë]YËÜ\š[ÙÝ[š]X\[™ÜÈÚ]š^\™H\ÝËˆÛÛ›™XÝH^\Ý[™Â™š\œÝ]˜[Y™\ÛÛ™\ˆÚ]Ý]ÚÚ\[™ÈXZÛÈš[Üš]NÈYHÛÛ›ÛY]™B›Y]šXÈ™XÛÛ˜Ú[X][Ûˆ›ÜˆH™]ÈÛ›ÝÛˆÒRÜËÛX\›HÚÜÙˆHLXÛÛ\[žB˜XØÙ\[˜ÙHØ]Kˆ[ÛÈ[YÜ˜]Hš[[™ËX]Ø\™HØXÚ[™ÈÈ™]™[™\X]Y[™ÝÛ›ØYËˆÚ[ˆ\™Ù]™\È™XÛÛY\È]˜Z[X›K[\ÜÛÈ]ÈXZ[ˆ[ˆH™X]\™B˜œ˜[˜Ú[ˆÒH[™Ü™X]HH›Ü›X[ˆÚ]Ý]›Ü˜ÙK\\Ú[™È[œ™[]Y\ÝÜžK‚‚ˆÈÈŒ‹LLKLH8 %Ù™›[™H›Ý[™][ÛˆÚXÚÜÚ[‚œ˜[˜Úˆ™X]Ø]Y]X›KY›Ý[™][Û‹ˆ™\ÜÚ]ÜžH\™Ù]ˆ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜Ú‚‚ˆÈÈÈÛÛ\]Y‚’[œÜXÝYH›ÝšYYÝ\\ˆ’T[™™]Z[™Y]ÈÙ]™[ˆ™YÜ™\ÜÚ[Ûˆ\ÝË‚YYXÚØYÚ[™ÈY]Y]K[[]]X›HY[]KÙ˜XÝÜ™\]Y\Ý[Ù[Ë^XÝ˜XØÛÝ[[™Ë\\š[ÙØÝ\œ™[˜ÞKÚY[]HX]Ú[™ËX›XØ][Û‹Ü™]šY]˜[Ý]Ù™œË›Ü™\™Y›ÝšY\ˆ™\ÛÛ][ÛˆÚ]\Y˜Z[\™\ËÔS]HXØÙ\YY˜XÝØXÚKœØÛÜ™HÙZYÚËÜ™XY[™\ÜÈÛXÞKÓHÝ]\Ë\˜Ú]XÝ\™KÜØÛÜKÜ™\Ý[YHØÜË˜[™HÚ]XˆXÝ[ÛœÈ\ÝX]š^ˆ\ÝÎˆÍËÌÍÈ\ÜÙYÛˆ]ÛˆËŒL‹ŒMš[˜ÛY[™ÈÞ[]XÈ™\ÛÛ™\‹]ËXØXÚH[YÜ˜][Û‹ˆÓHÝ]\È[™Y™ˆÚXÚÈ\ÜÙY‚‘]šY[˜ÙNˆØÜËÙ]šY[˜ÙKÙ›Ý[™][Û‹]\ÝËšœÛÛ‹ˆš^\™H\ÝÈ\™H›Ý]™H]šY[˜ÙK‚‚ˆÈÈÈÚ]Xˆ[™ÛÛ[Z]Â‚‘Ú]XˆÛÛ›™XÝ[ÛˆÝXØÙYYYˆÙ]Ü™\È™]\›™Y›ÜˆH™]È™\ÜÚ]ÜžNÂ›ÝÛ™\ˆ™\ÜÚ]ÜžH\Ý[™È™]\›™YÛ›H˜Y\‹XYÙ[ˆHÛÛ›™XÝYÛÛÈ^ÜÙB›™Z]\ˆ™\ÜÚ]ÜžHÜ™X][Ûˆ›Üˆ\˜Ú]™K\Ù][™ÈÜ\˜][ÛœÎÈÚÓH\ÈXœÙ[‚“›È™]È™\ÜÚ]ÜžHXZ[‹ˆÜˆXÝ[ÛœÈ™\Ý[ÈÛÝ[™H[œÜXÝYˆ›È™[[ÝB˜œ˜[˜Ú‹ÛÛ[Z]\ÚÜˆY\™ÙHØØÝ\œ™Yˆ›Ý[™][ÛˆÛÛ[Z]ˆØ™ÌMNŒ˜NYÌŒYŒ™NNYLNÌÌYLÍH
+ØØ[Û›JK‚‘š[˜[ÚXÚÜÚ[ÛÛ[Z]\È™XÛÜ™Y[ˆÒPÒÔÒS•[ˆH[]™\žH\˜Ú]™KˆH\˜Ú]™H[˜ÛY\ÈHÚ][™K‚‚œ˜Y\‹XYÙ[™[XZ[œÈš]˜]K[˜\˜Ú]™Y[™[˜Ú[™ÙYžH\ÈÙ\ÜÚ[Û‹ˆYZ[‚œ\›Z\ÜÚ[ÛˆØ\Èš\ÚX›K]›È]˜Z[X›H\˜Ú]™HÜ\˜][ÛˆØ\È^ÜÙY‚‚ˆÈÈÈXØÙ\[˜ÙHØ]\Â‚ŒKˆ\˜Ú]XÝ\™KÛ[Ù[ËÝ\Ý[™œ˜\ÝXÝ\™NˆÙ™›[™H\ÝÈ\ÜÙYÈ™[[ÝHÒH[™[™Ë‚Œ‹ˆ›Ý\ˆ]™HÛÛ›™XÝ[ÛœÎˆ›Ý[\[Y[YØXØÙ\Y‚ŒËˆš[˜[˜ÚX[[Ù[Îˆ›Ý[\[Y[YØXØÙ\Y‚ˆLXÛÛ\[žH™X[\ÝˆÛÛ\[šY\ÎÈ›ÝÝ\Y‚KˆØÛÜš[™ËÜ˜[šÚ[™ÎˆÙZYÚÈÛ›K›ÈØÛÜ™\Ë‚‹ˆ\ÝÜšXØ[\Ý[™Îˆ›ÝXÝ]™HÝ]Ù™ˆÛ›K›È˜XÚÝ\Ý‚ËˆLÌKÙ[[š]™\œÙNˆ›ÝÝ\Y‚Žˆš[˜[™YÜ™\ÜÚ[Û‹Ü\™›Ü›X[˜ÙKÛ]™HXØÙ\[˜ÙNˆ›ÝXØÙ\Y‚‚ˆÈÈÈ˜Z[Y][\È[™[Z]][ÛœÂ‚‹H™]È™\ÜÚ]ÜžHY]Y]NˆÈØ[››Ý\Ý[™ÝZ\Ú›Û™^\Ý[œ›ÛH[˜XØÙ\ÜÚX›BˆÚ]XœÛÛ]HÙ\Z[KˆXØÙ\ÜÚX›H™\ÜÚ]ÜžH[™[ÜžHÛÛZ[œÈÛ›HÛ™\Ë‚‹H[š]X[Xœ˜\žH]šX]H\XØ][ÛˆÛZ]YÛÜšÜÜXÙWÜ]ÈÛÜœ™XÝYÚ]ˆÛÛ\]H™\]Z\™YšY[È[™ÝXØÙYYYˆÝ\\ˆÛÛ[Ø\È™\Ù\™Y‚‹HÛ™HØÝ[Y[][Ûˆ]ÚØ\È™Z™XÝY™Y›Ü™HÜš][™ÈYHÈ\XØ]H‘PQQBˆÜ\˜][ÛœÎÈ™X\YY\È˜[YÙ\\˜]HÜ\˜][ÛœË‚‹H›È™X[™]ÛÜšÈš[˜[˜ÚX[™\ÜÛœÙHØ\È™\]Y\ÝYˆ›È]™HÛÝ\˜ÙHØ\ÈÛÝ[Yˆ\ÈÛÛ›™XÝYÜˆ\ÝYˆ›È[Y\šXØ[XØÙ\[˜ÙH™\ÚÛ\È˜[Y]YY]‚‹HØXÚH\ÈÝ[™[Û™NÈ[˜Ü™[Y[[›ÝšY\ˆ[YÜ˜][Ûˆ[™™]š\Ú[Ûˆ˜XÚÚ[™È[™[™Ë‚‹HÜšYÚ[˜[ÛÜ™HTH\È\™XØ]Y[™]\Ý›Ý™YYH™]È]™H\[[™K‚‚ˆÈÈÈ™^ÛÛ˜Ü™]H\ÚÂ‚Ü™X]HHš]˜]H\™Ù]™\ÜÚ]ÜžHÚ][ˆ[š]X[‘PQQH\Ú[™È[ˆ]˜Z[X›Bœ™\ÜÚ]ÜžKXÜ™X][ÛˆÜ\˜][Û‹[ˆ[\Ü\ÈÚXÚÜÚ[[ÈH™X]\™Hœ˜[˜Ú‚”[ˆÒKÜ[‹Ü™]šY]Èˆ[™Y\™ÙHÛ›HY\ˆ™\šYšXØ][Û‹ˆYˆÜ™X][Ûˆ™[XZ[œÂ[˜]˜Z[X›K\ÚÈÛ›H›Üˆ™\ÜÚ]ÜžHÜ™X][ÛŽÈ™\Ù\™HÛÛ\]YØØ[ÛÜšË‚“™^ÛÙH\ÚÎˆ[\[Y[H›Ý[™Y˜]K[[Z]Y˜[œÜÜ[™ÑPÈ\ÜÝY\‚›X\[™ÈY\\ˆÚ]™XÛÜ™Y\™\ÜÛœÙHÛÛ˜XÝ\ÝË[ˆ[ˆ™X[Y[]B˜ÚXÚÜËˆ[\ÛÝ\˜ÙHÛÛ›™XÝ[ÛˆXØÙ\[˜ÙH›ÛÝÜÈÛ›HÚ]™X[]šY[˜ÙK‚‚ˆÈÈÈØÚY[YÛÛ[X][Û‚‚•H™]š[Ý\È]™[ÜY[]]ÛX][ÛˆØ\È]\ÙYÝXØÙ\ÜÙ[KˆHÙ\\˜]H[˜X›YšÝ\›HTÈ\]Z]H]™[ÜY[]]ÛX][ÛˆØ\ÈÜ™X]YÝXØÙ\ÜÙ[K\Ú[™È[Y^›Û™BYœšXØKÓ[ÙØY\ÚKˆ™]È\ÚÎˆ˜YMÍÎYÎNXÎNLXNNM™™XÍNˆ]È›Û\œ™Y™\™[˜Ù\È\œÚ\Ý[ÚXÚÜÚ[X™š[WØÌ™ŒÙLØŒMMNLNŒ™MØÙMØXK‚“›È]\™H[ˆ\È™Y[ˆØœÙ\™YY]ˆXXÚšYÙÙ\ˆ\ÈHÙ\\˜]HÙ\ÜÚ[Û‹›Ý˜ÛÛ[[Ý\È^XÝ][Û‹ˆÝ\™\ÜÈY[XØ[›ØÚÙ\ˆ›ÝYšXØ][ÛœËˆ™\ÜÚ]ÜžB˜Ü™X][Ûˆ™[XZ[œÈHÛ›H™\]Y\ÝY\Ù\ˆXÝ[ÛŽÈÙ™›[™H]™[ÜY[Ø[ˆÛÛ[YK‚‚ˆÈÈŒ‹LLKL8 %ÚÛÜˆ[Ù[HŒÎˆ]ZÙ]H[\›˜]Yˆ[±,[[\ˆ
+•‘KÐSV“‹ÑÓÓÑÓ[ÈY1,[JB‚’ðíšÈ™Y[ˆ
+Ø[›1,H[ˆLMÎÎMÎMˆ™H0íž™ðïˆLRÈ[™][ZJNˆ•‘Hðíž›qgÛYHÙ[\šH™H	‘H[1,[q,[±,HX^q,[[[q,^[ÜŽÈX[±,^˜ØH™]™[Y\Ø™H^[Y[ÕÐXÜ]Z\™T›ÙXÝ]™P\ÜÙ]Ø˜\‹‚’Ø\˜\ˆ
+ØZ\Û˜^[1,JNˆÜ\˜][™Ë\ÙXÝÜ‹\™\ÙX\˜ÚX˜]Ú]ŒØˆ›Ü[›HØ]œ˜[H[ÚÜØH™HX[±,^˜ØHÈ˜[X[‹™]™[YX8¡¤˜™]™[YWÝÝ[Ø\][Ù^[™]\™X8¡¤˜›ÙXÝ]™WØ\ÜÙ]ØØ\ÚÜ^[Y[ØÝ[[±,[1,\‹‚’\ˆÝ[[±,[HØ]1,\™H[\›˜]WÙYš[š][ÛœØ™H[\›˜]WÙYš[š][Ûœ×Ý\ÙYÛ›ÝÙ\]Z]˜[[Ý×Ü™\]Z\™YØÛÛ˜Ù\Ø[H]ZÙ][š\ŽÈ°ïpïYH0í›˜ÙZÚHq,[^[±,HØ]œ˜[[H\Ø\[±,\ÑPÈ[Hñ'Ü[[±,\ŽÈ›Ü[›HØ]œ˜[H˜\œØH[\›˜]Yˆ[ÚÈØ^q,[1,\‹‚Œˆ
+PÕU‘WÓSÑSÕ‘T”ÒSÓ˜
+H]œ˜[±,qgñ,Hq'ÚqgÛYYNÈ0ï™][H™\^H˜\Ü›\±,H^[±,Kˆ™qgÛHZñ,qgÈ
+[šYšYYÝ\×Ùš]™WÜØÛÜš[™ËœX
+HŒÈÝ[[±,\‹‚’Ø\Ø[H1,qgñ,H
+ÛÛœ˜ZÚHŠNˆSV“ˆ]\˜[XXš[]Y\Ø[ÚÈ
+0ï™]ˆ]ZÙ]Hqgñ,[˜XØZÊKÓÓÑÓKÐ‹ÐÈñ,[±,Yˆq'Ù\›[YH[Ù[H
+‹HZÛÛ›ÛZZÈZÚñ,[˜H[™ZÜÛH˜\œØ^q,[JKˆH‰Ù[ˆÛÛœ˜H™ZÛ[™[ˆØ[›1,HÛÛpéÎˆ•‘HÚÛÜ›[˜Xš[\‹SV“ˆ™HÓÓÑÓ0è›0èˆX[œñ,^‹ˆØ[›1,Hñ'Ü[[XHY\™ÙHÛÛœ˜\ñ,H[‰ÙHX\1,[1,\ŽÈX]1,\±,[HÛ˜^q,H[ÚÝ\‹‚‚ˆÈÈŒ‹LLKL8 %]œÚ^YHY\šH™HÛÛpéÈñ'Ü[[X\ñ,B‚˜Ü˜ËÙ\]Z]WÜ™\ÙX\˜ÚØYšXÙWÛYÙ\‹œX
+ÈØÜš\ËØYšXÙWÛYÙ\‹œXˆ\Úš[˜Ú\›KX[±,^˜ØHZÛ[YNÈSØ]1,[1,[Hñ'Ü[[›XY[ˆ™YY[\ŽÈÛÛpéÈñ,^X\È[™ZÜÚ[™Hðíœ™K0¬LHX[ˆ™[\œÚ^ˆ˜[™1,NÈIÝ[ˆ^ˆ0íœ›™ZÝHÜ˜[ˆ[ÚËˆLHš\š[H\Ýˆ[°ïˆØ^q,][ÚÎÈ[ÈØ^q,]\ˆÚÛÜ›H1gÚ\šÙ]\™[ˆ™Hðï›0ïÈ0íž™][ˆš^X]ðíž›[[\š[™[ˆZÛ[™XÙZËˆðï›0ïÈ™\šHÜ[XH˜][ˆY\]™KX[˜[\ÝYZ[Kž[[[HÚ]XˆXÝ[ÛœÉÝH0éØ[1,qgñ,\‹‚‚ˆÈÈÈ\˜[1,ZÈŒˆ8 %œ™\ÚLX[œñ,^ˆØ]1,\ˆÛ˜\±,[q,Hñ'Ü[[™1,B‚”ˆÌŒŽðï˜Ù[XYMÌL˜YXMÎLLŒLŒÍ˜ŒÙÌX˜ÎLŽMÍ™LM˜Ìˆ0ï™][HÚÛÜˆ˜\Ü[™ZÚH0íœX[œñ,^ˆØ]1,\±,[ˆ
+ÓK“ËÑRËÐUJHØ^[˜q'ñ,[±,HY]˜Ý]q'Ù\›[YHšXÙWØÚXÚË™]šY[˜ÙX™^XHÛÝ\˜ÙWÛØœÙ\˜][ÛœØT“ÔÒHØ[±,]1,[™[ˆ[XØZÈ1gÙZÚ[H0ï™[[Kˆ1,1gÈZñ,qgñ,[™ZÚHÛ˜\±,[HÛÛ]][[ˆØ]1,\ˆ]˜[[\±,HZÈ\œÈq'ÚZÈ0éÚ^™Ú^[Hš]^[ÜŽÈPSS^\±,qgÝ1,\›X\ñ,[™HØXZÈÛÛ]]Hñ'ÜHš\›qgÝ\š[K‚‚Ø[›1,H[ˆÎ8 &Z[ˆ0íž™ðïˆ\Y˜XÝÚ\™[\šHÝ[[±,[\˜ZÈq'Üñ,^ˆY\™[™\^HX\1,[1,Kˆ0íœÙ[X›Û0í›ˆX[ˆ[1,NÈÛÛpéÈ[H
+ÈLˆ0í›ˆHLX[‹X[œñ,^ˆÛKˆ^[±,HØX[ÛÛ]]HLØ]1,\±,H™HY^HÒKLMˆLÙŒY˜ŽLMŒ˜NMÎ™N™ØÍØMÌÍX˜™ŽM˜ÌÍÌÎLÙYMM™YLXLÍqgÛqgÛY\Ú[šHñ'Ü[Y1,KˆHY\™[™\^HØ[›1,HØX[q'Ú[\ŽÈ[ˆÎ8 &Z[ˆ0íž™ðïˆØ[›1,HÛÛXÝH[H
+È0í›ˆ
+ÈX[œñ,^ˆÛ\˜ZÈØ[1,\‹ˆÙZÛ1,HY\™[\Ý\ˆL‹ÌLˆÙpéÝKˆ¸ &q,[ˆ0í›˜ÙZÚHXY8 &ZHŽNNØpéÚ[ˆËŒLKÌËŒL‹ÌËŒLÈÒH˜qgØ\±,[1,^Y1,NÈY[šH™[ÙH™HZË\ÙY™\›ZÈ[ˆ\Ýq'ÚHZÛ[™[ˆXYpéÚ[ˆÒHÛÛXÝH™ZÛ[š^[Ü‹‚‚•ZÈÛÛœ˜ZÚHqgÎˆY[šHXY8 &Z[ˆÒx &q,HYqgÚ[ÙHˆÌŒŽ8 &ZHš\›qgÝ\ŽÈðï˜Ù[^[±,KZÛÚÜœ™\ÚLØ[›1,HXÝ[ÛœÈ[¸ &q,[±,[ˆ˜qgÛ[X\ñ,[±,H™HÛÛpéÈ\Y˜XÝ8 &[\š[šHñ'Ü[KˆØ[›1,HØX[LØ]1,\›1,H0éñ,ZÝ1,H™HÛÚÜ\ÚqgÛqgÛY\ÚHðíœ°ïYY[ˆÌLÍˆØ\[›X^‹‚ˆÈÈÈ\˜[1,ZÈŒ‹MM•8 %œ™\ÚLÎHpéÚ[ˆ\Ú^š[˜Ú\›H\˜qgÝ1,\›XHY\šB‚ˆÈÈÈÙ\°éÙZÈ\Û[B‚‘œ™\ÚLØX[0ï°ïZÜ˜\ˆÛñgÝ\›XY1,[Kˆ[ˆÍÌŒÎMÍÎ—JÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍÌŒÎMÍÎŠKXZ[ˆÛÛ[Z]Œ™MXÌYŒY˜YLØÌŒ™MXMÍ˜YMÌÙÙŒØYY™H\Y˜XÝÌMMÌÎÌWJÎ‹ËÙÚ]X‹˜ÛÛKÙ˜][˜^[‹YÝÝ\ËY\]Z]K\™\ÙX\˜ÚØXÝ[ÛœËÜ[œËÍÌŒÎMÍÎŠHpéÚ[™ZÚHØÛÜš[™ËØÛÛ\[šY\Ë˜ÜÝ˜ÈØÛÜš[™ËÜ™\ÜšœÛÛ‹™Þ˜Ý[[±,[\˜ZÈL™[ž™\œÚ^ˆ1gÚ\šÙ]péÚ[ˆØÜËÙ]šY[˜ÙKÙœ™\ÚLÜ™\ÙX\˜Ú[YÙ\‹\[ŽKLŒ‹LL‹LËšœÛÛ›ÛqgÝ\[K‚‚‹H\Y˜ZÝ™\š\Ú[š[ˆÙ\Ú[ZNˆŒ‹LL‹LÕLÎŒÎNMÌŽ˜ÈØ^q,]\šZNˆŒ‹LL‹LÕLNMŒŒ˜‚‹HL™[ž™\œÚ^ˆÙ[X›Û™HL™[ž™\œÚ^ˆ\ÜÝY\ˆQˆ[HX[‹Lˆ0í›ˆX[‹‚‹H\ˆØ]1,\™HÚÛÜˆ0ï°ïÙq'Ù\šKÙ\°éÙZÈÝ[[±,[[ˆq'ñ,\›1,ZÛ\‹Ø\Ø[XKðï™[‹ZÜÚZÈ[[›\‹š\ÚÈ˜^\˜ZÛ\±,KÑPÈ[‹Ø\Y˜XÝØÛÛ[Z]Ø^[˜q'ñ,H™H\Ú	Û\ˆY\ˆ[1,\‹‚‹HLØ^Y1,[ˆ0ïpï™HØ]1,[1,[H™H[ÛÛ˜X[^Y]\˜[X\ñ,H[™[™ØÈ\˜qgÝ1,\›XHØ\˜\±,H[˜Ù[[YWÙ\[[™Xˆ[™\ÝY[ÙXÚ\Ú[Û[[[™\ÝY[Ø\›Ý™YY˜[ÙX[™\ÝY[ÛÜ™\Y˜[ÙXˆHY\ˆX]1,\±,[H]œÚ^Y\ÚH™^XHØ]1,[1,[HÛ˜^q,Hq'Ú[\‹‚‹H0åœ0ï1gÙXš[[ˆš\ÚÈ˜^\˜q'ñ,HØ^q,[\±,NˆÙZÝ0íœˆØ\Ø[q,H™[\œÚ^ˆLŽÈñ,\ØHš^X]ÙpéÛZqgÚHMÈš[[°éÛÈpéñ,q'ñ,HÍNÈ˜X[^Y]˜\˜\±,HŒŽÈ˜\˜\ˆ™H˜X[^Y]˜ZÚ]0éñ,Zñ,qgñ,HŒNÈ™YØ]Yˆ0ížšØ^[˜ZÈNÈØ\šHš[[°éÛÈpéñ,q'ñ,HËˆØ]1,[1,[KØ[ÛÛ\˜[X\ñ,H˜^\˜q'ñ,H^\±,H^\±,HLØ^q,]Hpéñ,ZË‚‹H\Úš[˜Ú\šH˜qgñ,NˆÌÎMÙNÍ™Œ™ŒLNMŒL™MÍ™XLÍÌÌMŽNXŒYXÎÙ™™ŒÎLÌÌŽLØÍÎNˆ\Y˜XÝYÙ\ÝÚLMŽŒÙXÙ˜Ì™MŒØÌMŒLØMLŒŒY™™NLMLMØÙŒ˜Ù˜ÌÍLØML™NŽYMØÈÔÕˆÒKLMˆÍ™ÍYMNY˜LÌN™Ž™XÌ™™ŒLŒŒÌNMÌŒÎ™LØŒLNYMŽMŒØÈY^HÛÚÜÒKLMˆLÙŒY˜ŽLMŒ˜NMÎ™N™ØÍØMÌÍX˜™ŽM˜ÌÍÌÎLÙYMM™YLXLÍ‚‚ˆÈÈÈñ'Ü[[XH™H^\±,[B‚˜YšXÙWÛYÙ\˜Y]˜Ý]\Ú^š[˜Ú\šHÝ[[±,[\˜ZÈX[±,^ˆ™\ÙX\˜ÚÜÛ˜\ÚÝØ^Y1,HZÛ[™NÈY[šHØ^q,]0ï°ïš^X]ÜÞš\Þ[Û‹Ý]œÚ^YH\Ý[Y^ˆ™HX]1,\±,[HØ\˜\±,H0ï™][Y^‹ˆ0ç™][KX\Y˜ZÝ1,HšpéÚ[[HLØ]1,\ˆš^\™KZÚ[ZËš[˜Ú\‹ZÜ˜[ˆ™ZÛ[YH\[]KØ^[˜q'ñ,[ˆ\Úñ'Ü[[X\ñ,H™H0éÚYØ^q,]™YH\ÝY[KˆÙZÛ1,HY\™[\Ý\ŽˆY]˜Ý]Y\ˆLËÌLËœ™\ÚL0ï™]XÚ\ÚH‹ÌŽÈ[HY\™[ÒH\ÝH[š]\Ý\ØÛÝ™\˜ˆKŒNMÌKŒNMÙpéÝH
+LNKHÛŠKˆ[HÒH™H0ï0éÈ]Ûˆðï°ïpïˆ˜qgñ,[™H™ZÛ^[ÜŽÈ[°ïˆY[šHXÝ[ÛœÈñ'Ü[[X\ñ,H™^XHY\™ÙH[ÚÝ\‹‚‚ˆÈÈÈñ,\˜YZÚHZÈqgÂ‚HY\ˆqgØ[X\ñ,H^±,\ŽÈØ]1,[1,[KØ[ÛÛÛÛXÝH0è›0èˆñ'Ü[[›XY1,KˆX]1,\±,[HØ\˜\›\±,H0ï™]YY[ˆ0í›˜ÙHœ™\ÚLpéÚ[™ZÚHLY^HpéÚ[ˆ\šqgÚ[Xš[\‹ðï˜Ù[™HY]Ú[HØ]1,[1,[KÚqgËY˜X[^Y]HØ[±,]1,[±,HY]˜Ý]Ø^[˜ZÈ0í›˜Ù[q'Ú^[HqgÛqgÝ\ŽÈ^YÝ[ˆÈ^YÝ[ˆq'Ú[È™[\œÚ^ˆñ,[±,Y›[™1,\›X\ñ,[±,H^\±,HØ[±,]H˜q'ÛKˆ1,\š^YH0í›°ïÈ0í±'Ü™[›YHX[±,^ˆ^›X[ˆ\˜Y±,[™[ˆ^\±,XØHØ^YY[ZqgÈØ\˜\›\ˆ™HØ\˜\ˆ\šZ[™[ˆÛÛœ˜ZÚHðíž›[[\›H0éØ[1,qgØXØZÎÈ\šZÙ[\Ý™^XHH0í›ˆX[›\™[ˆX]1,\±,[H\ØX™]H0éñ,ZØ\±,[X^XXØZË‚
