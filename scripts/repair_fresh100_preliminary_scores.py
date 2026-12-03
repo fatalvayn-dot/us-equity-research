@@ -9,7 +9,7 @@ from pathlib import Path
 
 from equity_research.cache import encode
 from equity_research.evidence_bundle import read_bundle
-from equity_research.preliminary import preliminary_score
+from equity_research.preliminary import preliminary_price_key, preliminary_score
 from equity_research.score_html import render_score_html
 from equity_research.scoring import render_score_markdown
 
@@ -39,12 +39,7 @@ def repair(*, financial, valuation, sources, scoring):
         if source is None:
             continue
         source = {**source, 'financial_assessment': row.get('financial_review', {})}
-        expected_url = ('https://query1.finance.yahoo.com/v8/finance/chart/'
-                        + row['symbol'] + '?interval=1d&range=5d')
-        proofs = [item for item in (valuation_row or {}).get('source_observations', [])
-                  if isinstance(item, dict) and item.get('url') == expected_url]
-        response = (responses.get((expected_url, proofs[0].get('raw_sha256')))
-                    if len(proofs) == 1 and proofs[0].get('raw_sha256') else None)
+        response = responses.get(preliminary_price_key(source, valuation_row))
         partial = preliminary_score(source, None, valuation_row, response)
         if partial.get('score_type') != 'preliminary' or partial.get('total_score') is None:
             continue

@@ -50,16 +50,30 @@ def _inverse_bands(value, thresholds):
                  if value <= Decimal(str(threshold))), Decimal(0))
 
 
+def preliminary_price_key(company, valuation_row):
+    """Match one unambiguous raw quote in either supported report shape."""
+    row = valuation_row or {}
+    if row.get("issuer_id") != company["issuer_id"] or row.get("symbol") != company["symbol"]:
+        return None
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
+           + company["symbol"] + "?interval=1d&range=5d")
+    proofs = [item.get("raw_sha256") for item in row.get("source_observations", [])
+              if isinstance(item, dict) and item.get("url") == url]
+    price = row.get("price_check") or {}
+    evidence = price.get("evidence") or {}
+    if (price.get("status") == "valid" and evidence.get("source_url") == url
+            and evidence.get("issuer_id") == company["issuer_id"]
+            and evidence.get("symbol") == company["symbol"]):
+        proofs.append(evidence.get("raw_sha256"))
+    if not proofs or not all(isinstance(sha, str) and sha for sha in proofs) or len(set(proofs)) != 1:
+        return None
+    return url, proofs[0]
+
+
 def _short_window_liquidity(company, valuation_row, price_response):
     """A clearly half-weighted liquidity observation when long history is unavailable."""
-    expected_url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
-                    + company["symbol"] + "?interval=1d&range=5d")
-    proofs = [item for item in (valuation_row or {}).get("source_observations", [])
-              if isinstance(item, dict) and item.get("url") == expected_url]
-    if (not price_response or (valuation_row or {}).get("issuer_id") != company.get("issuer_id")
-            or (valuation_row or {}).get("symbol") != company.get("symbol")
-            or len(proofs) != 1 or price_response.url != expected_url
-            or price_response.sha256 != proofs[0].get("raw_sha256")):
+    proof = preliminary_price_key(company, valuation_row)
+    if not price_response or proof != (price_response.url, price_response.sha256):
         return None
     try:
         payload = json.loads(price_response.body)

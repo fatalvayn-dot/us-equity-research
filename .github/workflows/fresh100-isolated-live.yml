@@ -146,11 +146,11 @@ jobs:
         env:
           PYTHONPATH: src
         run: |
-          python scripts/repair_fresh100_preliminary_scores.py \\
-            --financial data/fresh100/financial/batch.json \\
-            --valuation data/fresh100/valuation/report.json \\
-            --sources data/fresh100/valuation/source-bundle \\
-            --sources data/fresh100/financial-sources \\
+          python scripts/repair_fresh100_preliminary_scores.py \
+            --financial data/fresh100/financial/batch.json \
+            --valuation data/fresh100/valuation/report.json \
+            --sources data/fresh100/valuation/source-bundle \
+            --sources data/fresh100/financial-sources \
             --scoring data/fresh100/scoring
       - name: Fresh100 skor kabul olcutlerini dogrula
         id: acceptance

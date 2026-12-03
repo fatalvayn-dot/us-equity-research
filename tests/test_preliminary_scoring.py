@@ -63,6 +63,18 @@ class PreliminaryScoringTests(unittest.TestCase):
         self.assertEqual(score["components"]["risk"]["score"], 2)
         self.assertIn("short_history_liquidity_only", score["risk_flags"])
 
+    def test_archive_quote_proof_and_conflicting_shapes(self):
+        from equity_research.preliminary import preliminary_price_key
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/TEST?interval=1d&range=5d"
+        issuer = {"issuer_id": "0000000001", "symbol": "TEST"}
+        proof = {**issuer, "source_url": url, "raw_sha256": "archive"}
+        row = {**issuer, "price_check": {"status": "valid", "evidence": proof}}
+        self.assertEqual(preliminary_price_key(company(), row), (url, "archive"))
+        row["source_observations"] = [{"url": url, "raw_sha256": "conflict"}]
+        self.assertIsNone(preliminary_price_key(company(), row))
+        row["source_observations"][0]["raw_sha256"] = "archive"
+        self.assertEqual(preliminary_price_key(company(), row), (url, "archive"))
+
     def test_misaligned_periods_do_not_create_a_margin(self):
         fields = [fact("operating_income", 20, "2025-01-01"),
                   fact("revenue", 100, "2024-01-01")]
