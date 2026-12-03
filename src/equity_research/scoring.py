@@ -292,8 +292,11 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             source=financial_by_id[row['issuer_id']]
             peer=comparative.get(row['issuer_id'])
             valuation_row=by_valuation.get(row['issuer_id'])
-            price_evidence=(valuation_row or {}).get('price_check',{}).get('evidence',{})
-            price_response=sources_by_proof.get((price_evidence.get('source_url'),price_evidence.get('raw_sha256')))
+            expected_price_url=('https://query1.finance.yahoo.com/v8/finance/chart/'
+                + row['symbol']+'?interval=1d&range=5d')
+            price_evidence=next((item for item in (valuation_row or {}).get('source_observations',[])
+                if isinstance(item,dict) and item.get('url')==expected_price_url),{})
+            price_response=sources_by_proof.get((price_evidence.get('url'),price_evidence.get('raw_sha256')))
             partial=preliminary_score(source,peer,valuation_row,price_response)
             row.update(partial)
             if partial['score_type']=='preliminary':

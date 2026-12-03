@@ -52,9 +52,14 @@ def _inverse_bands(value, thresholds):
 
 def _short_window_liquidity(company, valuation_row, price_response):
     """A clearly half-weighted liquidity observation when long history is unavailable."""
-    quote = (valuation_row or {}).get("price_check", {}).get("evidence")
-    if (not quote or not price_response or price_response.url != quote.get("source_url")
-            or price_response.sha256 != quote.get("raw_sha256")):
+    expected_url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
+                    + company["symbol"] + "?interval=1d&range=5d")
+    proofs = [item for item in (valuation_row or {}).get("source_observations", [])
+              if isinstance(item, dict) and item.get("url") == expected_url]
+    if (not price_response or (valuation_row or {}).get("issuer_id") != company.get("issuer_id")
+            or (valuation_row or {}).get("symbol") != company.get("symbol")
+            or len(proofs) != 1 or price_response.url != expected_url
+            or price_response.sha256 != proofs[0].get("raw_sha256")):
         return None
     try:
         payload = json.loads(price_response.body)
@@ -64,7 +69,13 @@ def _short_window_liquidity(company, valuation_row, price_response):
         item = chart["result"][0]; meta = item["meta"]
         if (meta.get("symbol") != company["symbol"] or meta.get("currency") != "USD"
                 or meta.get("instrumentType") != "EQUITY" or meta.get("dataGranularity") != "1d"
-                or meta.get("range") != "5d" or quote.get("currency") != "USD"):
+                or meta.get("range") != "5d"):
+            return None
+        market_stamp = meta.get("regularMarketTime")
+        if type(market_stamp) is not int:
+            return None
+        market_at = datetime.fromtimestamp(market_stamp, timezone.utc)
+        if market_at > price_response.retrieved_at:
             return None
         timestamps = item["timestamp"]; quotes = item["indicators"]["quote"]
         if len(quotes) != 1 or not isinstance(timestamps, list):
@@ -72,7 +83,7 @@ def _short_window_liquidity(company, valuation_row, price_response):
         close, volume = quotes[0]["close"], quotes[0]["volume"]
         if not isinstance(close, list) or not isinstance(volume, list) or len(close) != len(timestamps) or len(volume) != len(timestamps):
             return None
-        quote_day = datetime.fromisoformat(str(quote["market_at"]).replace("Z", "+00:00")).date()
+        quote_day = market_at.date()
         rows = []
         for stamp, c, v in zip(timestamps, close, volume):
             if type(stamp) is not int or type(v) is not int or v < 0 or type(c) not in (int, float):
@@ -89,7 +100,8 @@ def _short_window_liquidity(company, valuation_row, price_response):
         score = Decimal(2) if median_volume >= 50000000 else Decimal(1) if median_volume >= 10000000 else Decimal(0)
         return score, {"formula": "5-session median close*volume; liquidity-only 2-point subcomponent",
                        "median_daily_dollar_volume": median_volume, "observations": len(rows),
-                       "source_url": price_response.url, "raw_sha256": price_response.sha256}
+                       "market_at": market_at, "source_url": price_response.url,
+                       "raw_sha256": price_response.sha256}
     except (KeyError, TypeError, ValueError, ArithmeticError, OverflowError):
         return None
 

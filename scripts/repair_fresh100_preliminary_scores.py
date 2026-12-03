@@ -39,8 +39,12 @@ def repair(*, financial, valuation, sources, scoring):
         if source is None:
             continue
         source = {**source, 'financial_assessment': row.get('financial_review', {})}
-        quote = (valuation_row or {}).get('price_check', {}).get('evidence', {})
-        response = responses.get((quote.get('source_url'), quote.get('raw_sha256')))
+        expected_url = ('https://query1.finance.yahoo.com/v8/finance/chart/'
+                        + row['symbol'] + '?interval=1d&range=5d')
+        proofs = [item for item in (valuation_row or {}).get('source_observations', [])
+                  if isinstance(item, dict) and item.get('url') == expected_url]
+        response = (responses.get((expected_url, proofs[0].get('raw_sha256')))
+                    if len(proofs) == 1 and proofs[0].get('raw_sha256') else None)
         partial = preliminary_score(source, None, valuation_row, response)
         if partial.get('score_type') != 'preliminary' or partial.get('total_score') is None:
             continue

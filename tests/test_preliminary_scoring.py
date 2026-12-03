@@ -49,12 +49,14 @@ class PreliminaryScoringTests(unittest.TestCase):
         stamps = [int(datetime(2026, 11, d, 16, tzinfo=timezone.utc).timestamp()) for d in (25, 26, 27, 30, 1)]
         response = SimpleNamespace(url=url, body=json.dumps({"chart": {"error": None, "result": [{
             "meta": {"symbol": "TEST", "currency": "USD", "instrumentType": "EQUITY",
-                     "dataGranularity": "1d", "range": "5d"},
+                     "dataGranularity": "1d", "range": "5d",
+                     "regularMarketTime": int(datetime(2026, 12, 1, 21, tzinfo=timezone.utc).timestamp())},
             "timestamp": stamps,
             "indicators": {"quote": [{"close": [100, 100, 100, 100, 100], "volume": [600000, 600000, 600000, 600000, 600000]}]},
         }]}}), retrieved_at=datetime(2026, 12, 2, tzinfo=timezone.utc), sha256="abc")
-        valuation = {"price_check": {"evidence": {"source_url": url, "raw_sha256": "abc", "currency": "USD",
-                                                     "market_at": "2026-12-01T21:00:00+00:00"}}}
+        valuation = {"issuer_id": "0000000001", "symbol": "TEST",
+                     "source_observations": [{"url": url, "raw_sha256": "abc",
+                                               "retrieved_at": "2026-12-02T00:00:00+00:00"}]}
         score = preliminary_score(company(), None, valuation, response)
         self.assertEqual(score["score_type"], "preliminary")
         self.assertEqual(score["data_coverage_pct"], 2)
