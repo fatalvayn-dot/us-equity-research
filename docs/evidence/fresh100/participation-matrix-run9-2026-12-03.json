@@ -1,0 +1,3738 @@
+{
+  "cohort": {
+    "artifact_id": 15700838071,
+    "candidate_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+    "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+    "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+    "members": 100,
+    "run_id": 47063947786
+  },
+  "companies": [
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001113232",
+      "issuer_key": "SEC:0001113232",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ACLS"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000004904",
+      "issuer_key": "SEC:0000004904",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "AEP"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000866291",
+      "issuer_key": "SEC:0000866291",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ALGM"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000002969",
+      "issuer_key": "SEC:0000002969",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "APD"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000866787",
+      "issuer_key": "SEC:0000866787",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "AZO"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000875045",
+      "issuer_key": "SEC:0000875045",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "BIIB"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001701605",
+      "issuer_key": "SEC:0001701605",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "BKR"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001866581",
+      "issuer_key": "SEC:0001866581",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "BROS"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000885725",
+      "issuer_key": "SEC:0000885725",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "BSX"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000721371",
+      "issuer_key": "SEC:0000721371",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "CAH"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001783180",
+      "issuer_key": "SEC:0001783180",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "CARR"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001639438",
+      "issuer_key": "SEC:0001639438",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "CAVA"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001306830",
+      "issuer_key": "SEC:0001306830",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "CE"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001324404",
+      "issuer_key": "SEC:0001324404",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "CF"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000936395",
+      "issuer_key": "SEC:0000936395",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "CIEN"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001058090",
+      "issuer_key": "SEC:0001058090",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "CMG"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001130310",
+      "issuer_key": "SEC:0001130310",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "CNP"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000820318",
+      "issuer_key": "SEC:0000820318",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "COHR"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001140859",
+      "issuer_key": "SEC:0001140859",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "COR"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000715957",
+      "issuer_key": "SEC:0000715957",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "D"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000029534",
+      "issuer_key": "SEC:0000029534",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "DG"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000935703",
+      "issuer_key": "SEC:0000935703",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "DLTR"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001261333",
+      "issuer_key": "SEC:0001261333",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "DOCU"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000029905",
+      "issuer_key": "SEC:0000029905",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "DOV"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001286681",
+      "issuer_key": "SEC:0001286681",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "DPZ"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000940944",
+      "issuer_key": "SEC:0000940944",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "DRI"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001090012",
+      "issuer_key": "SEC:0001090012",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "DVN"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000031462",
+      "issuer_key": "SEC:0000031462",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ECL"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001047862",
+      "issuer_key": "SEC:0001047862",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ED"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000827052",
+      "issuer_key": "SEC:0000827052",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "EIX"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000032604",
+      "issuer_key": "SEC:0000032604",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "EMR"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000821189",
+      "issuer_key": "SEC:0000821189",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "EOG"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000033213",
+      "issuer_key": "SEC:0000033213",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "EQT"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000072741",
+      "issuer_key": "SEC:0000072741",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ES"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001099800",
+      "issuer_key": "SEC:0001099800",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "EW"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001109357",
+      "issuer_key": "SEC:0001109357",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "EXC"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001539838",
+      "issuer_key": "SEC:0001539838",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "FANG"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000831259",
+      "issuer_key": "SEC:0000831259",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "FCX"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001031296",
+      "issuer_key": "SEC:0001031296",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "FE"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000037785",
+      "issuer_key": "SEC:0000037785",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "FMC"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001659166",
+      "issuer_key": "SEC:0001659166",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "FTV"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001932393",
+      "issuer_key": "SEC:0001932393",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "GEHC"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000024741",
+      "issuer_key": "SEC:0000024741",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "GLW"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001474735",
+      "issuer_key": "SEC:0001474735",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "GNRC"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000045012",
+      "issuer_key": "SEC:0000045012",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "HAL"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000860730",
+      "issuer_key": "SEC:0000860730",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "HCA"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000773840",
+      "issuer_key": "SEC:0000773840",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "HON"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000047217",
+      "issuer_key": "SEC:0000047217",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "HPQ"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000048898",
+      "issuer_key": "SEC:0000048898",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "HUBB"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000051143",
+      "issuer_key": "SEC:0000051143",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "IBM"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000874716",
+      "issuer_key": "SEC:0000874716",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "IDXX"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000832101",
+      "issuer_key": "SEC:0000832101",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "IEX"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000879169",
+      "issuer_key": "SEC:0000879169",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "INCY"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001841925",
+      "issuer_key": "SEC:0001841925",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "INDI"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001478242",
+      "issuer_key": "SEC:0001478242",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "IQV"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000049826",
+      "issuer_key": "SEC:0000049826",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ITW"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001601046",
+      "issuer_key": "SEC:0001601046",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "KEYS"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000059527",
+      "issuer_key": "SEC:0000059527",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "LECO"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000003570",
+      "issuer_key": "SEC:0000003570",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "LNG"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000060667",
+      "issuer_key": "SEC:0000060667",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "LOW"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000855658",
+      "issuer_key": "SEC:0000855658",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "LSCC"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000927653",
+      "issuer_key": "SEC:0000927653",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "MCK"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000916076",
+      "issuer_key": "SEC:0000916076",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "MLM"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000066740",
+      "issuer_key": "SEC:0000066740",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "MMM"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001285785",
+      "issuer_key": "SEC:0001285785",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "MOS"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001510295",
+      "issuer_key": "SEC:0001510295",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "MPC"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001604821",
+      "issuer_key": "SEC:0001604821",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "NTRA"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000073309",
+      "issuer_key": "SEC:0000073309",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "NUE"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001039684",
+      "issuer_key": "SEC:0001039684",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "OKE"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000898173",
+      "issuer_key": "SEC:0000898173",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ORLY"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001781335",
+      "issuer_key": "SEC:0001781335",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "OTIS"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000788784",
+      "issuer_key": "SEC:0000788784",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "PEG"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000076334",
+      "issuer_key": "SEC:0000076334",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "PH"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000079879",
+      "issuer_key": "SEC:0000079879",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "PPG"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001534701",
+      "issuer_key": "SEC:0001534701",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "PSX"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000857005",
+      "issuer_key": "SEC:0000857005",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "PTC"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000872589",
+      "issuer_key": "SEC:0000872589",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "REGN"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000745732",
+      "issuer_key": "SEC:0000745732",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ROST"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000110621",
+      "issuer_key": "SEC:0000110621",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "RPM"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000861884",
+      "issuer_key": "SEC:0000861884",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "RS"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000829224",
+      "issuer_key": "SEC:0000829224",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "SBUX"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000089800",
+      "issuer_key": "SEC:0000089800",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "SHW"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000087347",
+      "issuer_key": "SEC:0000087347",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "SLB"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001022671",
+      "issuer_key": "SEC:0001022671",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "STLD"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000310764",
+      "issuer_key": "SEC:0000310764",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "SYK"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000097210",
+      "issuer_key": "SEC:0000097210",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "TER"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000027419",
+      "issuer_key": "SEC:0000027419",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "TGT"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000916365",
+      "issuer_key": "SEC:0000916365",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "TSCO"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001289460",
+      "issuer_key": "SEC:0001289460",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "TXRH"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001403568",
+      "issuer_key": "SEC:0001403568",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ULTA"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000912093",
+      "issuer_key": "SEC:0000912093",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "VIAV"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001035002",
+      "issuer_key": "SEC:0001035002",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "VLO"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000943452",
+      "issuer_key": "SEC:0000943452",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "WAB"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000783325",
+      "issuer_key": "SEC:0000783325",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "WEC"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0000107263",
+      "issuer_key": "SEC:0000107263",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "WMB"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0002115436",
+      "issuer_key": "SEC:0002115436",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "XOM"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001524472",
+      "issuer_key": "SEC:0001524472",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "XYL"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001041061",
+      "issuer_key": "SEC:0001041061",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "YUM"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001585521",
+      "issuer_key": "SEC:0001585521",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ZM"
+    },
+    {
+      "activity_screen": {
+        "reason": "issuer-specific current business-activity and segment evidence has not been reviewed",
+        "status": "bilinmiyor"
+      },
+      "disposition": "yatirim_uygunlugu_verilmedi",
+      "evidence": {
+        "identity_and_score_snapshot": {
+          "artifact_id": 15700838071,
+          "cohort_sha256": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+          "ledger_chain_head": "c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798",
+          "ledger_sha256": "52451bf02afa09f1ae9a108eb0bb9beb363292cee499c76c9692e67130e9b6af",
+          "ledger_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl",
+          "run_id": 47063947786
+        },
+        "participation_observations": [],
+        "required_but_missing": [
+          "issuer-specific activity evidence",
+          "reviewed current standard/version",
+          "interest-bearing debt evidence",
+          "interest-bearing cash/securities evidence",
+          "impermissible income evidence",
+          "original-source hashes and reporting periods"
+        ]
+      },
+      "financial_screen": {
+        "reason": "no selected reviewed US standard and verified numerator/denominator evidence",
+        "status": "bilinmiyor"
+      },
+      "investment_approved": false,
+      "issuer_id": "0001555280",
+      "issuer_key": "SEC:0001555280",
+      "market": "US",
+      "participation_status": "bilinmiyor",
+      "qualified_for_investment": false,
+      "symbol": "ZTS"
+    }
+  ],
+  "counts": {
+    "bilinmiyor": 100,
+    "kosullu_esik_gecisi": 0,
+    "uygunsuz": 0
+  },
+  "generated_at": "2026-12-03T13:47:17+00:00",
+  "investment_approved": 0,
+  "limitations": [
+    "No participation status was inferred from score, sector label, or fund membership.",
+    "The only saved issuer-specific observation found (AAPL) does not match the Fresh100 run 9 cohort and lacks archived raw bytes SHA.",
+    "No company was labeled definitely unsuitable because this evidence set contains no verified prohibited-activity or failed-ratio finding."
+  ],
+  "method": "tri_state_evidence_inventory_no_new_network_requests",
+  "reusable_evidence_inventory": [
+    {
+      "cohort_match": "not_in_fresh100_run9",
+      "issuer_key": "SEC:0000320193",
+      "observed_date": "2026-11-20",
+      "raw_sha256": null,
+      "review_note_url": "https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/reviews/AAPL_SHARIA_PUBLIC_EVIDENCE_2026_11_22.md",
+      "scope": "SPUS holding observation only; no activity or financial screen result",
+      "source_url": "https://www.sp-funds.com/SPUS/",
+      "symbol": "AAPL"
+    }
+  ],
+  "schema_version": 1
+}
