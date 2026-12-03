@@ -5659,3 +5659,16 @@ Fresh100 run #9 tekrar çalıştırılmadı ve yeni ağ isteği yapılmadı. Mai
 Yeniden kullanılabilir tek mevcut şirket gözlemi AAPL/CIK 0000320193 için SPUS'un 20.11.2026 tarihli %14,32 fon pozisyonudur. AAPL Fresh100 run #9 kohortunda yok; bu gözlem hiçbir adayın sonucuna taşınmadı. Ayrıca kaynak raporunun ham SHA'sı depoda bulunmuyor; faaliyet veya finansal uygunluk kanıtı sayılamaz. Bu nedenle kesin uygunsuz sonuç da verilmedi.
 
 Yerel test: yeni matris testleri 2/2 geçti; üretim run #9 ledger girdisinden 100 benzersiz issuer/symbol üretildi, 100 bilinmiyor. Yeni test için PR/Actions henüz açılmadı; canlı uygunluk doğrulaması yoktur. Sıradaki tek iş, ABD için kullanıcıca kabul edilmiş sürümlü standardı ve Fresh100'e uyan resmi faaliyet/finansal kaynakları seçip, dar doğrulamayla kanıtlı adayları yeniden sınıflandırmaktır. Standart bulunmadan oran eşiği uydurulmayacaktır.
+
+
+## 3 Aralık 2026, 21:18 TRT — S&P metodoloji adayı ve 96 belirsiz kayıt
+
+Main’deki #232 sonucu tekrar üretilmedi: 100 SEC kimliği doğrulanmış, 48 SPUS sembol gözlemi, kullanıcının alkol kuralıyla 4 kesin dışlama (TGT/DG/DRI/TXRH), 96 belirsiz; finansal ekran 100/100 belirsiz.
+
+Resmî S&P DJI Shariah methodology incelendi. Görünen metot alkol dâhil iş faaliyeti yasaklarını, %5 uygunsuz gelir toleransını ve faizli borç / 36 aylık ortalama özsermaye piyasa değeri < %33 kaldıraç oranını içeriyor. %5 toleransı kullanıcının katı alkol yasağına uygulanmayacak. Resmî PDF sunucusuna indirme isteği HTTP 403 ile reddedildi; bu aşılmadı, PDF SHA’sı yok. Bu nedenle profil sürüm/hash sabitlenmiş aktif bir kural değildir; inceleme adayı olarak kaydedildi: `docs/reviews/US_PARTICIPATION_METHOD_PROFILE_2026_12_03.md`.
+
+SPUS 03.12.2026 dosyasındaki 48 CUSIP/şirket satırı, SEC isim/CIK kayıtlarıyla isim bazında çaprazlandı; 3 ad farkı (GLW, LOW, SLB) manuel çözüm bekliyor. S&P/SEC listesinde yer alma uygunluk sonucu değildir; 13F-HR yönetici toplam pozisyonudur, SPUS’a özgü holding kanıtı değildir. 96 belirsiz için mevcut SEC arşivinden standarda uygun faizli borç ve 36 aylık piyasa değeri oranı hash’li biçimde tamamlanamadı; oran hesaplanmadı.
+
+Yerel veri kontrolü: her iki CSV 100 satır / 100 benzersiz sembol ve CIK; SPUS ön eşleşmesi 48; katılım durumları 0 uygun / 4 uygunsuz / 96 belirsiz; finansal durum 100 belirsiz. Belge-only değişiklik olduğundan birim testi yok; kaynak dosya indirme 403, tekrar edilmedi. Güncel araştırma PR/CI sonucu bu notta henüz yoktur.
+
+**Tek sonraki iş:** 48 SPUS CUSIP’ini SEC issuer kanıtıyla çözmek, GLW/LOW/SLB ad farklarını bitirmek ve 96 belirsiz için resmî faaliyet kanıtı bulmak. Sayısal finansal ekran, resmi metodoloji dosyası ve oran girdileri hash’lenmeden çalıştırılmayacaktır.
