@@ -5621,3 +5621,24 @@ PR #228, güncel head `9700052aea4c90a0210236b3dc1bc929436e16c0`: üretim skor r
 Canlı run #8’in özgün artifact girdileri kullanılarak ağsız yerel replay yapıldı. Dört sembol ön puan aldı; sonuç 8 tam + 92 ön = 100 puan, 0 puansız oldu. Aynı kabul komutu 100 satırı ve aday SHA-256 `da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34` eşleşmesini doğruladı. Bu yerel replay canlı kabul değildir; run #8’in özgün canlı sonucu 8 tam + 88 ön + 4 puansız olarak kalır. Odaklı yerel testler 12/12 geçti. PR’ın önceki head’i `f98b587` için 3.11/3.12/3.13 CI başarılıydı; yeni belge ve tek-seferlik run isteği eklenen head için CI sonucu bekleniyor.
 
 Tek sonraki iş: yeni head’in CI’ı yeşilse PR #228’i birleştir; güncel aynı-kohort Fresh100 canlı Actions run’ının başlamasını ve sonuç artifact’lerini doğrula. Canlı kabul, 100 satırlı çıktı ve kohort hash eşleşmesi görülmeden #136 kapanmaz.
+
+## 3 Aralık 2026, 14:54 TRT — Fresh100 #9 için hash-zincirli araştırma defteri
+
+### Gerçek teslim
+
+Fresh100 kabulü tekrar koşturulmadı. Run [47063947786](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47063947786), main commit `62e49c05f1faf53c22f54025a76ae73d7f0caed0` ve artifact [15700838071](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47063947786) içindeki `scoring/companies.csv` / `scoring/report.json.gz` kullanılarak 100 benzersiz şirket için `docs/evidence/fresh100/research-ledger-run9-2026-12-03.jsonl` oluşturuldu.
+
+- Artifakt verisinin kesimi: `2026-12-03T08:53:38.581728Z`; kayıt tarihi: `2026-12-03T11:54:20Z`.
+- 100 benzersiz sembol ve 100 benzersiz issuer ID: 8 tam puan, 92 ön puan.
+- Her satırda skor türü/değeri, gerçek kullanılan ağırlıklar, kapsama, güven, eksik alanlar, risk bayrakları, SEC run/artifact/commit kaynağı ve hash'ler yer alır.
+- 100 kaydın tümünde katılım ve alkol faaliyet taraması `pending`; araştırma kararı `inceleme_ertelendi`. `investment_decision=null`, `investment_approved=false`, `investment_order=false`. Bu defter yatırım tavsiyesi veya katılım onayı değildir.
+- Örtüşebilen risk bayrağı sayıları: sektör kapsamı belirsiz 92; kısa fiyat geçmişi 54; bilanço açığı 35; faaliyet zararı 22; zarar ve faaliyet nakit çıkışı 21; negatif özkaynak 5; cari bilanço açığı 3. Katılım/alkol taraması bayrağı ayrı ayrı 100 kayıtta açık.
+- Hash zinciri başı: `c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798`. Artifact digest `sha256:3f5cfb4d32e63c16107a4e2061ffd190e50e43cf2cd26c3493a50fe8d028ed97`; CSV SHA-256 `8c64fd0834ef558d1fa3186d468bec06dfd612200c19723824fe3b10e85e6963`; aday cohort SHA-256 `da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34`.
+
+### Doğrulama ve ayrım
+
+`advice_ledger` mevcut hash-zinciri kullanılarak yalnız `research_snapshot` kaydı eklendi; yeni kayıt türü fiyat/pozisyon/tavsiye istemez ve yatırım kararı üretemez. Üretim-artifaktı biçimli 100 satır fixture, tekillik, zincir, ekran bekleme durumu, kaynağın hash doğrulaması ve çift kayıt reddi test edildi. Odaklı yerel testler: mevcut defter 13/13, Fresh100 üreticisi 2/2; tam yerel CI testi `unittest discover`: 1.194/1.194 geçti (119,241 sn). Tam CI ve üç Python sürümü PR başında bekliyor; henüz yeni Actions doğrulaması veya merge yoktur.
+
+### Sıradaki tek iş
+
+Bu defter aşaması hazır; katılım/alkol sonucu hâlâ doğrulanmadı. Yatırım kararları üretmeden önce Fresh100 içindeki 100 aday için erişilebilir, güncel ve yetkili katılım/iş-faaliyeti kanıtını mevcut kaynak önceliğiyle eşleştir; uygun / uygun değil / belirsiz sınıflandırmasını ayrı kanıta bağla. İleriye dönük öğrenme yalnız uzman tarafından ayrıca kaydedilmiş kararlar ve karar tarihinden sonraki gözlemlerle çalışacak; tarihsel test veya bu ön puanlardan yatırım isabeti çıkarılmayacak.

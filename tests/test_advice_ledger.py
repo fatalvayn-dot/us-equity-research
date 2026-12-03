@@ -79,6 +79,38 @@ class LedgerTests(unittest.TestCase):
         r = L.calibration(self.p)
         self.assertEqual(r['status'], 'yetersiz_ornek');self.assertIsNone(r['hit_rate']);self.assertFalse(r['investment_edge_claim'])
 
+    def test_research_snapshot_is_not_investment_advice_and_is_chain_verified(self):
+        source = dict(run_id=47063947786, artifact_id=15700838071,
+                      csv_sha256='a' * 64, cohort_sha256='b' * 64)
+        fields = dict(recorded_at=T0, symbol='MSFT', issuer_id='0000789019',
+            score_type='preliminary', score='58.5', coverage_pct='42', confidence='low',
+            model_version='fresh100-v1', missing_fields=['revenue'],
+            risk_flags=['participation_screen_pending', 'alcohol_activity_screen_pending'],
+            used_weights={'profitability': '100'}, research_disposition='katilim_uygunlugu_bekliyor',
+            deferral_reason='Katılım ve alkol taraması doğrulanmadı.', source=source)
+        row = L.record_research_snapshot(self.p, record_id='F100-run-MSFT', **fields)
+        self.assertEqual(row['kind'], 'research_snapshot')
+        self.assertIsNone(row['investment_decision'])
+        self.assertEqual(row['participation_status'], 'pending')
+        self.assertEqual(row['alcohol_screen_status'], 'pending')
+        self.assertEqual(row['research_decision'], 'inceleme_ertelendi')
+        self.assertFalse(row['investment_approved'])
+        self.assertFalse(row['investment_order'])
+        self.assertEqual(L.verify_chain(L.read(self.p)), row['hash'])
+        with self.assertRaisesRegex(ValueError, 'already recorded'):
+            L.record_research_snapshot(self.p, record_id='F100-run-MSFT-2', **fields)
+
+    def test_research_snapshot_rejects_approval_status_or_missing_provenance(self):
+        base = dict(record_id='F100-run-MSFT', recorded_at=T0, symbol='MSFT', issuer_id='0000789019',
+            score_type='preliminary', score='58.5', coverage_pct='42', confidence='low',
+            model_version='fresh100-v1', missing_fields=[], risk_flags=[], used_weights={'risk': '1'},
+            research_disposition='katilim_uygunlugu_bekliyor', deferral_reason='Tarama bekliyor.',
+            source=dict(run_id=47063947786, artifact_id=15700838071, csv_sha256='a' * 64, cohort_sha256='b' * 64))
+        with self.assertRaisesRegex(ValueError, 'defer research'):
+            L.record_research_snapshot(self.p, **dict(base, research_disposition='AL'))
+        with self.assertRaisesRegex(ValueError, 'hashes required'):
+            L.record_research_snapshot(self.p, **dict(base, source={}))
+
     def test_calibration_with_enough_samples_reports_interval_not_edge(self):
         for i in range(1, 27):
             advice(self.p);outcome(self.p, 'A%04d' % i, price='110' if i <= 15 else '90', bench='500')

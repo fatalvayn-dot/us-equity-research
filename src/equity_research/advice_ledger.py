@@ -77,6 +77,58 @@ def _append(path, record):
     return sealed
 
 
+def record_research_snapshot(path, *, record_id, recorded_at, symbol, issuer_id,
+                             score_type, score, coverage_pct, confidence,
+                             model_version, missing_fields, risk_flags, used_weights,
+                             research_disposition, deferral_reason, source):
+    """Append a scored research snapshot without manufacturing an investment view.
+
+    Snapshot rows share the journal's tamper-evident chain but are deliberately
+    not ``advice`` records: no price, holding, action, or order is inferred.
+    """
+    now = _when(recorded_at, 'recorded_at')
+    symbol = _text(symbol, 'symbol').upper()
+    issuer_id = _text(issuer_id, 'issuer_id')
+    record_id = _text(record_id, 'record_id')
+    if score_type not in ('full', 'preliminary'):
+        raise ValueError('score_type must be full or preliminary')
+    score = Decimal(str(score));coverage = Decimal(str(coverage_pct))
+    if not score.is_finite() or not 0 <= score <= 100 or not coverage.is_finite() or not 0 <= coverage <= 100:
+        raise ValueError('score and coverage must be finite percentages')
+    if confidence not in ('low', 'medium', 'high'):
+        raise ValueError('unsupported confidence')
+    if not isinstance(missing_fields, list) or any(not isinstance(x, str) for x in missing_fields):
+        raise ValueError('missing_fields must be a string list')
+    if not isinstance(risk_flags, list) or any(not isinstance(x, str) for x in risk_flags):
+        raise ValueError('risk_flags must be a string list')
+    if not isinstance(used_weights, dict) or not used_weights:
+        raise ValueError('used_weights required')
+    if not isinstance(source, dict) or not all(source.get(k) for k in ('run_id', 'artifact_id', 'csv_sha256', 'cohort_sha256')):
+        raise ValueError('run, artifact and source hashes required')
+    if research_disposition != 'katilim_uygunlugu_bekliyor' or not _text(deferral_reason, 'deferral_reason'):
+        raise ValueError('pending participation must defer research disposition')
+    rows = read(path);head = verify_chain(rows)
+    if any(r.get('kind') == 'research_snapshot' and
+           (r.get('source', {}).get('run_id') == source['run_id'] and r.get('symbol') == symbol)
+           for r in rows):
+        raise ValueError('snapshot already recorded for run and symbol')
+    if any(r.get('kind') == 'research_snapshot' and r.get('id') == record_id for r in rows):
+        raise ValueError('snapshot record id already exists')
+    record = dict(kind='research_snapshot', id=record_id, recorded_at=now.isoformat(),
+        symbol=symbol, issuer_id=issuer_id, score_type=score_type, score=str(score),
+        coverage_pct=str(coverage), confidence=confidence, model_version=_text(model_version, 'model_version'),
+        missing_fields=missing_fields, risk_flags=risk_flags, used_weights=used_weights,
+        participation_status='pending', alcohol_screen_status='pending',
+        research_decision='inceleme_ertelendi', research_disposition=research_disposition,
+        investment_decision=None,
+        investment_approved=False, investment_order=False,
+        deferral_reason=_text(deferral_reason, 'deferral_reason'), source=source)
+    sealed = _seal(record, head)
+    with open(path, 'a', encoding='utf-8') as handle:
+        handle.write(_canon(sealed) + '\n')
+    return sealed
+
+
 def record_advice(path, *, created_at, symbol, view, price, price_at, price_source, benchmark,
                   benchmark_price, benchmark_at, horizon_days, rationale, evidence, model_version,
                   confidence, invalidation, target_price=None, participation_verified=False):
