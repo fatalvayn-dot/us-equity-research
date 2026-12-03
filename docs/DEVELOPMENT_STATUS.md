@@ -5642,3 +5642,11 @@ Fresh100 kabulü tekrar koşturulmadı. Run [47063947786](https://github.com/fat
 ### Sıradaki tek iş
 
 Bu defter aşaması hazır; katılım/alkol sonucu hâlâ doğrulanmadı. Yatırım kararları üretmeden önce Fresh100 içindeki 100 aday için erişilebilir, güncel ve yetkili katılım/iş-faaliyeti kanıtını mevcut kaynak önceliğiyle eşleştir; uygun / uygun değil / belirsiz sınıflandırmasını ayrı kanıta bağla. İleriye dönük öğrenme yalnız uzman tarafından ayrıca kaydedilmiş kararlar ve karar tarihinden sonraki gözlemlerle çalışacak; tarihsel test veya bu ön puanlardan yatırım isabeti çıkarılmayacak.
+
+## 3 Aralık 2026, 15:05 TRT — PR #229 sonucu ve kayıt dosyası bütünlük düzeltmesi
+
+PR #229 merge commit'i `16c93fa3f165f12e051e974347c5b16139a815ab`; exact head Actions run [47101771942](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47101771942) Python 3.11/3.12/3.13 matrisinde başarılı. Tam yerel unittest paketi 1.194/1.194 geçti.
+
+Merge sonrası main'deki 100 satır dosya yeniden okununca Git blob SHA'sı doğrulanmış yerel dosyayla eşleşmedi (`c0252cf...` yerine beklenen `7984c043703c111259e8b8f83471bd3d440d001f`). Bu nedenle PR #229 kod/test teslimi başarılı olsa da public JSONL kanıtını doğru kabul etmedim. Kaynak artifact #9 yeniden taranmadı; doğrulanmış yerel JSONL korunuyor. Düzeltme PR'ı `fix/fresh100-ledger-public-blob` dalında açılacak; exact dosya SHA'sı, 100 satır, 100 benzersiz sembol/issuer, zincir başı `c394ce8766dd20bf1185461246e76d5a37325699b1ec83ffd627933028e3c798`, katılım/alkol pending=100 ve yatırım onayı/emri=0 yeniden kontrol edilmeden defter kabulü tamamlanmış sayılmayacak.
+
+Kayıt içerik özeti ve PR #229 kanıtı yukarıdaki bölümde mevcut. Bu düzeltme kapısından sonra tek araştırma önceliği, 100 adayın yetkili katılım ve iş-faaliyeti kanıtlarını uygun / uygun değil / belirsiz olarak eşleştirmektir.
