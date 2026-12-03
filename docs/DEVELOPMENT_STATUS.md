@@ -5613,3 +5613,11 @@ Kapsam dışı (sonraki PR): AMZN literal `Liabilities` yok (türev etiketli ta�
 ## 2026-11-24 — Tavsiye defteri ve sonuç doğrulaması
 
 `src/equity_research/advice_ledger.py` + `scripts/advice_ledger.py`: hash zincirli, yalnızca ekleme; `AL` katılım doğrulanmadan reddedilir; sonuç kıyas endeksine göre, ±1 puan belirsiz bandı; 25'ten az örnekte oran yok. 11 birim test. Henüz kayıt yok; ilk kayıtlar skorlu şirketlerden ve günlük özetin fiyat gözlemlerinden eklenecek. Günlük veri toplama zaten `adaptive-analyst-daily.yml` ile GitHub Actions'ta çalışır.
+
+## 3 Aralık 2026 — Fresh100 puansız satır onarımı doğrulandı
+
+PR #228, güncel head `9700052aea4c90a0210236b3dc1bc929436e16c0`: üretim skor raporundaki dört puansız satırın (XOM, VLO, GEHC, CAVA) kaynağını mevcut değerleme `price_check.evidence` veya `source_observations` URL/SHA kanıtından bulacak şekilde düzeltildi. İş akışındaki onarım komutunun satır devamları tek ters eğik çizgiyle bitiyor; YAML ayrıştırmasında kabuk komutu doğru birleştirildi.
+
+Canlı run #8’in özgün artifact girdileri kullanılarak ağsız yerel replay yapıldı. Dört sembol ön puan aldı; sonuç 8 tam + 92 ön = 100 puan, 0 puansız oldu. Aynı kabul komutu 100 satırı ve aday SHA-256 `da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34` eşleşmesini doğruladı. Bu yerel replay canlı kabul değildir; run #8’in özgün canlı sonucu 8 tam + 88 ön + 4 puansız olarak kalır. Odaklı yerel testler 12/12 geçti. PR’ın önceki head’i `f98b587` için 3.11/3.12/3.13 CI başarılıydı; yeni belge ve tek-seferlik run isteği eklenen head için CI sonucu bekleniyor.
+
+Tek sonraki iş: yeni head’in CI’ı yeşilse PR #228’i birleştir; güncel aynı-kohort Fresh100 canlı Actions run’ının başlamasını ve sonuç artifact’lerini doğrula. Canlı kabul, 100 satırlı çıktı ve kohort hash eşleşmesi görülmeden #136 kapanmaz.

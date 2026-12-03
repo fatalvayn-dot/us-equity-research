@@ -23,7 +23,7 @@ from .providers import ProviderFailure,Status
 from .legal_evidence import registered_legal_contraindications as _legal_contraindications
 
 from .sector_models import MODELS, PROFIT_BANDS
-from .preliminary import PRELIMINARY_MODEL_VERSION, preliminary_score
+from .preliminary import PRELIMINARY_MODEL_VERSION, preliminary_price_key, preliminary_score
 
 MODEL_VERSION='technology-research-v1'
 OPERATING_MODEL_V1='operating-sector-research-v1'
@@ -292,8 +292,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             source=financial_by_id[row['issuer_id']]
             peer=comparative.get(row['issuer_id'])
             valuation_row=by_valuation.get(row['issuer_id'])
-            price_evidence=(valuation_row or {}).get('price_check',{}).get('evidence',{})
-            price_response=sources_by_proof.get((price_evidence.get('source_url'),price_evidence.get('raw_sha256')))
+            price_response=sources_by_proof.get(preliminary_price_key(source,valuation_row))
             partial=preliminary_score(source,peer,valuation_row,price_response)
             row.update(partial)
             if partial['score_type']=='preliminary':

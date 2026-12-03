@@ -37,8 +37,8 @@ jobs:
           new=validate_candidates(json.loads(body))
           old=validate_candidates(json.loads(Path('docs/evidence/archived100/candidates-2026-11-19.json').read_text()))
           if (request.get('purpose')!='single_new_100_us_cohort_live_financial_valuation'
-              or request.get('requested_on')!='2026-11-23'
-              or request.get('request_id')!='fresh100-score-handoff-20261123-1'
+              or request.get('requested_on')!='2026-12-03'
+              or request.get('request_id')!='fresh100-score-handoff-20261203-1'
               or request.get('target')!=100 or len(new)!=100 or len(old)!=100
               or request.get('candidate_sha256')!=hashlib.sha256(body).hexdigest()
               or request.get('investment_orders') is not False
@@ -140,9 +140,21 @@ jobs:
             --financial-sources data/fresh100/financial-sources \
             --output data/fresh100/scoring \
             --as-of "$ASOF"
+      - name: Ham kanitla puansiz satirlara dusuk-guvenli on puan uygula
+        id: repair
+        if: steps.score.outcome == 'success'
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/repair_fresh100_preliminary_scores.py \
+            --financial data/fresh100/financial/batch.json \
+            --valuation data/fresh100/valuation/report.json \
+            --sources data/fresh100/valuation/source-bundle \
+            --sources data/fresh100/financial-sources \
+            --scoring data/fresh100/scoring
       - name: Fresh100 skor kabul olcutlerini dogrula
         id: acceptance
-        if: steps.score.outcome == 'success'
+        if: steps.repair.outcome == 'success'
         env:
           PYTHONPATH: src
         run: |
