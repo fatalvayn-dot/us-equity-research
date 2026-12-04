@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "original_roster_sha256": "16c8d27669b448aa45708548be88e993cf81adc0a5b663c1653888ddbc7c3e56",
+  "source": "docs/evidence/common-financial100/batch.json.gz",
+  "source_sha256": "1352ec62596225309a8cfecf710cc70be749365583112a2bc95866818cfe269b",
+  "source_generated_at": "2026-11-03T03:50:01.038329+00:00",
+  "original_financial_queue": 34,
+  "reusable_archive_rows": 17,
+  "remaining_without_identified_archive": 17,
+  "archive_not_current_score": true,
+  "rows": [
+    {
+      "symbol": "ADBE",
+      "issuer_id": "0000796343",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2025-11-28"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "ADSK",
+      "issuer_id": "0000769397",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2026-01-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "AKAM",
+      "issuer_id": "0001086222",
+      "archived_financial_fact_count": 9,
+      "financial_period_ends": [
+        "2025-12-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "CDNS",
+      "issuer_id": "0000813672",
+      "archived_financial_fact_count": 10,
+      "financial_period_ends": [
+        "2025-12-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "FFIV",
+      "issuer_id": "0001048695",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2025-09-30"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "FTNT",
+      "issuer_id": "0001262039",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2025-12-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "INTU",
+      "issuer_id": "0000896878",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2026-07-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "MCHP",
+      "issuer_id": "0000827054",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2026-03-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "MPWR",
+      "issuer_id": "0001280452",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2025-12-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "NOW",
+      "issuer_id": "0001373715",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2025-12-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "NTAP",
+      "issuer_id": "0001002047",
+      "archived_financial_fact_count": 12,
+      "financial_period_ends": [
+        "2026-04-24"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "ON",
+      "issuer_id": "0001097864",
+      "archived_financial_fact_count": 12,
+      "financial_period_ends": [
+        "2025-12-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "ROP",
+      "issuer_id": "0000882835",
+      "archived_financial_fact_count": 10,
+      "financial_period_ends": [
+        "2025-12-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "SNPS",
+      "issuer_id": "0000883241",
+      "archived_financial_fact_count": 12,
+      "financial_period_ends": [
+        "2025-10-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "SWKS",
+      "issuer_id": "0000004127",
+      "archived_financial_fact_count": 12,
+      "financial_period_ends": [
+        "2025-10-03"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "TYL",
+      "issuer_id": "0000860731",
+      "archived_financial_fact_count": 11,
+      "financial_period_ends": [
+        "2025-12-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "WDAY",
+      "issuer_id": "0001327811",
+      "archived_financial_fact_count": 10,
+      "financial_period_ends": [
+        "2026-01-31"
+      ],
+      "current_score": false,
+      "investment_approved": false
+    }
+  ]
+}
