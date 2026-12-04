@@ -1,0 +1,123 @@
+{
+  "replay_version": "aapl-advice-replay-v1",
+  "historical_reconstruction": true,
+  "actual_prior_decision": false,
+  "production_weights_changed": false,
+  "production_rule": "keep_momentum_direction_disabled_pending_out_of_sample_validation",
+  "no_live_order": true,
+  "sources": {
+    "AAPL": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=1704067200&period2=1709596800&interval=1d",
+      "sha256": "e35bc6c49612d94bed22a874765460b7a1273a16d449be43c6de6130ba4fec54"
+    },
+    "SPY": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1704067200&period2=1709596800&interval=1d",
+      "sha256": "7302cce0c7c30d0117a35c55416c380b2adfd7c6d98ea430e491f3090bccd694"
+    },
+    "ECB": {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+      "sha256": "1e90d502b63226955d03f7a082489577b843144d8efd78e1e1af90617764fdb3"
+    }
+  },
+  "forecast": {
+    "as_of": "2024-02-06",
+    "close": 189.3,
+    "momentum_5": 0.006701,
+    "momentum_20": 0.020155,
+    "direction": "yukari",
+    "horizon_sessions": 5,
+    "method": "5d_20d_momentum_baseline",
+    "confidence": null,
+    "eligibility": "bilinmiyor",
+    "investment_advice": false
+  },
+  "absolute_direction": "asagi",
+  "absolute_hit": false,
+  "decision": {
+    "kind": "advice",
+    "id": "A0001",
+    "created_at": "2024-02-06T21:00:00+00:00",
+    "symbol": "AAPL",
+    "view": "ARASTIRMA_ADAYI",
+    "price": "189.30",
+    "price_at": "2024-02-06T21:00:00+00:00",
+    "price_source": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=1704067200&period2=1709596800&interval=1d",
+    "benchmark": "SPY",
+    "benchmark_price": "493.98",
+    "benchmark_at": "2024-02-06T21:00:00+00:00",
+    "horizon_days": 7,
+    "due_at": "2024-02-13T21:00:00+00:00",
+    "rationale": [
+      "Tarihsel deney: fiyat yönü SPY göreli tez olarak ayrıca sınanıyor."
+    ],
+    "evidence": [
+      "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=1704067200&period2=1709596800&interval=1d",
+      "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1704067200&period2=1709596800&interval=1d"
+    ],
+    "model_version": "5d_20d_momentum_baseline",
+    "confidence": "dusuk",
+    "invalidation": "Vade sonunda SPY göreli sonuç.",
+    "target_price": null,
+    "participation_verified": false,
+    "investment_order": false,
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "7d9df3cab6a259db22ee138bd6c25a80683ffcb629b814434d8f9900408679d5"
+  },
+  "outcome": {
+    "kind": "outcome",
+    "id": "O0001",
+    "advice_id": "A0001",
+    "observed_at": "2024-02-13T21:00:00+00:00",
+    "label": "yanlis",
+    "return_pct": "-2.250",
+    "benchmark_return_pct": "0.020",
+    "excess_pct": "-2.271",
+    "target_reached_at_observation": null,
+    "price": "185.04",
+    "benchmark_price": "494.08",
+    "prev": "7d9df3cab6a259db22ee138bd6c25a80683ffcb629b814434d8f9900408679d5",
+    "hash": "27e3270e01618ffcd2d510c8724464573bf4d301fcc040c9a0dea2ea36eab369"
+  },
+  "review": {
+    "kind": "review",
+    "id": "R0001",
+    "advice_id": "A0001",
+    "error_class": "sans_belirsizlik",
+    "note": "Tek gözlem; sapmanın nedeni ayrıştırılamıyor.",
+    "prev": "27e3270e01618ffcd2d510c8724464573bf4d301fcc040c9a0dea2ea36eab369",
+    "hash": "d49a811191a4da740a1de387737d29368fc77285c5067fb169f186e6713e4a4a"
+  },
+  "calibration": {
+    "advice": 1,
+    "outcomes": 1,
+    "pending": 0,
+    "no_observation": 0,
+    "not_measured": 0,
+    "uncertain": 0,
+    "decided": 1,
+    "errors_by_class": {
+      "dogru": 0,
+      "veri": 0,
+      "model": 0,
+      "haber_yorumu": 0,
+      "sans_belirsizlik": 1
+    },
+    "unreviewed_wrong": 0,
+    "minimum_sample": 25,
+    "investment_edge_claim": false,
+    "status": "yetersiz_ornek",
+    "hit_rate": null,
+    "hit_rate_95ci": null,
+    "mean_excess_pct": null
+  },
+  "ledger_head": "d49a811191a4da740a1de387737d29368fc77285c5067fb169f186e6713e4a4a",
+  "eur": {
+    "currency": "EUR",
+    "basis": "gross_close_to_close_reference_rate_not_executable",
+    "usd_per_eur_at_decision": "1.0743",
+    "usd_per_eur_at_due": "1.0793",
+    "stock_pct": "-2.703",
+    "benchmark_pct": "-0.443",
+    "excess_pp": "-2.260"
+  }
+}
