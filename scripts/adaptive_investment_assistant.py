@@ -10,6 +10,11 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .research_signal_layers import combine
+else:
+    from research_signal_layers import combine
+
 MARKETS = ("ABD", "BIST", "AVRUPA")
 ALLOWED_STATUS = {"observed", "source_unavailable"}
 MAX_DAILY_MOVE = 3.0
@@ -23,7 +28,7 @@ def parse_instant(value):
     return stamp.astimezone(timezone.utc)
 
 
-def evidence_packet(brief):
+def evidence_packet(brief, *, signal_evidence=None):
     if (not isinstance(brief, dict) or brief.get("schema_version") != 1
             or not isinstance(brief.get("markets"), dict)
             or set(brief["markets"]) != set(MARKETS)
@@ -34,6 +39,12 @@ def evidence_packet(brief):
               "research_only": True, "investment_decisions_generated": False,
               "personal_portfolio_included": False,
               "markets": {}, "work_queue": [], "quality": {}}
+    if signal_evidence is not None and (
+            not isinstance(signal_evidence, dict)
+            or signal_evidence.get("schema_version") != 1
+            or not isinstance(signal_evidence.get("config"), dict)
+            or not isinstance(signal_evidence.get("by_symbol"), dict)):
+        raise ValueError("Geçersiz araştırma sinyali paketi.")
     seen = set()
     for market in MARKETS:
         market_rows = brief["markets"][market]
@@ -80,6 +91,9 @@ def evidence_packet(brief):
                    "midas_tradability": "unverified",
                    "ai_research_status": "pending",
                    "investment_action": None, "score": None}
+            if signal_evidence is not None:
+                row["signal_context"] = combine(signal_evidence["config"],
+                    signal_evidence["by_symbol"].get(symbol, {}), as_of=created)
             rows.append(row)
             if issue:
                 priority = 0 if "missing_price_source" in issue else 1 if "stale_price" in issue else 2
@@ -87,6 +101,8 @@ def evidence_packet(brief):
                                               "priority": priority, "reasons": issue})
         output["markets"][market] = rows
         output["quality"][market] = dict(Counter(r["source_status"] for r in rows))
+    if signal_evidence is not None and set(signal_evidence["by_symbol"]).difference(seen):
+        raise ValueError("Sinyal paketinde araştırma evreni dışında sembol var.")
     output["work_queue"].sort(key=lambda r: (r["priority"], r["market"], r["symbol"]))
     output["methodology"] = {
         "price_move_trigger_pct": MAX_DAILY_MOVE,
@@ -152,9 +168,14 @@ def analyst_prompt(packet):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--brief", default="data/analyst-output/daily-brief.json")
+    parser.add_argument("--signal-evidence", type=Path,
+                        help="İsteğe bağlı, tarihli araştırma sinyali JSON paketi")
     parser.add_argument("--output-dir", default="data/analyst-output")
     args = parser.parse_args()
-    packet = evidence_packet(json.loads(Path(args.brief).read_text(encoding="utf-8")))
+    signals = (json.loads(args.signal_evidence.read_text(encoding="utf-8"))
+               if args.signal_evidence else None)
+    packet = evidence_packet(json.loads(Path(args.brief).read_text(encoding="utf-8")),
+                             signal_evidence=signals)
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     (output / "research-packet.json").write_text(
