@@ -24,7 +24,7 @@
 3. Asistan piyasaları ayrı analiz eder; belirsiz verileri açıkça gösterir.
 4. Özel portföy kaydı (kullanıcı tarafından doğrulandıysa) piyasa ve sektörel risklerle karşılaştırılır.
 5. Yalnızca kaynaklı, işlem maliyetli ve karşıt senaryolu öneri hazırlanır; kullanıcı onayı olmadan işlem yapılmaz.
-6. Öneri `scripts/investment_decision_log.py` ile kamu deposunun **dışında** kalıcı tutulur.
+6. Öneri `scripts/investment_decision_log.py` ile kamu deposunun **dışında** kalıcı tutulur. Yeni karar kaydında saat dilimli `due_at`, karar anından ileri olmalıdır. Sonuç yalnız vade geldiğinde ve karar başına bir kez eklenir. Vadesiz eski kararlar okunur; vadesi sonradan uydurulup sonuç eklenmez.
 7. Zamanı geldiğinde kanıtlı gerçekleşme gözlemi eklenir; otomatik model değişikliği yapılmaz.
 
 ## Çalıştırma ve doğrulama
