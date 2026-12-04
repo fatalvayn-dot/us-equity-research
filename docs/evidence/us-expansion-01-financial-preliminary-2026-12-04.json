@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "cohort_id": "us-expansion-01-2026-12-04",
+  "as_of": "2026-12-04T13:20:19.543404+00:00",
+  "mode": "archived_financial_evidence_preliminary_no_new_quotes",
+  "scoring_base_git_commit": "9c76c917bca1ed18ce88b797fc831a4e9b070905",
+  "model_version": "fresh100-common-core-preliminary-v1",
+  "fresh100_rerun": false,
+  "score_counts": {
+    "preliminary": 5
+  },
+  "market_price_status": "unavailable_in_run",
+  "market_price_source_used": false,
+  "historical_comparison_data_used": false,
+  "ranks_published": false,
+  "investment_order": false,
+  "financial_batch_sha256": "7bb1d3a29844af797afcd698d05e95aeb3845e137d5f9ad3b820f923d5e7d6e6",
+  "financial_source_manifest_sha256": "12a8e2c785302a0436199336864af27f6f8607cbad25f5f9d9eee25db07e2e05",
+  "companies": [
+    {
+      "symbol": "ENSG",
+      "issuer_id": "0001125376",
+      "score_type": "preliminary",
+      "score": "55.55555555555555555555555556",
+      "coverage_pct": "45",
+      "confidence": "low",
+      "original_annual_source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1125376/000112537626000007/ensg-20251231.htm",
+        "sha256": "55b34eadc67a9268e5edcf57071d347c8beed9a9146965304f5c6ffe178952a4",
+        "retrieved_at": "2026-12-04T13:05:57.541077+00:00"
+      },
+      "original_period_status": "verified",
+      "financial_fact_count": 11,
+      "fact_sources": [
+        [
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0001125376.json",
+          "50ad4cda6909e1ce4a8745c5f449fe1a7254f4ba760d7f7f206bf3e7e9b4ccf1"
+        ],
+        [
+          "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/ENSG?symbol=ENSG&type=annualTotalAssets&period1=1704067200&period2=1767225600",
+          "3f54a1d1e08d5d33057760fa6fa865ed3a455bc2c5c26c724be6763d3eb1af60"
+        ]
+      ],
+      "missing_fields": [
+        "capital_expenditure",
+        "operating_cash_flow",
+        "price",
+        "prior_revenue",
+        "revenue",
+        "shares"
+      ],
+      "risk_flags": [
+        "alcohol_activity_screen_pending",
+        "participation_screen_pending",
+        "sector_scope_not_cleared"
+      ],
+      "used_weights": {
+        "financial_strength": "44.44444444444444444444444444",
+        "profitability": "33.33333333333333333333333333",
+        "risk": "22.22222222222222222222222222"
+      },
+      "participation_status": "unknown",
+      "investment_approved": false
+    },
+    {
+      "symbol": "EXP",
+      "issuer_id": "0000918646",
+      "score_type": "preliminary",
+      "score": "75",
+      "coverage_pct": "20",
+      "confidence": "low",
+      "original_annual_source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/918646/000119312526230979/exp-20260331.htm",
+        "sha256": "ac2e9bc804d97f6cda5c082e1c548af71ca163572410b945cc5ca677d3f52e0b",
+        "retrieved_at": "2026-12-04T13:06:04.826569+00:00"
+      },
+      "original_period_status": "invalid_data",
+      "financial_fact_count": 5,
+      "fact_sources": [
+        [
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0000918646.json",
+          "f9735fdd7e09f98662a3bda1e6e6b7155822531cbaea9149c64283946283564a"
+        ],
+        [
+          "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/EXP?symbol=EXP&type=annualTotalAssets&period1=1735689600&period2=1798761600",
+          "d381ef38c8d9d5fe9397acc302bbf8fb3d38441aa43653230738fbd6ff433b64"
+        ]
+      ],
+      "missing_fields": [
+        "capital_expenditure",
+        "financial_review",
+        "gross_profit",
+        "operating_cash_flow",
+        "operating_income",
+        "price",
+        "prior_revenue",
+        "revenue",
+        "revenue_total",
+        "shares"
+      ],
+      "risk_flags": [
+        "alcohol_activity_screen_pending",
+        "participation_screen_pending",
+        "sector_scope_not_cleared",
+        "unresolved:loss_and_operating_cash_outflow",
+        "unresolved:operating_loss"
+      ],
+      "used_weights": {
+        "financial_strength": "100"
+      },
+      "participation_status": "unknown",
+      "investment_approved": false
+    },
+    {
+      "symbol": "GGG",
+      "issuer_id": "0000042888",
+      "score_type": "preliminary",
+      "score": "100",
+      "coverage_pct": "15",
+      "confidence": "low",
+      "original_annual_source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288826000081/ggg-20251226.htm",
+        "sha256": "9f29753e45581619b7ec4f455acb44d017d3ac0f61d4a13a70bd43978940e31d",
+        "retrieved_at": "2026-12-04T13:06:20.799818+00:00"
+      },
+      "original_period_status": "verified",
+      "financial_fact_count": 10,
+      "fact_sources": [
+        [
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0000042888.json",
+          "14290a84ff90c617b9459e19a316d6ba66b8b00e2dd48aa83f97db4cf7e2a811"
+        ]
+      ],
+      "missing_fields": [
+        "assets",
+        "capital_expenditure",
+        "current_assets",
+        "current_liabilities",
+        "financial_review",
+        "liabilities",
+        "operating_cash_flow",
+        "price",
+        "prior_revenue",
+        "revenue",
+        "shares"
+      ],
+      "risk_flags": [
+        "alcohol_activity_screen_pending",
+        "participation_screen_pending",
+        "sector_scope_not_cleared",
+        "unresolved:balance_deficit"
+      ],
+      "used_weights": {
+        "profitability": "100"
+      },
+      "participation_status": "unknown",
+      "investment_approved": false
+    },
+    {
+      "symbol": "MLI",
+      "issuer_id": "0000089439",
+      "score_type": "preliminary",
+      "score": "100",
+      "coverage_pct": "45",
+      "confidence": "low",
+      "original_annual_source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943926000008/mli-20251227.htm",
+        "sha256": "dfa6b65ae461eadd8c0637b7fa88d92258f5663823cd07ea5f8f1b3c81deb293",
+        "retrieved_at": "2026-12-04T13:06:29.042863+00:00"
+      },
+      "original_period_status": "verified",
+      "financial_fact_count": 11,
+      "fact_sources": [
+        [
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0000089439.json",
+          "e82e447aaa1eacbac2dad3fef291ba825dc88f2c594a60dbe7ea70e2b3a8188f"
+        ]
+      ],
+      "missing_fields": [
+        "capital_expenditure",
+        "operating_cash_flow",
+        "price",
+        "prior_revenue",
+        "revenue",
+        "shares"
+      ],
+      "risk_flags": [
+        "alcohol_activity_screen_pending",
+        "participation_screen_pending",
+        "sector_scope_not_cleared"
+      ],
+      "used_weights": {
+        "financial_strength": "44.44444444444444444444444444",
+        "profitability": "33.33333333333333333333333333",
+        "risk": "22.22222222222222222222222222"
+      },
+      "participation_status": "unknown",
+      "investment_approved": false
+    },
+    {
+      "symbol": "TREX",
+      "issuer_id": "0001069878",
+      "score_type": "preliminary",
+      "score": "83.33333333333333333333333333",
+      "coverage_pct": "60",
+      "confidence": "medium",
+      "original_annual_source": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1069878/000119312526068732/trex-20251231.htm",
+        "sha256": "68c25c29cfaa01f7edab6e7f3397f20edf4325122267005186ae9104f178c925",
+        "retrieved_at": "2026-12-04T13:06:37.664722+00:00"
+      },
+      "original_period_status": "verified",
+      "financial_fact_count": 12,
+      "fact_sources": [
+        [
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0001069878.json",
+          "e4b8c497d2b1461249f51f2db6f3f49cc4e4cecc6066e099dd81b483674abd43"
+        ],
+        [
+          "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/TREX?symbol=TREX&type=annualTotalAssets&period1=1704067200&period2=1767225600",
+          "738b4b95769f421136007bdb9c64d375bf3fd89d7cd8a6a60e7708a6424061ff"
+        ]
+      ],
+      "missing_fields": [
+        "capital_expenditure",
+        "operating_cash_flow",
+        "price",
+        "prior_revenue",
+        "revenue",
+        "shares"
+      ],
+      "risk_flags": [
+        "alcohol_activity_screen_pending",
+        "participation_screen_pending",
+        "sector_scope_not_cleared"
+      ],
+      "used_weights": {
+        "cash_flow": "25",
+        "financial_strength": "33.33333333333333333333333333",
+        "profitability": "25",
+        "risk": "16.66666666666666666666666667"
+      },
+      "participation_status": "unknown",
+      "investment_approved": false
+    }
+  ]
+}
