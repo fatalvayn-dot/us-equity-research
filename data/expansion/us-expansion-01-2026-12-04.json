@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "cohort_id": "us-expansion-01-2026-12-04",
+  "source_date": "2026-12-04",
+  "stage": "discovered_identity_matched_not_scored",
+  "discovery_provider": "Google Finance",
+  "identity_source": {
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "body_sha256": "d5bd684c242fa1934eb130e62a18f82082ea9ff417269a4447e46c57a38903aa"
+  },
+  "unchanged_reference_cohorts": {
+    "docs/evidence/common100/candidates.json": "da247df01fb924960fa8a78fe8fd7c7a7075bbdf8f56c37393d8ae416d9e1a34",
+    "docs/evidence/archived100/candidates-2026-11-19.json": "099c9c85df3534f948a99decf127cada9acacb0486381047e63a5cf276581a3d"
+  },
+  "companies": [
+    {
+      "symbol": "ENSG",
+      "issuer_id": "0001125376",
+      "exchange": "Nasdaq",
+      "issuer_name": "ENSIGN GROUP, INC",
+      "discovery_url": "https://www.google.com/finance/quote/ENSG:NASDAQ?hl=en",
+      "discovery_body_sha256": "9ce63bb346b58f8c2c3fe9ef27b65b8066f4ebbbf768158503e58c1200142dcb",
+      "discovery_title": "The Ensign Group, Inc. (ENSG) Stock Price & News - Google Finance",
+      "participation_status": "unknown",
+      "research_only": true,
+      "investment_approved": false
+    },
+    {
+      "symbol": "EXP",
+      "issuer_id": "0000918646",
+      "exchange": "NYSE",
+      "issuer_name": "EAGLE MATERIALS INC",
+      "discovery_url": "https://www.google.com/finance/quote/EXP:NYSE?hl=en",
+      "discovery_body_sha256": "323448793063d2741cdeb5b828b549c039d93c12ec85e3ad6e4476e88afdc136",
+      "discovery_title": "Eagle Materials Inc (EXP) Stock Price & News - Google Finance",
+      "participation_status": "unknown",
+      "research_only": true,
+      "investment_approved": false
+    },
+    {
+      "symbol": "GGG",
+      "issuer_id": "0000042888",
+      "exchange": "NYSE",
+      "issuer_name": "GRACO INC",
+      "discovery_url": "https://www.google.com/finance/quote/GGG:NYSE?hl=en",
+      "discovery_body_sha256": "0b2d6534b72c260cab02c4047fd62865ba52d0209581d1c89258b69f65bff4d7",
+      "discovery_title": "Graco Inc (GGG) Stock Price & News - Google Finance",
+      "participation_status": "unknown",
+      "research_only": true,
+      "investment_approved": false
+    },
+    {
+      "symbol": "MLI",
+      "issuer_id": "0000089439",
+      "exchange": "NYSE",
+      "issuer_name": "MUELLER INDUSTRIES INC",
+      "discovery_url": "https://www.google.com/finance/quote/MLI:NYSE?hl=en",
+      "discovery_body_sha256": "61a9bc7c0dda07b9276887122326e291ff2e2fc723809d79d98cb09dbceb969f",
+      "discovery_title": "Mueller Industries Inc (MLI) Stock Price & News - Google Finance",
+      "participation_status": "unknown",
+      "research_only": true,
+      "investment_approved": false
+    },
+    {
+      "symbol": "TREX",
+      "issuer_id": "0001069878",
+      "exchange": "NYSE",
+      "issuer_name": "TREX CO INC",
+      "discovery_url": "https://www.google.com/finance/quote/TREX:NYSE?hl=en",
+      "discovery_body_sha256": "77cd21e41ccd45dcb35c324bde216827ec7cf07b46873409d1086b8d64ea6784",
+      "discovery_title": "Trex Company Inc (TREX) Stock Price & News - Google Finance",
+      "participation_status": "unknown",
+      "research_only": true,
+      "investment_approved": false
+    }
+  ]
+}
