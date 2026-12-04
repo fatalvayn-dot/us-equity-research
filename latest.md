@@ -1,10 +1,10 @@
 # Piyasa radarı — zamanlanmış araştırma
 
-- UTC zamanı: 2026-12-04T09:39:15.908558+00:00
+- UTC zamanı: 2026-12-04T20:45:39.332396+00:00
 - Durum: ok; kaynak kipi: live_attempt
 - Bu oturumdaki sinyal: 9
-- Yeni tahmin: 9; toplam: 83
-- Yeni gerçekleşme: 9; toplam: 38
+- Yeni tahmin: 0; toplam: 83
+- Yeni gerçekleşme: 0; toplam: 38
 - Geçmiş yön isabeti: %20.0 (örnek 35)
 - Veri hatası: 0; denetim uyarısı: 0
 

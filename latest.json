@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-04T09:39:15.908558+00:00",
+    "generated_at_utc": "2026-12-04T20:45:39.332396+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -13,9 +13,9 @@
       "raporlama": "tamamlandi"
     },
     "current_forecasts": 9,
-    "new_predictions": 9,
+    "new_predictions": 0,
     "total_predictions": 83,
-    "new_evaluations": 9,
+    "new_evaluations": 0,
     "total_evaluations": 38,
     "direction_hit_rate": 0.2,
     "direction_hit_sample": 35,
@@ -38,7 +38,7 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-12-04T09:39:15.908558+00:00",
+    "generated_at_utc": "2026-12-04T20:45:39.332396+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
     "news": {
@@ -204,78 +204,6 @@
     "evaluation": [
       {
         "symbol": "AAPL",
-        "as_of": "2026-11-25",
-        "status": "evaluated",
-        "realized_5d": -0.024551,
-        "actual": "asagi",
-        "hit": false
-      },
-      {
-        "symbol": "MSFT",
-        "as_of": "2026-11-25",
-        "status": "evaluated",
-        "realized_5d": -0.046578,
-        "actual": "asagi",
-        "hit": true
-      },
-      {
-        "symbol": "SPY",
-        "as_of": "2026-11-25",
-        "status": "evaluated",
-        "realized_5d": 0.031366,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "QQQ",
-        "as_of": "2026-11-25",
-        "status": "evaluated",
-        "realized_5d": 0.060306,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "GLD",
-        "as_of": "2026-11-25",
-        "status": "evaluated",
-        "realized_5d": 0.046938,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "SLV",
-        "as_of": "2026-11-25",
-        "status": "evaluated",
-        "realized_5d": 0.119407,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "USO",
-        "as_of": "2026-11-25",
-        "status": "evaluated",
-        "realized_5d": 0.002073,
-        "actual": "yukari",
-        "hit": null
-      },
-      {
-        "symbol": "ASELS.IS",
-        "as_of": "2026-11-26",
-        "status": "evaluated",
-        "realized_5d": 0.045238,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "SAP.DE",
-        "as_of": "2026-11-26",
-        "status": "evaluated",
-        "realized_5d": -0.041825,
-        "actual": "asagi",
-        "hit": null
-      },
-      {
-        "symbol": "AAPL",
         "as_of": "2026-11-27",
         "status": "pending"
       },
@@ -452,6 +380,51 @@
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-02",
+        "status": "pending"
+      },
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "SAP.DE",
+        "as_of": "2026-12-03",
         "status": "pending"
       }
     ],
