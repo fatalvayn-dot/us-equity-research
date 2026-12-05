@@ -122,8 +122,8 @@ def compare(gross, spy, random):
     return {"gross_return": str(gross), "net_return": str(net),
             "spy_gross_return": str(spy), "spy_net_return": str(spy_net),
             "random_gross_return": str(random), "random_net_return": str(random_net),
-            "excess_vs_spy": str(net - spy_net), "excess_vs_random": str(net - random_net),
-            "success": net > spy_net and net > random_net}
+            "excess_vs_spy": str(net - spy), "excess_vs_random": str(net - random),
+            "success": net > spy and net > random}
 
 
 def quintiles(rows):
@@ -178,7 +178,7 @@ def report(rows, as_of, evidence=None):
                              gross_return=m["return"], net_return=str(m["return_value"] - ROUND_TRIP),
                              target=target_result(row, m, calendar, market.get(row["symbol"], [])))
                 if "return_value" in spy:
-                    event["excess_vs_spy"] = str(m["return_value"] - spy["return_value"])
+                    event["excess_vs_spy"] = str(m["return_value"] - ROUND_TRIP - spy["return_value"])
                     event["spy_evidence_sha256"] = spy["entry"]["source_sha256"]
                 if pool and "return_value" in spy:
                     event.update(compare(m["return_value"], spy["return_value"], random_single))
@@ -220,6 +220,7 @@ def report(rows, as_of, evidence=None):
             "adjusted_evidence_digest": digest(evidence) if evidence is not None else None,
             "research_only": True, "decision_weight": 0, "cost_per_round_trip": str(ROUND_TRIP),
             "benchmark_repetitions": SAMPLES, "seed": SEED,
+            "success_return_basis": "costed_hypothesis_minus_gross_benchmarks",
             "matured_with_prices": priced,
             "fully_compared": sum("success" in x for x in results),
             "adjusted_source_loaded": evidence is not None, "results": results,

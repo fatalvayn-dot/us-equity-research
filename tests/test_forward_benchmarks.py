@@ -44,7 +44,7 @@ class ForwardBenchmarkTests(unittest.TestCase):
         self.assertTrue(x["entry_close_at"].startswith("2026-12-08"))
         self.assertEqual(Decimal(x["gross_return"]), Decimal(".04"))
         self.assertEqual(Decimal(x["net_return"]), Decimal(".038"))
-        self.assertEqual(Decimal(x["excess_vs_spy"]), Decimal(".03"))
+        self.assertEqual(Decimal(x["excess_vs_spy"]), Decimal(".028"))
         q = result["score_quintiles"][0]
         self.assertEqual(Decimal(q["top_minus_bottom_net_return"]), Decimal(".08"))
         self.assertEqual(sum(x["population"] for x in q["quintiles"]), 5)
@@ -70,6 +70,7 @@ class ForwardBenchmarkTests(unittest.TestCase):
         x = list(map(Decimal, ("0.01", "0.03", "-0.01", "0.10")))
         self.assertEqual(draw_benchmark(x, 2), draw_benchmark(x, 2))
         self.assertFalse(compare(Decimal(".02"), Decimal(".01"), Decimal(".03"))["success"])
+        self.assertFalse(compare(Decimal(".0205"), Decimal(".0200"), Decimal(".0200"))["success"])
         self.assertTrue(compare(Decimal(".04"), Decimal(".01"), Decimal(".03"))["success"])
 
     def test_decision_target_only_after_executable_entry(self):

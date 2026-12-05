@@ -9,7 +9,7 @@ PYTHONPATH=src python scripts/forward_benchmarks.py \
 ```
 
 Defterin hash zinciri okunur; geçmiş kayıt eklenmez, düzeltilmez veya
-silinmez. Çıktı ayrı ve yeni dosyaya yazılır. Vadesi gelmemiş kayıtlar sonuç
+silinmez. Çıktı ayrı ve yeni, salt okunur dosyaya yazılır. Vadesi gelmemiş kayıtlar sonuç
 kanıtı sayılmaz. Piyasa kanıtı olmadan da ilk koşunun `nothing_matured_yet`
 çıktısı üretilebilir. Vadesi gelmiş fakat fiyat kanıtı yoksa sonuç
 `market_evidence_missing`; bazı ölçümler eksikse `evaluation_report_partial`.
@@ -32,7 +32,8 @@ Kıyaslar aynı zaman aralığındaki SPY ve aynı seanstaki puan anlık
 görüntülerinin tamamından eşit sayılı 1.000 örneklemedir (sabit tohum
 20261205, her portföyde geri koymadan). Eksik fiyatlı evreni sonradan
 ayıklayarak rastgele portföy kurulmaz. Brüt ve %0,2 işlem maliyetli getiri
-hem gözlemler hem kıyaslarda görünür. Başarı için iki fazla getiri de
+hem gözlemler hem kıyaslarda görünür. Muhafazakâr başarı kıyası, maliyetli
+hipotezi brüt kıyas getirileriyle karşılaştırır. İki fazla getiri de
 pozitif olmalıdır; hedefe temas tek başına başarı değildir. Gelir,
 satım/izleme etiketleri dahil dayanak hissenin getirisi olarak okunur;
 açığa satış veya emir üretilmez.

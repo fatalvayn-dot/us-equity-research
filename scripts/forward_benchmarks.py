@@ -24,6 +24,7 @@ def main():
     result = report(rows, args.as_of, evidence)
     with target.open("x", encoding="utf-8") as out:
         out.write(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
+    target.chmod(0o444)
     print(json.dumps({key: result[key] for key in ("status", "evaluated_count", "due_count", "fully_compared")}))
     return 0
 
