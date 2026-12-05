@@ -8,7 +8,9 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from statistics import median
 
-PRELIMINARY_MODEL_VERSION = "fresh100-common-core-preliminary-v1"
+LEGACY_PRELIMINARY_MODEL_VERSION = "fresh100-common-core-preliminary-v1"
+PRELIMINARY_MODEL_VERSION = "fresh100-common-core-preliminary-v2"
+PRELIMINARY_MODEL_VERSIONS = (LEGACY_PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSION)
 CORE_WEIGHTS = {
     "financial_strength": Decimal("20"),
     "valuation": Decimal("20"),
@@ -120,8 +122,13 @@ def _short_window_liquidity(company, valuation_row, price_response):
         return None
 
 
-def preliminary_score(company, peer, valuation_row, price_response=None):
+def preliminary_score(company, peer, valuation_row, price_response=None, *,
+                      model_version=PRELIMINARY_MODEL_VERSION):
     """Return a low/medium/high-confidence score from complete available components."""
+    if model_version not in PRELIMINARY_MODEL_VERSIONS:
+        raise ValueError("unsupported preliminary score model")
+    legacy = model_version == LEGACY_PRELIMINARY_MODEL_VERSION
+    minimum = 1 if legacy else 2
     facts = {name: _fact(company, name) for name in (
         "assets", "liabilities", "current_assets", "current_liabilities", "net_income",
         "operating_income", "operating_cash_flow", "capital_expenditure", "revenue")}
@@ -232,8 +239,8 @@ def preliminary_score(company, peer, valuation_row, price_response=None):
         missing.update(("price", "shares", "operating_cash_flow", "capital_expenditure"))
 
     review = company.get("financial_assessment", {})
-    unresolved = review.get("unresolved_checks", [])
-    if isinstance(unresolved, list) and not unresolved:
+    unresolved = review.get("unresolved_checks", [] if legacy else None)
+    if isinstance(unresolved, list) and not unresolved and (legacy or isinstance(review.get("watch_flags"), list)):
         flags = review.get("watch_flags", [])
         net_loss = Decimal(2) if values.get("net_income", Decimal(0)) < 0 else Decimal(0)
         available["risk"] = max(Decimal(0), Decimal(10) - 2 * len(flags) - net_loss)
@@ -268,7 +275,8 @@ def preliminary_score(company, peer, valuation_row, price_response=None):
 
     used = sum((component_weights[name] for name in available), Decimal(0))
     coverage = used
-    if used:
+    eligible = len(available) >= minimum
+    if eligible:
         total = sum(available.values(), Decimal(0)) * Decimal(100) / used
         confidence = "high" if coverage >= 80 else "medium" if coverage >= 50 else "low"
         used_weights = {name: component_weights[name] * Decimal(100) / used for name in available}
@@ -291,9 +299,9 @@ def preliminary_score(company, peer, valuation_row, price_response=None):
                          "used_weight_pct": used_weights.get(name),
                          "basis": bases.get(name)} for name, weight in CORE_WEIGHTS.items()}
     missing.update(field for name, fields in CORE_FIELDS.items() if name not in available for field in fields)
-    return {
-        "score_type": "preliminary" if used else "unscored",
-        "model_version": PRELIMINARY_MODEL_VERSION,
+    result = {
+        "score_type": "preliminary" if eligible else "unscored",
+        "model_version": model_version,
         "total_score": total,
         "data_coverage_pct": coverage,
         "confidence": confidence,
@@ -301,5 +309,10 @@ def preliminary_score(company, peer, valuation_row, price_response=None):
         "risk_flags": sorted(set(risk_flags)),
         "used_weights": used_weights,
         "components": components,
-        "score_status": "scored" if used else "no_observable_core_component",
+        "score_status": ("scored" if eligible else "insufficient_supported_components"
+                         if available else "no_observable_core_component"),
     }
+    if not legacy:
+        result["observed_component_count"] = len(available)
+        result["minimum_supported_components"] = minimum
+    return result

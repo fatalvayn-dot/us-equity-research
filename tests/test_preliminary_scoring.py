@@ -3,7 +3,7 @@ import json
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
-from equity_research.preliminary import preliminary_score
+from equity_research.preliminary import LEGACY_PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSION, preliminary_score
 
 
 def fact(field, value, start=None, end="2025-12-31", definition=None):
@@ -19,23 +19,43 @@ def company(fields=(), review=None):
 
 
 class PreliminaryScoringTests(unittest.TestCase):
-    def test_uses_only_observed_component_weight_and_reweights_it(self):
+    def test_legacy_explicitly_reproduces_but_v2_rejects_a_single_component(self):
         row = company([fact("gross_profit", 45, "2025-01-01"),
                        fact("revenue_total", 100, "2025-01-01")])
         score = preliminary_score(row, None, None)
-        self.assertEqual(score["score_type"], "preliminary")
+        self.assertEqual(score["model_version"], PRELIMINARY_MODEL_VERSION)
+        self.assertEqual(score["score_type"], "unscored")
+        self.assertEqual(score["score_status"], "insufficient_supported_components")
+        self.assertEqual(score["observed_component_count"], 1)
         self.assertEqual(score["data_coverage_pct"], 15)
-        self.assertEqual(score["total_score"], 100)
-        self.assertEqual(score["components"]["financial_strength"]["score"], None)
-        self.assertEqual(score["used_weights"], {"profitability": 100})
+        self.assertIsNone(score["total_score"])
+        self.assertEqual(score["used_weights"], {})
+        self.assertEqual(score["components"]["profitability"]["score"], 15)
         self.assertIn("assets", score["missing_fields"])
+        legacy = preliminary_score(row, None, None, model_version=LEGACY_PRELIMINARY_MODEL_VERSION)
+        self.assertEqual(legacy["score_type"], "preliminary")
+        self.assertEqual(legacy["total_score"], 100)
+        self.assertEqual(legacy["used_weights"], {"profitability": 100})
+
+    def test_no_risk_component_from_absent_assessment(self):
+        row = company([fact("gross_profit", 45, "2025-01-01"),
+                       fact("revenue_total", 100, "2025-01-01")])
+        row.pop("financial_assessment")
+        score = preliminary_score(row, None, None)
+        self.assertEqual(score["observed_component_count"], 1)
+        self.assertIsNone(score["components"]["risk"]["score"])
 
     def test_negative_equity_is_flagged_and_scored_not_excluded(self):
         fields = [fact("assets", 80), fact("liabilities", 100),
-                  fact("current_assets", 30), fact("current_liabilities", 20)]
+                  fact("current_assets", 30), fact("current_liabilities", 20),
+                  fact("operating_income", -1, "2025-01-01"),
+                  fact("revenue", 100, "2025-01-01")]
         score = preliminary_score(company(fields), None, None)
         self.assertEqual(score["score_type"], "preliminary")
         self.assertEqual(score["components"]["financial_strength"]["score"], 7.5)
+        self.assertEqual(score["components"]["profitability"]["score"], 0)
+        self.assertEqual(score["observed_component_count"], 2)
+        self.assertEqual(sum(score["used_weights"].values()), 100)
         self.assertIn("negative_equity_balance_deficit", score["risk_flags"])
 
     def test_no_observed_core_metric_does_not_get_a_fabricated_score(self):
@@ -58,7 +78,8 @@ class PreliminaryScoringTests(unittest.TestCase):
                      "source_observations": [{"url": url, "raw_sha256": "abc",
                                                "retrieved_at": "2026-12-02T00:00:00+00:00"}]}
         score = preliminary_score(company(), None, valuation, response)
-        self.assertEqual(score["score_type"], "preliminary")
+        self.assertEqual(score["score_type"], "unscored")
+        self.assertEqual(score["observed_component_count"], 1)
         self.assertEqual(score["data_coverage_pct"], 2)
         self.assertEqual(score["components"]["risk"]["score"], 2)
         self.assertIn("short_history_liquidity_only", score["risk_flags"])

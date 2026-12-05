@@ -9,7 +9,7 @@ from pathlib import Path
 
 from equity_research.cache import encode
 from equity_research.evidence_bundle import read_bundle
-from equity_research.preliminary import preliminary_price_key, preliminary_score
+from equity_research.preliminary import PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSIONS, preliminary_price_key, preliminary_score
 from equity_research.score_html import render_score_html
 from equity_research.scoring import render_score_markdown
 
@@ -20,6 +20,9 @@ def repair(*, financial, valuation, sources, scoring):
     scoring = Path(scoring)
     report_path = scoring / 'report.json.gz'
     report = json.loads(gzip.decompress(report_path.read_bytes()))
+    model_version = report.get('model_version', PRELIMINARY_MODEL_VERSION)
+    if model_version not in PRELIMINARY_MODEL_VERSIONS:
+        raise ValueError("repair expects a versioned Fresh100 preliminary report")
     raw_by_id = {row['issuer_id']: row for row in financial['companies']}
     valuations = {row['issuer_id']: row for row in valuation['companies']}
     responses = {}
@@ -40,13 +43,14 @@ def repair(*, financial, valuation, sources, scoring):
             continue
         source = {**source, 'financial_assessment': row.get('financial_review', {})}
         response = responses.get(preliminary_price_key(source, valuation_row))
-        partial = preliminary_score(source, None, valuation_row, response)
+        partial = preliminary_score(source, None, valuation_row, response, model_version=model_version)
         if partial.get('score_type') != 'preliminary' or partial.get('total_score') is None:
             continue
         row['unresolved_gates'] = list(row.get('blockers') or [])
         row['blockers'] = []
         row.update(partial)
-        row.update(status='preliminary_research_hypothesis', model_id='common_financial_core_v1',
+        row.update(status='preliminary_research_hypothesis', model_id=('common_financial_core_v2' if model_version == PRELIMINARY_MODEL_VERSION
+                             else 'common_financial_core_v1'),
                    model_scope_eligible=False, investment_approved=False)
         row['limitations'] = list(dict.fromkeys(row.get('limitations', []) + [
             'fallback_repaired_from_raw_batch_and_hash_matched_quote_evidence',
