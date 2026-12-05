@@ -17,10 +17,15 @@
       "source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/",
       "publication_basis": "Bank of Canada annual indicative FX average for calendar year 2025"
     },
-    "fx_quote_date_spot": {
+    "fx_quote_time_spot": {
       "method_only": true,
-      "source": "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates-lookup/",
-      "requirement": "Use the exact daily official observation for the date of the verified USD quote. Do not use a predecessor FX date or this fiscal year's published rates."
+      "status": "pending_trusted_tick_inputs",
+      "quote_contract": "Source-bound Massive stock NBBO and actual USD/CAD BBO with UTC tick timestamps, spot at or before the equity quote and no more than five minutes earlier",
+      "sources": [
+        "https://massive.com/docs/rest/stocks/trades-quotes/quotes",
+        "https://massive.com/docs/rest/forex/quotes/quotes"
+      ],
+      "daily_reference_allowed": false
     }
   },
   "unaffected_rows": 12,
@@ -166,9 +171,9 @@
         "both_periods_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm"
       },
       "valuation": {
-        "status": "not_calculated",
-        "method": "fx_quote_date_spot",
-        "reason": "Exact-date verified USD closing price and same-date supported official daily FX not both bound to an eligible published native EPS in this evidence run."
+        "status": "pending_trusted_tick_inputs",
+        "method": "fx_quote_time_spot",
+        "reason": "Timestamp-matched verified equity and actual spot tick proof was not available. No valuation from daily reference rates."
       }
     },
     {
@@ -344,9 +349,9 @@
         "both_periods_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm"
       },
       "valuation": {
-        "status": "not_calculated",
-        "method": "fx_quote_date_spot",
-        "reason": "Exact-date verified USD closing price and same-date supported official daily FX not both bound to an eligible published native EPS in this evidence run."
+        "status": "pending_trusted_tick_inputs",
+        "method": "fx_quote_time_spot",
+        "reason": "Timestamp-matched verified equity and actual spot tick proof was not available. No valuation from daily reference rates."
       }
     },
     {
@@ -522,9 +527,9 @@
         "both_periods_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm"
       },
       "valuation": {
-        "status": "not_calculated",
-        "method": "fx_quote_date_spot",
-        "reason": "Exact-date verified USD closing price and same-date supported official daily FX not both bound to an eligible published native EPS in this evidence run."
+        "status": "pending_trusted_tick_inputs",
+        "method": "fx_quote_time_spot",
+        "reason": "Timestamp-matched verified equity and actual spot tick proof was not available. No valuation from daily reference rates."
       }
     }
   ]
