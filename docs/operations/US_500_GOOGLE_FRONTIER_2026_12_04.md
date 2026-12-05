@@ -50,3 +50,9 @@ etiketi yetersizliği (TT). Sonraki 54 Google Finance izi henüz sayılmadı.
 [Kaynak izleri ve sonuç](../evidence/us500-google-frontier-pass02-2026-12-05.json): 58 iz incelendi (54 yeni, dört geçici erişim hatası yeniden denendi). 54 yeni şirket araştırma adayı oldu; 4 kayıt bu pakette dışarıda kaldı. Nedenler: quote_or_submission_unavailable: 1, bank_or_insurance_policy: 1, entity_type_review: 2. Birikimli sayı **296 araştırma adayı**, puan sayısı **101** olarak kaldı. Katılım onayı veya alım önerisi yok. Yeni takip kuyruğu 65 ham Google Finance izi; bunlar aday sayısına dahil değil.
 
 Canlı Google Finance ve SEC kimlik kanıtı ile güncel resmi liste yalnız kaynak doğrulaması için kullanıldı. İlk 242 aday ve eski puanlar tekrar taranmadı. Ham sağlayıcı dosyaları yayımlanmadı. Sonraki adım: iki önceki kabul dosyasını tekilleştirmeye vererek yeni izleri tara; önceki geçici hataları ayrı tut ve Google Finance keşfini diğer sektörlerde genişlet.
+
+## 5 Aralık 2026 — üçüncü aday paketi
+
+[Doğrulama ve keşif kanıtı](../evidence/us500-google-frontier-pass03-2026-12-05.json). 65 yeni iz ve bir geçici kaynak hatası işlendi. **62** yeni araştırma adayı, birikimli **358** aday ve değişmeyen 101 puan kaydı. Yeni puan, uygunluk veya alım onayı yok. Dışarıda kalanlar: 4; nedenler: entity_type_review: 3, alcohol_or_tobacco_activity_review: 1.
+
+Yeni kuyruk **76 ham iz**: 67 doğrulanan aday sayfalarından, 9 farklı sektörlerden seçilen 20 mevcut Google Finance şirket sayfasından. Yeni keşif SEC/Nasdaq dizininden yapılmadı; bu dizinler yalnız kimlik ve aktif adi hisse kontrolündeydi. Sıradaki çalışmada üç geçmiş paketi birlikte tekilleştir; sadece geçici kaynak hataları ayrı ele alınabilir.
