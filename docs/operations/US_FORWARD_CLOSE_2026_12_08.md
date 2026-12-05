@@ -28,6 +28,9 @@ yeniden taranmaz; önceki koşu kimliği ve "DEGISIKLIK_YOK" belirtilir.
 Tam karar satırı için açıkça gözden geçirilmiş araştırma girdileri gerekir:
 kayıt zamanı, sembol, model, skor ve türü, etiket, fiyat ve seans kanıtı, hedef,
 21/63/126 işlem seansı, gerekçe, sinyaller, kapsam, güven ve riskler.
+Akış yalnız sabit data/analyst/us-forward-reviewed-decisions.json kaynağında
+son seansla eşleşen gözden geçirilmiş veri varsa karar girdisi kabul eder.
+Şu an böyle onaylı bir üretici yok; sonuç bunu açıkça belirtir ve karar uydurmaz.
 Çok düşük güvenli ve yalnız listelik adaylar karara giremez. Katılım teyidi
 olmadan AL yazılmaz; hiçbir satır gerçek emir değildir. İlk 30 gün dahil,
 kayıtlar araştırma hipotezidir. Düzeltme özgün hash'e bağlı yeni ayrı olaydır.

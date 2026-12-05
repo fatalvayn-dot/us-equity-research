@@ -66,6 +66,7 @@ jobs:
           python -m scripts.forward_closing
           --journal "$RUNNER_TEMP/us-forward-ledger/journal.jsonl"
           --out close-proof.json
+          --decisions data/analyst/us-forward-reviewed-decisions.json
           --run-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Validate and persist actual new records
         env:
