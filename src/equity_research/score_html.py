@@ -1,4 +1,5 @@
 """Portable pilot-ranking browser; escaped content, no remote scripts."""
+from .preliminary import allows_research_ranking
 from .turkish import label, calculation_label
 from html import escape
 from decimal import Decimal
@@ -10,7 +11,7 @@ def render_score_html(report):
     archive_notice = ('<p class="notice">Arşiv doğrulaması: kaynaklar özgün kesim zamanında yeniden hesaplandı. Güncel analiz veya bugüne ait yatırım önerisi değildir.</p>'
                       if report.get('analysis_mode') == 'archived_source_replay_not_current_analysis' else '')
     def number(value,digits=6):return format(Decimal(str(value)),f'.{digits}f')
-    ranked_rows=sorted((c for c in report['companies'] if c.get('total_score') is not None),key=lambda c:(-Decimal(str(c['total_score'])),c['symbol']))
+    ranked_rows=sorted((c for c in report['companies'] if c.get('total_score') is not None and allows_research_ranking(c)),key=lambda c:(-Decimal(str(c['total_score'])),c['symbol']))
     ranked=''.join('<tr>'+''.join('<td>'+e(v)+'</td>' for v in (i,c['symbol'],c.get('score_type','full'),c['total_score'],c.get('data_coverage_pct','—'),c.get('confidence','medium')))+'</tr>' for i,c in enumerate(ranked_rows,1))
     cards=[]
     for c in report['companies']:

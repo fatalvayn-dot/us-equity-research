@@ -4,6 +4,7 @@ Unknown codes remain visible verbatim so a new diagnostic cannot become a
 misleading generic success. Accounting tags, source URLs and dates stay literal.
 """
 LABELS = {
+    "very_low": "çok düşük", "preliminary_list_only": "yalnız listede",
     'stale_quote':'Piyasa fiyatının tarihi eski', 'stale_response':'Fiyat gözleminin tazelik süresi dolmuş',
     'stale_identity':'Şirket kimliği gözleminin tazelik süresi dolmuş',
     'stale_share_companyfacts': 'SEC CompanyFacts hisse gözleminin tazelik süresi dolmuş',

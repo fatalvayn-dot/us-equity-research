@@ -39,7 +39,7 @@ def compact(f):
  return {k:getattr(f,k) for k in ['issuer_id','value','period_start','period_end','currency','accounting_definition','filing_accession','filed_on']}
 def score(c,z):
  cik=c['issuer_id']; member='CIK'+cik+'.json'
- def blank(reason):return dict(symbol=c['symbol'],issuer_id=cik,score_type='unscored',reason=reason,model_version=PRELIMINARY_MODEL_VERSION,observed_component_count=0,investment_approved=False)
+ def blank(reason):return dict(symbol=c['symbol'],issuer_id=cik,score_type='unscored',reason=reason,model_version=PRELIMINARY_MODEL_VERSION,observed_component_count=0,ranking_eligible=False,decision_eligible=False,investment_approved=False)
  try: raw=z.read(member)
  except KeyError:return blank('sec_bulk_member_missing')
  response=Response(companyfacts_url(cik),raw,now)
@@ -95,6 +95,7 @@ def score(c,z):
  value=preliminary_score(comp,peer,None)
  return dict(symbol=c['symbol'],issuer_id=cik,score_type=value['score_type'],total_score=value['total_score'],coverage_pct=value['data_coverage_pct'],confidence=value['confidence'],
   reason=value['score_status'],model_version=value['model_version'],observed_component_count=value['observed_component_count'],
+  ranking_eligible=value['ranking_eligible'],decision_eligible=value['decision_eligible'],
   missing_fields=value['missing_fields'],risk_flags=value['risk_flags'],used_weights=value['used_weights'],
   source_member=member,source_sha256=response.sha256,annual_start=start,annual_end=end,
   fact_evidence=facts,prior_revenue_evidence=peer['calculations'][0]['inputs'][1] if peer else None,
@@ -112,7 +113,7 @@ with ZipFile(D/'companyfacts.zip') as z:
 dump=lambda x:json.dumps(x,ensure_ascii=True,default=str,separators=(',',':'))
 counts=Counter(r['score_type'] for r in rows)
 unscored=Counter(r.get('reason','no_observable_core_component') for r in rows if r['score_type']=='unscored')
-report={'as_of':now,'cohort':len(queue)+101,'prior_scored_unchanged':101,'attempted':len(rows),'new_scored':counts['preliminary'],'all_version_scored_for_tracking_only':101+counts['preliminary'],'still_unscored':counts['unscored'],'score_counts':counts,'unscored_reasons':unscored,
+report={'as_of':now,'cohort':len(queue)+101,'prior_scored_unchanged':101,'attempted':len(rows),'new_scored':counts['preliminary'],'all_version_scored_for_tracking_only':101+counts['preliminary'],'single_component_very_low':sum(r.get('confidence')=='very_low' for r in rows),'still_unscored':counts['unscored'],'score_counts':counts,'unscored_reasons':unscored,
  'model_version':PRELIMINARY_MODEL_VERSION,'source_url':'https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip','source_last_modified_utc':args.source_last_modified,'source_zip_sha256':hashobj.hexdigest(),'milestone_input_sha256':sha256(mfile.read_bytes()).hexdigest(),
  'scope':'financial preliminary; no market price valuation or full risk review', 'research_only':True,'investment_approved':False}
 (D/'results.jsonl').write_text(''.join(dump(r)+'\n' for r in rows))

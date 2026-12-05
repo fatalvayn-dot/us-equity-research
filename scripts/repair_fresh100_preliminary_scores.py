@@ -9,7 +9,8 @@ from pathlib import Path
 
 from equity_research.cache import encode
 from equity_research.evidence_bundle import read_bundle
-from equity_research.preliminary import PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSIONS, preliminary_price_key, preliminary_score
+from equity_research.preliminary import (PRELIMINARY_MODEL_IDS, PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSIONS,
+    allows_research_ranking, preliminary_price_key, preliminary_score)
 from equity_research.score_html import render_score_html
 from equity_research.scoring import render_score_markdown
 
@@ -49,8 +50,8 @@ def repair(*, financial, valuation, sources, scoring):
         row['unresolved_gates'] = list(row.get('blockers') or [])
         row['blockers'] = []
         row.update(partial)
-        row.update(status='preliminary_research_hypothesis', model_id=('common_financial_core_v2' if model_version == PRELIMINARY_MODEL_VERSION
-                             else 'common_financial_core_v1'),
+        row.update(status=('preliminary_research_hypothesis' if allows_research_ranking(row) else 'preliminary_list_only'),
+                   model_id=PRELIMINARY_MODEL_IDS[model_version],
                    model_scope_eligible=False, investment_approved=False)
         row['limitations'] = list(dict.fromkeys(row.get('limitations', []) + [
             'fallback_repaired_from_raw_batch_and_hash_matched_quote_evidence',
@@ -61,21 +62,26 @@ def repair(*, financial, valuation, sources, scoring):
     companies = report['companies']
     full = [r for r in companies if r.get('score_type') == 'full' and r.get('total_score') is not None]
     preliminary = [r for r in companies if r.get('score_type') == 'preliminary' and r.get('total_score') is not None]
-    preliminary.sort(key=lambda r: (-float(r['total_score']), r['symbol'], r['issuer_id']))
+    ranked = [r for r in preliminary if allows_research_ranking(r)]
+    ranked.sort(key=lambda r: (-float(r['total_score']), r['symbol'], r['issuer_id']))
     for row in preliminary:
         row['rank'] = None
-    for index, row in enumerate(preliminary, 1):
+        if not allows_research_ranking(row):
+            row.pop('preliminary_rank', None)
+    for index, row in enumerate(ranked, 1):
         row['rank'] = index
     report['summary'].update(
         preliminary_score_companies=len(preliminary),
         scored_with_full_or_preliminary=len(full) + len(preliminary),
         unscored=sum(r.get('score_type') == 'unscored' for r in companies),
     )
+    if model_version == PRELIMINARY_MODEL_VERSION:
+        report['summary']['single_component_very_low_companies'] = sum(r.get('confidence') == 'very_low' for r in preliminary)
     report['summary']['preliminary_ranking'] = [
         {'rank': i, 'symbol': r['symbol'], 'issuer_id': r['issuer_id'],
          'score': r['total_score'], 'coverage_pct': r['data_coverage_pct'],
          'confidence': r['confidence']}
-        for i, r in enumerate(preliminary, 1)
+        for i, r in enumerate(ranked, 1)
     ]
 
     report_path.write_bytes(gzip.compress(json.dumps(report, default=encode, sort_keys=True).encode(), mtime=0))
@@ -84,6 +90,8 @@ def repair(*, financial, valuation, sources, scoring):
     columns = ('symbol', 'issuer_id', 'score_type', 'total_score', 'data_coverage_pct', 'confidence',
                'model_version', 'missing_fields', 'risk_flags', 'used_weights', 'hard_exclusion')
     table = io.StringIO(newline='')
+    if model_version == PRELIMINARY_MODEL_VERSION:
+        columns += ('observed_component_count', 'ranking_eligible', 'decision_eligible')
     writer = csv.DictWriter(table, fieldnames=columns, extrasaction='ignore')
     writer.writeheader()
     for row in companies:

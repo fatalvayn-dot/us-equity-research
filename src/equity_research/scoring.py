@@ -23,7 +23,8 @@ from .providers import ProviderFailure,Status
 from .legal_evidence import registered_legal_contraindications as _legal_contraindications
 
 from .sector_models import MODELS, PROFIT_BANDS
-from .preliminary import PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSIONS, preliminary_price_key, preliminary_score
+from .preliminary import (PRELIMINARY_MODEL_IDS, PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSIONS,
+    TWO_COMPONENT_MODEL_VERSION, allows_research_ranking, preliminary_price_key, preliminary_score)
 
 MODEL_VERSION='technology-research-v1'
 OPERATING_MODEL_V1='operating-sector-research-v1'
@@ -124,6 +125,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
         if model_version in PRELIMINARY_MODEL_VERSIONS:
             row.update(score_type='unscored',data_coverage_pct=Decimal(0),confidence='low',
                 missing_fields=[],risk_flags=[],used_weights={})
+            if model_version == PRELIMINARY_MODEL_VERSION:
+                row.update(ranking_eligible=False, decision_eligible=False)
         companies.append(row)
         # Permanent user policy takes precedence over financial quality and
         # model eligibility. Never publish bank/insurance research scores.
@@ -135,7 +138,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 exclusion_snapshot=None
             reason = None
             if exclusion_snapshot is not None:
-                if model_version == PRELIMINARY_MODEL_VERSION:
+                if model_version in (TWO_COMPONENT_MODEL_VERSION, PRELIMINARY_MODEL_VERSION):
                     if symbol in exclusion_snapshot.tickers and exclusion_snapshot.retrieved_at <= as_of:
                         reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
                 elif excluded_banking_or_insurance(exclusion_snapshot.sic_label):
@@ -144,7 +147,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 row.update(status='excluded_sector',blockers=[reason])
                 if model_version in PRELIMINARY_MODEL_VERSIONS:
                     row.update(score_type='excluded',hard_exclusion=reason)
-                if model_version == PRELIMINARY_MODEL_VERSION:
+                if model_version in (TWO_COMPONENT_MODEL_VERSION, PRELIMINARY_MODEL_VERSION):
                     row['exclusion_evidence'] = dict(sic=exclusion_snapshot.sic_label,
                         source_url=exclusion_snapshot.source_url, raw_sha256=exclusion_snapshot.raw_sha256)
                 continue
@@ -291,6 +294,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 row.update(score_type='full',data_coverage_pct=Decimal(100),confidence='high',missing_fields=[],
                     used_weights=dict(SCORE_WEIGHTS),
                     risk_flags=['participation_screen_pending','alcohol_activity_screen_pending'])
+                if model_version == PRELIMINARY_MODEL_VERSION:
+                    row.update(ranking_eligible=True, decision_eligible=True)
         except (ProviderFailure,ValueError,KeyError,TypeError,ArithmeticError) as exc:
             row.update(status='evidence_rejected',failed_validation_stage=validation_stage,blockers=['source_period_definition_class_or_market_contract_failed'],
                 provider_status=exc.status.value if isinstance(exc,ProviderFailure) else Status.INVALID_DATA.value,
@@ -306,8 +311,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             partial=preliminary_score(source,peer,valuation_row,price_response,model_version=model_version)
             row.update(partial)
             if partial['score_type']=='preliminary':
-                row['status']='preliminary_research_hypothesis'
-                row['model_id']='common_financial_core_v2' if model_version == PRELIMINARY_MODEL_VERSION else 'common_financial_core_v1'
+                row['status']='preliminary_research_hypothesis' if allows_research_ranking(row) else 'preliminary_list_only'
+                row['model_id']=PRELIMINARY_MODEL_IDS[model_version]
                 row['model_scope_eligible']=False
                 row['investment_approved']=False
                 row['limitations']=row['limitations']+['preliminary_score_reweights_only_observed_components',
@@ -327,7 +332,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
     market_policy={} if model_version not in BATCH_MODELS else dict(market_evidence_policy=dict(
         mode='dated_batch_research',maximum_response_age_seconds=int(market_ttl.total_seconds()),
         live_price_ttl_seconds=int(PRICE_TTL.total_seconds()),live_price_service=False))
-    preliminary_ordered=sorted((c for c in companies if c.get('score_type')=='preliminary' and c['total_score'] is not None),key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
+    preliminary_ordered=sorted((c for c in companies if c.get('score_type')=='preliminary' and c['total_score'] is not None and allows_research_ranking(c)),key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
     for i,c in enumerate(preliminary_ordered,1):c['preliminary_rank']=i
     if model_version in PRELIMINARY_MODEL_VERSIONS:
         summary=dict(candidates=len(companies),scored_companies=len(ranking),
@@ -338,6 +343,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             unscored=sum(c.get('score_type')=='unscored' for c in companies),
             critical_review=sum(c['status']=='critical_review_required' for c in companies),
             preliminary_ranking=[dict(rank=i,symbol=c['symbol'],issuer_id=c['issuer_id'],score=c['total_score'],coverage_pct=c['data_coverage_pct'],confidence=c['confidence']) for i,c in enumerate(preliminary_ordered,1)])
+        if model_version == PRELIMINARY_MODEL_VERSION:
+            summary['single_component_very_low_companies']=sum(c.get('status')=='preliminary_list_only' for c in companies)
     else:
         summary=dict(candidates=len(companies),scored_companies=len(ranking),
             critical_review=sum(c['status']=='critical_review_required' for c in companies),
@@ -363,11 +370,18 @@ def render_score_markdown(report):
             lines[4:4]=[cell(name)+': üretim zamanı '+cell(source['generated_at'])+'; seçili gözlemler '+cell(source['oldest_selected_observation'])+' ile '+cell(source['newest_selected_observation'])+'; SHA-256 '+cell(source['sha256'])+'.', '']
     if report.get('market_evidence_policy'):
         lines[4:4]=['Toplu araştırma puanı: fiyat ve piyasa geçmişi yanıtları en fazla 60 dakika önce alınmış olabilir. Özgün fiyat ve erişim tarihleri korunur; canlı fiyat hizmeti değildir.', '']
-    sorted_rows=sorted((c for c in report['companies'] if c.get('total_score') is not None),
+    sorted_rows=sorted((c for c in report['companies'] if c.get('total_score') is not None and allows_research_ranking(c)),
                        key=lambda c:(-Decimal(str(c['total_score'])),c['symbol']))
     for i,c in enumerate(sorted_rows,1):
         lines.append('| '+' | '.join(cell(v) for v in (i,c['symbol'],c.get('score_type'),c['total_score'],
             c.get('data_coverage_pct'),c.get('confidence'),c.get('model_id') or c.get('model_version')))+' |')
+    list_only=sorted((c for c in report['companies'] if c.get('confidence')=='very_low'),
+                     key=lambda c:(c['symbol'],c['issuer_id']))
+    if list_only:
+        lines.extend(['', '### Tek bileşen · çok düşük güven (sıralama ve karar dışında)', '',
+                      '| Sembol | Ön puan | Kapsam % |', '| --- | ---: | ---: |'])
+        for c in list_only:
+            lines.append('| '+' | '.join(cell(v) for v in (c['symbol'],c['total_score'],c['data_coverage_pct']))+' |')
     lines.extend(['','| Aday | Durum | Puanın hesaplanmama nedenleri |','| --- | --- | --- |'])
     for c in report['companies']:lines.append('| '+' | '.join(cell(v) for v in (c['symbol'],c['status'],'; '.join(c['blockers']+([c['failed_validation_stage']] if c.get('failed_validation_stage') else [])) or 'none for numeric research model'))+' |')
     from .valuation_diagnostics import diagnostic_lines
@@ -382,7 +396,7 @@ def render_score_markdown(report):
         lines.extend(['','## '+cell(c['symbol']),'','| Bileşen | Puan | Ağırlık |','| --- | ---: | ---: |'])
         for name,r in c['components'].items():lines.append('| '+' | '.join(cell(v) for v in (name,r['score'],r.get('effective_weight',r['weight'])))+' |')
         if c.get('score_type')=='preliminary':
-            lines.extend(['','Skor türü: düşük/orta/yüksek güvenli ön puan; veri kapsamı '+cell(c.get('data_coverage_pct'))+'%; güven '+cell(c.get('confidence'))+'.',
+            lines.extend(['','Skor türü: ön puan; veri kapsamı '+cell(c.get('data_coverage_pct'))+'%; güven '+cell(c.get('confidence'))+'.',
                 'Eksik alanlar: '+cell(', '.join(c.get('missing_fields',[])) or 'yok')+'.',
                 'Risk bayrakları: '+cell(', '.join(c.get('risk_flags',[])) or 'yok')+'.',
                 'Yeniden ölçeklenen ağırlıklar: '+cell(json.dumps(c.get('used_weights',{}),ensure_ascii=False,default=str))+'.'])
