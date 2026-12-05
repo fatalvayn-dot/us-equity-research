@@ -43,3 +43,24 @@ satırları sıralama beşliklerine girmez. Çıktı gerçekleşen beşlik sayı
 kapsamı ve üst-alt net getiri farkını içerir. Orijinal karar hipotezi
 izlenir; eklemeli düzeltmeler orijinal yayımı yeniden yazmaz. Kurgusal test
 sonuçları canlı ölçüm olarak kullanılamaz.
+
+## Bağımsız aylık örnek
+
+Yalnız NYSE'nin ayın ilk işlem gününde gerçekten yayımlanan, doğru
+`kohort_tarihi`, `puan_hesap_tarihi` ve sıfır dolgulu SEC CIK taşıyan kayıtlar
+başarı hesabına alınır. İlk canlı yayın ayın açılışından sonraysa kayıt defterde
+kalır ama o ayın istatistiğine geriye dönük katılmaz. Giriş fiyatı yine gerçek
+yayım anından sonraki ilk kapanıştır. Sonraki günlük kayıtlar ve eksik eski
+satırlar fiyat/hedef tanısı gösterebilir, fakat fazla getiri, beşlik veya
+30 karar sayısına eklenmez. Daha geç bir ayda hisse sembolü değişse de aynı
+CIK'in ilk uygun kaydı, olay türü ve vade başına yalnız bir kez sayılır.
+Çok düşük güvenli yalnız-izleme notları çıkarıma girmez.
+
+`etkin_ornek_sayisi`, her vade ve olay türü için ayrı CIK adedi verir: uygun
+kayıt, düzeltilmiş fiyatla olgunlaşmış kayıt, iki kıyası da tamamlanan kayıt.
+Bu sayımlar ham `evaluated_count` değildir, vadeler birbirine eklenmez.
+Rastgele kıyasın aynı tarihteki tekil CIK'li karşılaştırma havuzu yeni bir
+etkin örnek sayılmaz. `independent_decision_threshold_met` ancak aynı vadede
+30 ayrı, olgunlaşmış ve iki kıyası da kanıtlanmış karar varsa doğrudur.
+Bu eşik öğrenmenin yalnız bir ön koşuludur; ağırlık değişmez ve CIK tekilliği
+tek başına ekonometrik bağımsızlık kanıtı değildir.

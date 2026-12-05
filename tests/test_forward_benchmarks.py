@@ -5,8 +5,8 @@ from equity_research.forward_benchmarks import compare, draw_benchmark, frozen_c
 from equity_research.forward_closing import PENDING_PRICE_RULE
 from datetime import date
 
-PUBLISHED = "2026-12-07T21:00:00+00:00"
-CUTOFF = "2027-01-08T23:00:00+00:00"
+PUBLISHED = "2027-01-04T21:00:00+00:00"
+CUTOFF = "2027-02-10T23:00:00+00:00"
 SYMBOLS = ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF"]
 
 
@@ -14,14 +14,15 @@ def snapshots():
     rows = []
     for i, symbol in enumerate(SYMBOLS):
         rows.append(dict(kind="score_snapshot", symbol=symbol, score=i * 10, hash=symbol,
-                         session="2026-12-07", horizons_sessions=[21, 63, 126],
+                         session="2027-01-04", horizons_sessions=[21, 63, 126],
+                         issuer_id=f"{i + 1:010d}", kohort_tarihi="2027-01-04", puan_hesap_tarihi="2027-01-03",
                          confidence="very_low" if symbol == "FFF" else "medium",
                          published_at_utc=PUBLISHED, entry_rule=PENDING_PRICE_RULE))
     return rows
 
 
 def evidence():
-    sessions = frozen_calendar(date(2026, 12, 7), date(2027, 1, 8))
+    sessions = frozen_calendar(date(2027, 1, 4), date(2027, 2, 10))
     rows = {}
     for i, symbol in enumerate(SYMBOLS + ["SPY"]):
         rows[symbol] = []
@@ -39,9 +40,9 @@ class ForwardBenchmarkTests(unittest.TestCase):
     def test_strict_entry_and_frozen_quintiles(self):
         result = report(snapshots(), CUTOFF, evidence())
         self.assertEqual(result["evaluated_count"], 6)
-        self.assertEqual(result["fully_compared"], 6)
+        self.assertEqual(result["fully_compared"], 5)
         x = next(x for x in result["results"] if x["symbol"] == "CCC" and x["horizon_sessions"] == 21)
-        self.assertTrue(x["entry_close_at"].startswith("2026-12-08"))
+        self.assertTrue(x["entry_close_at"].startswith("2027-01-05"))
         self.assertEqual(Decimal(x["gross_return"]), Decimal(".04"))
         self.assertEqual(Decimal(x["net_return"]), Decimal(".038"))
         self.assertEqual(Decimal(x["excess_vs_spy"]), Decimal(".028"))
@@ -50,7 +51,7 @@ class ForwardBenchmarkTests(unittest.TestCase):
         self.assertEqual(sum(x["population"] for x in q["quintiles"]), 5)
 
     def test_no_adjusted_fixture_cannot_be_mature_proof(self):
-        r1 = report(snapshots(), "2026-12-08T23:00:00+00:00")
+        r1 = report(snapshots(), "2027-01-05T23:00:00+00:00")
         self.assertEqual(r1["status"], "nothing_matured_yet")
         r2 = report(snapshots(), CUTOFF)
         self.assertEqual(r2["status"], "market_evidence_missing")
@@ -66,6 +67,54 @@ class ForwardBenchmarkTests(unittest.TestCase):
         self.assertEqual(result["fully_compared"], 0)
         self.assertIsNone(result["score_quintiles"][0]["top_minus_bottom_net_return"])
 
+    def test_late_and_legacy_rows_are_diagnostics(self):
+        original = snapshots()
+        late = dict(original[0], hash="late", session="2027-01-05", published_at_utc="2027-01-05T21:00:00+00:00")
+        legacy = dict(original[1], hash="legacy")
+        del legacy["kohort_tarihi"]
+        report_ = report(original + [late, legacy], CUTOFF, evidence())
+        relevant = {x["event_hash"]: x for x in report_["results"] if x["event_hash"] in {"late", "legacy"}
+                    and x["horizon_sessions"] == 21}
+        self.assertEqual(relevant["late"]["independence_status"], "outside_monthly_intake_diagnostic_only")
+        self.assertIn("net_return", relevant["late"])
+        for row in relevant.values():
+            self.assertFalse(row["admitted_to_independent_statistics"])
+            self.assertNotIn("excess_vs_spy", row)
+            self.assertNotIn("success", row)
+        self.assertEqual(report_["etkin_ornek_sayisi"]["21"]["score_snapshot"]["eligible"], 5)
+
+    def test_first_actual_session_and_global_cik_dedup(self):
+        opening = snapshots()[0]
+        repeated = dict(opening, hash="repeat", symbol="RENAMED", session="2027-02-01",
+                        kohort_tarihi="2027-02-01", published_at_utc="2027-02-01T23:00:00+00:00")
+        december = dict(snapshots()[1], hash="december", session="2026-12-07", kohort_tarihi="2026-12-01",
+                        puan_hesap_tarihi="2026-12-05", published_at_utc="2026-12-07T23:00:00+00:00")
+        report_ = report([opening, repeated, december], CUTOFF, evidence())
+        outcomes = {x["event_hash"]: x for x in report_["results"] if x["horizon_sessions"] == 21}
+        self.assertEqual(outcomes["repeat"]["independence_status"], "issuer_repeat_diagnostic_only")
+        self.assertEqual(outcomes["december"]["independence_status"], "outside_monthly_intake_diagnostic_only")
+        self.assertEqual(report_["etkin_ornek_sayisi"]["21"]["score_snapshot"]["eligible"], 1)
+
+    def test_threshold_counts_compared_ciks_exactly_once_per_horizon(self):
+        data = evidence()
+        base = snapshots()[0]
+        rows, decisions = [], []
+        for n in range(1, 31):
+            ticker = f"C{n:02}"
+            data["symbols"][ticker] = data["symbols"]["AAA"]
+            snapshot = dict(base, symbol=ticker, issuer_id=f"{n:010d}", hash=f"s{n}")
+            rows.append(snapshot)
+            decisions.append(dict(snapshot, kind="decision", horizon_sessions=21,
+                                  decision_eligible=True, hash=f"d{n}"))
+        duplicate = dict(decisions[0], hash="d-again")
+        below = report(rows + decisions[:-1] + [duplicate], CUTOFF, data)
+        self.assertEqual(below["independent_decisions_fully_compared"]["21"], 29)
+        self.assertFalse(below["independent_decision_threshold_met"]["21"])
+        above = report(rows + decisions + [duplicate], CUTOFF, data)
+        self.assertEqual(above["independent_decisions_fully_compared"]["21"], 30)
+        self.assertTrue(above["independent_decision_threshold_met"]["21"])
+        self.assertFalse(above["independent_decision_threshold_met"]["63"])
+
     def test_equal_size_random_reproducible_and_joint_rule(self):
         x = list(map(Decimal, ("0.01", "0.03", "-0.01", "0.10")))
         self.assertEqual(draw_benchmark(x, 2), draw_benchmark(x, 2))
@@ -75,13 +124,13 @@ class ForwardBenchmarkTests(unittest.TestCase):
 
     def test_decision_target_only_after_executable_entry(self):
         d = dict(snapshots()[2], kind="decision", target_price="103", record_price="10",
-                 price_session="2026-12-07", horizon_sessions=21, hash="decision")
+                 price_session="2027-01-04", horizon_sessions=21, hash="decision")
         data = evidence()
         data["symbols"]["CCC"][0]["high"] = 700  # pre-entry touch is ignored
         result = report(snapshots() + [d], CUTOFF, data)
         prediction = next(x for x in result["results"] if x["kind"] == "decision")
         self.assertEqual(prediction["target"]["status"], "touched")
-        self.assertEqual(prediction["target"]["first_verified_touch"], "2026-12-09")
+        self.assertEqual(prediction["target"]["first_verified_touch"], "2027-01-06")
         self.assertEqual(result["decision_portfolios"][0]["decision_size"], 1)
         d["target_price"] = "250"
         prediction = next(x for x in report(snapshots() + [d], CUTOFF, data)["results"] if x["kind"] == "decision")

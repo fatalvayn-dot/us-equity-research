@@ -3,6 +3,9 @@ from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal, DecimalException
 from random import Random
+import re
+
+from . import forward_closing
 
 from .forward_closing import HORIZONS, NY, PENDING_PRICE_RULE, close_for, digest, utc
 from .shadow_signal_maturity import evaluate_adjusted_shadow
@@ -10,6 +13,8 @@ from .shadow_signal_maturity import evaluate_adjusted_shadow
 ROUND_TRIP = Decimal("0.002")
 SAMPLES = 1000
 SEED = 20261205
+MIN_INDEPENDENT_DECISIONS = 30
+CIK = re.compile(r"[0-9]{10}")
 
 
 def average(values):
@@ -132,6 +137,63 @@ def quintiles(rows):
     return [order[i * len(order) // 5:(i + 1) * len(order) // 5] for i in range(5)]
 
 
+def cohort_date(session):
+    """Freeze month on the first verified NYSE day; execution is never backdated."""
+    first = session.replace(day=1)
+    helper = getattr(forward_closing, "month_cohort_date", None)
+    if helper:
+        return helper(session)
+    # The first supported month starts before the original close_for floor.
+    if first == date(2026, 12, 1):
+        return first
+    while close_for(first) is None:
+        first += timedelta(days=1)
+    return first
+
+
+def validated_identity(row):
+    """Return canonical CIK only for a corroborated monthly intake session."""
+    issuer = row.get("issuer_id")
+    if not isinstance(issuer, str) or not CIK.fullmatch(issuer) or int(issuer) < 1:
+        return None, "issuer_identity_missing"
+    try:
+        session = date.fromisoformat(row["session"])
+        observed = utc(row["published_at_utc"]).astimezone(NY).date()
+        cohort = date.fromisoformat(row["kohort_tarihi"])
+        updated = date.fromisoformat(row["puan_hesap_tarihi"])
+        if (observed != session or cohort != cohort_date(session) or cohort > observed
+                or updated > observed or close_for(session) is None):
+            return None, "cohort_or_score_date_invalid"
+        if session != cohort:
+            return issuer, "outside_monthly_intake_diagnostic_only"
+    except (KeyError, TypeError, ValueError):
+        return None, "cohort_or_score_date_missing_or_invalid"
+    return issuer, None
+
+
+def first_records(events):
+    """Freeze membership before reading prices; later overlaps never replace it."""
+    seen, scope = set(), {}
+    ordered = sorted(events, key=lambda rh: utc(rh[0]["published_at_utc"]))
+    for row, horizon in ordered:
+        issuer, reason = validated_identity(row)
+        key = (row["hash"], horizon)
+        if reason:
+            scope[key] = (issuer, reason)
+            continue
+        if (row.get("confidence") == "very_low" or row.get("ranking_eligible") is False
+                or (row["kind"] == "decision" and row.get("decision_eligible") is False)):
+            scope[key] = (issuer, "watch_only")
+            continue
+        rank = (row["kind"], issuer, horizon)
+        if rank in seen:
+            scope[key] = (issuer, "issuer_repeat_diagnostic_only")
+            continue
+        seen.add(rank)
+        scope[key] = (issuer, "independent")
+    return scope
+
+
 def report(rows, as_of, evidence=None):
     """Compute separately from decisions; never edits or produces advice."""
     as_of = utc(as_of)
@@ -139,24 +201,30 @@ def report(rows, as_of, evidence=None):
     if evidence is not None and evidence.get("source_verification") != "reviewed_adjusted_bundle":
         raise ValueError("reviewed adjusted evidence required")
     events = [(r, h) for r, h in windows(rows) if utc(r["published_at_utc"]) <= as_of]
-    groups, cohorts, calendars, evaluated = defaultdict(list), defaultdict(list), {}, {}
+    eligibility = first_records(events)
+    groups, calendars, evaluated = defaultdict(list), {}, {}
     for row, horizon in events:
         day = date.fromisoformat(row["session"])
         key = (row["session"], row["published_at_utc"], horizon)
         groups[key].append(row)
-        if row["kind"] == "score_snapshot":
-            cohorts[(row["session"], row["published_at_utc"], horizon)].append(row)
         if day not in calendars:
             end = min(as_of.astimezone(NY).date(), day + timedelta(days=225))
             full = frozen_calendar(day, end)
             calendars[day] = [s for s in full if utc(s["close_at"]) <= as_of]
 
     results, comparisons, quintile_reports = [], [], []
+    counts = {
+        h: {k: {m: set() for m in ("eligible", "matured_priced", "fully_compared")}
+            for k in ("score_snapshot", "decision")}
+        for h in HORIZONS
+    }
     for (session, published, horizon), group in sorted(groups.items()):
         calendar = calendars[date.fromisoformat(session)]
-        baseline = cohorts[(session, published, horizon)]
-        if len({r["symbol"] for r in baseline}) != len(baseline):
-            raise ValueError("duplicate company in the same frozen score cohort")
+        frozen_pool = {}
+        for r in sorted(group, key=lambda row: (row["symbol"], row["hash"])):
+            issuer, scope = eligibility[(r["hash"], horizon)]
+            if r["kind"] == "score_snapshot" and scope in ("independent", "issuer_repeat_diagnostic_only", "watch_only"):
+                frozen_pool.setdefault(issuer, r)
         def at(symbol):
             key = (session, published, horizon, symbol)
             if key not in evaluated:
@@ -165,38 +233,51 @@ def report(rows, as_of, evidence=None):
             return evaluated[key]
 
         spy = at("SPY")
-        cohort_prices = [at(r["symbol"]) for r in sorted(baseline, key=lambda x: x["symbol"])]
+        cohort_prices = [at(r["symbol"]) for r in frozen_pool.values()]
         complete = bool(cohort_prices and all("return_value" in p for p in cohort_prices))
         pool = [p["return_value"] for p in cohort_prices] if complete else []
         random_single = draw_benchmark(pool, 1) if pool else None
+        admitted = []
         for row in group:
+            issuer, category = eligibility[(row["hash"], horizon)]
+            independent = category == "independent"
+            measure_counts = counts[horizon][row["kind"]]
+            if independent:
+                admitted.append(row)
+                measure_counts["eligible"].add(issuer)
             m = at(row["symbol"])
             event = {"event_hash": row["hash"], "kind": row["kind"], "symbol": row["symbol"],
-                     "session": session, "horizon_sessions": horizon, "status": m["status"]}
+                     "issuer_id": issuer, "kohort_tarihi": row.get("kohort_tarihi"),
+                     "puan_hesap_tarihi": row.get("puan_hesap_tarihi"),
+                     "session": session, "horizon_sessions": horizon, "status": m["status"],
+                     "independence_status": category, "admitted_to_independent_statistics": independent}
             if "return_value" in m:
                 event.update(entry_close_at=m["entry_close_at"], exit_close_at=m["exit_close_at"],
                              gross_return=m["return"], net_return=str(m["return_value"] - ROUND_TRIP),
                              target=target_result(row, m, calendar, market.get(row["symbol"], [])))
-                if "return_value" in spy:
-                    event["excess_vs_spy"] = str(m["return_value"] - ROUND_TRIP - spy["return_value"])
-                    event["spy_evidence_sha256"] = spy["entry"]["source_sha256"]
-                if pool and "return_value" in spy:
-                    event.update(compare(m["return_value"], spy["return_value"], random_single))
-                if "success" not in event:
-                    event["comparison_status"] = "same_session_universe_or_spy_evidence_pending"
+                if independent:
+                    measure_counts["matured_priced"].add(issuer)
+                    if "return_value" in spy:
+                        event["excess_vs_spy"] = str(m["return_value"] - ROUND_TRIP - spy["return_value"])
+                        event["spy_evidence_sha256"] = spy["entry"]["source_sha256"]
+                    if pool and "return_value" in spy:
+                        event.update(compare(m["return_value"], spy["return_value"], random_single))
+                        measure_counts["fully_compared"].add(issuer)
+                    else:
+                        event["comparison_status"] = "same_session_universe_or_spy_evidence_pending"
                 event["adjusted_price_source_sha256"] = m["entry"]["source_sha256"]
             results.append(event)
 
-        decisions = [r for r in group if r["kind"] == "decision"]
+        decisions = [r for r in admitted if r["kind"] == "decision"]
         if (decisions and pool and "return_value" in spy
                 and len(decisions) <= len(pool) and all("return_value" in at(r["symbol"]) for r in decisions)):
             gross = average([at(r["symbol"])["return_value"] for r in decisions])
-            comparisons.append(dict(session=session, horizon_sessions=horizon, decision_size=len(decisions),
+            comparisons.append(dict(session=session, kohort_tarihi=decisions[0]["kohort_tarihi"],
+                                    horizon_sessions=horizon, decision_size=len(decisions),
                                     cohort_size=len(pool),
                                     **compare(gross, spy["return_value"], draw_benchmark(pool, len(decisions)))))
 
-        rankable = [r for r in baseline if r.get("confidence") != "very_low"
-                    and r.get("ranking_eligible") is not False]
+        rankable = [r for r in admitted if r["kind"] == "score_snapshot"]
         if len(rankable) >= 5:
             buckets = quintiles(rankable)
             values = []
@@ -207,20 +288,35 @@ def report(rows, as_of, evidence=None):
                                "mean_net_return": str(average(proven)) if len(proven) == len(bucket) else None})
             spread = (str(Decimal(values[-1]["mean_net_return"]) - Decimal(values[0]["mean_net_return"]))
                       if all(x["mean_net_return"] is not None for x in values) else None)
-            quintile_reports.append({"session": session, "horizon_sessions": horizon, "quintiles": values,
-                                      "top_minus_bottom_net_return": spread})
+            quintile_reports.append({"session": session, "kohort_tarihi": rankable[0]["kohort_tarihi"],
+                                     "horizon_sessions": horizon, "quintiles": values,
+                                     "top_minus_bottom_net_return": spread})
 
     priced = sum("net_return" in x for x in results)
     due = sum(x["status"] not in ("future_sessions_pending", "calendar_before_publication_missing") for x in results)
+    independent_due = [x for x in results if x["admitted_to_independent_statistics"]
+                       and x["status"] not in ("future_sessions_pending", "calendar_before_publication_missing")]
+    effective = {
+        str(h): {k: {m: len(issuers) for m, issuers in by_metric.items()}
+                 for k, by_metric in by_kind.items()}
+        for h, by_kind in counts.items()
+    }
+    decision_n = {h: c["decision"]["fully_compared"] for h, c in effective.items()}
     return {"status": "market_evidence_missing" if due and not priced else
                       "nothing_matured_yet" if not due else
-                      "evaluation_report_partial" if any("success" not in x for x in results
-                          if x["status"] not in ("future_sessions_pending", "calendar_before_publication_missing")) else
-                      "evaluation_report_ready", "evaluated_count": priced, "due_count": due, "as_of": as_of.isoformat(), "journal_head": rows[-1]["hash"] if rows else None,
+                      "evaluation_report_partial" if any("success" not in x for x in independent_due) else
+                      "no_independent_sample" if not independent_due else "evaluation_report_ready",
+            "evaluated_count": priced, "due_count": due, "journal_head": rows[-1]["hash"] if rows else None,
             "adjusted_evidence_digest": digest(evidence) if evidence is not None else None,
-            "research_only": True, "decision_weight": 0, "cost_per_round_trip": str(ROUND_TRIP),
-            "benchmark_repetitions": SAMPLES, "seed": SEED,
+            "as_of": as_of.isoformat(), "research_only": True, "decision_weight": 0,
+            "cost_per_round_trip": str(ROUND_TRIP), "benchmark_repetitions": SAMPLES, "seed": SEED,
             "success_return_basis": "costed_hypothesis_minus_gross_benchmarks",
+            "sample_unit": "first_eligible_record_per_CIK_kind_and_horizon_across_cohorts",
+            "records_are_not_proof_of_statistical_independence": True,
+            "etkin_ornek_sayisi": effective,
+            "independent_decision_threshold": MIN_INDEPENDENT_DECISIONS,
+            "independent_decisions_fully_compared": decision_n,
+            "independent_decision_threshold_met": {h: n >= MIN_INDEPENDENT_DECISIONS for h, n in decision_n.items()},
             "matured_with_prices": priced,
             "fully_compared": sum("success" in x for x in results),
             "adjusted_source_loaded": evidence is not None, "results": results,
