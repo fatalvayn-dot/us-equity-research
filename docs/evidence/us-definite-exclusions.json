@@ -78,6 +78,17 @@
       "source_sha256": "07d1af964cd590ba69fd1782df6fdb86d05b2be4c86254091f9bbd3faf05d50f",
       "sic": "6022",
       "evidence_file": "docs/evidence/us500-google-frontier-pass11-2026-12-05.json"
+    },
+    {
+      "symbol": "SRCE",
+      "issuer_id": "0000034782",
+      "reason": "prohibited_activity_confirmed",
+      "last_confirmed_on": "2026-12-05",
+      "review_due_on": "2027-06-05",
+      "source_url": "https://data.sec.gov/submissions/CIK0000034782.json",
+      "source_sha256": "6998daff01c04ef24e424fc8c13843931ad0577c44953d2e4cbaae4fe7a1ad9d",
+      "sic": "6022",
+      "evidence_file": "docs/evidence/us500-google-frontier-pass12-2026-12-05.json"
     }
   ]
 }
