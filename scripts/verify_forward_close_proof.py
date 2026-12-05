@@ -1,0 +1,51 @@
+"""Verify latest closing proof against the bytes actually staged for persistence."""
+import argparse
+import json
+from pathlib import Path
+
+from equity_research.forward_closing import read
+
+
+def verify(journal, proof, *, append_prefix=b"", dry_run=False):
+    if proof.get("status") != "BAŞARILI" or (proof.get("mode") == "dry_run") != dry_run:
+        raise ValueError("proof mode or status disagrees with target lane")
+    rows, current = read(journal)
+    if not current.startswith(append_prefix):
+        raise ValueError("journal prefix changed")
+    fresh = rows[len(append_prefix.splitlines()):]
+    matches = [row for row in fresh if row.get("run_id") == proof.get("run_id")
+               and row.get("session") == proof.get("session")]
+    if not matches or len(matches) != len(fresh) or any(row.get("investment_order") is True for row in matches):
+        raise ValueError("no matching new safe events")
+    for k, count, hashes in (("shadow_prediction", "new_shadow_count", "shadow_hashes"),
+                             ("score_snapshot", "score_snapshot_count", "snapshot_hashes")):
+        actual = [row["hash"] for row in matches if row["kind"] == k]
+        if not actual or actual != proof.get(hashes) or len(actual) != proof.get(count):
+            raise ValueError(f"no matching new journal evidence: {k}")
+    shadows = [row for row in matches if row["kind"] == "shadow_prediction"]
+    if any(type(row.get("decision_weight")) is not int or row["decision_weight"] != 0 for row in shadows):
+        raise ValueError("shadow weight must remain zero")
+    if sum(row.get("direction") == "kararsiz" for row in shadows) != proof.get("undecided_count"):
+        raise ValueError("undecided count disagrees with durable records")
+    if not rows or rows[-1]["hash"] != proof.get("journal_head"):
+        raise ValueError("journal head hash mismatch")
+    if sum(row["kind"] == "decision" for row in matches) != proof.get("decision_count"):
+        raise ValueError("decision count disagrees with durable records")
+    return len(fresh)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--journal", type=Path, required=True)
+    ap.add_argument("--proof", type=Path, required=True)
+    ap.add_argument("--prior", type=Path)
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+    count = verify(args.journal, json.loads(args.proof.read_bytes()),
+                   append_prefix=args.prior.read_bytes() if args.prior else b"",
+                   dry_run=args.dry_run)
+    print(f"{count} append-only events verified")
+
+
+if __name__ == "__main__":
+    main()
