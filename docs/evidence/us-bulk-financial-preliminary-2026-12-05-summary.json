@@ -1,0 +1,60 @@
+{
+  "as_of": "2026-12-05 14:40:23.955516+00:00",
+  "cohort": 547,
+  "prior_scored_unchanged": 101,
+  "attempted": 446,
+  "new_scored": 426,
+  "total_scored": 527,
+  "still_unscored": 20,
+  "score_counts": {
+    "preliminary": 426,
+    "unscored": 20
+  },
+  "unscored_reasons": {
+    "no_observable_core_component": 8,
+    "no_current_annual_usd_period": 12
+  },
+  "model_version": "fresh100-common-core-preliminary-v1",
+  "source_url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
+  "source_last_modified_utc": "2026-12-05T05:02:10Z",
+  "source_zip_sha256": "ebcf4d3e32db8a7a74eca0ba25f7ba322bafe8b73b6abd498d8f72248f3992a1",
+  "milestone_input_sha256": "8108406d6520479e59f263970daef10ed291fe3c547272be84e7bcdd62d573ab",
+  "scope": "financial preliminary; no market price valuation or full risk review",
+  "research_only": true,
+  "investment_approved": false,
+  "score_evidence": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+  "score_evidence_sha256": "80223f1627469438cda755870e6aca08ec7abbfb4a1883b7b6a7f5724f7a0633",
+  "provider_data_raw_published": false,
+  "confidence_counts": {
+    "low": 152,
+    "medium": 274
+  },
+  "scope_gate_audit": {
+    "as_of": "2026-12-05T14:38:17.625579+00:00",
+    "scope": [
+      "NASDAQ",
+      "NYSE"
+    ],
+    "candidate_listing_rows": 4872,
+    "unique_current_rules_issuer_candidates": 4852,
+    "pending_classification": 369,
+    "pending_identity": 28,
+    "scope_note": "Current validation gate, not the absolute US universe. Before sector and score filters. These sources were used to audit a count, not to discover securities.",
+    "sources": [
+      {
+        "url": "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+        "sha256": "78f8fa72a337e91a02c7793ff0cf023a6cb7b7da37659854df4230f3bc197ad0",
+        "listing_date": "2026-12-04"
+      },
+      {
+        "url": "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt",
+        "sha256": "b76ca9316c3fb001b2e3283187184076adde76c2a5243d88896802e0c22f7b2e",
+        "listing_date": "2026-12-04"
+      }
+    ],
+    "identity_source": {
+      "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+      "sha256": "a64333df6113dceaa173695b7efae3bf1c19701838c2eb19f4e941f0789d9b5a"
+    }
+  }
+}
