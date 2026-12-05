@@ -6,11 +6,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from equity_research.forward_closing import normalized_score
+from equity_research.forward_closing import iso_day, normalized_score, text, utc
 from scripts.export_preliminary_v3_transition import ROOT, ROSTER, FRESH, FIRST, BULK, DELTA
 
 TRANSITION = "docs/evidence/us-preliminary-v3-archive-transition-2026-12-05.json"
 SCORE_INPUT_SCHEMA = "us-forward-score-input-v1"
+BULK_SUMMARY = "docs/evidence/us-bulk-financial-preliminary-2026-12-05-summary.json"
+DELTA_SUMMARY = "docs/evidence/us-financial-preliminary-pass08-2026-12-05-summary.json"
 
 
 def _project(root=ROOT):
@@ -22,6 +24,13 @@ def _project(root=ROOT):
         if found != proof["archive_digests"][name]:
             raise ValueError(f"score archive digest differs: {name}")
         archive[name] = raw
+    bulk = json.loads((root / BULK_SUMMARY).read_bytes())
+    delta = json.loads((root / DELTA_SUMMARY).read_bytes())
+    for source, summary, hash_key in ((BULK, bulk, "score_evidence_sha256"), (DELTA, delta, "evidence_sha256")):
+        if summary[hash_key] != proof["archive_digests"][source]:
+            raise ValueError("score archive calculation provenance does not match its digest")
+    calculated = {FIRST: utc(json.loads(archive[FIRST])["as_of"]),
+                  BULK: utc(bulk["as_of"]), DELTA: utc(delta["as_of"])}
     accepted = {r["issuer_id"] for r in json.loads(archive[ROSTER])["research"]
                 if r["origin"] == "fresh100_run9"}
     groups = [
@@ -32,6 +41,7 @@ def _project(root=ROOT):
         (DELTA, [json.loads(line) for line in gzip.decompress(archive[DELTA]).splitlines()]),
     ]
     seen, counts, output = set(), Counter(), []
+    calculation_times = []
     for name, rows in groups:
         for row in rows:
             issuer = row["issuer_id"]
@@ -56,20 +66,41 @@ def _project(root=ROOT):
             severe = any(flag.startswith(("critical:", "definite_exclusion:")) for flag in risks)
             rankable = confidence != "very_low"
             decisionable = confidence in ("medium", "high") and not severe
+            score_at = utc(row["recorded_at"]) if name == FRESH else calculated[name]
+            calculation_times.append(score_at)
             output.append(normalized_score(dict(symbol=row["symbol"], issuer_id=issuer, score_type=kind,
                 model_version=proof["model_version"], score=row.get("total_score", row.get("score")),
                 coverage_pct=row["coverage_pct"], confidence=confidence, risk_flags=risks,
                 ranking_eligible=rankable, decision_eligible=decisionable,
-                score_source=f"{name}#sha256={proof['archive_digests'][name]}")))
+                score_source=f"{name}#sha256={proof['archive_digests'][name]}",
+                puan_hesap_tarihi=score_at.date().isoformat())))
     if dict(counts) != proof["counts"] or len(seen) != proof["verified"]:
         raise ValueError("archived score cohort census mismatch")
-    return sorted(output, key=lambda row: row["symbol"])
+    return {"schema": SCORE_INPUT_SCHEMA, "mode": "verified_archive_projection",
+            "generated_at": None, "reference_at": max(calculation_times).isoformat(),
+            "model_version": proof["model_version"], "scores": sorted(output, key=lambda row: row["symbol"])}
 
 
-def load_scores(path=None, *, root=ROOT):
+def load_score_input(path=None, *, root=ROOT):
     if path is None:
         return _project(root)
     payload = json.loads(Path(path).read_bytes())
     if payload["schema"] != SCORE_INPUT_SCHEMA or not isinstance(payload["scores"], list):
         raise ValueError("unrecognized verified score file")
-    return [normalized_score(row) for row in payload["scores"]]
+    generated = utc(text(payload.get("generated_at")))
+    model = text(payload.get("model_version"))
+    verified = []
+    for item in payload["scores"]:
+        row = normalized_score(item)
+        if row["model_version"] != model:
+            raise ValueError("row score model version differs from explicit file model version")
+        if iso_day(row["puan_hesap_tarihi"], "score calculation date") > generated.date():
+            raise ValueError("score calculation date is after input generation")
+        verified.append(row)
+    return {"schema": SCORE_INPUT_SCHEMA, "mode": "explicit_verified_score_input",
+            "generated_at": generated.isoformat(), "reference_at": generated.isoformat(),
+            "model_version": model, "scores": verified}
+
+
+def load_scores(path=None, *, root=ROOT):
+    return load_score_input(path, root=root)["scores"]

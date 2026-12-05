@@ -6,9 +6,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from equity_research.forward_closing import close_for, read, append_correction, PENDING_PRICE_RULE
+from equity_research.forward_closing import (close_for, month_cohort_date, read, append_correction,
+                                             PENDING_PRICE_RULE, STALE_SCORE_WARNING)
 from scripts.forward_closing import collect, execute, fetch_market_observation
-from scripts.forward_score_input import load_scores
+from scripts.forward_score_input import load_scores, load_score_input
 
 NOW = datetime.fromisoformat("2026-12-07T23:00:00+00:00")
 SEEN = "2026-12-07T23:00:02+00:00"
@@ -24,7 +25,8 @@ def sample(direction="yukari", session="2026-12-07"):
 def score(**changes):
     row = {"symbol": "AAPL", "issuer_id": "0000320193", "model_version": "test",
            "score_type": "full", "score": 90, "coverage_pct": 100, "confidence": "high",
-           "risk_flags": [], "score_source": "fixture:score", "ranking_eligible": True,
+           "risk_flags": [], "score_source": "fixture:score", "puan_hesap_tarihi": "2026-12-03",
+           "ranking_eligible": True,
            "decision_eligible": True}
     return dict(row, **changes)
 
@@ -50,8 +52,10 @@ class ForwardClosingTests(unittest.TestCase):
 
     def test_first_close_writes_shadow_decision_and_run_proof(self):
         result = self.run_with(decisions=[decision()])
-        self.assertEqual(result["status"], "BAŞARILI")
+        self.assertEqual(result["status"], "KISMİ")
         self.assertEqual(result["new_shadow_count"], 1)
+        self.assertEqual((result["observed_shadow_count"], result["target_shadow_count"],
+                          result["shadow_coverage_pct"]), (1, 2, 50.0))
         rows, _ = read(self.path)
         self.assertEqual([r["kind"] for r in rows], ["shadow_prediction", "score_snapshot", "decision", "closing_run"])
         self.assertEqual(result["shadow_hashes"], [rows[0]["hash"]])
@@ -62,6 +66,11 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertEqual(rows[0]["decision_weight"], 0)
         self.assertEqual(result["snapshot_hashes"], [rows[1]["hash"]])
         self.assertEqual(rows[1]["horizons_sessions"], [21, 63, 126])
+        self.assertEqual(rows[1]["kohort_tarihi"], "2026-12-01")
+        self.assertFalse(rows[1]["kohort_uygun"])
+        self.assertEqual(rows[1]["puan_hesap_tarihi"], "2026-12-03")
+        self.assertEqual(rows[2]["issuer_id"], rows[1]["issuer_id"])
+        self.assertEqual(rows[2]["kohort_tarihi"], "2026-12-01")
         self.assertIsNone(rows[1]["target_price"])
         self.assertTrue(rows[2]["research_hypothesis"])
         self.assertFalse(rows[1]["investment_order"])
@@ -127,7 +136,7 @@ class ForwardClosingTests(unittest.TestCase):
         listed = score(symbol="MSFT", issuer_id="0000789019", score_type="preliminary",
                        confidence="very_low", decision_eligible=False, ranking_eligible=False)
         proof = self.run_with(report, scores=[score(), listed])
-        self.assertEqual(proof["status"], "BAŞARILI")
+        self.assertEqual(proof["status"], "KISMİ")
         self.assertEqual(proof["undecided_count"], 2)
         self.assertEqual(proof["new_shadow_count"], 2)
         self.assertEqual(proof["score_snapshot_count"], 2)
@@ -152,7 +161,7 @@ class ForwardClosingTests(unittest.TestCase):
         dry = execute(self.path, earlier, "isolated-dry", scores=[score()],
                       market=lambda _: fixture, dry_run=True)
         self.assertEqual(dry["mode"], "dry_run")
-        self.assertEqual(dry["status"], "BAŞARILI")
+        self.assertEqual(dry["status"], "KISMİ")
         self.assertEqual(dry["score_snapshot_count"], 1)
 
     def test_approved_review_requires_matched_existing_score(self):
@@ -170,6 +179,60 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertEqual(sum(r["score_type"] == "full" for r in roster), 8)
         self.assertEqual(len({r["issuer_id"] for r in roster}), 560)
         self.assertNotIn("SPY", [r["symbol"] for r in roster])
+        self.assertEqual({r["puan_hesap_tarihi"] for r in roster}, {"2026-12-03", "2026-12-04", "2026-12-05"})
+        self.assertIsNone(load_score_input()["generated_at"])
+        self.assertTrue(load_score_input()["reference_at"].startswith("2026-12-05"))
+
+    def test_monthly_first_actual_session_and_provenance_stays_separate(self):
+        self.assertEqual(month_cohort_date(date(2026, 12, 7)), date(2026, 12, 1))
+        self.assertEqual(month_cohort_date(date(2027, 1, 31)), date(2027, 1, 4))
+        when = datetime.fromisoformat("2027-01-04T23:00:00+00:00")
+        report = dict(sample(session="2027-01-04"), generated_at_utc="2027-01-04T23:00:05+00:00")
+        proof = execute(self.path, when, "january", market=lambda _: report,
+                        scores=[score(puan_hesap_tarihi="2027-01-04")])
+        snapshot = next(r for r in read(self.path)[0] if r["kind"] == "score_snapshot")
+        self.assertEqual(proof["kohort_tarihi"], "2027-01-04")
+        self.assertTrue(snapshot["kohort_uygun"])
+        self.assertEqual(snapshot["session"], "2027-01-04")
+
+    def test_exactly_ninety_percent_is_success_and_includes_spy(self):
+        scores = [score(symbol="S" + str(i), issuer_id=f"{i:010d}") for i in range(1, 10)]
+        report = sample("kararsiz")
+        template = report["forecasts"][0]
+        report["forecasts"] = [dict(template, symbol=r["symbol"]) for r in scores[:-1]]
+        report["forecasts"].append(dict(template, symbol="SPY", asset_group="benchmark"))
+        proof = self.run_with(report, scores=scores)
+        self.assertEqual(proof["status"], "BAŞARILI")
+        self.assertEqual((proof["observed_shadow_count"], proof["target_shadow_count"],
+                          proof["shadow_coverage_pct"]), (9, 10, 90.0))
+        self.assertEqual(proof["score_snapshot_count"], 9)
+
+    def test_old_manifest_warns_but_keeps_real_score_date_and_all_snapshots(self):
+        proof = self.run_with(scores=[score(puan_hesap_tarihi="2026-11-28")],
+            score_metadata={"generated_at": "2026-11-29T23:00:02+00:00", "model_version": "test"})
+        self.assertEqual(proof["status"], "KISMİ")
+        self.assertTrue(proof["score_input_stale"])
+        self.assertEqual(proof["warnings"], [STALE_SCORE_WARNING])
+        snapshot = next(r for r in read(self.path)[0] if r["kind"] == "score_snapshot")
+        self.assertTrue(snapshot["stale_score"])
+        self.assertEqual(snapshot["score_warnings"], [STALE_SCORE_WARNING])
+        self.assertEqual(snapshot["puan_hesap_tarihi"], "2026-11-28")
+
+    def test_explicit_input_requires_aware_generation_and_one_matching_model(self):
+        base = {"schema": "us-forward-score-input-v1", "model_version": "test",
+                "generated_at": "2026-12-05T10:00:00+00:00", "scores": [score()]}
+        with patch("scripts.forward_score_input.Path") as path:
+            for invalid in (dict(base, generated_at="2026-12-05"), dict(base, generated_at=None),
+                            dict(base, model_version=None), dict(base, model_version="different"),
+                            dict(base, scores=[score(puan_hesap_tarihi="2026-12-06")])):
+                path.return_value.read_bytes.return_value = json.dumps(invalid).encode()
+                with self.assertRaises(ValueError):
+                    load_score_input("fixture")
+            path.return_value.read_bytes.return_value = json.dumps(base).encode()
+            accepted = load_score_input("fixture")
+        self.assertEqual(accepted["generated_at"], base["generated_at"])
+        self.assertEqual(accepted["model_version"], "test")
+        self.assertEqual(accepted["scores"][0]["puan_hesap_tarihi"], "2026-12-03")
 
     def test_production_adapter_retries_without_fetching_valid_symbol_again(self):
         attempts = []
