@@ -78,7 +78,8 @@ def audit(*, financial, financial_run, valuation, financial_sources, score,
         raise ValueError('published cutoff or summary mismatch')
     responses = chain(read_bundle(market_sources), *(read_bundle(path) for path in financial_sources))
     replay = build_score_report(read_json(financial / 'batch.json'), read_json(score / 'current.json'),
-                                read_json(score / 'prior.json'), responses, as_of=as_of)
+                                read_json(score / 'prior.json'), responses, as_of=as_of,
+                                model_version=original['model_version'])
     replay = json.loads(json.dumps(replay, default=encode))
     if (replay['input_provenance'] != manifest['input_provenance']
             or original['input_provenance'] != manifest['input_provenance']):

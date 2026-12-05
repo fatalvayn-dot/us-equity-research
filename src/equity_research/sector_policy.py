@@ -13,6 +13,21 @@ SIC_REFERENCE = 'https://www.sec.gov/search-filings/standard-industrial-classifi
 BANK_CODES = frozenset({'6021', '6022', '6029', '6035', '6036'})
 INSURANCE_CODES = frozenset({'6311', '6321', '6324', '6331', '6351', '6361', '6399'})
 
+# The fast precheck uses only a specific primary SEC industry, not broad routing.
+DIRECT_BANK_INSURANCE = BANK_CODES | (INSURANCE_CODES - {"6324"}) | {"6411"}
+DIRECT_ALCOHOL = frozenset({"2084", "2085", "5180", "5182"})
+
+
+def definite_primary_activity_exclusion(sic):
+    if not isinstance(sic, str):
+        return None
+    if sic in DIRECT_BANK_INSURANCE:
+        return "bank_or_insurance_policy"
+    if sic in DIRECT_ALCOHOL:
+        return "alcohol_activity_confirmed_by_specific_sec_sic"
+    return None
+
+
 # Permanent user exclusion: deposit-taking banks, insurance carriers,
 # insurance agents/brokers, mortgage banking and investment banking/brokers. SIC alone is a conservative
 # filter, not a certification of participation-index eligibility.

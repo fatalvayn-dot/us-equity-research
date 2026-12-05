@@ -17,13 +17,13 @@ from .score_inputs import score_input_provenance
 from .reporting import build_report
 from .sec import DIRECTORY_URL
 from .submissions import parse_submissions,submissions_url
-from .sector_policy import excluded_banking_or_insurance
+from .sector_policy import definite_primary_activity_exclusion, excluded_banking_or_insurance
 from .valuation import build_valuation_report
 from .providers import ProviderFailure,Status
 from .legal_evidence import registered_legal_contraindications as _legal_contraindications
 
 from .sector_models import MODELS, PROFIT_BANDS
-from .preliminary import PRELIMINARY_MODEL_VERSION, preliminary_price_key, preliminary_score
+from .preliminary import PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSIONS, preliminary_price_key, preliminary_score
 
 MODEL_VERSION='technology-research-v1'
 OPERATING_MODEL_V1='operating-sector-research-v1'
@@ -31,7 +31,7 @@ ACTIVE_MODEL_VERSION='operating-sector-research-batch-v2'
 # v3 = v2 arithmetic plus declared alternates, used only when the exact required
 # concept is absent. Every use is labeled; alternates are NOT equivalent concepts.
 V3_MODEL_VERSION='operating-sector-research-batch-v3'
-BATCH_MODELS=(ACTIVE_MODEL_VERSION,V3_MODEL_VERSION,PRELIMINARY_MODEL_VERSION)
+BATCH_MODELS=(ACTIVE_MODEL_VERSION,V3_MODEL_VERSION,*PRELIMINARY_MODEL_VERSIONS)
 ALTERNATE_DEFINITIONS=dict(revenue='revenue_total',capital_expenditure='productive_asset_cash_payments')
 V3_ALTERNATE_POLICY='v3_declared_alternate_not_equivalent_to_required_definition'
 # Batch artifacts are verified and transferred before scoring. This research
@@ -86,7 +86,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
     verified inputs; critical review cannot be offset by any component points.
     """
     if not aware(as_of):raise ValueError('aware scoring cutoff required')
-    if model_version not in (MODEL_VERSION, OPERATING_MODEL_V1, ACTIVE_MODEL_VERSION, V3_MODEL_VERSION, PRELIMINARY_MODEL_VERSION):
+    if model_version not in (MODEL_VERSION, OPERATING_MODEL_V1, ACTIVE_MODEL_VERSION, V3_MODEL_VERSION, *PRELIMINARY_MODEL_VERSIONS):
         raise ValueError('unsupported model version')
     model_registry=LEGACY_MODELS if model_version==MODEL_VERSION else MODELS
     sources = {}
@@ -121,7 +121,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             financial_review=company['financial_assessment'],valuation=None,market_risk=None,
             limitations=['research_threshold_hypotheses_not_validated_return_prediction',
                 'qualitative_filings_news_governance_and_full_capital_changes_not_cleared'])
-        if model_version==PRELIMINARY_MODEL_VERSION:
+        if model_version in PRELIMINARY_MODEL_VERSIONS:
             row.update(score_type='unscored',data_coverage_pct=Decimal(0),confidence='low',
                 missing_fields=[],risk_flags=[],used_weights={})
         companies.append(row)
@@ -133,10 +133,20 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 exclusion_snapshot=parse_submissions(metadata_for_exclusion,cik)
             except (ProviderFailure,ValueError,KeyError,TypeError,ArithmeticError):
                 exclusion_snapshot=None
-            if exclusion_snapshot is not None and excluded_banking_or_insurance(exclusion_snapshot.sic_label):
-                row.update(status='excluded_sector',blockers=['banking_or_insurance_permanently_excluded'])
-                if model_version==PRELIMINARY_MODEL_VERSION:
-                    row.update(score_type='excluded',hard_exclusion='banking_or_insurance_permanently_excluded')
+            reason = None
+            if exclusion_snapshot is not None:
+                if model_version == PRELIMINARY_MODEL_VERSION:
+                    if symbol in exclusion_snapshot.tickers and exclusion_snapshot.retrieved_at <= as_of:
+                        reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
+                elif excluded_banking_or_insurance(exclusion_snapshot.sic_label):
+                    reason = 'banking_or_insurance_permanently_excluded'
+            if reason:
+                row.update(status='excluded_sector',blockers=[reason])
+                if model_version in PRELIMINARY_MODEL_VERSIONS:
+                    row.update(score_type='excluded',hard_exclusion=reason)
+                if model_version == PRELIMINARY_MODEL_VERSION:
+                    row['exclusion_evidence'] = dict(sic=exclusion_snapshot.sic_label,
+                        source_url=exclusion_snapshot.source_url, raw_sha256=exclusion_snapshot.raw_sha256)
                 continue
         if gate=='critical_review_required':
             row.update(status='critical_review_required',blockers=['critical_financial_review']);continue
@@ -277,7 +287,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     assumption='25% extra shares plus one reported precision quantum; stress scenario, not a confidence interval'),
                 rationale=['all six required components computed from verified inputs','critical financial review checked before totals',
                     'valuation uses explicit dated-share stress assumption','qualitative risk clearance and investment approval remain absent'])
-            if model_version==PRELIMINARY_MODEL_VERSION:
+            if model_version in PRELIMINARY_MODEL_VERSIONS:
                 row.update(score_type='full',data_coverage_pct=Decimal(100),confidence='high',missing_fields=[],
                     used_weights=dict(SCORE_WEIGHTS),
                     risk_flags=['participation_screen_pending','alcohol_activity_screen_pending'])
@@ -285,7 +295,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             row.update(status='evidence_rejected',failed_validation_stage=validation_stage,blockers=['source_period_definition_class_or_market_contract_failed'],
                 provider_status=exc.status.value if isinstance(exc,ProviderFailure) else Status.INVALID_DATA.value,
                 total_score=None,model_scope_eligible=False,components={k:dict(weight=w,score=None) for k,w in SCORE_WEIGHTS.items()})
-    if model_version==PRELIMINARY_MODEL_VERSION:
+    if model_version in PRELIMINARY_MODEL_VERSIONS:
         financial_by_id={c['issuer_id']:c for c in financial['companies']}
         for row in companies:
             if row['score_type']=='full' or row['score_type']=='excluded':continue
@@ -293,19 +303,23 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             peer=comparative.get(row['issuer_id'])
             valuation_row=by_valuation.get(row['issuer_id'])
             price_response=sources_by_proof.get(preliminary_price_key(source,valuation_row))
-            partial=preliminary_score(source,peer,valuation_row,price_response)
+            partial=preliminary_score(source,peer,valuation_row,price_response,model_version=model_version)
             row.update(partial)
             if partial['score_type']=='preliminary':
                 row['status']='preliminary_research_hypothesis'
-                row['model_id']='common_financial_core_v1'
+                row['model_id']='common_financial_core_v2' if model_version == PRELIMINARY_MODEL_VERSION else 'common_financial_core_v1'
                 row['model_scope_eligible']=False
                 row['investment_approved']=False
                 row['limitations']=row['limitations']+['preliminary_score_reweights_only_observed_components',
                     'participation_and_alcohol_activity_screens_not_cleared']
             else:
-                row['status']='unscored_no_observable_core_metrics'
-                row['blockers']=row['blockers'] or ['no_financial_core_component_with_definition_and_period_match']
-    ordered=sorted((c for c in companies if ((c.get('score_type')=='full') if model_version==PRELIMINARY_MODEL_VERSION
+                if partial['score_status'] == 'insufficient_supported_components':
+                    row['status']='unscored_insufficient_supported_components'
+                    row['blockers'] = row['blockers'] + ['minimum_two_supported_core_components']
+                else:
+                    row['status']='unscored_no_observable_core_metrics'
+                    row['blockers']=row['blockers'] or ['no_financial_core_component_with_definition_and_period_match']
+    ordered=sorted((c for c in companies if ((c.get('score_type')=='full') if model_version in PRELIMINARY_MODEL_VERSIONS
         else c['status']=='scored_research_hypothesis') and c['total_score'] is not None),key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
     ranking=[]
     for i,c in enumerate(ordered,1):
@@ -315,7 +329,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
         live_price_ttl_seconds=int(PRICE_TTL.total_seconds()),live_price_service=False))
     preliminary_ordered=sorted((c for c in companies if c.get('score_type')=='preliminary' and c['total_score'] is not None),key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
     for i,c in enumerate(preliminary_ordered,1):c['preliminary_rank']=i
-    if model_version==PRELIMINARY_MODEL_VERSION:
+    if model_version in PRELIMINARY_MODEL_VERSIONS:
         summary=dict(candidates=len(companies),scored_companies=len(ranking),
             full_score_companies=sum(c.get('score_type')=='full' for c in companies),
             preliminary_score_companies=sum(c.get('score_type')=='preliminary' for c in companies),
