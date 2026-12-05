@@ -1,0 +1,251 @@
+{
+  "legacy_unscored": 24,
+  "reason_counts": {
+    "no_observable_core_component": 9,
+    "no_current_annual_usd_period": 15
+  },
+  "all_alternatives_exhausted": false,
+  "new_two_component_population_not_recounted": true,
+  "rows": [
+    {
+      "symbol": "TJX",
+      "issuer_id": "0000109198",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "SPCX",
+      "issuer_id": "0001181412",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "VRNS",
+      "issuer_id": "0001361113",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "AVXL",
+      "issuer_id": "0001314052",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "FERG",
+      "issuer_id": "0002011641",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "AAON",
+      "issuer_id": "0000824142",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "APRE",
+      "issuer_id": "0001781983",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "CNI",
+      "issuer_id": "0000016868",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "ANVS",
+      "issuer_id": "0001477845",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "CP",
+      "issuer_id": "0000016875",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "DPC",
+      "issuer_id": "0002107018",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "ENB",
+      "issuer_id": "0000895728",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "CTY",
+      "issuer_id": "0002143850",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "DUK",
+      "issuer_id": "0001326160",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "ADRX",
+      "issuer_id": "0001802369",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "IAM",
+      "issuer_id": "0001997038",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "LIME",
+      "issuer_id": "0001699963",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "LYNX",
+      "issuer_id": "0002132582",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "MAIR",
+      "issuer_id": "0002098430",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "XEL",
+      "issuer_id": "0000072903",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-bulk-financial-preliminary-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "ACCV",
+      "issuer_id": "0002141406",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-financial-preliminary-pass08-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "ADBT",
+      "issuer_id": "0002084227",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-financial-preliminary-pass08-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "COHU",
+      "issuer_id": "0000021535",
+      "reason": "no_observable_core_component",
+      "source_artifact": "us-financial-preliminary-pass08-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    },
+    {
+      "symbol": "QNT",
+      "issuer_id": "0002110105",
+      "reason": "no_current_annual_usd_period",
+      "source_artifact": "us-financial-preliminary-pass08-2026-12-05.jsonl.gz",
+      "classification": "available_source_insufficient",
+      "legacy_gate_confirmed": false,
+      "needs_alternative_evidence": true,
+      "permanent_exclusion": false
+    }
+  ]
+}

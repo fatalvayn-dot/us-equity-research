@@ -71,6 +71,19 @@ class MarketRadarPilotTests(unittest.TestCase):
         self.assertEqual(result["undated_items"], 1)
         self.assertIsNone(result["items"][0]["published_at_utc"])
 
+    def test_live_does_not_publish_unadjusted_legacy_results(self):
+        import json, tempfile, pathlib
+        from unittest.mock import patch
+        old = [{"symbol": "SPY", "as_of": "2026-08-04", "direction": "yukari"}]
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "prior.json"
+            path.write_text(json.dumps(old), encoding="utf-8")
+            with patch("scripts.market_radar_pilot.fetch_yfinance", return_value=prices()):
+                result = run(prior=str(path))
+        self.assertEqual(result["decision_weight"], 0)
+        self.assertEqual(result["evaluation"][0]["status"], "pending_adjusted_execution_evidence")
+        self.assertNotIn("hit", result["evaluation"][0])
+
     def test_empty_fixture_not_fabricated(self):
         import json, tempfile, pathlib
         with tempfile.TemporaryDirectory() as directory:
