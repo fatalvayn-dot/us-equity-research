@@ -1,7 +1,35 @@
 {
   "schema": "us-forward-score-input-v1",
+  "generated_at": "2026-12-04T12:00:00+00:00",
+  "model_version": "fixture-v3",
   "scores": [
-    {"symbol":"AAPL","issuer_id":"0000320193","model_version":"fixture-v3","score_type":"full","score":91,"coverage_pct":100,"confidence":"high","risk_flags":[],"decision_eligible":true,"ranking_eligible":true,"score_source":"fixture:test"},
-    {"symbol":"MSFT","issuer_id":"0000789019","model_version":"fixture-v3","score_type":"preliminary","score":65,"coverage_pct":15,"confidence":"very_low","risk_flags":[],"decision_eligible":false,"ranking_eligible":false,"score_source":"fixture:test"}
+    {
+      "symbol": "AAPL",
+      "issuer_id": "0000320193",
+      "model_version": "fixture-v3",
+      "score_type": "full",
+      "score": 91,
+      "coverage_pct": 100,
+      "confidence": "high",
+      "risk_flags": [],
+      "decision_eligible": true,
+      "ranking_eligible": true,
+      "score_source": "fixture:test",
+      "puan_hesap_tarihi": "2026-12-04"
+    },
+    {
+      "symbol": "MSFT",
+      "issuer_id": "0000789019",
+      "model_version": "fixture-v3",
+      "score_type": "preliminary",
+      "score": 65,
+      "coverage_pct": 15,
+      "confidence": "very_low",
+      "risk_flags": [],
+      "decision_eligible": false,
+      "ranking_eligible": false,
+      "score_source": "fixture:test",
+      "puan_hesap_tarihi": "2026-12-04"
+    }
   ]
 }
