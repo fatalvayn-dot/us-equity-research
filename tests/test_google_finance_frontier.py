@@ -18,9 +18,10 @@ class GoogleFinanceFrontierTests(unittest.TestCase):
     def test_disqualifications_do_not_become_active(self):
         base = dict(cik="0000000001", tickers=["ACT"], exchanges=["NYSE"], entityType="operating")
         for sic, expected in [
-            ("6021", "bank_or_insurance_policy"), ("6324", "bank_or_insurance_policy"),
+            ("6021", "bank_or_insurance_policy"), ("6411", "bank_or_insurance_policy"),
             ("6770", "blank_check_company"), ("6798", "investment_vehicle_or_activity_review"),
-            ("2084", "alcohol_or_tobacco_activity_review"), ("2099", None),
+            ("2084", "alcohol_activity_confirmed_by_specific_sec_sic"), ("2099", None),
+            ("6211", None), ("6324", None), ("2082", None), ("", None),
         ]:
             with self.subTest(sic=sic):
                 self.assertEqual(_holding_reason(dict(base, sic=sic), "0000000001", "ACT", "NYSE"), expected)

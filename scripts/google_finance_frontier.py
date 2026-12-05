@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 from equity_research import nasdaq, sec
-from equity_research.sector_policy import excluded_banking_or_insurance
+from equity_research.sector_policy import BANK_CODES, INSURANCE_CODES, SIC_REFERENCE
 from equity_research.transport import Response
 
 GOOGLE = "https://www.google.com/finance/quote/"
@@ -46,21 +46,33 @@ class QuotePage(HTMLParser):
             self.title += data
 
 
+# An issuer's specific primary SEC industry can support a quick exclusion.
+# Broad finance/retail or suggestive alcohol codes are not conclusive.
+DIRECT_BANK_INSURANCE = BANK_CODES | (INSURANCE_CODES - {"6324"}) | {"6411"}
+DIRECT_ALCOHOL = frozenset({"2084", "2085", "5180", "5182"})
+
+
+def _precheck(sic):
+    if sic in DIRECT_BANK_INSURANCE:
+        return "bank_or_insurance_policy"
+    if sic in DIRECT_ALCOHOL:
+        return "alcohol_activity_confirmed_by_specific_sec_sic"
+    return None
+
+
 def _holding_reason(company, cik, symbol, exchange):
     if (company.get("cik") != cik or symbol not in company.get("tickers", [])
             or exchange not in company.get("exchanges", [])):
         return "sec_submission_identity_mismatch"
     sic = str(company.get("sic", ""))
-    if excluded_banking_or_insurance(sic):
-        return "bank_or_insurance_policy"
+    if reason := _precheck(sic):
+        return reason
     if sic == "6770":
         return "blank_check_company"
-    if sic.startswith("67") or not re.fullmatch(r"[0-9]{4}", sic):
+    if sic.startswith("67"):
         return "investment_vehicle_or_activity_review"
     if company.get("entityType") != "operating":
         return "entity_type_review"
-    if sic in {"2082", "2084", "2085", "5181", "5182", "2111"}:
-        return "alcohol_or_tobacco_activity_review"
     return None
 
 
@@ -109,10 +121,16 @@ def run(roster, leads, data, *, as_of, previous=()):
         if f"({s})" not in page.title or "Google Finance" not in page.title:
             reason = "quote_title_unconfirmed"
         if reason:
-            held.append(dict(base_row, reason=reason))
+            kept = dict(base_row, reason=reason)
+            if reason == _precheck(str(metadata.get("sic", ""))):
+                kept.update(participation_precheck_status="confirmed_exclusion", sic=str(metadata.get("sic", "")),
+                            sic_reference=SIC_REFERENCE, submission_sha256=sha256(sd.read_bytes()).hexdigest(),
+                            submission_url=f"https://data.sec.gov/submissions/CIK{cik}.json")
+            held.append(kept)
             continue
         accepted.append(dict(base_row, state="research_candidate_unscored", issuer_name=ident.issuer.legal_name,
-                             listing_name=listing.listing.name, sic=metadata["sic"],
+                             listing_name=listing.listing.name, sic=metadata.get("sic"),
+                             participation_precheck_status="unknown_deep_check_only_if_buy_candidate",
                              listing_source=listing.source_url, listing_sha256=listing.raw_sha256,
                              quote_sha256=sha256(raw).hexdigest(),
                              submission_url=f"https://data.sec.gov/submissions/CIK{cik}.json",

@@ -1,0 +1,25 @@
+{
+  "as_of": "2026-12-05T15:05:35.731891+00:00",
+  "base_total_scored": 527,
+  "active": [
+    547,
+    584
+  ],
+  "new_candidates": 37,
+  "new_preliminary": 33,
+  "total_scored": 560,
+  "total_unscored": 24,
+  "new_unscored": 4,
+  "unscored_reasons": {
+    "no_current_annual_usd_period": 3,
+    "no_observable_core_component": 1
+  },
+  "new_leads": 41,
+  "temporary_holds": 5,
+  "frontier_path": "docs/evidence/us500-google-frontier-pass08-2026-12-05.json",
+  "evidence_file": "us-financial-preliminary-pass08-2026-12-05.jsonl.gz",
+  "evidence_sha256": "67d146e34dc0946efc78141d345de848bcc4ca190095e4207e296c688f10f1ad",
+  "original_scoring_code_sha256": "23b588a0f1848bfd57827dd646dd0feaafc0a56db1e1341cef0a0ea76eefad0a",
+  "research_only": true,
+  "investment_approved": false
+}
