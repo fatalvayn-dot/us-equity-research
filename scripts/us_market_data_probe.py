@@ -15,20 +15,26 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 from equity_research.forward_closing import CALENDAR_SOURCE, NY, close_for, utc
-from scripts.forward_score_input import load_score_input
+from scripts.forward_score_input import ROOT, load_score_input
 
 PINS = ("SPY", "AAPL", "MSFT")
 SOURCES = ("yahoo_chart_daily", "stooq_daily")
 SAMPLE_SEED = "us-market-probe-v1"
+SCORE_INPUT_PATH = "data/analyst/us-forward-scored-input.json"
 SIZE = 10
 BODY_LIMIT = 512_000
 HTTP_SEMANTICS = {401: "authentication_required", 403: "forbidden", 429: "rate_limited"}
-STOP_STATES = frozenset(HTTP_SEMANTICS.values())
+STOP_STATES = frozenset((*HTTP_SEMANTICS.values(), "access_challenge"))
 
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
+
+
+def current_score_input(root=ROOT):
+    path = root / SCORE_INPUT_PATH
+    return load_score_input(path if path.is_file() else None, root=root)
 
 
 def sample_symbols(rows):
@@ -105,8 +111,10 @@ def _semantic_error(value):
         return "rate_limited", 429
     if re.search(r"forbidden|access denied|\b403\b", value, re.I):
         return "forbidden", 403
-    if re.search(r"unauthorized|api key|captcha|sign in required|\b401\b", value, re.I):
+    if re.search(r"unauthorized|api key|sign in required|\b401\b", value, re.I):
         return "authentication_required", 401
+    if re.search(r"verify your browser|browser verification|captcha", value, re.I):
+        return "access_challenge", None
     return None, None
 
 
@@ -205,7 +213,7 @@ def _decode(source, symbol, status, raw, now, expected):
     return dict(row, status="stale")
 
 
-def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotonic, timeout=6):
+def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotonic, timeout=12):
     now = utc(now if now is not None else datetime.now(timezone.utc))
     expected, market_open = completed_session(now)
     symbols = sample_symbols(score_input["scores"])
@@ -242,7 +250,7 @@ def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotoni
                 if (index == 1 and state in ("timeout", "transport_error", "provider_http_error")
                         and provider not in retry_used):
                     retry_used.add(provider)
-                    wait(0.5)
+                    wait(1.0)
                 else:
                     break
             wait(0.15)
@@ -257,6 +265,7 @@ def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotoni
         "calendar_source": CALENDAR_SOURCE, "market_open": market_open,
         "sample_seed": SAMPLE_SEED, "selected_symbols": symbols,
         "score_model_version": score_input.get("model_version"),
+        "score_input_mode": score_input.get("mode"),
         "score_reference_at": score_input.get("reference_at"),
         "successful_count": good, "requested_count": len(rows),
         "coverage_pct": round(100 * good / len(rows), 2), "spy_ok": spy_ok,
@@ -269,7 +278,7 @@ def main():
     parser.add_argument("--out", type=Path, help="İsteğe bağlı bağımsız JSON kanıt dosyası")
     args = parser.parse_args()
     try:
-        result = probe(load_score_input())
+        result = probe(current_score_input())
     except (ValueError, KeyError, OSError, TypeError) as error:
         result = {"status": "error", "error_type": type(error).__name__,
                   "reason": str(error), "research_only": True}

@@ -1,8 +1,10 @@
 """Ağsız prova sözleşmesi; gerçek sağlayıcı veya kanıt koşusu değildir."""
 from datetime import datetime
+from pathlib import Path
 import json
 import unittest
 from urllib.parse import parse_qs, urlsplit
+from unittest.mock import patch
 
 from scripts import us_market_data_probe as m
 
@@ -31,6 +33,20 @@ def stooq(day="2026-12-04"):
 
 
 class MarketDataProbeTests(unittest.TestCase):
+    def test_current_input_prefers_canonical_manifest_and_never_masks_invalid(self):
+        root = Path("/project")
+        official = root / m.SCORE_INPUT_PATH
+        with patch.object(Path, "is_file", return_value=True), patch.object(m, "load_score_input") as loader:
+            self.assertIs(m.current_score_input(root), loader.return_value)
+            loader.assert_called_once_with(official, root=root)
+            loader.side_effect = ValueError("invalid manifest")
+            with self.assertRaisesRegex(ValueError, "invalid manifest"):
+                m.current_score_input(root)
+            self.assertEqual(loader.call_count, 2)
+        with patch.object(Path, "is_file", return_value=False), patch.object(m, "load_score_input") as loader:
+            m.current_score_input(root)
+            loader.assert_called_once_with(None, root=root)
+
     def test_sample_is_stable_unique_and_excludes_unscored(self):
         rows = scores()["scores"]
         original = m.sample_symbols(rows)
@@ -73,6 +89,8 @@ class MarketDataProbeTests(unittest.TestCase):
             (m.SOURCES[0], 200, b'{"chart":{"error":{"code":"Too Many Requests"}}}', "rate_limited", 429),
             (m.SOURCES[1], 200, b"Exceeded the daily hits limit", "rate_limited", 429),
             (m.SOURCES[1], 200, b"No data", "empty", None),
+            (m.SOURCES[1], 200, b"<!DOCTYPE html>This site requires JavaScript to verify your browser.",
+             "access_challenge", None),
             (m.SOURCES[0], 200, yahoo("MSFT"), "unexpected_series_identity", None),
             (m.SOURCES[0], 200, b"{", "malformed", None),
         ]
@@ -96,7 +114,7 @@ class MarketDataProbeTests(unittest.TestCase):
             calls = []
             def fetch(url, timeout):
                 calls.append(url)
-                self.assertEqual(timeout, 6)
+                self.assertEqual(timeout, 12)
                 if "yahoo" in url:
                     return 403, b"access denied"
                 symbol = parse_qs(urlsplit(url).query)["s"][0]
@@ -109,6 +127,18 @@ class MarketDataProbeTests(unittest.TestCase):
             self.assertEqual(sum("yahoo" in c for c in calls), 1)
             self.assertEqual(report["rows"][1]["attempts"][0]["status"], "not_attempted_provider_halted")
             self.assertIsInstance(report["rows"][0]["attempts"][0]["latency_ms"], (int, float))
+
+    def test_browser_challenge_stops_source_without_retry(self):
+        attempts = []
+        def fetch(url, timeout):
+            attempts.append(url)
+            if "stooq" in url:
+                return 200, b"<html>This site requires JavaScript to verify your browser.</html>"
+            return 200, yahoo(urlsplit(url).path.rsplit("/", 1)[-1])
+        report = m.probe(scores(), now=TIME, fetch=fetch, wait=lambda _: None)
+        self.assertEqual((report["status"], report["successful_count"]), ("pass", 13))
+        self.assertEqual(report["halted_providers"], {"stooq_daily": "access_challenge"})
+        self.assertEqual(sum("stooq" in url for url in attempts), 1)
 
     def test_11_of_13_fails_and_retry_is_provider_budgeted(self):
         attempts = []
