@@ -36,3 +36,10 @@
 {"actual": "yukari", "as_of": "2026-11-25", "evaluated_at_utc": "2026-12-04T09:39:15.908558+00:00", "hit": null, "method": "5d_20d_momentum_baseline", "realized_5d": 0.002073, "symbol": "USO"}
 {"actual": "yukari", "as_of": "2026-11-26", "evaluated_at_utc": "2026-12-04T09:39:15.908558+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.045238, "symbol": "ASELS.IS"}
 {"actual": "asagi", "as_of": "2026-11-26", "evaluated_at_utc": "2026-12-04T09:39:15.908558+00:00", "hit": null, "method": "5d_20d_momentum_baseline", "realized_5d": -0.041825, "symbol": "SAP.DE"}
+{"actual": "asagi", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": -0.035338, "symbol": "AAPL"}
+{"actual": "asagi", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": true, "method": "5d_20d_momentum_baseline", "realized_5d": -0.086943, "symbol": "MSFT"}
+{"actual": "asagi", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": null, "method": "5d_20d_momentum_baseline", "realized_5d": -0.00033, "symbol": "SPY"}
+{"actual": "yukari", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": null, "method": "5d_20d_momentum_baseline", "realized_5d": 0.005254, "symbol": "QQQ"}
+{"actual": "yukari", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.03741, "symbol": "GLD"}
+{"actual": "yukari", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.058883, "symbol": "SLV"}
+{"actual": "yukari", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.005879, "symbol": "USO"}
