@@ -43,3 +43,5 @@
 {"actual": "yukari", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.03741, "symbol": "GLD"}
 {"actual": "yukari", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.058883, "symbol": "SLV"}
 {"actual": "yukari", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T02:53:41.371436+00:00", "hit": false, "method": "5d_20d_momentum_baseline", "realized_5d": 0.005879, "symbol": "USO"}
+{"actual": "yukari", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T11:51:49.864043+00:00", "hit": null, "method": "5d_20d_momentum_baseline", "realized_5d": 0.011295, "symbol": "ASELS.IS"}
+{"actual": "asagi", "as_of": "2026-11-27", "evaluated_at_utc": "2026-12-05T11:51:49.864043+00:00", "hit": null, "method": "5d_20d_momentum_baseline", "realized_5d": -0.02341, "symbol": "SAP.DE"}

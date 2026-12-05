@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-05T02:53:41.371436+00:00",
+    "generated_at_utc": "2026-12-05T11:51:49.864043+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -13,10 +13,10 @@
       "raporlama": "tamamlandi"
     },
     "current_forecasts": 9,
-    "new_predictions": 7,
-    "total_predictions": 90,
-    "new_evaluations": 7,
-    "total_evaluations": 45,
+    "new_predictions": 2,
+    "total_predictions": 92,
+    "new_evaluations": 2,
+    "total_evaluations": 47,
     "direction_hit_rate": 0.2,
     "direction_hit_sample": 40,
     "errors": [],
@@ -38,7 +38,7 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-12-05T02:53:41.371436+00:00",
+    "generated_at_utc": "2026-12-05T11:51:49.864043+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
     "news": {
@@ -167,10 +167,10 @@
         "stooq_symbol": "uso.us"
       },
       {
-        "as_of": "2026-12-03",
-        "close": 329.25,
-        "momentum_5": 0.045238,
-        "momentum_20": 0.00076,
+        "as_of": "2026-12-04",
+        "close": 335.75,
+        "momentum_5": 0.011295,
+        "momentum_20": 0.012057,
         "direction": "yukari",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -184,10 +184,10 @@
         "stooq_symbol": null
       },
       {
-        "as_of": "2026-12-03",
-        "close": 186.02000427246094,
-        "momentum_5": -0.041825,
-        "momentum_20": -0.137798,
+        "as_of": "2026-12-04",
+        "close": 191.05999755859375,
+        "momentum_5": -0.02341,
+        "momentum_20": -0.093428,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -203,70 +203,20 @@
     ],
     "evaluation": [
       {
-        "symbol": "AAPL",
+        "symbol": "ASELS.IS",
         "as_of": "2026-11-27",
         "status": "evaluated",
-        "realized_5d": -0.035338,
-        "actual": "asagi",
-        "hit": false
-      },
-      {
-        "symbol": "MSFT",
-        "as_of": "2026-11-27",
-        "status": "evaluated",
-        "realized_5d": -0.086943,
-        "actual": "asagi",
-        "hit": true
-      },
-      {
-        "symbol": "SPY",
-        "as_of": "2026-11-27",
-        "status": "evaluated",
-        "realized_5d": -0.00033,
-        "actual": "asagi",
-        "hit": null
-      },
-      {
-        "symbol": "QQQ",
-        "as_of": "2026-11-27",
-        "status": "evaluated",
-        "realized_5d": 0.005254,
+        "realized_5d": 0.011295,
         "actual": "yukari",
         "hit": null
       },
       {
-        "symbol": "GLD",
+        "symbol": "SAP.DE",
         "as_of": "2026-11-27",
         "status": "evaluated",
-        "realized_5d": 0.03741,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "SLV",
-        "as_of": "2026-11-27",
-        "status": "evaluated",
-        "realized_5d": 0.058883,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "USO",
-        "as_of": "2026-11-27",
-        "status": "evaluated",
-        "realized_5d": 0.005879,
-        "actual": "yukari",
-        "hit": false
-      },
-      {
-        "symbol": "ASELS.IS",
-        "as_of": "2026-11-27",
-        "status": "pending"
-      },
-      {
-        "symbol": "SAP.DE",
-        "as_of": "2026-11-27",
-        "status": "pending"
+        "realized_5d": -0.02341,
+        "actual": "asagi",
+        "hit": null
       },
       {
         "symbol": "AAPL",
@@ -446,6 +396,41 @@
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-03",
+        "status": "pending"
+      },
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-12-04",
+        "status": "pending"
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-12-04",
+        "status": "pending"
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-12-04",
+        "status": "pending"
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-12-04",
+        "status": "pending"
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-12-04",
+        "status": "pending"
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-12-04",
+        "status": "pending"
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-12-04",
         "status": "pending"
       }
     ],
