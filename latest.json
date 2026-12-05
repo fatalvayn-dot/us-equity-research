@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-05T11:51:49.864043+00:00",
+    "generated_at_utc": "2026-12-05T15:27:19.499446+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -13,9 +13,9 @@
       "raporlama": "tamamlandi"
     },
     "current_forecasts": 9,
-    "new_predictions": 2,
+    "new_predictions": 0,
     "total_predictions": 92,
-    "new_evaluations": 2,
+    "new_evaluations": 0,
     "total_evaluations": 47,
     "direction_hit_rate": 0.2,
     "direction_hit_sample": 40,
@@ -38,9 +38,11 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-12-05T11:51:49.864043+00:00",
+    "generated_at_utc": "2026-12-05T15:27:19.499446+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
+    "evaluation_mode": "shadow_pending_adjusted_execution_evidence",
+    "decision_weight": 0,
     "news": {
       "status": "not_configured",
       "items": [],
@@ -203,235 +205,229 @@
     ],
     "evaluation": [
       {
-        "symbol": "ASELS.IS",
-        "as_of": "2026-11-27",
-        "status": "evaluated",
-        "realized_5d": 0.011295,
-        "actual": "yukari",
-        "hit": null
-      },
-      {
-        "symbol": "SAP.DE",
-        "as_of": "2026-11-27",
-        "status": "evaluated",
-        "realized_5d": -0.02341,
-        "actual": "asagi",
-        "hit": null
-      },
-      {
         "symbol": "AAPL",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-11-30",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "AAPL",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-01",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "AAPL",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-02",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "AAPL",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-03",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "AAPL",
         "as_of": "2026-12-04",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-12-04",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-12-04",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-12-04",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-12-04",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-12-04",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-12-04",
-        "status": "pending"
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-12-04",
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "SAP.DE",
+        "as_of": "2026-12-04",
+        "status": "pending_adjusted_execution_evidence"
       }
     ],
     "errors": [],
