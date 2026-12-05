@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "initial verified exclusions; not complete US registry",
+  "evidence_file": "docs/evidence/fresh100/conditional-research-queue-run9-2026-12-03.json",
+  "exclusions": [
+    {
+      "symbol": "TGT",
+      "issuer_id": "0000027419",
+      "reason": "prohibited_activity_confirmed",
+      "last_confirmed_on": "2026-12-03",
+      "review_due_on": "2027-06-03",
+      "source_url": "https://www.target.com/c/wine-beer-liquor-beverages-grocery-essentials/-/N-5n5q6"
+    },
+    {
+      "symbol": "DG",
+      "issuer_id": "0000029534",
+      "reason": "prohibited_activity_confirmed",
+      "last_confirmed_on": "2026-12-03",
+      "review_due_on": "2027-06-03",
+      "source_url": "https://www.dollargeneral.com/c/grocery/beer-wine-liquor"
+    },
+    {
+      "symbol": "DRI",
+      "issuer_id": "0000940944",
+      "reason": "prohibited_activity_confirmed",
+      "last_confirmed_on": "2026-12-03",
+      "review_due_on": "2027-06-03",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000025/dri-20260531.htm"
+    },
+    {
+      "symbol": "TXRH",
+      "issuer_id": "0001289460",
+      "reason": "prohibited_activity_confirmed",
+      "last_confirmed_on": "2026-12-03",
+      "review_due_on": "2027-06-03",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1289460/000110465926021292/txrh-20251230x10k.htm"
+    }
+  ]
+}
