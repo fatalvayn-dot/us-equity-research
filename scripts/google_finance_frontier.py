@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 from equity_research import nasdaq, sec
-from equity_research.sector_policy import BANK_CODES, INSURANCE_CODES, SIC_REFERENCE
+from equity_research.sector_policy import SIC_REFERENCE, definite_primary_activity_exclusion as _precheck
 from equity_research.transport import Response
 
 GOOGLE = "https://www.google.com/finance/quote/"
@@ -44,20 +44,6 @@ class QuotePage(HTMLParser):
     def handle_data(self, data):
         if self._in_title:
             self.title += data
-
-
-# An issuer's specific primary SEC industry can support a quick exclusion.
-# Broad finance/retail or suggestive alcohol codes are not conclusive.
-DIRECT_BANK_INSURANCE = BANK_CODES | (INSURANCE_CODES - {"6324"}) | {"6411"}
-DIRECT_ALCOHOL = frozenset({"2084", "2085", "5180", "5182"})
-
-
-def _precheck(sic):
-    if sic in DIRECT_BANK_INSURANCE:
-        return "bank_or_insurance_policy"
-    if sic in DIRECT_ALCOHOL:
-        return "alcohol_activity_confirmed_by_specific_sec_sic"
-    return None
 
 
 def _holding_reason(company, cik, symbol, exchange):

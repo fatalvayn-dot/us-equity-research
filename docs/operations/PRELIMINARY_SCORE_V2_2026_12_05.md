@@ -18,6 +18,8 @@ Bu sayım yeni bir tarama ya da V2 ile alınmış yeni canlı fiyat değildir.
 
 Hisse sınıfı değerleme kanıtı yoksa finansal bileşenler yine çalışabilir;
 doğrulanmış ihraççı kimliği ve kabul edilmiş aday kaydı gereklidir.
-Negatif özsermaye tek başına kesin dışlama sayılmaz. Ön puan yatırım onayı,
+Hızlı katılım elemesi keşifle aynı dar birincil SEC faaliyet kuralını
+kullanır; geniş sektör işaretleri tek başına eleme değildir. Negatif
+özsermaye tek başına kesin dışlama sayılmaz. Ön puan yatırım onayı,
 tam değerleme veya katılım teyidi değildir. Puansız kuyruk için haftalık
 hedefli kaynak denemesi ayrı işletim adımıdır; arşivi baştan taramayın.

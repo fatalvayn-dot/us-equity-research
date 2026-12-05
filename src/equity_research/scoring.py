@@ -17,7 +17,7 @@ from .score_inputs import score_input_provenance
 from .reporting import build_report
 from .sec import DIRECTORY_URL
 from .submissions import parse_submissions,submissions_url
-from .sector_policy import excluded_banking_or_insurance
+from .sector_policy import definite_primary_activity_exclusion, excluded_banking_or_insurance
 from .valuation import build_valuation_report
 from .providers import ProviderFailure,Status
 from .legal_evidence import registered_legal_contraindications as _legal_contraindications
@@ -133,10 +133,20 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 exclusion_snapshot=parse_submissions(metadata_for_exclusion,cik)
             except (ProviderFailure,ValueError,KeyError,TypeError,ArithmeticError):
                 exclusion_snapshot=None
-            if exclusion_snapshot is not None and excluded_banking_or_insurance(exclusion_snapshot.sic_label):
-                row.update(status='excluded_sector',blockers=['banking_or_insurance_permanently_excluded'])
+            reason = None
+            if exclusion_snapshot is not None:
+                if model_version == PRELIMINARY_MODEL_VERSION:
+                    if symbol in exclusion_snapshot.tickers and exclusion_snapshot.retrieved_at <= as_of:
+                        reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
+                elif excluded_banking_or_insurance(exclusion_snapshot.sic_label):
+                    reason = 'banking_or_insurance_permanently_excluded'
+            if reason:
+                row.update(status='excluded_sector',blockers=[reason])
                 if model_version in PRELIMINARY_MODEL_VERSIONS:
-                    row.update(score_type='excluded',hard_exclusion='banking_or_insurance_permanently_excluded')
+                    row.update(score_type='excluded',hard_exclusion=reason)
+                if model_version == PRELIMINARY_MODEL_VERSION:
+                    row['exclusion_evidence'] = dict(sic=exclusion_snapshot.sic_label,
+                        source_url=exclusion_snapshot.source_url, raw_sha256=exclusion_snapshot.raw_sha256)
                 continue
         if gate=='critical_review_required':
             row.update(status='critical_review_required',blockers=['critical_financial_review']);continue
