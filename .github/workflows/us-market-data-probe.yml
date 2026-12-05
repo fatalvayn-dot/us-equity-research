@@ -12,6 +12,7 @@ on:
       - 'scripts/us_market_data_probe.py'
       - 'tests/test_us_market_data_probe.py'
       - 'scripts/forward_score_input.py'
+      - 'scripts/forward_closing.py'
       - 'src/equity_research/forward_closing.py'
 permissions:
   contents: read
@@ -61,6 +62,9 @@ jobs:
           if [ -s market-probe.json ]; then
             jq -r '"Durum: \(.status) · Beklenen seans: \(.expected_session) · \(.successful_count)/\(.requested_count) (%\(.coverage_pct)) · SPY: \(.spy_ok)"' market-probe.json >> "$GITHUB_STEP_SUMMARY"
             jq -r '.rows[]? | .symbol as $symbol | .attempts[] | [$symbol,.source,(.http_status // "-"),(.last_bar_date // "-"),(.status // "-"),(.latency_ms // "-"),(.session_lag // "-")] | @tsv' market-probe.json | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if jq -e '.live_compatibility' market-probe.json >/dev/null 2>&1; then
+            jq -r '"Canlı kapanış yolu: \(.live_compatibility.status) · \(.live_compatibility.successful_count)/\(.live_compatibility.requested_count) (%\(.live_compatibility.coverage_pct)) · SPY: \(.live_compatibility.spy_ok)"' market-probe.json >> "$GITHUB_STEP_SUMMARY"
           fi
           exit "$exit_code"
       - uses: actions/upload-artifact@v4
