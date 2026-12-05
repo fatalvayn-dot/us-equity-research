@@ -154,7 +154,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id):
     if now < FIRST_CLOSE_RUN:
         return {"status": "ATLANDI", "reason": "ilk_canli_calisma_zamani_gelmedi", "new_shadow_count": 0}
     close = close_for(day)
-    if close is None or now < close:
+    if close is None or now <= close:
         return {"status": "ATLANDI", "reason": "normal_seans_kapanisi_yok", "new_shadow_count": 0}
     session = day.isoformat()
     prior, raw_bytes = read(path)
@@ -167,7 +167,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id):
     published = utc(report["generated_at_utc"])
     # Use the actual report generation timestamp as publication lower bound; the
     # workflow publishes in this same evening. Refuse cache or historical input.
-    if (report.get("mode") != "live_attempt" or published < now or published < close
+    if (report.get("mode") != "live_attempt" or published < now or published <= close
             or published.astimezone(NY).date() != day
             or published - now > timedelta(minutes=45)
             or type(report.get("decision_weight")) is not int or report.get("decision_weight") != 0):

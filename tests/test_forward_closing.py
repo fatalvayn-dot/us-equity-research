@@ -73,6 +73,13 @@ class ForwardClosingTests(unittest.TestCase):
             self.assertEqual(execute(self.path, stamp, "test", market=no_market)["status"], "ATLANDI")
         self.assertEqual(close_for(date(2026, 12, 24)), datetime(2026, 12, 24, 18, tzinfo=timezone.utc))
 
+    def test_publication_at_close_before_close_or_before_run_cannot_count(self):
+        for stamp in ("2026-12-07T21:00:00+00:00", "2026-12-07T20:59:59+00:00",
+                      "2026-12-07T22:59:59+00:00"):
+            report = dict(sample(), generated_at_utc=stamp)
+            self.assertEqual(self.run_with(report)["status"], "BAŞARISIZ")
+            self.assertFalse(self.path.exists())
+
     def test_dedup_does_not_fetch_same_session_or_append(self):
         first = self.run_with()
         before = self.path.read_bytes()

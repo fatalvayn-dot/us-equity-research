@@ -122,7 +122,15 @@ jobs:
         env:
           FINAL_JOB_STATUS: ${{ job.status }}
         run: |
-          if [ "$FINAL_JOB_STATUS" != success ]; then echo 'BAŞARISIZ: kapanış kanıtı kalıcı olarak doğrulanmadı.' >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$FINAL_JOB_STATUS" != success ]; then
+            echo 'BAŞARISIZ: kapanış kanıtı kalıcı olarak doğrulanmadı.' >> "$GITHUB_STEP_SUMMARY"
+            if [ -f close-proof.json ]; then
+              jq '.status="BAŞARISIZ" | .persistence_verified=false | .new_shadow_count=0' close-proof.json > close-proof.tmp
+              mv close-proof.tmp close-proof.json
+            else
+              printf '%s\n' '{"status":"BAŞARISIZ","reason":"kapanis_kaniti_dogrulanmadi","new_shadow_count":0}' > close-proof.json
+            fi
+          fi
           if [ -f close-proof.json ]; then
             echo '' >> "$GITHUB_STEP_SUMMARY"
             sed 's/^/    /' close-proof.json >> "$GITHUB_STEP_SUMMARY"
