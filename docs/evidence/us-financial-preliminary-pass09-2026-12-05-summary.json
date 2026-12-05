@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-12-05T17:03:16.590635+00:00",
+  "candidate_count": 37,
+  "new_counts": {
+    "multi_component_preliminary": 23,
+    "single_component_very_low": 7,
+    "unscored": 7
+  },
+  "unscored_reasons": {
+    "no_current_annual_usd_period": 5,
+    "no_observable_core_component": 2
+  },
+  "new_negative_equity_flags": 2,
+  "cumulative_candidate_count": 621,
+  "cumulative_scored_count": 590,
+  "cumulative_unscored_count": 31,
+  "cumulative_single_component_very_low": 102,
+  "model_version": "fresh100-common-core-preliminary-v3",
+  "scope": "financial-only preliminary; not market price or full risk",
+  "evidence_sha256": "985c66a84f506ad6d3df0538d8c1a659acb4bf94a5db775dbc7eacd717f31400",
+  "frontier_sha256": "d2bca344d8775e992a5c25e773d0ea476583b7da12450904e9e2803502b9cba2",
+  "forward_input_sha256": "29a9198e47c22807d54b080e598cb1d5e68516021ac69fdc929c638352e9ad4f",
+  "scoring_source_sha256": "c3d1597d29b4226679987fbede6fd3f862b28fb44642bb43a92ede58e5c1e4f3",
+  "archive_rescored": false,
+  "research_only": true,
+  "investment_approved": false
+}
