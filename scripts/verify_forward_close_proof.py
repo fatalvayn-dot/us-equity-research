@@ -1,13 +1,14 @@
 """Verify latest closing proof against the bytes actually staged for persistence."""
 import argparse
 import json
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from equity_research.forward_closing import read
 
 
 def verify(journal, proof, *, append_prefix=b"", dry_run=False):
-    if proof.get("status") != "BAŞARILI" or (proof.get("mode") == "dry_run") != dry_run:
+    if proof.get("status") not in ("BAŞARILI", "KISMİ") or proof.get("mode") != ("dry_run" if dry_run else "live"):
         raise ValueError("proof mode or status disagrees with target lane")
     rows, current = read(journal)
     if not current.startswith(append_prefix):
@@ -23,6 +24,24 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False):
         if not actual or actual != proof.get(hashes) or len(actual) != proof.get(count):
             raise ValueError(f"no matching new journal evidence: {k}")
     shadows = [row for row in matches if row["kind"] == "shadow_prediction"]
+    targets = proof.get("shadow_universe_symbols")
+    seen = [row.get("symbol") for row in shadows]
+    if (not isinstance(targets, list) or not targets or
+            any(not isinstance(s, str) or not s for s in targets + seen) or
+            len(set(targets)) != len(targets) or len(set(seen)) != len(seen) or
+            not set(seen) <= set(targets) or "SPY" not in targets or
+            type(proof.get("observed_shadow_count")) is not int or
+            type(proof.get("target_shadow_count")) is not int or
+            (len(seen), len(targets)) != (proof["observed_shadow_count"], proof["target_shadow_count"])):
+        raise ValueError("observed/target counts disagree with durable records")
+    try:
+        pct = Decimal(str(proof.get("shadow_coverage_pct")))
+    except InvalidOperation as exc:
+        raise ValueError("coverage percentage is invalid") from exc
+    expected = Decimal(len(seen)) * 100 / len(targets)
+    if (not pct.is_finite() or abs(pct - expected) > Decimal("0.01") or
+            proof["status"] != ("KISMİ" if len(seen) * 10 < len(targets) * 9 else "BAŞARILI")):
+        raise ValueError("coverage percentage or threshold status disagrees with durable records")
     if any(type(row.get("decision_weight")) is not int or row["decision_weight"] != 0 for row in shadows):
         raise ValueError("shadow weight must remain zero")
     if sum(row.get("direction") == "kararsiz" for row in shadows) != proof.get("undecided_count"):

@@ -3,8 +3,9 @@ on:
   schedule:
     # 02:00 Istanbul next day. The script gates launch, weekends, holidays and early closes.
     - cron: '0 23 * * 1-5'
-    # One planned fixture-only proof: 6 Dec 2026 12:20 Istanbul. UTC year gated below.
+    # 12:20 Istanbul on 6 Dec; 7 Dec is a receipt-gated retry, for 2026 only.
     - cron: '20 9 6 12 *'
+    - cron: '20 9 7 12 *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,6 +19,8 @@ on:
       - 'scripts/forward_closing.py'
       - 'scripts/market_radar_pilot.py'
       - 'scripts/verify_forward_close_proof.py'
+      - 'scripts/forward_dryrun_receipt.py'
+      - 'tests/test_forward_dryrun_receipt.py'
       - 'scripts/forward_benchmarks.py'
       - 'tests/test_forward_close_proof.py'
       - 'tests/fixtures/forward_close/**'
@@ -44,6 +47,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_forward_closing.py -v
           python -m unittest discover -s tests -p test_forward_close_proof.py -v
+          python -m unittest discover -s tests -p test_forward_dryrun_receipt.py -v
       - name: Offline CLI preflight, never writes a branch
         env:
           PYTHONPATH: .:src
@@ -110,7 +114,7 @@ jobs:
           PYTHONPATH: .:src
         run: |
           set -euo pipefail
-          [ "$(jq -r .status close-proof.json)" = 'BAŞARILI' ] || exit 0
+          jq -e '.status=="BAŞARILI" or .status=="KISMİ"' close-proof.json >/dev/null || exit 0
           args=()
           if [ -f data/analyst/us-forward-adjusted-proof.json ]; then
             args+=(--market data/analyst/us-forward-adjusted-proof.json)
@@ -122,7 +126,7 @@ jobs:
           PYTHONPATH: .:src
         run: |
           set -euo pipefail
-          if [ "$(jq -r .status close-proof.json)" != 'BAŞARILI' ]; then
+          if ! jq -e '.status=="BAŞARILI" or .status=="KISMİ"' close-proof.json >/dev/null; then
             jq -e '.status=="ATLANDI" or .status=="DEGISIKLIK_YOK"' close-proof.json
             exit 0
           fi
@@ -161,6 +165,24 @@ jobs:
           git -C "$state" push origin HEAD:refs/heads/us-forward-ledger
           test "$(git ls-remote --heads origin refs/heads/us-forward-ledger | cut -f1)" = "$(git -C "$state" rev-parse HEAD)"
           cp "$state/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json" close-proof.json
+      - name: Report partial coverage after durable write
+        id: partial_issue
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          jq -e '.status=="KISMİ" and .persistence_verified==true' close-proof.json >/dev/null || exit 0
+          session="$(jq -r .session close-proof.json)"
+          coverage="$(jq -r '"\(.observed_shadow_count)/\(.target_shadow_count) (%\(.shadow_coverage_pct))"' close-proof.json)"
+          title="ABD kapanış KISMİ: $session"
+          body="Doğrulanmış kayıtlar kalıcı deftere yazıldı. Gözlem/hedef: $coverage. Koşu: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "in:title \"$title\"" --json title \
+            | jq -e --arg t "$title" 'any(.[]; .title==$t)' >/dev/null; then
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
       - name: Record closing failure (one issue per session)
         if: failure()
         env:
@@ -180,6 +202,7 @@ jobs:
         shell: bash
         env:
           FINAL_JOB_STATUS: ${{ job.status }}
+          PARTIAL_ISSUE_OUTCOME: ${{ steps.partial_issue.outcome }}
         run: |
           if [ "$FINAL_JOB_STATUS" != success ]; then
             echo 'BAŞARISIZ: kapanış kanıtı kalıcı olarak doğrulanmadı.' >> "$GITHUB_STEP_SUMMARY"
@@ -193,6 +216,16 @@ jobs:
           if [ -f close-proof.json ]; then
             if [ "$(jq -r '.decision_input_missing // false' close-proof.json)" = true ]; then
               echo 'Karar girişi yok.' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            jq -r 'select(.target_shadow_count > 0) | "Gözlem/hedef: \(.observed_shadow_count)/\(.target_shadow_count) (%\(.shadow_coverage_pct)) · \(.status)"' close-proof.json >> "$GITHUB_STEP_SUMMARY"
+            if [ "$(jq -r '.score_input_stale // false' close-proof.json)" = true ]; then
+              echo 'ESKİ PUAN GİRDİSİ: anlık görüntüler uyarı etiketiyle kaydedildi.' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            if [ -s forward-benchmarks-report.json ]; then
+              jq -c '.etkin_ornek_sayisi // null' forward-benchmarks-report.json | sed 's/^/Etkin örnek sayısı: /' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            if [ "$PARTIAL_ISSUE_OUTCOME" = failure ]; then
+              echo 'KISMİ: kayıtlar kalıcı, issue açma doğrulanamadı.' >> "$GITHUB_STEP_SUMMARY"
             fi
             echo '' >> "$GITHUB_STEP_SUMMARY"
             sed 's/^/    /' close-proof.json >> "$GITHUB_STEP_SUMMARY"
@@ -220,7 +253,7 @@ jobs:
 
   dry-run:
     needs: verify
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.dry_run) || (github.event_name == 'schedule' && github.event.schedule == '20 9 6 12 *'))
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.dry_run) || (github.event_name == 'schedule' && (github.event.schedule == '20 9 6 12 *' || github.event.schedule == '20 9 7 12 *')))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -235,11 +268,12 @@ jobs:
           PYTHONPATH: .:src
         run: |
           set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%F)" != '2026-12-06' ]; then
-            echo 'Bu prova yalnız 6 Aralık 2026 için planlandı.' >> "$GITHUB_STEP_SUMMARY"
+          window_day="$(TZ=Europe/Istanbul date +%F)"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [[ "$window_day" != '2026-12-06' && "$window_day" != '2026-12-07' ]]; then
+            echo 'Planlı prova yalnız 6–7 Aralık 2026 penceresinde.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          live_ref_before="$(git ls-remote --heads origin refs/heads/us-forward-ledger)"
+          live_ref_before="$(git ls-remote --heads origin refs/heads/us-forward-ledger | cut -f1)"
           state="$RUNNER_TEMP/us-forward-ledger-dryrun"
           dry_ref="$(git ls-remote --heads origin refs/heads/us-forward-ledger-dryrun)"
           if [ -n "$dry_ref" ]; then
@@ -248,6 +282,13 @@ jobs:
           else
             git worktree add --detach "$state" HEAD
             git -C "$state" switch --orphan us-forward-ledger-dryrun
+          fi
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$window_day" = '2026-12-07' ]; then
+            if prior="$(python -m scripts.forward_dryrun_receipt find --state "$state")"; then
+              printf '%s\n' "Geçerli 6–7 Aralık prova kanıtı zaten var: $(jq -r .run_id <<< "$prior")." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo 'Önceki deneme doğrulanmadı; 7 Aralık provası çalışıyor.' >> "$GITHUB_STEP_SUMMARY"
           fi
           run_id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           run_dir="$state/runs/$run_id"
@@ -269,8 +310,17 @@ jobs:
           git -C "$state" push origin HEAD:refs/heads/us-forward-ledger-dryrun
           persisted="$(git -C "$state" rev-parse HEAD)"
           test "$(git ls-remote --heads origin refs/heads/us-forward-ledger-dryrun | cut -f1)" = "$persisted"
-          test "$(git ls-remote --heads origin refs/heads/us-forward-ledger)" = "$live_ref_before"
-          jq --arg sha "$persisted" '. + {workflow_permission_verified:true, persistence_verified:true, hash_chain_verified:true, live_ref_unchanged:true, dry_run_commit:$sha}' "$run_dir/proof.json" > dryrun-persisted.json
+          live_ref_after="$(git ls-remote --heads origin refs/heads/us-forward-ledger | cut -f1)"
+          test "$live_ref_after" = "$live_ref_before"
+          python -m scripts.forward_dryrun_receipt write --run-dir "$run_dir" --dry-commit "$persisted" \
+            --live-before "$live_ref_before" --live-after "$live_ref_after"
+          git -C "$state" add "runs/$run_id/verification.json"
+          git -C "$state" commit -m "research: verify isolated dry run $run_id"
+          git -C "$state" push origin HEAD:refs/heads/us-forward-ledger-dryrun
+          test "$(git ls-remote --heads origin refs/heads/us-forward-ledger-dryrun | cut -f1)" = "$(git -C "$state" rev-parse HEAD)"
+          test "$(git ls-remote --heads origin refs/heads/us-forward-ledger | cut -f1)" = "$live_ref_before"
+          cp "$run_dir/verification.json" dryrun-persisted.json
+          echo "[Ayrı prova dalı](https://github.com/$GITHUB_REPOSITORY/tree/us-forward-ledger-dryrun/runs/$run_id)" >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/    /' dryrun-persisted.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
