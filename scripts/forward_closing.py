@@ -14,7 +14,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from scripts import market_radar_pilot as pilot
-from scripts.forward_score_input import load_scores
+from scripts.forward_score_input import load_score_input
 from equity_research.forward_closing import closing_run, utc, NY
 
 
@@ -112,7 +112,7 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
             "forecasts": list(forecasts.values()), "pending_symbols": pending}
 
 
-def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False):
+def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False, score_metadata=None):
     now = utc(now)
     last = {}
     def report(symbols):
@@ -122,12 +122,13 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
         return last
     try:
         result = closing_run(journal, now, report, decisions=decisions, run_id=run_id, scores=scores,
-                             manual_reviews=manual_reviews, dry_run=dry_run)
+                             manual_reviews=manual_reviews, dry_run=dry_run, score_metadata=score_metadata)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc),
                   "session": now.astimezone(NY).date().isoformat(), "new_shadow_count": 0,
                   "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],
-                  "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0}
+                  "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0,
+                  "observed_shadow_count": 0, "target_shadow_count": 0, "shadow_coverage_pct": 0.0}
     if last.get("pending_symbols"):
         result["pending_symbols"] = last["pending_symbols"]
     return result
@@ -175,9 +176,10 @@ def main():
             parser.error("not a synthetic closing fixture")
         market = lambda _: dict(fixture, mode="dry_run")
     try:
-        scores = load_scores(args.score_input)
+        score_input = load_score_input(args.score_input)
+        scores = score_input.pop("scores")
         result = execute(args.journal, now, args.run_id, scores=scores, decisions=decisions,
-                         manual_reviews=manual, market=market, dry_run=dry)
+                         manual_reviews=manual, market=market, dry_run=dry, score_metadata=score_input)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc), "session": session, "new_shadow_count": 0,
                   "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],
@@ -187,13 +189,14 @@ def main():
     result["manual_review_feed_status"] = review_feed
     result.setdefault("decision_input_missing", not (decisions or manual))
     approved = result.pop("approved_review_decisions", [])
-    if args.decision_output and approved and result["status"] == "BAŞARILI":
+    if args.decision_output and approved and result["status"] in ("BAŞARILI", "KISMİ"):
         document = dict(schema="us-forward-reviewed-decisions-v1", session=session, reviewed=True, decisions=approved)
         args.decision_output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         result["reviewed_decision_file_count"] = len(approved)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: result[key] for key in ("status", "mode", "new_shadow_count", "score_snapshot_count",
-                                                 "decision_count", "undecided_count")}, ensure_ascii=False))
+                                                 "decision_count", "undecided_count", "observed_shadow_count",
+                                                 "target_shadow_count", "shadow_coverage_pct")}, ensure_ascii=False))
     return 2 if result["status"] == "BAŞARISIZ" else 0
 
 

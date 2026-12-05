@@ -11,6 +11,8 @@ GENESIS = "0" * 64
 NY = ZoneInfo("America/New_York")
 FIRST_CLOSE_RUN = datetime(2026, 12, 7, 23, tzinfo=timezone.utc)
 HORIZONS = (21, 63, 126)
+STALE_SCORE_WARNING = "ESKİ PUAN GİRDİSİ"
+MIN_CLOSING_COVERAGE = 90
 SCHEMA = "us-forward-journal-v1"
 CALENDAR_SOURCE = "https://www.nyse.com/trade/hours-calendars"
 HOLIDAYS = frozenset("""2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26
@@ -37,11 +39,32 @@ def digest(obj):
 
 
 def close_for(day):
-    if not date(2026, 12, 4) <= day <= date(2027, 12, 31):
+    if not date(2026, 12, 1) <= day <= date(2027, 12, 31):
         raise ValueError("reviewed NYSE regular-session calendar does not cover this date")
     if day.weekday() >= 5 or day.isoformat() in HOLIDAYS:
         return None
     return datetime.combine(day, time(13 if day.isoformat() in EARLY else 16), NY).astimezone(timezone.utc)
+
+
+def month_cohort_date(day: date) -> date:
+    first = day.replace(day=1)
+    while close_for(first) is None:
+        first += timedelta(days=1)
+    return first
+
+
+def iso_day(value, label):
+    value = text(value)
+    parsed = date.fromisoformat(value)
+    if parsed.isoformat() != value:
+        raise ValueError(label + " must be an ISO calendar date")
+    return parsed
+
+
+def coverage_pct(observed, target):
+    if not target:
+        return 0.0
+    return float((Decimal(observed) * 100 / Decimal(target)).quantize(Decimal("0.01")))
 
 
 def number(value, *, positive=False, max_value=None):
@@ -123,10 +146,10 @@ def normalize_decision(row, published_at, session):
     price_session = date.fromisoformat(row["price_session"])
     session_day = date.fromisoformat(session)
     previous = session_day - timedelta(days=1)
-    while previous >= date(2026, 12, 4) and close_for(previous) is None:
+    while previous >= date(2026, 12, 1) and close_for(previous) is None:
         previous -= timedelta(days=1)
     allowed = {session_day}
-    if previous >= date(2026, 12, 4):
+    if previous >= date(2026, 12, 1):
         allowed.add(previous)
     if price_session not in allowed:
         raise ValueError("dated price not from current or previous verified market session")
@@ -170,10 +193,11 @@ def normalized_score(row):
         "coverage_pct": number(row.get("coverage_pct"), max_value=100),
         "confidence": confidence, "ranking_eligible": ranking, "decision_eligible": decision,
         "risk_flags": text_list(row.get("risk_flags")), "score_source": text(row.get("score_source")),
+        "puan_hesap_tarihi": iso_day(row.get("puan_hesap_tarihi"), "score calculation date").isoformat(),
     }
 
 
-def _decision_rows(rows, score_map, timestamp, session):
+def _decision_rows(rows, score_map, timestamp, session, cohort):
     prepared = []
     seen = set()
     for row in rows:
@@ -187,17 +211,20 @@ def _decision_rows(rows, score_map, timestamp, session):
         if key in seen:
             raise ValueError("duplicate reviewed decision and horizon")
         seen.add(key)
-        prepared.append(dict(normalized, issuer_id=source["issuer_id"]))
+        prepared.append(dict(normalized, issuer_id=source["issuer_id"], kohort_tarihi=cohort,
+                             kohort_uygun=session == cohort, puan_hesap_tarihi=source["puan_hesap_tarihi"],
+                             stale_score=source["stale_score"], score_warnings=source["score_warnings"]))
     return prepared
 
 
 def _empty(status, reason, **extra):
-    return dict(status=status, reason=reason, new_shadow_count=0, shadow_hashes=[],
-                score_snapshot_count=0, snapshot_hashes=[], score_snapshot_hashes=[],
-                undecided_count=0, decision_count=0, **extra)
+    return dict(dict(status=status, reason=reason, new_shadow_count=0, shadow_hashes=[],
+                     score_snapshot_count=0, snapshot_hashes=[], score_snapshot_hashes=[],
+                     undecided_count=0, decision_count=0, observed_shadow_count=0,
+                     target_shadow_count=0, shadow_coverage_pct=0.0), **extra)
 
 
-def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False):
+def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None):
     now = utc(now)
     day = now.astimezone(NY).date()
     if now < FIRST_CLOSE_RUN and not dry_run:
@@ -229,6 +256,28 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
             or type(report.get("decision_weight")) is not int or report.get("decision_weight") != 0):
         raise ValueError("current-session live, shadow-only report required")
     timestamp = published.isoformat()
+    cohort = month_cohort_date(day).isoformat()
+    input_meta = dict(score_metadata or {})
+    input_generated = input_meta.get("generated_at")
+    input_reference = input_generated or input_meta.get("reference_at")
+    input_age = None if input_reference is None else published - utc(input_reference)
+    if input_age is not None and input_age < timedelta():
+        raise ValueError("score input provenance is after publication")
+    input_stale = input_age is not None and input_age > timedelta(days=7)
+    for row in roster.values():
+        score_day = iso_day(row["puan_hesap_tarihi"], "score calculation date")
+        if score_day > day:
+            raise ValueError("score calculation date is after publication")
+        row["stale_score"] = input_stale or (day - score_day).days > 7
+        row["score_warnings"] = [STALE_SCORE_WARNING] if row["stale_score"] else []
+    stale_count = sum(row["stale_score"] for row in roster.values())
+    proof_metadata = {
+        "kohort_tarihi": cohort, "kohort_uygun": session == cohort, "observed_shadow_count": 0, "target_shadow_count": len(targets),
+        "shadow_coverage_pct": 0.0, "score_input_mode": input_meta.get("mode"),
+        "score_input_generated_at": input_generated, "score_input_reference_at": input_reference,
+        "score_input_model_version": input_meta.get("model_version"), "score_input_stale": input_stale,
+        "stale_score_count": stale_count, "warnings": [STALE_SCORE_WARNING] if stale_count else [],
+    }
     rows = {}
     for item in report.get("forecasts", []):
         symbol = text(item.get("symbol")).upper()
@@ -252,7 +301,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     if not rows:
         return _empty("BAŞARISIZ", "guncel_abd_seansinda_yeni_gozlem_yok", session=session,
                       shadow_universe_symbols=targets, missing_shadow_symbols=targets,
-                      decision_input_missing=decision_input_missing)
+                      decision_input_missing=decision_input_missing, **proof_metadata)
     if len(manual_reviews) > 20:
         raise ValueError("review input exceeds the top-20 review limit")
     approved = []
@@ -260,7 +309,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
         if review.get("approved") is True and review.get("review_complete") is True:
             text(review.get("review_source"))
             approved.extend(review.get("decisions", []))
-    decisions = _decision_rows([*decisions, *approved], roster, timestamp, session)
+    decisions = _decision_rows([*decisions, *approved], roster, timestamp, session, cohort)
     run_id = text(run_id)
     data_sha = digest({"session": session, "observations": rows, "scores": roster,
                        "decisions": [{k: v for k, v in row.items() if k != "published_at_utc"} for row in decisions]})
@@ -270,18 +319,24 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     shadows = [dict(row, kind="shadow_prediction", layer="momentum", horizon_sessions=5,
                     decision_weight=0, **pending_entry) for _, row in sorted(rows.items())]
     snapshots = [dict(row, kind="score_snapshot", horizons_sessions=list(HORIZONS), decision_label=None,
-                      target_price=None, research_hypothesis=True, **pending_entry)
+                      target_price=None, research_hypothesis=True, kohort_tarihi=cohort,
+                      kohort_uygun=session == cohort, **pending_entry)
                  for _, row in sorted(roster.items())]
     missing = sorted(set(targets) - rows.keys())
     undecided_count = sum(row["abstained"] for row in rows.values())
+    observed = len(shadows)
+    target = len(targets)
+    ratio = coverage_pct(observed, target)
+    status = "KISMİ" if observed * 100 < MIN_CLOSING_COVERAGE * target else "BAŞARILI"
+    proof_metadata.update(observed_shadow_count=observed, target_shadow_count=target, shadow_coverage_pct=ratio)
     events = shadows + snapshots + [dict(row, **event_common) for row in decisions] + [
         dict(kind="closing_run", published_at_utc=timestamp, session=session, calendar_source=CALENDAR_SOURCE,
              regular_close_utc=close.isoformat(), new_shadow_count=len(shadows), score_snapshot_count=len(snapshots),
              undecided_count=undecided_count, shadow_universe_size=len(targets),
-             decision_count=len(decisions), **event_common)]
+             decision_count=len(decisions), status=status, **proof_metadata, **event_common)]
     sealed = write_events(path, prior, raw_bytes, events)
     snapshot_hashes = [row["hash"] for row in sealed[len(shadows):len(shadows)+len(snapshots)]]
-    return {"status": "BAŞARILI", "session": session, "published_at_utc": timestamp,
+    return {"status": status, "session": session, "published_at_utc": timestamp,
             "calendar_source": CALENDAR_SOURCE, "regular_close_utc": close.isoformat(),
             "entry_rule": PENDING_PRICE_RULE, "data_sha256": data_sha, "run_id": run_id,
             "new_shadow_count": len(shadows), "shadow_hashes": [row["hash"] for row in sealed[:len(shadows)]],
@@ -291,7 +346,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
             "decision_input_missing": decision_input_missing,
             "approved_review_decisions": approved,
             "decision_count": len(decisions), "journal_head": sealed[-1]["hash"],
-            "mode": "dry_run" if dry_run else "live"}
+            "mode": "dry_run" if dry_run else "live", **proof_metadata}
 
 
 def append_correction(path, original_hash, replacement, *, recorded_at, reason):
@@ -304,6 +359,9 @@ def append_correction(path, original_hash, replacement, *, recorded_at, reason):
     if correction_at <= utc(original["published_at_utc"]):
         raise ValueError("correction must be later than original publication")
     normalized = normalize_decision(replacement, original["published_at_utc"], original["session"])
+    for attr in ("issuer_id", "kohort_tarihi", "kohort_uygun", "puan_hesap_tarihi", "stale_score", "score_warnings"):
+        if attr in original:
+            normalized[attr] = original[attr]
     if normalized["symbol"] != original["symbol"] or normalized["horizon_sessions"] != original["horizon_sessions"]:
         raise ValueError("a correction cannot change symbol or horizon")
     return write_events(path, prior, before, [dict(kind="decision_correction",
