@@ -56,6 +56,17 @@
       "source_sha256": "520c086f6e7b41c841a6e6f746717a8657c4e3480094b71efafcd9e329def24f",
       "sic": "6021",
       "evidence_file": "docs/evidence/us500-google-frontier-pass08-2026-12-05.json"
+    },
+    {
+      "symbol": "ROOT",
+      "issuer_id": "0001788882",
+      "reason": "prohibited_activity_confirmed",
+      "last_confirmed_on": "2026-12-05",
+      "review_due_on": "2027-06-05",
+      "source_url": "https://data.sec.gov/submissions/CIK0001788882.json",
+      "source_sha256": "9f19329cb1a3f96ca41d4071786ce8090c2341c168de80d2fcb0ecce0a4ee3ac",
+      "sic": "6331",
+      "evidence_file": "docs/evidence/us500-google-frontier-pass10-2026-12-05.json"
     }
   ]
 }
