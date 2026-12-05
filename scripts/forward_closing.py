@@ -112,15 +112,17 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
             "forecasts": list(forecasts.values()), "pending_symbols": pending}
 
 
-def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=()):
+def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False):
     now = utc(now)
     last = {}
     def report(symbols):
+        if dry_run and market is None:
+            raise ValueError("offline dry run requires an explicit synthetic market source")
         last.update(collect(now, symbols) if market is None else market(now))
         return last
     try:
         result = closing_run(journal, now, report, decisions=decisions, run_id=run_id, scores=scores,
-                             manual_reviews=manual_reviews)
+                             manual_reviews=manual_reviews, dry_run=dry_run)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc),
                   "session": now.astimezone(NY).date().isoformat(), "new_shadow_count": 0,
@@ -171,11 +173,11 @@ def main():
         fixture = json.loads(args.dry_run_report.read_bytes())
         if fixture.get("mode") not in ("synthetic_dry_run_fixture", "dry_run"):
             parser.error("not a synthetic closing fixture")
-        market = lambda _: dict(fixture, mode="live_attempt")
+        market = lambda _: dict(fixture, mode="dry_run")
     try:
         scores = load_scores(args.score_input)
         result = execute(args.journal, now, args.run_id, scores=scores, decisions=decisions,
-                         manual_reviews=manual, market=market)
+                         manual_reviews=manual, market=market, dry_run=dry)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc), "session": session, "new_shadow_count": 0,
                   "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],

@@ -197,10 +197,10 @@ def _empty(status, reason, **extra):
                 undecided_count=0, decision_count=0, **extra)
 
 
-def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=()):
+def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False):
     now = utc(now)
     day = now.astimezone(NY).date()
-    if now < FIRST_CLOSE_RUN:
+    if now < FIRST_CLOSE_RUN and not dry_run:
         return _empty("ATLANDI", "ilk_canli_calisma_zamani_gelmedi")
     close = close_for(day)
     if close is None or now <= close:
@@ -224,7 +224,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     targets = sorted(set(roster) | {"SPY"})
     report = get_report(tuple(targets))
     published = utc(report["generated_at_utc"])
-    if (report.get("mode") != "live_attempt" or published < now or published <= close
+    if (report.get("mode") != ("dry_run" if dry_run else "live_attempt") or published < now or published <= close
             or published.astimezone(NY).date() != day or published - now > timedelta(minutes=45)
             or type(report.get("decision_weight")) is not int or report.get("decision_weight") != 0):
         raise ValueError("current-session live, shadow-only report required")
@@ -290,7 +290,8 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
             "missing_shadow_symbols": missing, "undecided_count": undecided_count,
             "decision_input_missing": decision_input_missing,
             "approved_review_decisions": approved,
-            "decision_count": len(decisions), "journal_head": sealed[-1]["hash"]}
+            "decision_count": len(decisions), "journal_head": sealed[-1]["hash"],
+            "mode": "dry_run" if dry_run else "live"}
 
 
 def append_correction(path, original_hash, replacement, *, recorded_at, reason):

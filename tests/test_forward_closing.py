@@ -141,6 +141,20 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertEqual(flags["entry_rule"], PENDING_PRICE_RULE)
         self.assertTrue(any(e.get("benchmark") for e in events))
 
+    def test_explicit_offline_bypass_does_not_open_live_launch_gate(self):
+        earlier = datetime.fromisoformat("2026-12-04T23:00:00+00:00")
+        fixture = dict(sample(session="2026-12-04"), mode="dry_run",
+                       generated_at_utc="2026-12-04T23:00:02+00:00")
+        live = execute(self.path, earlier, "prerelease", scores=[score()],
+                       market=lambda _: self.fail("live source called before launch"))
+        self.assertEqual(live["status"], "ATLANDI")
+        self.assertFalse(self.path.exists())
+        dry = execute(self.path, earlier, "isolated-dry", scores=[score()],
+                      market=lambda _: fixture, dry_run=True)
+        self.assertEqual(dry["mode"], "dry_run")
+        self.assertEqual(dry["status"], "BAŞARILI")
+        self.assertEqual(dry["score_snapshot_count"], 1)
+
     def test_approved_review_requires_matched_existing_score(self):
         good = {"review_complete": True, "approved": True, "review_source": "fixture",
                 "decisions": [decision()]}
