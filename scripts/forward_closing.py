@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from http.client import HTTPException
 import json
@@ -18,7 +19,7 @@ from scripts.forward_score_input import load_score_input
 from equity_research.forward_closing import closing_run, utc, NY
 
 
-def fetch_market_observation(symbol, session, timeout=7):
+def fetch_market_observation(symbol, session, timeout=12):
     provider_symbol = symbol.replace(".", "-")
     endpoint = "https://query1.finance.yahoo.com/v8/finance/chart/"
     url = endpoint + quote(provider_symbol, safe="") + "?range=3mo&interval=1d&includePrePost=false"
@@ -61,6 +62,21 @@ def fetch_market_observation(symbol, session, timeout=7):
                 close=raw_close, history_sha256=sha256(raw).hexdigest())
 
 
+def provider_retry_after(value, now):
+    """Respect HTTP Retry-After (seconds or dated), with a 30-second minimum."""
+    if value:
+        try:
+            return max(30.0, float(int(value)))
+        except (ValueError, TypeError, OverflowError):
+            try:
+                due = parsedate_to_datetime(value)
+                if due.utcoffset() is not None:
+                    return max(30.0, (due - now).total_seconds())
+            except (ValueError, TypeError, OverflowError):
+                pass
+    return 30.0
+
+
 def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=None,
             fetch=None, max_workers=12, pace_seconds=0.20):
     """Only missing symbols are retried; use one bounded public-provider lane."""
@@ -70,12 +86,14 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
     pending = {symbol: [] for symbol in symbols}
     forecasts = {}
     gate = Lock()
-    next_slot, cooldown = 0.0, 0.0
+    next_slot, cooldown, halted = 0.0, 0.0, None
     cutoff = monotonic() + 31 * 60
 
     def single(symbol):
-        nonlocal next_slot, cooldown
+        nonlocal next_slot, cooldown, halted
         with gate:
+            if halted:
+                return symbol, None, halted
             earliest = max(next_slot, cooldown)
             if earliest >= cutoff or monotonic() >= cutoff:
                 return symbol, None, "run_budget_pending"
@@ -87,9 +105,15 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
             return symbol, fetch(symbol, session), None
         except HTTPError as exc:
             if exc.code == 429:
+                retry_hint = exc.headers.get("Retry-After") if exc.headers else None
                 with gate:
-                    cooldown = max(cooldown, monotonic() + 30)
+                    cooldown = max(cooldown, monotonic() + provider_retry_after(retry_hint, clock()))
+            elif exc.code in (401, 403):
+                with gate:
+                    halted = f"provider_halted_http_{exc.code}"
             return symbol, None, f"http_{exc.code}"
+        except TimeoutError:
+            return symbol, None, "timeout"
         except (OSError, KeyError, TypeError, ValueError, IndexError, HTTPException):
             return symbol, None, "source_or_current_observation_unavailable"
 
@@ -106,7 +130,7 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
                     pending.pop(symbol, None)
                 else:
                     pending[symbol].append(failure)
-            if not pending:
+            if not pending or halted:
                 break
     return {"generated_at_utc": clock().isoformat(), "mode": "live_attempt", "decision_weight": 0,
             "forecasts": list(forecasts.values()), "pending_symbols": pending}

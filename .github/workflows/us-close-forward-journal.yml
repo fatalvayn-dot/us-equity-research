@@ -3,9 +3,10 @@ on:
   schedule:
     # 02:00 Istanbul next day. The script gates launch, weekends, holidays and early closes.
     - cron: '0 23 * * 1-5'
-    # 12:20 Istanbul on 6 Dec; 7 Dec is a receipt-gated retry, for 2026 only.
+    # 12:20 Istanbul on 6 Dec; 12:20 and 16:20 Istanbul on 7 Dec, receipt-gated, 2026 only.
     - cron: '20 9 6 12 *'
     - cron: '20 9 7 12 *'
+    - cron: '20 13 7 12 *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -253,7 +254,7 @@ jobs:
 
   dry-run:
     needs: verify
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.dry_run) || (github.event_name == 'schedule' && (github.event.schedule == '20 9 6 12 *' || github.event.schedule == '20 9 7 12 *')))
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.dry_run) || (github.event_name == 'schedule' && (github.event.schedule == '20 9 6 12 *' || github.event.schedule == '20 9 7 12 *' || github.event.schedule == '20 13 7 12 *')))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
