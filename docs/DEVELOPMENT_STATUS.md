@@ -5672,3 +5672,14 @@ SPUS 03.12.2026 dosyasındaki 48 CUSIP/şirket satırı, SEC isim/CIK kayıtlar�
 Yerel veri kontrolü: her iki CSV 100 satır / 100 benzersiz sembol ve CIK; SPUS ön eşleşmesi 48; katılım durumları 0 uygun / 4 uygunsuz / 96 belirsiz; finansal durum 100 belirsiz. Belge-only değişiklik olduğundan birim testi yok; kaynak dosya indirme 403, tekrar edilmedi. Güncel araştırma PR/CI sonucu bu notta henüz yoktur.
 
 **Tek sonraki iş:** 48 SPUS CUSIP’ini SEC issuer kanıtıyla çözmek, GLW/LOW/SLB ad farklarını bitirmek ve 96 belirsiz için resmî faaliyet kanıtı bulmak. Sayısal finansal ekran, resmi metodoloji dosyası ve oran girdileri hash’lenmeden çalıştırılmayacaktır.
+
+
+## 5 Aralık 2026 — 500 araştırma kilometre taşı doğrulandı; 1.000 aşamasına devir
+
+PR [#245](https://github.com/fatalvayn-dot/us-equity-research/pull/245) exact head `4528340274e4e4038351abcb8bde914b94d8a4be` main'e `69da6254308f6954f6f787ebf6980797e79ad503` ile birleşmiş durumdadır. Exact-head Foundation run [47502373708](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47502373708) Python 3.11, 3.12 ve 3.13 kontrollerinin tamamında başarılıdır.
+
+Main kanıtı: [us-500-research-milestone-2026-12-05.json](https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/us-500-research-milestone-2026-12-05.json), Git blob `70fee26f49a91ef79ba61e609248cb93934c4195`. Sonuç 502 benzersiz araştırma adayı; mevcut puanlar değişmedi: 101 (8 tam, 93 ön), bu genişleme paketinde yeni puan 0. Bu sayı uygunluk, alım eşiği veya yatırım onayı değildir. Pass06 kanıtı [us500-google-frontier-pass06-2026-12-05.json](https://github.com/fatalvayn-dot/us-equity-research/blob/main/docs/evidence/us500-google-frontier-pass06-2026-12-05.json), dosya SHA-256 `92d7431f69a48eaa09c636da568d550438b569cf39bc531c0a369b9c819a5061`; bir sonraki pakete 63 ham Google Finance izi taşır.
+
+Bu oturumda Fresh100, 502 aday veya fiyat/finansal veri taraması yeniden çalıştırılmadı ve 1.000 adayı için yeni canlı veri koşusu başlatılmadı. Yakın dönem GitHub Actions listesindeki son araştırma run'ı `47516592003` tamamlanmış; devam eden eşdeğer Google Finance frontier koşusu gözlenmedi. Geçici saatlik US Equity Research otomasyonu kapalıdır. Normal günlük Adaptif Yatırım Görev Zinciri açık kaldı ve 1.000 aday devam yönergesiyle güncellendi.
+
+**Tek sonraki iş:** pass06 içindeki 63 izi yeni keşif girdisi olarak kullanıp, önceki altı frontier paketini `scripts/google_finance_frontier.py --previous` ile birlikte tekilleştir; yalnız yeni Google Finance bağlantılarını keşfet, SEC/Nasdaq'ı kimlik/adi hisse/finans doğrulamasında kullan. Sonuçları kaynak, tarih, SHA, kapsam ve dışlama/bekletme nedenleriyle yeniden başlatılabilir kanıta yaz. Eski 502 adayı veya önceki 100 iz paketlerini tekrar işleme; yeni puan/katılım/alım onayı üretme.
