@@ -1,0 +1,135 @@
+name: US close forward journal
+on:
+  schedule:
+    # 02:00 Istanbul next day. The script gates launch, weekends, holidays and early closes.
+    - cron: '0 23 * * 1-5'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/us-close-forward-journal.yml'
+      - 'src/equity_research/forward_closing.py'
+      - 'scripts/forward_closing.py'
+      - 'scripts/market_radar_pilot.py'
+      - 'tests/test_forward_closing.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: us-close-forward-journal
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Closing contract acceptance without market calls
+        env:
+          PYTHONPATH: .:src
+        run: python -m unittest discover -s tests -p test_forward_closing.py -v
+
+  live:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore dedicated public journal state
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/us-forward-ledger"
+          if [ -n "$(git ls-remote --heads origin refs/heads/us-forward-ledger)" ]; then
+            git fetch --no-tags --depth=1 origin refs/heads/us-forward-ledger:refs/remotes/origin/us-forward-ledger
+            git worktree add --detach "$state" refs/remotes/origin/us-forward-ledger
+            cp "$state/journal.jsonl" "$RUNNER_TEMP/prior.jsonl"
+          else
+            git worktree add --detach "$state" HEAD
+            git -C "$state" switch --orphan us-forward-ledger
+            touch "$RUNNER_TEMP/prior.jsonl"
+          fi
+      - name: Produce current-session research only
+        id: close_run
+        env:
+          PYTHONPATH: .:src
+        run: >
+          python -m scripts.forward_closing
+          --journal "$RUNNER_TEMP/us-forward-ledger/journal.jsonl"
+          --out close-proof.json
+          --run-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Validate and persist actual new records
+        env:
+          PYTHONPATH: .:src
+        run: |
+          set -euo pipefail
+          if [ "$(jq -r .status close-proof.json)" != 'BAŞARILI' ]; then
+            jq -e '.status=="ATLANDI" or .status=="DEGISIKLIK_YOK"' close-proof.json
+            exit 0
+          fi
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from equity_research.forward_closing import read
+          proof = json.loads(Path('close-proof.json').read_bytes())
+          temp = Path(os.environ['RUNNER_TEMP'])
+          stage = temp / 'us-forward-ledger'
+          rows, current = read(stage / 'journal.jsonl')
+          prior = (temp / 'prior.jsonl').read_bytes()
+          if not current.startswith(prior):
+              raise SystemExit('append-only proof failed')
+          fresh = rows[len(prior.splitlines()):]
+          actual = [row['hash'] for row in fresh if row['kind'] == 'shadow_prediction'
+                    and row['run_id'] == proof['run_id'] and row['session'] == proof['session']]
+          if (not actual or len(actual) != proof['new_shadow_count']
+                  or actual != proof['shadow_hashes'] or rows[-1]['hash'] != proof['journal_head']):
+              raise SystemExit('BAŞARISIZ: no matching new shadow journal evidence')
+          (stage / 'runs').mkdir(exist_ok=True)
+          (stage / 'runs' / (proof['run_id'] + '.json')).write_bytes(Path('close-proof.json').read_bytes())
+          PY
+          state="$RUNNER_TEMP/us-forward-ledger"
+          git -C "$state" config user.name "radar-research-bot"
+          git -C "$state" config user.email "radar-research-bot@users.noreply.github.com"
+          git -C "$state" add journal.jsonl runs
+          git -C "$state" commit -m "research: append US closing run $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -C "$state" push origin HEAD:refs/heads/us-forward-ledger
+      - name: Record closing failure (one issue per session)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          session="$(TZ=America/New_York date +%F)"
+          title="ABD kapanış BAŞARISIZ: $session"
+          body="Doğrulanmış kapanış/gölge kayıt kanıtı üretilemedi veya kalıcı deftere yazılamadı. Koşu: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "in:title \"$title\"" --json title \
+            | jq -e --arg t "$title" 'any(.[]; .title==$t)' > /dev/null; then
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+      - name: Report observed result
+        if: always()
+        shell: bash
+        env:
+          FINAL_JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$FINAL_JOB_STATUS" != success ]; then echo 'BAŞARISIZ: kapanış kanıtı kalıcı olarak doğrulanmadı.' >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f close-proof.json ]; then
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            sed 's/^/    /' close-proof.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-close-forward-proof
+          path: close-proof.json
+          if-no-files-found: ignore
