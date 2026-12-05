@@ -44,3 +44,9 @@ puanlanmamış araştırma adayı oldu. 200 temel kayıt + 42 yeni aday, **242**
 araştırma adayı eder. Yedi kayıt dışarıda: dört kaynak zaman aşımı, bir
 banka/sigorta kuralı (ELV), bir faaliyet tipi (ASND) ve bir adi hisse
 etiketi yetersizliği (TT). Sonraki 54 Google Finance izi henüz sayılmadı.
+
+## 5 Aralık 2026 — ABD 500 aday keşfi, ikinci paket
+
+[Kaynak izleri ve sonuç](../evidence/us500-google-frontier-pass02-2026-12-05.json): 58 iz incelendi (54 yeni, dört geçici erişim hatası yeniden denendi). 54 yeni şirket araştırma adayı oldu; 4 kayıt bu pakette dışarıda kaldı. Nedenler: quote_or_submission_unavailable: 1, bank_or_insurance_policy: 1, entity_type_review: 2. Birikimli sayı **296 araştırma adayı**, puan sayısı **101** olarak kaldı. Katılım onayı veya alım önerisi yok. Yeni takip kuyruğu 65 ham Google Finance izi; bunlar aday sayısına dahil değil.
+
+Canlı Google Finance ve SEC kimlik kanıtı ile güncel resmi liste yalnız kaynak doğrulaması için kullanıldı. İlk 242 aday ve eski puanlar tekrar taranmadı. Ham sağlayıcı dosyaları yayımlanmadı. Sonraki adım: iki önceki kabul dosyasını tekilleştirmeye vererek yeni izleri tara; önceki geçici hataları ayrı tut ve Google Finance keşfini diğer sektörlerde genişlet.
