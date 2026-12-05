@@ -5683,3 +5683,12 @@ Main kanıtı: [us-500-research-milestone-2026-12-05.json](https://github.com/fa
 Bu oturumda Fresh100, 502 aday veya fiyat/finansal veri taraması yeniden çalıştırılmadı ve 1.000 adayı için yeni canlı veri koşusu başlatılmadı. Yakın dönem GitHub Actions listesindeki son araştırma run'ı `47516592003` tamamlanmış; devam eden eşdeğer Google Finance frontier koşusu gözlenmedi. Geçici saatlik US Equity Research otomasyonu kapalıdır. Normal günlük Adaptif Yatırım Görev Zinciri açık kaldı ve 1.000 aday devam yönergesiyle güncellendi.
 
 **Tek sonraki iş:** pass06 içindeki 63 izi yeni keşif girdisi olarak kullanıp, önceki altı frontier paketini `scripts/google_finance_frontier.py --previous` ile birlikte tekilleştir; yalnız yeni Google Finance bağlantılarını keşfet, SEC/Nasdaq'ı kimlik/adi hisse/finans doğrulamasında kullan. Sonuçları kaynak, tarih, SHA, kapsam ve dışlama/bekletme nedenleriyle yeniden başlatılabilir kanıta yaz. Eski 502 adayı veya önceki 100 iz paketlerini tekrar işleme; yeni puan/katılım/alım onayı üretme.
+
+## 5 Aralık 2026, 23.00 Türkiye: ABD genişletme devam noktası
+
+[Pass 12](evidence/us500-google-frontier-pass12-2026-12-05.json) kapsamında 26 yeni Google Finance izi kontrol edildi. SEC ve Nasdaq yalnız kimlik, kotasyon ve mali kayıt doğrulamasında kullanıldı. 24 yeni araştırma adayı: 16 normal ön, 3 çok düşük güvenli (yalnız izleme), 5 puansız. Kesin dışlama: SRCE. Yeni puanlar yalnız doğrulanmış SEC CompanyFacts girdilerinden; tam risk veya değerleme yapılmadı.
+
+[Kümülatif sonuç](evidence/us-financial-preliminary-pass12-2026-12-05-summary.json): 714 aday, 666 puanlı, 48 puansız; önceki 647 puan ve tarihleri korundu. Kapanış hedefi SPY dahil 667 sembol. Bu keşif koşusu canlı kapanış, prova veya yatırım onayı değildir. 5.000 hedefi tamamlanmadı.
+
+**Sıradaki iş:** Aynı dosyadaki 29 yeni izi önceki 12 paketle tekilleştirerek doğrula ve aynı oturumda puanla. Saatlik pencere bitti; normal araştırma zincirinden sürdür. GitHub'da yalnız exact-head Foundation doğrulamasından sonra birleştir.
+
