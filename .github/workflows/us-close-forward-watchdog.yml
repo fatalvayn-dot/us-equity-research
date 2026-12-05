@@ -1,0 +1,68 @@
+name: US close forward watchdog
+on:
+  schedule:
+    - cron: '0 3 * * 2-6' # 06:00 Europe/Istanbul after the prior US weekday.
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/us-close-forward-watchdog.yml'
+      - 'scripts/forward_closing_watchdog.py'
+      - 'tests/test_forward_closing_watchdog.py'
+      - 'src/equity_research/forward_closing.py'
+permissions:
+  contents: read
+concurrency:
+  group: us-close-forward-watchdog
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check expected-session policy
+        env:
+          PYTHONPATH: .:src
+        run: python -m unittest discover -s tests -p test_forward_closing_watchdog.py -v
+  watchdog:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify expected closing record and open one issue if absent
+        env:
+          PYTHONPATH: .:src
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          state="$RUNNER_TEMP/forward-watchdog.jsonl"
+          ref="$(git ls-remote --heads origin refs/heads/us-forward-ledger)"
+          if [ -n "$ref" ]; then
+            git fetch --no-tags --depth=1 origin refs/heads/us-forward-ledger
+            git show FETCH_HEAD:journal.jsonl > "$state"
+          fi
+          report="$(python -m scripts.forward_closing_watchdog --journal "$state")"
+          echo "$report" >> "$GITHUB_STEP_SUMMARY"
+          status="$(jq -r .status <<< "$report")"
+          if [ "$status" = invalid_ledger ]; then
+            echo 'BAŞARISIZ: kalıcı defter doğrulanamadı' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          [ "$status" = missing_expected_run ] || exit 0
+          session="$(jq -r .session <<< "$report")"
+          title="ABD kapanış koşusu beklenirken atlandı: $session"
+          body="06.00 Türkiye sonrasında beklenen ABD seansının kalıcı kapanış kaydı bulunamadı. Denetim: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "in:title \"$title\"" --json title \
+            | jq -e --arg t "$title" 'any(.[]; .title==$t)' > /dev/null; then
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
