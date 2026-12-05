@@ -9,8 +9,19 @@ from decimal import Decimal
 from statistics import median
 
 LEGACY_PRELIMINARY_MODEL_VERSION = "fresh100-common-core-preliminary-v1"
-PRELIMINARY_MODEL_VERSION = "fresh100-common-core-preliminary-v2"
-PRELIMINARY_MODEL_VERSIONS = (LEGACY_PRELIMINARY_MODEL_VERSION, PRELIMINARY_MODEL_VERSION)
+TWO_COMPONENT_MODEL_VERSION = "fresh100-common-core-preliminary-v2"
+PRELIMINARY_MODEL_VERSION = "fresh100-common-core-preliminary-v3"
+PRELIMINARY_MODEL_VERSIONS = (LEGACY_PRELIMINARY_MODEL_VERSION, TWO_COMPONENT_MODEL_VERSION, PRELIMINARY_MODEL_VERSION)
+VERY_LOW_CONFIDENCE = "very_low"
+PRELIMINARY_MODEL_IDS = {
+    version: f"common_financial_core_v{index}"
+    for index, version in enumerate(PRELIMINARY_MODEL_VERSIONS, 1)
+}
+
+
+def allows_research_ranking(row):
+    """List-only scores are not recommendation inputs or leaderboard entries."""
+    return row.get("confidence") != VERY_LOW_CONFIDENCE and row.get("ranking_eligible") is not False
 CORE_WEIGHTS = {
     "financial_strength": Decimal("20"),
     "valuation": Decimal("20"),
@@ -128,7 +139,8 @@ def preliminary_score(company, peer, valuation_row, price_response=None, *,
     if model_version not in PRELIMINARY_MODEL_VERSIONS:
         raise ValueError("unsupported preliminary score model")
     legacy = model_version == LEGACY_PRELIMINARY_MODEL_VERSION
-    minimum = 1 if legacy else 2
+    list_only_model = model_version == PRELIMINARY_MODEL_VERSION
+    minimum = 2 if model_version == TWO_COMPONENT_MODEL_VERSION else 1
     facts = {name: _fact(company, name) for name in (
         "assets", "liabilities", "current_assets", "current_liabilities", "net_income",
         "operating_income", "operating_cash_flow", "capital_expenditure", "revenue")}
@@ -275,10 +287,11 @@ def preliminary_score(company, peer, valuation_row, price_response=None, *,
 
     used = sum((component_weights[name] for name in available), Decimal(0))
     coverage = used
+    list_only = list_only_model and len(available) == 1
     eligible = len(available) >= minimum
     if eligible:
         total = sum(available.values(), Decimal(0)) * Decimal(100) / used
-        confidence = "high" if coverage >= 80 else "medium" if coverage >= 50 else "low"
+        confidence = VERY_LOW_CONFIDENCE if list_only else "high" if coverage >= 80 else "medium" if coverage >= 50 else "low"
         used_weights = {name: component_weights[name] * Decimal(100) / used for name in available}
     else:
         total, confidence, used_weights = None, "low", {}
@@ -309,10 +322,13 @@ def preliminary_score(company, peer, valuation_row, price_response=None, *,
         "risk_flags": sorted(set(risk_flags)),
         "used_weights": used_weights,
         "components": components,
-        "score_status": ("scored" if eligible else "insufficient_supported_components"
+        "score_status": ("single_component_list_only" if list_only else "scored" if eligible else "insufficient_supported_components"
                          if available else "no_observable_core_component"),
     }
     if not legacy:
         result["observed_component_count"] = len(available)
         result["minimum_supported_components"] = minimum
+    if list_only_model:
+        result.update(ranking_eligible=eligible and not list_only,
+                      decision_eligible=eligible and not list_only)
     return result

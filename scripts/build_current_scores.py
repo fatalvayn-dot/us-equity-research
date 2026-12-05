@@ -64,6 +64,8 @@ def build(*, financial, current, prior, sources, output, as_of, financial_source
     table=io.StringIO(newline='')
     columns=('symbol','issuer_id','score_type','total_score','data_coverage_pct','confidence',
              'model_version','missing_fields','risk_flags','used_weights','hard_exclusion')
+    if model_version == PRELIMINARY_MODEL_VERSION:
+        columns += ('observed_component_count', 'ranking_eligible', 'decision_eligible')
     writer=csv.DictWriter(table,fieldnames=columns,extrasaction='ignore');writer.writeheader()
     for row in report['companies']:
         writer.writerow({k:json.dumps(row.get(k),default=encode,ensure_ascii=False) if isinstance(row.get(k),(dict,list)) else row.get(k)
