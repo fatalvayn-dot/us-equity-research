@@ -34,6 +34,28 @@
       "last_confirmed_on": "2026-12-03",
       "review_due_on": "2027-06-03",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1289460/000110465926021292/txrh-20251230x10k.htm"
+    },
+    {
+      "symbol": "C",
+      "issuer_id": "0000831001",
+      "reason": "prohibited_activity_confirmed",
+      "last_confirmed_on": "2026-12-05",
+      "review_due_on": "2027-06-05",
+      "source_url": "https://data.sec.gov/submissions/CIK0000831001.json",
+      "source_sha256": "bbff1dab915a2d451efa3610594df146be5964eab115a73986eb5dc51c1ae832",
+      "sic": "6021",
+      "evidence_file": "docs/evidence/us500-google-frontier-pass08-2026-12-05.json"
+    },
+    {
+      "symbol": "COF",
+      "issuer_id": "0000927628",
+      "reason": "prohibited_activity_confirmed",
+      "last_confirmed_on": "2026-12-05",
+      "review_due_on": "2027-06-05",
+      "source_url": "https://data.sec.gov/submissions/CIK0000927628.json",
+      "source_sha256": "520c086f6e7b41c841a6e6f746717a8657c4e3480094b71efafcd9e329def24f",
+      "sic": "6021",
+      "evidence_file": "docs/evidence/us500-google-frontier-pass08-2026-12-05.json"
     }
   ]
 }
