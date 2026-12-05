@@ -1,0 +1,352 @@
+{
+  "as_of": "2026-12-05",
+  "cohort": "15 prior no_current_annual_usd_period records",
+  "fx": {
+    "bank": "Bank of Canada",
+    "series": "FXUSDCAD",
+    "direction": "CAD per 1 USD",
+    "rate": "1.3706",
+    "observation_date": "2025-12-31",
+    "source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light",
+    "method": "US Dollar conversion for research only, divide CAD by 1.3706, nearest USD; not the issuer's presented currency or accounting retranslation",
+    "tag": "fx_period_end_cad_to_usd",
+    "comparative_warning": "Use originally reported same-currency ratios and growth. Do not normalize growth by combining amounts translated at different analytical period-end rates."
+  },
+  "rows": [
+    {
+      "symbol": "SPCX",
+      "cik": "0001181412",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0001181412.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-06-03",
+        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/spaceexplorationtechnologib.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": "USD",
+      "registration_currency_source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/spaceexplorationtechnologib.htm"
+    },
+    {
+      "symbol": "FERG",
+      "cik": "0002011641",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0002011641.json",
+      "annual_form": "10-K",
+      "annual_end": "2025-07-31",
+      "annual_filed": "2025-09-26",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/2011641/000201164125000027/ferg-20250731.htm",
+      "reporting_currency": "USD",
+      "status": "no_fx_usd_full_period_too_old",
+      "annual_age_days": 492,
+      "latest_transition": {
+        "form": "10-KT",
+        "period_end": "2025-12-31",
+        "months": 5,
+        "url": "https://www.sec.gov/Archives/edgar/data/2011641/000201164126000006/ferg-20251231.htm"
+      }
+    },
+    {
+      "symbol": "CNI",
+      "cik": "0000016868",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0000016868.json",
+      "annual_form": "40-F",
+      "annual_end": "2025-12-31",
+      "annual_filed": "2026-02-04",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/16868/000110465926010352/tm261145d1_40f.htm",
+      "reporting_currency": "CAD",
+      "status": "fx_period_end_cad_to_usd",
+      "raw_reported_amounts": {
+        "Assets": 58555000000,
+        "Liabilities": 36987000000,
+        "AssetsCurrent": 2471000000,
+        "LiabilitiesCurrent": 3696000000,
+        "Revenues": 17304000000,
+        "OperatingIncomeLoss": 6587000000,
+        "NetCashProvidedByUsedInOperatingActivities": 7049000000,
+        "PropertyAdditions": 3658000000
+      },
+      "converted_usd": {
+        "Assets": 42722165475,
+        "Liabilities": 26985991537,
+        "AssetsCurrent": 1802860061,
+        "LiabilitiesCurrent": 2696629213,
+        "Revenues": 12625127681,
+        "OperatingIncomeLoss": 4805924413,
+        "NetCashProvidedByUsedInOperatingActivities": 5143003064,
+        "PropertyAdditions": 2668904130
+      },
+      "financial_statement_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm"
+    },
+    {
+      "symbol": "CP",
+      "cik": "0000016875",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0000016875.json",
+      "annual_form": "10-K",
+      "annual_end": "2025-12-31",
+      "annual_filed": "2026-02-26",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+      "reporting_currency": "CAD",
+      "status": "fx_period_end_cad_to_usd",
+      "raw_reported_amounts": {
+        "Assets": 85945000000,
+        "Liabilities": 39120000000,
+        "AssetsCurrent": 2939000000,
+        "LiabilitiesCurrent": 5991000000,
+        "RevenueFromContractWithCustomerExcludingAssessedTax": 14969000000,
+        "Revenues": 15078000000,
+        "NetIncomeLoss": 4141000000,
+        "ProfitLoss": 4137000000,
+        "OperatingIncomeLoss": 5609000000,
+        "NetCashProvidedByUsedInOperatingActivities": 5309000000,
+        "PaymentsToAcquirePropertyPlantAndEquipment": 3102000000
+      },
+      "converted_usd": {
+        "Assets": 62706114111,
+        "Liabilities": 28542244273,
+        "AssetsCurrent": 2144316358,
+        "LiabilitiesCurrent": 4371078360,
+        "RevenueFromContractWithCustomerExcludingAssessedTax": 10921494236,
+        "Revenues": 11001021450,
+        "NetIncomeLoss": 3021304538,
+        "ProfitLoss": 3018386108,
+        "OperatingIncomeLoss": 4092368306,
+        "NetCashProvidedByUsedInOperatingActivities": 3873486064,
+        "PaymentsToAcquirePropertyPlantAndEquipment": 2263242376
+      },
+      "financial_statement_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm"
+    },
+    {
+      "symbol": "DPC",
+      "cik": "0002107018",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0002107018.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-06-22",
+        "url": "https://www.sec.gov/Archives/edgar/data/2107018/000110465926076488/tm269965-16_s1a.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": "USD",
+      "registration_currency_source": "https://www.sec.gov/Archives/edgar/data/2107018/000110465926076488/tm269965-16_s1a.htm"
+    },
+    {
+      "symbol": "ENB",
+      "cik": "0000895728",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0000895728.json",
+      "annual_form": "10-K",
+      "annual_end": "2025-12-31",
+      "annual_filed": "2026-02-13",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+      "reporting_currency": "CAD",
+      "status": "fx_period_end_cad_to_usd",
+      "raw_reported_amounts": {
+        "Assets": 218475000000,
+        "Liabilities": 152551000000,
+        "AssetsCurrent": 13195000000,
+        "LiabilitiesCurrent": 21004000000,
+        "RevenueFromContractWithCustomerExcludingAssessedTax": 29329000000,
+        "Revenues": 65194000000,
+        "NetIncomeLoss": 7491000000,
+        "ProfitLoss": 7789000000,
+        "OperatingIncomeLoss": 10958000000,
+        "NetCashProvidedByUsedInOperatingActivities": 12270000000,
+        "PaymentsToAcquirePropertyPlantAndEquipment": 8973000000
+      },
+      "converted_usd": {
+        "Assets": 159400992266,
+        "Liabilities": 111302349336,
+        "AssetsCurrent": 9627170582,
+        "LiabilitiesCurrent": 15324675325,
+        "RevenueFromContractWithCustomerExcludingAssessedTax": 21398657522,
+        "Revenues": 47566029476,
+        "NetIncomeLoss": 5465489567,
+        "ProfitLoss": 5682912593,
+        "OperatingIncomeLoss": 7995038669,
+        "NetCashProvidedByUsedInOperatingActivities": 8952283671,
+        "PaymentsToAcquirePropertyPlantAndEquipment": 6546767839
+      },
+      "financial_statement_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm"
+    },
+    {
+      "symbol": "CTY",
+      "cik": "0002143850",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0002143850.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-10-09",
+        "url": "https://www.sec.gov/Archives/edgar/data/2143850/000110465926114815/tm2619715-8_s1a.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": null,
+      "registration_currency_reason": "Explicit denomination not verified in registration statements checked; no annual form."
+    },
+    {
+      "symbol": "ADRX",
+      "cik": "0001802369",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0001802369.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-09-21",
+        "url": "https://www.sec.gov/Archives/edgar/data/1802369/000119312526396007/d903461ds1a.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": "USD",
+      "registration_currency_source": "https://www.sec.gov/Archives/edgar/data/1802369/000119312526396007/d903461ds1a.htm"
+    },
+    {
+      "symbol": "IAM",
+      "cik": "0001997038",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0001997038.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-10-08",
+        "url": "https://www.sec.gov/Archives/edgar/data/1997038/000119312526417416/iam-20261008.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": null,
+      "registration_currency_reason": "Explicit denomination not verified in registration statements checked; no annual form."
+    },
+    {
+      "symbol": "LIME",
+      "cik": "0001699963",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0001699963.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-06-22",
+        "url": "https://www.sec.gov/Archives/edgar/data/1699963/000162828026044471/neutronholdingsinc-sx1a1.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": "USD",
+      "registration_currency_source": "https://www.sec.gov/Archives/edgar/data/1699963/000162828026044471/neutronholdingsinc-sx1a1.htm"
+    },
+    {
+      "symbol": "LYNX",
+      "cik": "0002132582",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0002132582.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-08-12",
+        "url": "https://www.sec.gov/Archives/edgar/data/2132582/000119312526346328/d23330ds1a.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": "USD",
+      "registration_currency_source": "https://www.sec.gov/Archives/edgar/data/2132582/000119312526346328/d23330ds1a.htm"
+    },
+    {
+      "symbol": "MAIR",
+      "cik": "0002098430",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0002098430.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1",
+        "filed": "2026-11-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/2098430/000162828026076277/mair-20261130.htm"
+      },
+      "registration_currency_supported_by_companyfacts": "USD",
+      "registration_currency": "USD",
+      "registration_currency_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002098430.json"
+    },
+    {
+      "symbol": "ACCV",
+      "cik": "0002141406",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0002141406.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-09-22",
+        "url": "https://www.sec.gov/Archives/edgar/data/2141406/000162828026062945/accelevationllc-sx1a2.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": null,
+      "registration_currency_reason": "Explicit denomination not verified in registration statements checked; no annual form."
+    },
+    {
+      "symbol": "ADBT",
+      "cik": "0002084227",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0002084227.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1/A",
+        "filed": "2026-07-13",
+        "url": "https://www.sec.gov/Archives/edgar/data/2084227/000149315226032985/forms-1a.htm"
+      },
+      "registration_currency_supported_by_companyfacts": null,
+      "registration_currency": "USD",
+      "registration_currency_source": "https://www.sec.gov/Archives/edgar/data/2084227/000149315226032985/forms-1a.htm"
+    },
+    {
+      "symbol": "QNT",
+      "cik": "0002110105",
+      "sec_submissions": "https://data.sec.gov/submissions/CIK0002110105.json",
+      "annual_form": null,
+      "annual_end": null,
+      "annual_filed": null,
+      "annual_url": null,
+      "reporting_currency": null,
+      "status": "no_annual_10K_20F_40F_at_cutoff",
+      "latest_registration": {
+        "form": "S-1",
+        "filed": "2026-12-04",
+        "url": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026077513/qnt-20261204.htm"
+      },
+      "registration_currency_supported_by_companyfacts": "USD",
+      "registration_currency": "USD",
+      "registration_currency_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002110105.json"
+    }
+  ]
+}
