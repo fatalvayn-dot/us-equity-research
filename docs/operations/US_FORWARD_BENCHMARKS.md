@@ -64,3 +64,32 @@ etkin örnek sayılmaz. `independent_decision_threshold_met` ancak aynı vadede
 30 ayrı, olgunlaşmış ve iki kıyası da kanıtlanmış karar varsa doğrudur.
 Bu eşik öğrenmenin yalnız bir ön koşuludur; ağırlık değişmez ve CIK tekilliği
 tek başına ekonometrik bağımsızlık kanıtı değildir.
+
+## Bileşen ağırlığı için altı olgun aylık kohort
+
+Aynı vadede her olgun aylık kohort için yayımdaki puan ile ayarlı ileri
+getirinin bağlarda ortalama sıra kullanan Spearman korelasyonu yazılır.
+Yalnız aynı giriş ve bitiş seansını paylaşan, puanı ve ayarlı getirisi eksiksiz
+tekil ihraççılar kanıta alınır. Aynı vadede en az altı olgun kohort, her
+olgun kohortta hesaplanmış korelasyon ve kohortların yarısından fazlasında
+pozitif işaret gerekir. Sıfır pozitif değildir. Vade dolmuş ama eksiği olan
+bir kohort sessizce dışarı atılmaz. `weight_change_gate` bu koşulları ayrı yazar.
+
+Genel puanın pozitif sonucu tek bir bileşenin ağırlığını değiştirmeye yetmez.
+Aynı kayıtların `component_rank_scores` alanında o bileşene ait sayı,
+`source_sha256`, yayım öncesi veya yayım anındaki `observed_at_utc`, ve
+`review_status: verified_component_provenance` yoksa bileşen kapalıdır.
+Bu onay işareti pakete girmeden önce bağımsız kaynak incelemesi gerektirir.
+Bileşen ve genel puan aynı olgun kohortların çoğunda birlikte pozitif
+olmalıdır. Geçen koşul ancak değerlendirme başlatabilir. Ağırlık ayarlamaz,
+emir üretmez, ileri koşulları (walk-forward ve diğer öğrenme sınırları)
+yok saymaz. Altı işaret mutlak istatistiksel anlamlılık kanıtı değildir.
+30 tekil ve iki kıyaslı olgun karar eşiği yalnız münferit karar etiketleri
+araştırmasına aittir; bir ağırlık şartı veya ikamesi değildir.
+
+`first_cohort_maturity_projection` onaylı NYSE takvimine göre şu tahmini verir:
+4 Ocak 2027 NYSE kohortu, 5 Ocak ilk uygulanabilir kapanış; 21 seans
+4 Şubat, 63 seans 7 Nisan, 126 seans 8 Temmuz (NYSE tarihleri). Yayımın kohort
+kapanışından sonra olduğu varsayılır. Türkiye saati çıktıda ayrıca yer alır.
+İlk vade geçmeden hiçbir karar başarı kanıtı olarak gösterilmez. Beklenen
+vade tarihi gerçekleşen fiyat veya sonuç kanıtı değildir.
