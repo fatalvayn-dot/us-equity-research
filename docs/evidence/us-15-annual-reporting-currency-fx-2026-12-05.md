@@ -1,4 +1,6 @@
 # 15 eksik yıllık USD kaydının yeniden kontrolü (5 Aralık 2026)
+
+> Arşiv: 31 Aralık spot kuruyla hazırlanmış ilk analitik USD görünümü. Bilanço ile akış kurlarını ayıran [FX v2](us-cad-research-fx-v2-2026-12-05.md) güncel yöntemdir. Bu eski USD alanlarını puanlama veya büyüme için kullanmayın.
  
 Kaynaklar: her satırdaki SEC EDGAR şirket dosyaları ve Bank of Canada FXUSDCAD.
  
