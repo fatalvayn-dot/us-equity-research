@@ -1,0 +1,531 @@
+{
+  "schema_version": "cad-usd-research-fx-v2",
+  "as_of": "2026-12-05",
+  "supersedes_analytical_fields_in": "us-15-annual-reporting-currency-fx-2026-12-05.json",
+  "methods": {
+    "fx_balance_period_end": {
+      "cad_per_usd": "1.3706",
+      "interval_start": null,
+      "interval_end": "2025-12-31",
+      "source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light",
+      "publication_basis": "Bank of Canada daily indicative FX for 2025-12-31"
+    },
+    "fx_flow_average": {
+      "cad_per_usd": "1.3978",
+      "interval_start": "2025-01-01",
+      "interval_end": "2025-12-31",
+      "source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/",
+      "publication_basis": "Bank of Canada annual indicative FX average for calendar year 2025"
+    },
+    "fx_quote_date_spot": {
+      "method_only": true,
+      "source": "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates-lookup/",
+      "requirement": "Use the exact daily official observation for the date of the verified USD quote. Do not use a predecessor FX date or this fiscal year's published rates."
+    }
+  },
+  "unaffected_rows": 12,
+  "translated_amount_disclaimer": "Analytical display only, not financial statement retranslation or issuer-reported US dollars; precision is limited by the original financial statement's reported values.",
+  "rows": [
+    {
+      "symbol": "CNI",
+      "cik": "0000016868",
+      "annual_form": "40-F",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/16868/000110465926010352/tm261145d1_40f.htm",
+      "annual_filed": "2026-02-04",
+      "reporting_currency": "CAD",
+      "fields": {
+        "Assets": {
+          "native_amount": 58555000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm",
+          "usd_analytical": 42722165475,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "Liabilities": {
+          "native_amount": 36987000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm",
+          "usd_analytical": 26985991537,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "AssetsCurrent": {
+          "native_amount": 2471000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm",
+          "usd_analytical": 1802860061,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "LiabilitiesCurrent": {
+          "native_amount": 3696000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm",
+          "usd_analytical": 2696629213,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "Revenues": {
+          "native_amount": 17304000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm",
+          "usd_analytical": 12379453427,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "OperatingIncomeLoss": {
+          "native_amount": 6587000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm",
+          "usd_analytical": 4712405208,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "NetCashProvidedByUsedInOperatingActivities": {
+          "native_amount": 7049000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm",
+          "usd_analytical": 5042924596,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "PropertyAdditions": {
+          "native_amount": 3658000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm",
+          "usd_analytical": 2616969524,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        }
+      },
+      "native_ratios": {
+        "current_ratio": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "AssetsCurrent",
+          "denominator_concept": "LiabilitiesCurrent",
+          "value": 0.668560606061
+        },
+        "liabilities_to_assets": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "Liabilities",
+          "denominator_concept": "Assets",
+          "value": 0.631662539493
+        },
+        "operating_margin": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "OperatingIncomeLoss",
+          "denominator_concept": "Revenues",
+          "value": 0.380663430421
+        },
+        "operating_cash_flow_margin": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "NetCashProvidedByUsedInOperatingActivities",
+          "denominator_concept": "Revenues",
+          "value": 0.407362459547
+        }
+      },
+      "native_year_on_year_total_revenue_growth": {
+        "method": "native_cad_growth",
+        "concept": "Revenues",
+        "current_period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "amount_cad": 17304000000
+        },
+        "prior_period": {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "amount_cad": 17046000000
+        },
+        "value": 0.015135515663,
+        "both_periods_source": "https://www.sec.gov/Archives/edgar/data/16868/000001686826000011/cni-20251231.htm"
+      },
+      "valuation": {
+        "status": "not_calculated",
+        "method": "fx_quote_date_spot",
+        "reason": "Exact-date verified USD closing price and same-date supported official daily FX not both bound to an eligible published native EPS in this evidence run."
+      }
+    },
+    {
+      "symbol": "CP",
+      "cik": "0000016875",
+      "annual_form": "10-K",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+      "annual_filed": "2026-02-26",
+      "reporting_currency": "CAD",
+      "fields": {
+        "Assets": {
+          "native_amount": 85945000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 62706114111,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "Liabilities": {
+          "native_amount": 39120000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 28542244273,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "AssetsCurrent": {
+          "native_amount": 2939000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 2144316358,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "LiabilitiesCurrent": {
+          "native_amount": 5991000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 4371078360,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {
+          "native_amount": 14969000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 10708971241,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "Revenues": {
+          "native_amount": 15078000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 10786950923,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "NetIncomeLoss": {
+          "native_amount": 4141000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 2962512520,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "ProfitLoss": {
+          "native_amount": 4137000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 2959650880,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "OperatingIncomeLoss": {
+          "native_amount": 5609000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 4012734297,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "NetCashProvidedByUsedInOperatingActivities": {
+          "native_amount": 5309000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 3798111318,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "PaymentsToAcquirePropertyPlantAndEquipment": {
+          "native_amount": 3102000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm",
+          "usd_analytical": 2219201603,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        }
+      },
+      "native_ratios": {
+        "current_ratio": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "AssetsCurrent",
+          "denominator_concept": "LiabilitiesCurrent",
+          "value": 0.490569187114
+        },
+        "liabilities_to_assets": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "Liabilities",
+          "denominator_concept": "Assets",
+          "value": 0.455174821107
+        },
+        "operating_margin": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "OperatingIncomeLoss",
+          "denominator_concept": "Revenues",
+          "value": 0.371998938851
+        },
+        "operating_cash_flow_margin": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "NetCashProvidedByUsedInOperatingActivities",
+          "denominator_concept": "Revenues",
+          "value": 0.352102400849
+        }
+      },
+      "native_year_on_year_total_revenue_growth": {
+        "method": "native_cad_growth",
+        "concept": "Revenues",
+        "current_period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "amount_cad": 15078000000
+        },
+        "prior_period": {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "amount_cad": 14546000000
+        },
+        "value": 0.036573628489,
+        "both_periods_source": "https://www.sec.gov/Archives/edgar/data/16875/000001687526000008/cp-20251231.htm"
+      },
+      "valuation": {
+        "status": "not_calculated",
+        "method": "fx_quote_date_spot",
+        "reason": "Exact-date verified USD closing price and same-date supported official daily FX not both bound to an eligible published native EPS in this evidence run."
+      }
+    },
+    {
+      "symbol": "ENB",
+      "cik": "0000895728",
+      "annual_form": "10-K",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+      "annual_filed": "2026-02-13",
+      "reporting_currency": "CAD",
+      "fields": {
+        "Assets": {
+          "native_amount": 218475000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 159400992266,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "Liabilities": {
+          "native_amount": 152551000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 111302349336,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "AssetsCurrent": {
+          "native_amount": 13195000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 9627170582,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "LiabilitiesCurrent": {
+          "native_amount": 21004000000,
+          "native_currency": "CAD",
+          "period_start": null,
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 15324675325,
+          "method": "fx_balance_period_end",
+          "fx_rate_cad_per_usd": "1.3706",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/currency-converter/?co=1.00&dF=2025-09-02&dT=2026-09-02&lP=lookup_currency_converter_2017.php&sTF=to&theme_mode=light"
+        },
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {
+          "native_amount": 29329000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 20982257834,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "Revenues": {
+          "native_amount": 65194000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 46640434969,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "NetIncomeLoss": {
+          "native_amount": 7491000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 5359135785,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "ProfitLoss": {
+          "native_amount": 7789000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 5572327944,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "OperatingIncomeLoss": {
+          "native_amount": 10958000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 7839462012,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "NetCashProvidedByUsedInOperatingActivities": {
+          "native_amount": 12270000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 8778079840,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        },
+        "PaymentsToAcquirePropertyPlantAndEquipment": {
+          "native_amount": 8973000000,
+          "native_currency": "CAD",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "filing_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm",
+          "usd_analytical": 6419373301,
+          "method": "fx_flow_average",
+          "fx_rate_cad_per_usd": "1.3978",
+          "fx_source": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/"
+        }
+      },
+      "native_ratios": {
+        "current_ratio": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "AssetsCurrent",
+          "denominator_concept": "LiabilitiesCurrent",
+          "value": 0.628213673586
+        },
+        "liabilities_to_assets": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "Liabilities",
+          "denominator_concept": "Assets",
+          "value": 0.698253804783
+        },
+        "operating_margin": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "OperatingIncomeLoss",
+          "denominator_concept": "Revenues",
+          "value": 0.168082952419
+        },
+        "operating_cash_flow_margin": {
+          "method": "native_cad_ratio",
+          "numerator_concept": "NetCashProvidedByUsedInOperatingActivities",
+          "denominator_concept": "Revenues",
+          "value": 0.188207503758
+        }
+      },
+      "native_year_on_year_total_revenue_growth": {
+        "method": "native_cad_growth",
+        "concept": "Revenues",
+        "current_period": {
+          "start": "2025-01-01",
+          "end": "2025-12-31",
+          "amount_cad": 65194000000
+        },
+        "prior_period": {
+          "start": "2024-01-01",
+          "end": "2024-12-31",
+          "amount_cad": 53473000000
+        },
+        "value": 0.219194733791,
+        "both_periods_source": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/enb-20251231.htm"
+      },
+      "valuation": {
+        "status": "not_calculated",
+        "method": "fx_quote_date_spot",
+        "reason": "Exact-date verified USD closing price and same-date supported official daily FX not both bound to an eligible published native EPS in this evidence run."
+      }
+    }
+  ]
+}
