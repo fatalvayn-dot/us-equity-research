@@ -1,7 +1,8 @@
-"""Walk-forward 5-session AAPL baseline audit using EXISTING momentum and outcome functions.
+"""Walk-forward 5-session AAPL baseline audit using historical, simulated labels only.
 
 Historical evaluation is NOT a trained predictor, causal backtest, live forecast
-or independent samples. Each signal sees only bars available on its as_of date.
+or independent samples. Each signal sees only bars available on its as_of date. This diagnostic
+never assesses an actually published decision or feeds the live ledger.
 """
 from scripts import market_radar_pilot as radar
 
@@ -26,7 +27,15 @@ def audit(rows, symbol="AAPL", max_signals=200):
         signal = radar.signal(rows[:i + 1])
         forecasts.append({"symbol": symbol, "as_of": signal["as_of"],
                           "direction": signal["direction"]})
-    evaluated = radar.evaluate(forecasts, {symbol: rows})
+    # This synthetic historical diagnostic assumes a hypothetical signal close.
+    # It is not an executable entry and cannot reach the current shadow ledger.
+    evaluated = []
+    for i, forecast in zip(historical_indices, forecasts, strict=True):
+        a, b = float(rows[i]["close"]), float(rows[i + 5]["close"])
+        actual = "yukari" if b > a else "asagi" if b < a else "duz"
+        direction = forecast["direction"]
+        evaluated.append({"status": "evaluated", "actual": actual,
+                          "hit": direction == actual if direction in ("yukari", "asagi") else None})
     valid = [e for e in evaluated if e.get("status") == "evaluated"
              and isinstance(e.get("hit"), bool)]
     directional_hits = sum(e["hit"] for e in valid)
