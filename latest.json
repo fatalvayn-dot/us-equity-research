@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-05T15:27:19.499446+00:00",
+    "generated_at_utc": "2026-12-05T16:37:24.672006+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -38,10 +38,10 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-12-05T15:27:19.499446+00:00",
+    "generated_at_utc": "2026-12-05T16:37:24.672006+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
-    "evaluation_mode": "shadow_pending_adjusted_execution_evidence",
+    "evaluation_mode": "shadow_adjusted_evidence_only",
     "decision_weight": 0,
     "news": {
       "status": "not_configured",
@@ -207,226 +207,271 @@
       {
         "symbol": "AAPL",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-11-30",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "AAPL",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-01",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "AAPL",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-02",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "AAPL",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-03",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "AAPL",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "MSFT",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SPY",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "QQQ",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "GLD",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SLV",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "USO",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "ASELS.IS",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       },
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       }
     ],
