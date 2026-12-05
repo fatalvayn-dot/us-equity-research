@@ -15,8 +15,6 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 
-from equity_research.shadow_signal_maturity import evaluate_adjusted_shadow
-
 DEFAULT_WATCH = {
     "ABD_HISSE": {"AAPL": "aapl.us", "MSFT": "msft.us"},
     "ABD_ETF": {"SPY": "spy.us", "QQQ": "qqq.us"},
@@ -182,80 +180,27 @@ def signal(rows):
             "horizon_sessions": 5, "method": "5d_20d_momentum_baseline",
             "confidence": None, "eligibility": "bilinmiyor", "investment_advice": False}
 
-class LegacyEvaluationDisabled(RuntimeError):
-    """Old signal-close outcomes are not executable research evidence."""
-
-
 def evaluate(old_predictions, current_prices):
-    raise LegacyEvaluationDisabled(
-        "Eski evaluate() kapalı; yayımdan sonraki giriş için evaluate_shadow kullanın."
-    )
-
-
-def _aware(value):
-    stamp = datetime.fromisoformat(value) if isinstance(value, str) else value
-    if not isinstance(stamp, datetime) or stamp.utcoffset() is None:
-        raise ValueError("Saat dilimli zaman gerekli.")
-    return stamp
-
-
-def evaluate_shadow(predictions, adjusted_by_symbol=None, *, now=None):
-    """Evaluate only explicitly supplied adjusted exchange evidence, never raw bars."""
-    if not isinstance(predictions, list) or any(not isinstance(p, dict) for p in predictions):
-        raise ValueError("Tahmin geçmişi bir JSON nesne dizisi olmalı.")
-    if adjusted_by_symbol is not None and not isinstance(adjusted_by_symbol, dict):
-        raise ValueError("Düzeltilmiş kanıt sembol anahtarlı bir JSON nesnesi olmalı.")
-    now = _aware(now if now is not None else datetime.now(timezone.utc))
-    evidence = adjusted_by_symbol or {}
     results = []
-    for forecast in predictions:
-        symbol, as_of = forecast.get("symbol"), forecast.get("as_of")
-        identity = {"symbol": symbol, "as_of": as_of, "decision_weight": 0}
-        source = evidence.get(symbol) if isinstance(symbol, str) else None
-        if source is None:
-            results.append(dict(identity, status="pending_adjusted_execution_evidence"))
+    for pred in old_predictions:
+        symbol = pred.get("symbol")
+        history = current_prices.get(symbol, [])
+        dates = [r["date"] for r in history]
+        date = pred.get("as_of")
+        if date not in dates or len(dates) <= dates.index(date) + 5:
+            results.append({"symbol": symbol, "as_of": date, "status": "pending"})
             continue
-        try:
-            published = _aware(forecast.get("observed_at_utc"))
-        except (TypeError, ValueError):
-            results.append(dict(identity, status="missing_or_invalid_publication_time"))
-            continue
-        if published > now:
-            results.append(dict(identity, status="publication_in_future"))
-            continue
-        try:
-            claimed_entry = (_aware(forecast["entry_close_at"])
-                             if "entry_close_at" in forecast else None)
-            if claimed_entry is not None and claimed_entry <= published:
-                results.append(dict(identity, status="invalid_prepublication_entry"))
-                continue
-            if (not isinstance(source, dict) or source.get("symbol") != symbol
-                    or not isinstance(source["sessions"], list) or not isinstance(source["bars"], list)):
-                raise ValueError("Düzeltilmiş veri kaynağının kimliği geçersiz.")
-            available = _aware(source["available_at"])
-            if available > now:
-                results.append(dict(identity, status="adjusted_source_not_yet_available"))
-                continue
-            # Exclude not-yet-completed bars before calculation; keep the full
-            # frozen calendar so missing sessions cannot shift entry or maturity.
-            completed = {s["date"] for s in source["sessions"] if _aware(s["close_at"]) <= now}
-            bars = [bar for bar in source["bars"] if bar["date"] in completed]
-            result = evaluate_adjusted_shadow(forecast["observed_at_utc"], source["sessions"],
-                                              bars, forecast.get("horizon_sessions", 5))
-            if result["status"] == "evaluated_shadow_only":
-                if available < _aware(result["exit_close_at"]):
-                    result = {"status": "adjusted_source_predates_exit"}
-                elif claimed_entry is not None and claimed_entry != _aware(result["entry_close_at"]):
-                    result = {"status": "invalid_entry_not_first_postpublication_close"}
-        except (KeyError, TypeError, ValueError, ArithmeticError):
-            result = {"status": "invalid_adjusted_execution_evidence"}
-        results.append({**result, **identity})
+        idx = dates.index(date)
+        start, finish = float(history[idx]["close"]), float(history[idx+5]["close"])
+        movement = finish/start - 1
+        actual = "yukari" if movement > 0 else ("asagi" if movement < 0 else "duz")
+        forecast = pred.get("direction")
+        hit = forecast == actual if forecast in ("yukari", "asagi") else None
+        results.append({"symbol": symbol, "as_of": date, "status": "evaluated",
+                        "realized_5d": round(movement, 6), "actual": actual, "hit": hit})
     return results
 
-
-def run(fixture=None, prior=None, feed=None, *, adjusted_evidence=None):
-    if fixture and adjusted_evidence is not None:
-        raise ValueError("Test kipi gerçek gölge sonuç üretemez.")
+def run(fixture=None, prior=None, feed=None):
     history = load_fixture(fixture) if fixture else {}
     errors = []
     coverage = {}
@@ -302,11 +247,17 @@ def run(fixture=None, prior=None, feed=None, *, adjusted_evidence=None):
         headlines = {"status": "unavailable", "items": [], "risk_count": None}
         errors.append({"source": "news", "reason": type(exc).__name__})
     old = json.loads(pathlib.Path(prior).read_text(encoding="utf-8")) if prior else []
+    # The legacy close-to-close comparator can start before actual publication.
+    # Keep it for offline fixtures only. Until the live adapter supplies a
+    # verified adjusted series and exchange sessions, no matured live record.
+    review = evaluate(old, history) if fixture else [
+        {"symbol": p.get("symbol"), "as_of": p.get("as_of"),
+         "status": "pending_adjusted_execution_evidence"} for p in old
+    ]
     dated = datetime.now(timezone.utc).isoformat()
-    review = evaluate_shadow(old, adjusted_evidence, now=dated)
     return {"generated_at_utc": dated, "mode": "historical_fixture" if fixture else "live_attempt",
             "forecast_status": "uncalibrated_research_only",
-            "evaluation_mode": "shadow_adjusted_evidence_only",
+            "evaluation_mode": "legacy_fixture_only" if fixture else "shadow_pending_adjusted_execution_evidence",
             "decision_weight": 0, "news": headlines,
             "forecasts": forecasts, "evaluation": review, "errors": errors,
             "coverage": {"forecast_count": len(forecasts), "requested": sum(map(len, DEFAULT_WATCH.values())),
@@ -320,15 +271,11 @@ def run(fixture=None, prior=None, feed=None, *, adjusted_evidence=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixture", help="Offline test JSON of date/close rows per symbol")
-    ap.add_argument("--prior", help="Yayım zamanı dahil önceki tahminlerin JSON dizisi")
-    ap.add_argument("--adjusted-evidence", type=pathlib.Path,
-                    help="Doğrulanmış takvim ve düzeltilmiş kapanışların sembol bazlı JSON dosyası")
+    ap.add_argument("--prior", help="Previous forecasts JSON array; 5-session evaluation")
     ap.add_argument("--rss", help="Optional publicly accessible RSS feed URL")
     ap.add_argument("--out", default="radar-pilot-report.json")
     args = ap.parse_args()
-    adjusted = (json.loads(args.adjusted_evidence.read_text(encoding="utf-8"))
-                if args.adjusted_evidence else None)
-    result = run(args.fixture, args.prior, args.rss, adjusted_evidence=adjusted)
+    result = run(args.fixture, args.prior, args.rss)
     pathlib.Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Radar pilot:", result["mode"], "forecasts", len(result["forecasts"]),
           "errors", len(result["errors"]), "file", args.out)

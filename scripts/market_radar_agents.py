@@ -142,21 +142,19 @@ def turkish_report(s):
     )
 
 
-def execute(outdir, prior_path, eval_path, fixture=None, rss=None, *, adjusted_evidence=None):
+def execute(outdir, prior_path, eval_path, fixture=None, rss=None):
     output = pathlib.Path(outdir)
     output.mkdir(parents=True, exist_ok=True)
     prior, old_evals = read_jsonl(prior_path), read_jsonl(eval_path)
     evaluated_keys = {identity(e) for e in old_evals}
     pending = [
-        {k: p[k] for k in ("symbol", "as_of", "direction", "observed_at_utc",
-                            "entry_close_at", "horizon_sessions") if k in p}
+        {"symbol": p["symbol"], "as_of": p["as_of"], "direction": p["direction"]}
         for p in prior if identity(p) not in evaluated_keys
     ]
     with tempfile.TemporaryDirectory() as tmp:
         path = pathlib.Path(tmp) / "pending.json"
         path.write_text(json.dumps(pending), encoding="utf-8")
-        raw = pilot.run(fixture=fixture, prior=str(path), feed=rss,
-                        adjusted_evidence=adjusted_evidence)
+        raw = pilot.run(fixture=fixture, prior=str(path), feed=rss)
     summary, predictions, outcomes = process(raw, prior, old_evals)
     write_jsonl(output / "predictions.jsonl", predictions)
     write_jsonl(output / "evaluations.jsonl", outcomes)
@@ -174,12 +172,8 @@ def main():
     parser.add_argument("--evaluations", default="radar-input/evaluations.jsonl")
     parser.add_argument("--fixture")
     parser.add_argument("--rss")
-    parser.add_argument("--adjusted-evidence", type=pathlib.Path)
     args = parser.parse_args()
-    adjusted = (json.loads(args.adjusted_evidence.read_text(encoding="utf-8"))
-                if args.adjusted_evidence else None)
-    summary = execute(args.output, args.predictions, args.evaluations, args.fixture, args.rss,
-                      adjusted_evidence=adjusted)
+    summary = execute(args.output, args.predictions, args.evaluations, args.fixture, args.rss)
     print(json.dumps({"status": summary["status"], "signals": summary["current_forecasts"],
                       "new_predictions": summary["new_predictions"],
                       "new_evaluations": summary["new_evaluations"]}, ensure_ascii=False))
