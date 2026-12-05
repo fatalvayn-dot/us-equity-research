@@ -3,6 +3,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, DecimalException
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -17,7 +18,7 @@ HOLIDAYS = frozenset("""2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26
 EARLY = frozenset(("2026-12-24", "2027-11-26"))
 MARKET_SOURCES = frozenset(("yfinance_daily", "yahoo_chart_daily", "stooq_daily"))
 PENDING_PRICE_RULE = "first_regular_close_strictly_after_publication"
-DIRECTIONS = ("yukari", "asagi")
+DIRECTIONS = ("yukari", "asagi", "kararsiz")
 
 
 def utc(value):
@@ -148,67 +149,149 @@ def normalize_decision(row, published_at, session):
     }
 
 
-def closing_run(path, now, get_report, *, decisions=(), run_id):
+def normalized_score(row):
+    """Validate an already sourced financial score without re-ranking it."""
+    symbol = text(row.get("symbol")).upper()
+    issuer = text(row.get("issuer_id"))
+    confidence = row.get("confidence")
+    if not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,14}", symbol) or symbol == "SPY" or not re.fullmatch(r"[0-9]{10}", issuer):
+        raise ValueError("unverified US listing identity in score input")
+    if row.get("score_type") not in ("full", "preliminary") or confidence not in ("very_low", "low", "medium", "high"):
+        raise ValueError("score input must be a scored company")
+    ranking = row.get("ranking_eligible")
+    decision = row.get("decision_eligible")
+    if type(ranking) is not bool or type(decision) is not bool:
+        raise ValueError("explicit score eligibility gates required")
+    if confidence == "very_low" and (ranking or decision or row["score_type"] != "preliminary"):
+        raise ValueError("very-low-confidence score is list-only")
+    return {
+        "symbol": symbol, "issuer_id": issuer, "model_version": text(row.get("model_version")),
+        "score_type": row["score_type"], "score": number(row.get("score"), max_value=100),
+        "coverage_pct": number(row.get("coverage_pct"), max_value=100),
+        "confidence": confidence, "ranking_eligible": ranking, "decision_eligible": decision,
+        "risk_flags": text_list(row.get("risk_flags")), "score_source": text(row.get("score_source")),
+    }
+
+
+def _decision_rows(rows, score_map, timestamp, session):
+    prepared = []
+    seen = set()
+    for row in rows:
+        normalized = normalize_decision(row, timestamp, session)
+        source = score_map.get(normalized["symbol"])
+        if (source is None or not source["decision_eligible"]
+                or any(normalized[field] != source[field] for field in
+                       ("model_version", "score_type", "score", "coverage_pct", "confidence"))):
+            raise ValueError("reviewed decision is not tied to an eligible scored issuer")
+        key = normalized["symbol"], normalized["horizon_sessions"]
+        if key in seen:
+            raise ValueError("duplicate reviewed decision and horizon")
+        seen.add(key)
+        prepared.append(dict(normalized, issuer_id=source["issuer_id"]))
+    return prepared
+
+
+def _empty(status, reason, **extra):
+    return dict(status=status, reason=reason, new_shadow_count=0, shadow_hashes=[],
+                score_snapshot_count=0, snapshot_hashes=[], score_snapshot_hashes=[],
+                undecided_count=0, decision_count=0, **extra)
+
+
+def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False):
     now = utc(now)
     day = now.astimezone(NY).date()
-    if now < FIRST_CLOSE_RUN:
-        return {"status": "ATLANDI", "reason": "ilk_canli_calisma_zamani_gelmedi", "new_shadow_count": 0}
+    if now < FIRST_CLOSE_RUN and not dry_run:
+        return _empty("ATLANDI", "ilk_canli_calisma_zamani_gelmedi")
     close = close_for(day)
     if close is None or now <= close:
-        return {"status": "ATLANDI", "reason": "normal_seans_kapanisi_yok", "new_shadow_count": 0}
+        return _empty("ATLANDI", "normal_seans_kapanisi_yok")
     session = day.isoformat()
     prior, raw_bytes = read(path)
     previous_run = next((row for row in reversed(prior) if row["kind"] == "closing_run" and row["session"] == session), None)
     if previous_run is not None:
-        return {"status": "DEGISIKLIK_YOK", "reason": "seans_daha_once_islendi", "session": session,
-                "previous_run_id": previous_run["run_id"], "data_sha256": previous_run["data_sha256"],
-                "new_shadow_count": 0}
-    report = get_report()
+        return _empty("DEGISIKLIK_YOK", "seans_daha_once_islendi", session=session,
+                      previous_run_id=previous_run["run_id"], data_sha256=previous_run["data_sha256"])
+    roster = {}
+    identities = set()
+    for item in scores:
+        item = normalized_score(item)
+        if item["symbol"] in roster or item["issuer_id"] in identities:
+            raise ValueError("duplicate verified score issuer or symbol")
+        roster[item["symbol"]] = item
+        identities.add(item["issuer_id"])
+    if not roster:
+        return _empty("BAŞARISIZ", "dogrulanmis_puan_anlik_kaydi_yok", session=session)
+    targets = sorted(set(roster) | {"SPY"})
+    report = get_report(tuple(targets))
     published = utc(report["generated_at_utc"])
-    # Use the actual report generation timestamp as publication lower bound; the
-    # workflow publishes in this same evening. Refuse cache or historical input.
-    if (report.get("mode") != "live_attempt" or published < now or published <= close
-            or published.astimezone(NY).date() != day
-            or published - now > timedelta(minutes=45)
+    if (report.get("mode") != ("dry_run" if dry_run else "live_attempt") or published < now or published <= close
+            or published.astimezone(NY).date() != day or published - now > timedelta(minutes=45)
             or type(report.get("decision_weight")) is not int or report.get("decision_weight") != 0):
         raise ValueError("current-session live, shadow-only report required")
     timestamp = published.isoformat()
     rows = {}
     for item in report.get("forecasts", []):
-        if (item.get("asset_group") != "ABD_HISSE" or item.get("as_of") != session
+        symbol = text(item.get("symbol")).upper()
+        if (symbol not in targets or item.get("as_of") != session
                 or item.get("source") not in MARKET_SOURCES or item.get("direction") not in DIRECTIONS
-                or item.get("investment_advice") is not False):
+                or item.get("investment_advice") is not False
+                or item.get("asset_group") != ("benchmark" if symbol == "SPY" else "ABD_HISSE")):
             continue
-        symbol = text(item.get("symbol"))
         if symbol in rows:
             raise ValueError("duplicate shadow symbol")
+        history_digest = text(item.get("history_sha256"))
+        if not re.fullmatch(r"[0-9a-f]{64}", history_digest):
+            raise ValueError("unverified historical input digest")
         rows[symbol] = {
             "symbol": symbol, "source": item["source"], "direction": item["direction"],
+            "abstained": item["direction"] == "kararsiz", "benchmark": symbol == "SPY",
             "method": text(item.get("method")), "observation_close": number(item.get("close"), positive=True),
-            "history_sha256": text(item.get("history_sha256")),
+            "history_sha256": history_digest,
         }
-    decisions = [normalize_decision(row, timestamp, session) for row in decisions]
+    decision_input_missing = not (decisions or manual_reviews)
     if not rows:
-        return {"status": "BAŞARISIZ", "reason": "guncel_abd_seansinda_yeni_yon_tahmini_yok",
-                "session": session, "new_shadow_count": 0}
+        return _empty("BAŞARISIZ", "guncel_abd_seansinda_yeni_gozlem_yok", session=session,
+                      shadow_universe_symbols=targets, missing_shadow_symbols=targets,
+                      decision_input_missing=decision_input_missing)
+    if len(manual_reviews) > 20:
+        raise ValueError("review input exceeds the top-20 review limit")
+    approved = []
+    for review in manual_reviews:
+        if review.get("approved") is True and review.get("review_complete") is True:
+            text(review.get("review_source"))
+            approved.extend(review.get("decisions", []))
+    decisions = _decision_rows([*decisions, *approved], roster, timestamp, session)
     run_id = text(run_id)
-    data_sha = digest({"session": session, "observations": rows,
-                       "decisions": [{key: val for key, val in row.items() if key != "published_at_utc"} for row in decisions]})
+    data_sha = digest({"session": session, "observations": rows, "scores": roster,
+                       "decisions": [{k: v for k, v in row.items() if k != "published_at_utc"} for row in decisions]})
     event_common = {"run_id": run_id, "data_sha256": data_sha}
-    shadows = [dict(row, kind="shadow_prediction", layer="momentum", published_at_utc=timestamp,
-                    session=session, horizon_sessions=5, decision_weight=0, entry_rule=PENDING_PRICE_RULE,
-                    entry_price_status="pending", investment_order=False, **event_common)
-               for _, row in sorted(rows.items())]
-    events = shadows + [dict(row, **event_common) for row in decisions] + [
+    pending_entry = dict(published_at_utc=timestamp, session=session, entry_rule=PENDING_PRICE_RULE,
+                         entry_price_status="pending", investment_order=False, **event_common)
+    shadows = [dict(row, kind="shadow_prediction", layer="momentum", horizon_sessions=5,
+                    decision_weight=0, **pending_entry) for _, row in sorted(rows.items())]
+    snapshots = [dict(row, kind="score_snapshot", horizons_sessions=list(HORIZONS), decision_label=None,
+                      target_price=None, research_hypothesis=True, **pending_entry)
+                 for _, row in sorted(roster.items())]
+    missing = sorted(set(targets) - rows.keys())
+    undecided_count = sum(row["abstained"] for row in rows.values())
+    events = shadows + snapshots + [dict(row, **event_common) for row in decisions] + [
         dict(kind="closing_run", published_at_utc=timestamp, session=session, calendar_source=CALENDAR_SOURCE,
-             regular_close_utc=close.isoformat(), new_shadow_count=len(shadows),
+             regular_close_utc=close.isoformat(), new_shadow_count=len(shadows), score_snapshot_count=len(snapshots),
+             undecided_count=undecided_count, shadow_universe_size=len(targets),
              decision_count=len(decisions), **event_common)]
     sealed = write_events(path, prior, raw_bytes, events)
+    snapshot_hashes = [row["hash"] for row in sealed[len(shadows):len(shadows)+len(snapshots)]]
     return {"status": "BAŞARILI", "session": session, "published_at_utc": timestamp,
             "calendar_source": CALENDAR_SOURCE, "regular_close_utc": close.isoformat(),
             "entry_rule": PENDING_PRICE_RULE, "data_sha256": data_sha, "run_id": run_id,
             "new_shadow_count": len(shadows), "shadow_hashes": [row["hash"] for row in sealed[:len(shadows)]],
-            "decision_count": len(decisions), "journal_head": sealed[-1]["hash"]}
+            "score_snapshot_count": len(snapshots), "snapshot_hashes": snapshot_hashes,
+            "score_snapshot_hashes": snapshot_hashes, "shadow_universe_symbols": targets,
+            "missing_shadow_symbols": missing, "undecided_count": undecided_count,
+            "decision_input_missing": decision_input_missing,
+            "approved_review_decisions": approved,
+            "decision_count": len(decisions), "journal_head": sealed[-1]["hash"],
+            "mode": "dry_run" if dry_run else "live"}
 
 
 def append_correction(path, original_hash, replacement, *, recorded_at, reason):

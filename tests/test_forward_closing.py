@@ -7,7 +7,8 @@ import unittest
 from unittest.mock import patch
 
 from equity_research.forward_closing import close_for, read, append_correction, PENDING_PRICE_RULE
-from scripts.forward_closing import collect, execute
+from scripts.forward_closing import collect, execute, fetch_market_observation
+from scripts.forward_score_input import load_scores
 
 NOW = datetime.fromisoformat("2026-12-07T23:00:00+00:00")
 SEEN = "2026-12-07T23:00:02+00:00"
@@ -18,6 +19,14 @@ def sample(direction="yukari", session="2026-12-07"):
             "forecasts": [{"symbol": "AAPL", "asset_group": "ABD_HISSE", "as_of": session,
                            "source": "yahoo_chart_daily", "direction": direction, "close": 100,
                            "method": "momentum", "history_sha256": "a"*64, "investment_advice": False}]}
+
+
+def score(**changes):
+    row = {"symbol": "AAPL", "issuer_id": "0000320193", "model_version": "test",
+           "score_type": "full", "score": 90, "coverage_pct": 100, "confidence": "high",
+           "risk_flags": [], "score_source": "fixture:score", "ranking_eligible": True,
+           "decision_eligible": True}
+    return dict(row, **changes)
 
 
 def decision(**changes):
@@ -36,6 +45,7 @@ class ForwardClosingTests(unittest.TestCase):
         self.path = Path(self.tmp.name) / "forward.jsonl"
 
     def run_with(self, report=None, **kwargs):
+        kwargs.setdefault("scores", [score()])
         return execute(self.path, NOW, "acceptance", market=lambda _: report or sample(), **kwargs)
 
     def test_first_close_writes_shadow_decision_and_run_proof(self):
@@ -43,23 +53,28 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertEqual(result["status"], "BAŞARILI")
         self.assertEqual(result["new_shadow_count"], 1)
         rows, _ = read(self.path)
-        self.assertEqual([r["kind"] for r in rows], ["shadow_prediction", "decision", "closing_run"])
+        self.assertEqual([r["kind"] for r in rows], ["shadow_prediction", "score_snapshot", "decision", "closing_run"])
         self.assertEqual(result["shadow_hashes"], [rows[0]["hash"]])
         self.assertEqual(result["journal_head"], rows[-1]["hash"])
         self.assertEqual(rows[0]["entry_rule"], PENDING_PRICE_RULE)
         self.assertEqual(rows[0]["entry_price_status"], "pending")
         self.assertNotIn("entry_price", rows[0])
         self.assertEqual(rows[0]["decision_weight"], 0)
-        self.assertTrue(rows[1]["research_hypothesis"])
+        self.assertEqual(result["snapshot_hashes"], [rows[1]["hash"]])
+        self.assertEqual(rows[1]["horizons_sessions"], [21, 63, 126])
+        self.assertIsNone(rows[1]["target_price"])
+        self.assertTrue(rows[2]["research_hypothesis"])
         self.assertFalse(rows[1]["investment_order"])
 
-    def test_zero_shadow_abstention_and_stale_quote_fail_without_create(self):
-        for sample_row in (sample("kararsiz"), sample(session="2026-12-04")):
+    def test_zero_shadows_or_missing_scores_fail_without_create(self):
+        for sample_row in (dict(sample(), forecasts=[]), sample(session="2026-12-04")):
             with self.subTest(sample_row=sample_row):
                 result = self.run_with(sample_row)
                 self.assertEqual(result["status"], "BAŞARISIZ")
                 self.assertEqual(result["new_shadow_count"], 0)
                 self.assertFalse(self.path.exists())
+        self.assertEqual(self.run_with(scores=[])["status"], "BAŞARISIZ")
+        self.assertFalse(self.path.exists())
 
     def test_fixture_and_nonzero_decision_weight_cannot_count(self):
         for wrong in (dict(sample(), mode="historical_fixture"), dict(sample(), decision_weight=1)):
@@ -97,7 +112,7 @@ class ForwardClosingTests(unittest.TestCase):
     def test_append_correction_preserves_previous_bytes_and_detects_tampering(self):
         self.run_with(decisions=[decision()])
         before = self.path.read_bytes()
-        original = read(self.path)[0][1]
+        original = read(self.path)[0][2]
         correction = append_correction(self.path, original["hash"], decision(target_price=120),
                           recorded_at="2026-12-08T14:00:00+00:00", reason="public input corrected")
         self.assertTrue(self.path.read_bytes().startswith(before))
@@ -106,20 +121,70 @@ class ForwardClosingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             read(self.path)
 
+    def test_abstention_and_spy_are_observations_and_very_low_snapshot_for_every_company(self):
+        report = sample("kararsiz")
+        report["forecasts"].append(dict(report["forecasts"][0], symbol="SPY", asset_group="benchmark"))
+        listed = score(symbol="MSFT", issuer_id="0000789019", score_type="preliminary",
+                       confidence="very_low", decision_eligible=False, ranking_eligible=False)
+        proof = self.run_with(report, scores=[score(), listed])
+        self.assertEqual(proof["status"], "BAŞARILI")
+        self.assertEqual(proof["undecided_count"], 2)
+        self.assertEqual(proof["new_shadow_count"], 2)
+        self.assertEqual(proof["score_snapshot_count"], 2)
+        self.assertEqual(proof["shadow_universe_symbols"], ["AAPL", "MSFT", "SPY"])
+        self.assertEqual(proof["missing_shadow_symbols"], ["MSFT"])
+        self.assertTrue(proof["decision_input_missing"])
+        events, _ = read(self.path)
+        flags = next(e for e in events if e.get("symbol") == "MSFT")
+        self.assertFalse(flags["decision_eligible"])
+        self.assertFalse(flags["ranking_eligible"])
+        self.assertEqual(flags["entry_rule"], PENDING_PRICE_RULE)
+        self.assertTrue(any(e.get("benchmark") for e in events))
+
+    def test_explicit_offline_bypass_does_not_open_live_launch_gate(self):
+        earlier = datetime.fromisoformat("2026-12-04T23:00:00+00:00")
+        fixture = dict(sample(session="2026-12-04"), mode="dry_run",
+                       generated_at_utc="2026-12-04T23:00:02+00:00")
+        live = execute(self.path, earlier, "prerelease", scores=[score()],
+                       market=lambda _: self.fail("live source called before launch"))
+        self.assertEqual(live["status"], "ATLANDI")
+        self.assertFalse(self.path.exists())
+        dry = execute(self.path, earlier, "isolated-dry", scores=[score()],
+                      market=lambda _: fixture, dry_run=True)
+        self.assertEqual(dry["mode"], "dry_run")
+        self.assertEqual(dry["status"], "BAŞARILI")
+        self.assertEqual(dry["score_snapshot_count"], 1)
+
+    def test_approved_review_requires_matched_existing_score(self):
+        good = {"review_complete": True, "approved": True, "review_source": "fixture",
+                "decisions": [decision()]}
+        result = self.run_with(manual_reviews=[good])
+        self.assertEqual(result["decision_count"], 1)
+        self.assertEqual(result["approved_review_decisions"], [decision()])
+        self.assertFalse(result["decision_input_missing"])
+
+    def test_default_archives_project_560_scores_without_new_fundamental_claim(self):
+        roster = load_scores()
+        self.assertEqual(len(roster), 560)
+        self.assertEqual(sum(r["confidence"] == "very_low" for r in roster), 95)
+        self.assertEqual(sum(r["score_type"] == "full" for r in roster), 8)
+        self.assertEqual(len({r["issuer_id"] for r in roster}), 560)
+        self.assertNotIn("SPY", [r["symbol"] for r in roster])
+
     def test_production_adapter_retries_without_fetching_valid_symbol_again(self):
-        fresh = [{"date": "2026-12-07", "close": 100}]
-        stale = [{"date": "2026-12-04", "close": 90}]
-        with patch("scripts.forward_closing.pilot.DEFAULT_WATCH", {"ABD_HISSE": {"AAPL": "aapl.us"}}), \
-             patch("scripts.forward_closing.pilot.fetch_yahoo_chart", side_effect=[stale, fresh]) as get, \
-             patch("scripts.forward_closing.pilot.fetch_prices", return_value=stale), \
-             patch("scripts.forward_closing.pilot.signal", return_value={"direction": "yukari"}):
-            delays = []
-            result = collect(NOW, retry_delays=(1, 5, 15), sleep_fn=delays.append,
-                             clock=lambda: datetime.fromisoformat(SEEN))
-            self.assertEqual(delays, [1])
-            self.assertEqual(get.call_count, 2)
-            self.assertEqual(result["pending_symbols"], {})
-            self.assertEqual(len(result["forecasts"]), 1)
+        attempts = []
+        def fetch(symbol, session):
+            attempts.append(symbol)
+            if symbol == "AAPL" and attempts.count("AAPL") == 1:
+                raise ValueError("missing")
+            return {"symbol": symbol, "as_of": session}
+        delays = []
+        result = collect(NOW, ["AAPL", "SPY"], retry_delays=(1, 5, 15), sleep_fn=delays.append,
+                         clock=lambda: datetime.fromisoformat(SEEN), fetch=fetch, max_workers=1, pace_seconds=0)
+        self.assertEqual(delays, [1])
+        self.assertEqual(attempts, ["SPY", "AAPL", "AAPL"])
+        self.assertEqual(result["pending_symbols"], {})
+        self.assertEqual(len(result["forecasts"]), 2)
 
 
 if __name__ == "__main__":

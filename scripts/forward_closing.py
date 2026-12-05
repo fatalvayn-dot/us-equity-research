@@ -1,70 +1,149 @@
-"""Use bounded existing public chart adapters only on an eligible US closing run."""
+"""Bounded public-data writer for every verified US score plus SPY."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from hashlib import sha256
 from http.client import HTTPException
 import json
+import math
 from pathlib import Path
-from time import sleep
+from threading import Lock
+from time import monotonic, sleep
+from urllib.error import HTTPError
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 
 from scripts import market_radar_pilot as pilot
-from equity_research.forward_closing import closing_run, digest, utc, NY
+from scripts.forward_score_input import load_scores
+from equity_research.forward_closing import closing_run, utc, NY
 
 
-def collect(now, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=None):
-    # Current completed bar only. Some sources deliberately omit today's bar;
-    # try the next source when they do, not only on a transport exception.
+def fetch_market_observation(symbol, session, timeout=7):
+    provider_symbol = symbol.replace(".", "-")
+    endpoint = "https://query1.finance.yahoo.com/v8/finance/chart/"
+    url = endpoint + quote(provider_symbol, safe="") + "?range=3mo&interval=1d&includePrePost=false"
+    request = Request(url, headers={"User-Agent": pilot.UA, "Accept": "application/json"})
+    with urlopen(request, timeout=timeout) as response:
+        raw = response.read(1_000_000)
+    chart = json.loads(raw)["chart"]
+    if chart.get("error") is not None or len(chart["result"]) != 1:
+        raise ValueError("no unambiguous daily market series")
+    result = chart["result"][0]
+    meta = result["meta"]
+    kind = "ETF" if symbol == "SPY" else "EQUITY"
+    if (meta.get("symbol") != provider_symbol or meta.get("currency") != "USD"
+            or meta.get("instrumentType") != kind or meta.get("exchangeTimezoneName") != "America/New_York"
+            or meta.get("dataGranularity") != "1d"):
+        raise ValueError("listing identity or quote definition does not match")
+    timestamps = result["timestamp"]
+    adjusted = result["indicators"]["adjclose"][0]["adjclose"]
+    closes = result["indicators"]["quote"][0]["close"]
+    if len(timestamps) != len(adjusted) or len(timestamps) != len(closes):
+        raise ValueError("daily quote and adjusted series are not aligned")
+    history = []
+    for stamp, raw_close, adjusted_close in zip(timestamps, closes, adjusted):
+        if type(stamp) is not int:
+            raise ValueError("invalid market timestamp")
+        day = datetime.fromtimestamp(stamp, NY).date().isoformat()
+        if day > session:
+            raise ValueError("future daily quote in current report")
+        if type(adjusted_close) not in (int, float) or not math.isfinite(adjusted_close) or adjusted_close <= 0:
+            continue
+        history.append({"date": day, "close": adjusted_close})
+    if not history or history[-1]["date"] != session:
+        raise ValueError("current regular-session adjusted close not observed")
+    raw_close = closes[-1]
+    if type(raw_close) not in (int, float) or not math.isfinite(raw_close) or raw_close <= 0:
+        raise ValueError("current observed close unavailable")
+    signal = pilot.signal(history)
+    return dict(signal, symbol=symbol, source="yahoo_chart_daily",
+                asset_group="benchmark" if symbol == "SPY" else "ABD_HISSE",
+                close=raw_close, history_sha256=sha256(raw).hexdigest())
+
+
+def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=None,
+            fetch=None, max_workers=12, pace_seconds=0.20):
+    """Only missing symbols are retried; use one bounded public-provider lane."""
     clock = clock or (lambda: datetime.now(timezone.utc))
+    fetch = fetch or fetch_market_observation
     session = now.astimezone(NY).date().isoformat()
-    universe = pilot.DEFAULT_WATCH["ABD_HISSE"]
+    pending = {symbol: [] for symbol in symbols}
     forecasts = {}
-    pending = {}
-    for delay in (0, *retry_delays):
-        if delay:
-            sleep_fn(delay)
-        for symbol, stooq_symbol in universe.items():
-            if symbol in forecasts:
-                continue
-            attempts = []
-            adapters = (
-                ("yahoo_chart_daily", lambda: pilot.fetch_yahoo_chart(symbol)),
-                ("stooq_daily", lambda: pilot.fetch_prices(stooq_symbol)),
-            )
-            for source, fetch in adapters:
-                try:
-                    history = fetch()
-                    if not history or history[-1]["date"] != session:
-                        raise ValueError("stale_or_future_session")
-                    row = pilot.signal(history)
-                except (ValueError, KeyError, TypeError, OSError, HTTPException) as exc:
-                    attempts.append({"source": source, "reason": type(exc).__name__})
-                    continue
-                forecasts[symbol] = dict(row, symbol=symbol, source=source, asset_group="ABD_HISSE",
-                                         history_sha256=digest(history))
-                pending.pop(symbol, None)
+    gate = Lock()
+    next_slot, cooldown = 0.0, 0.0
+    cutoff = monotonic() + 31 * 60
+
+    def single(symbol):
+        nonlocal next_slot, cooldown
+        with gate:
+            earliest = max(next_slot, cooldown)
+            if earliest >= cutoff or monotonic() >= cutoff:
+                return symbol, None, "run_budget_pending"
+            wait = earliest - monotonic()
+            if wait > 0:
+                sleep_fn(wait)
+            next_slot = monotonic() + pace_seconds
+        try:
+            return symbol, fetch(symbol, session), None
+        except HTTPError as exc:
+            if exc.code == 429:
+                with gate:
+                    cooldown = max(cooldown, monotonic() + 30)
+            return symbol, None, f"http_{exc.code}"
+        except (OSError, KeyError, TypeError, ValueError, IndexError, HTTPException):
+            return symbol, None, "source_or_current_observation_unavailable"
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        for delay in (0, *retry_delays):
+            if delay:
+                if monotonic() + delay >= cutoff:
+                    break
+                sleep_fn(delay)
+            remaining = tuple(sorted(pending, key=lambda s: (s != "SPY", s)))
+            for symbol, result, failure in pool.map(single, remaining):
+                if result is not None:
+                    forecasts[symbol] = result
+                    pending.pop(symbol, None)
+                else:
+                    pending[symbol].append(failure)
+            if not pending:
                 break
-            else:
-                pending[symbol] = attempts
-        if not pending:
-            break
     return {"generated_at_utc": clock().isoformat(), "mode": "live_attempt", "decision_weight": 0,
             "forecasts": list(forecasts.values()), "pending_symbols": pending}
 
 
-def execute(journal, now, run_id, *, decisions=(), market=None):
+def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False):
     now = utc(now)
-    market = market or collect
     last = {}
-    def report():
-        last.update(market(now))
+    def report(symbols):
+        if dry_run and market is None:
+            raise ValueError("offline dry run requires an explicit synthetic market source")
+        last.update(collect(now, symbols) if market is None else market(now))
         return last
     try:
-        result = closing_run(journal, now, report, decisions=decisions, run_id=run_id)
+        result = closing_run(journal, now, report, decisions=decisions, run_id=run_id, scores=scores,
+                             manual_reviews=manual_reviews, dry_run=dry_run)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc),
-                  "session": now.astimezone(NY).date().isoformat(), "new_shadow_count": 0}
+                  "session": now.astimezone(NY).date().isoformat(), "new_shadow_count": 0,
+                  "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],
+                  "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0}
     if last.get("pending_symbols"):
         result["pending_symbols"] = last["pending_symbols"]
     return result
+
+
+def available_reviewed_document(path, session, schema, entries):
+    if not path or not path.is_file():
+        return [], "no_approved_current_session_decisions"
+    try:
+        evidence = json.loads(path.read_text(encoding="utf-8"))
+        if (evidence["schema"] != schema or evidence["session"] != session or evidence["reviewed"] is not True
+                or not isinstance(evidence[entries], list)):
+            raise ValueError("current-session reviewed evidence is required")
+        return evidence[entries], "reviewed_input"
+    except (ValueError, KeyError, TypeError, OSError):
+        return [], "reviewed_input_invalid_or_stale"
 
 
 def main():
@@ -72,29 +151,49 @@ def main():
     parser.add_argument("--journal", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
-    parser.add_argument("--decisions", type=Path, help="Optional reviewed decision evidence; never synthesized")
+    parser.add_argument("--score-input", type=Path, help="Already validated scored US roster; default is checksummed v3 evidence")
+    parser.add_argument("--decisions", type=Path, help="Optional current reviewed decision evidence; never synthesized")
+    parser.add_argument("--manual-reviews", type=Path, help="Optional actual completed and approved top-20 review records")
+    parser.add_argument("--decision-output", type=Path, help="Write reviewed decision file only if validated approved inputs yield records")
+    parser.add_argument("--dry-run-report", type=Path, help="Explicit, offline synthetic market data only")
+    parser.add_argument("--dry-run-clock", help="Synthetic timezone-aware observation clock")
     args = parser.parse_args()
-    now = datetime.now(timezone.utc)
+    dry = bool(args.dry_run_report)
+    if dry != bool(args.dry_run_clock) or (dry and not args.score_input):
+        parser.error("dry run requires fixture, clock, and explicitly supplied fixture score input")
+    if dry and (args.decisions or args.manual_reviews or args.decision_output or args.journal.exists()
+                or not args.journal.name.startswith("dry-run-") or not args.out.name.startswith("dry-run-")):
+        parser.error("dry run requires an isolated new dry-run journal/proof and cannot consume or emit decisions")
+    now = utc(args.dry_run_clock) if dry else datetime.now(timezone.utc)
     session = now.astimezone(NY).date().isoformat()
-    decisions = []
-    decision_feed_status = "no_approved_current_session_decisions"
-    if args.decisions and args.decisions.is_file():
-        try:
-            evidence = json.loads(args.decisions.read_text(encoding="utf-8"))
-            if (evidence["schema"] != "us-forward-reviewed-decisions-v1"
-                    or evidence["session"] != session or evidence["reviewed"] is not True):
-                raise ValueError("reviewed decision evidence is not from current session")
-            decisions = evidence["decisions"]
-            if not isinstance(decisions, list):
-                raise ValueError("reviewed decisions are not a list")
-            decision_feed_status = "reviewed_input"
-        except (ValueError, KeyError, TypeError, OSError):
-            decisions = []
-            decision_feed_status = "reviewed_input_invalid_or_stale"
-    result = execute(args.journal, now, args.run_id, decisions=decisions)
-    result["decision_feed_status"] = decision_feed_status
+    decisions, feed = available_reviewed_document(args.decisions, session, "us-forward-reviewed-decisions-v1", "decisions")
+    manual, review_feed = available_reviewed_document(args.manual_reviews, session, "us-forward-reviewed-top20-v1", "reviews")
+    market = None
+    if dry:
+        fixture = json.loads(args.dry_run_report.read_bytes())
+        if fixture.get("mode") not in ("synthetic_dry_run_fixture", "dry_run"):
+            parser.error("not a synthetic closing fixture")
+        market = lambda _: dict(fixture, mode="dry_run")
+    try:
+        scores = load_scores(args.score_input)
+        result = execute(args.journal, now, args.run_id, scores=scores, decisions=decisions,
+                         manual_reviews=manual, market=market, dry_run=dry)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        result = {"status": "BAŞARISIZ", "reason": str(exc), "session": session, "new_shadow_count": 0,
+                  "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],
+                  "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0}
+    result["mode"] = "dry_run" if dry else "live"
+    result["decision_feed_status"] = feed
+    result["manual_review_feed_status"] = review_feed
+    result.setdefault("decision_input_missing", not (decisions or manual))
+    approved = result.pop("approved_review_decisions", [])
+    if args.decision_output and approved and result["status"] == "BAŞARILI":
+        document = dict(schema="us-forward-reviewed-decisions-v1", session=session, reviewed=True, decisions=approved)
+        args.decision_output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        result["reviewed_decision_file_count"] = len(approved)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(result, ensure_ascii=False))
+    print(json.dumps({key: result[key] for key in ("status", "mode", "new_shadow_count", "score_snapshot_count",
+                                                 "decision_count", "undecided_count")}, ensure_ascii=False))
     return 2 if result["status"] == "BAŞARISIZ" else 0
 
 
