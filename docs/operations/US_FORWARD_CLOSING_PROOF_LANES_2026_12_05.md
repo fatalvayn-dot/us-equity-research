@@ -6,8 +6,7 @@ yapmaz. GitHub provası `us-forward-ledger-dryrun:runs/<id>/` altında
 `journal.jsonl` ve `proof.json` yazar. Hash zincirini, uzak dry dalının
 commit'ini ve değişmeyen canlı dal SHA'sını doğrulayınca aynı klasöre
 `verification.json` ekler. Kanıt artefaktı `us-close-forward-dryrun-proof`.
-6 Aralık 2026 12.20 Türkiye saati ilk prova; 7 Aralık 12.20'deki ikinci
-prova yalnız 6–7 Aralık zaman damgalı ve hash ile doğrulanmış makbuz
+6 Aralık 2026 12.20 Türkiye saati ilk prova; 7 Aralık 12.20 ve 16.20'deki iki tekrar yuvası yalnız 6–7 Aralık zaman damgalı ve hash ile doğrulanmış makbuz
 yoksa çalışır. İkisi de 2026 ile sınırlandırılmıştır.
 PR testinde yalnız geçici dosyalar kullanılır; bu GitHub yazma kanıtı değildir.
 Canlı dal `us-forward-ledger`, canlı kapanışın normal ilk zaman kapısını korur.

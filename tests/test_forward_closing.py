@@ -250,5 +250,28 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertEqual(len(result["forecasts"]), 2)
 
 
+    def test_provider_403_stops_unscheduled_symbols_and_never_retries(self):
+        from urllib.error import HTTPError
+        from scripts.forward_closing import collect
+        calls, sleeps = [], []
+        def get(symbol, session):
+            calls.append(symbol)
+            raise HTTPError("https://example.com", 403, "forbidden", {}, None)
+        result = collect(NOW, ["AAPL", "SPY"], retry_delays=(1, 5), sleep_fn=sleeps.append,
+                         clock=lambda: datetime.fromisoformat(SEEN), fetch=get, max_workers=1, pace_seconds=0)
+        self.assertEqual(calls, ["SPY"])
+        self.assertEqual(sleeps, [])
+        self.assertEqual(result["pending_symbols"]["SPY"], ["http_403"])
+        self.assertEqual(result["pending_symbols"]["AAPL"], ["provider_halted_http_403"])
+
+    def test_retry_after_supports_numeric_and_http_date(self):
+        from scripts.forward_closing import provider_retry_after
+        now = datetime.fromisoformat("2026-12-07T23:00:00+00:00")
+        self.assertEqual(provider_retry_after("90", now), 90)
+        self.assertEqual(provider_retry_after("Mon, 07 Dec 2026 23:02:00 GMT", now), 120)
+        self.assertEqual(provider_retry_after("malformed", now), 30)
+
+
+
 if __name__ == "__main__":
     unittest.main()

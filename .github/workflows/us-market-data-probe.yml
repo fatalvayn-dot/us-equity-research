@@ -1,0 +1,71 @@
+name: US market data preflight probe
+on:
+  schedule:
+    # 13:10 Istanbul, 6 and 7 December; last completed US session at each check.
+    - cron: '10 10 6,7 12 *'
+    # 00:35 Istanbul on 8 December, after the 7 December New York close.
+    - cron: '35 21 7 12 *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/us-market-data-probe.yml'
+      - 'scripts/us_market_data_probe.py'
+      - 'tests/test_us_market_data_probe.py'
+      - 'scripts/forward_score_input.py'
+      - 'src/equity_research/forward_closing.py'
+permissions:
+  contents: read
+concurrency:
+  group: us-market-data-preflight
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify probe offline, no provider request
+        env:
+          PYTHONPATH: src:.
+        run: python -m unittest discover -s tests -p test_us_market_data_probe.py -v
+  probe:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Observe live public sources, never touch the journal
+        env:
+          PYTHONPATH: src:.
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            today="$(date -u +%F)"
+            if [[ "$today" != '2026-12-06' && "$today" != '2026-12-07' ]]; then
+              echo '2026 ilk kapanış öncesi zamanlı sonda penceresi dışında.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          exit_code=0
+          python -m scripts.us_market_data_probe --out market-probe.json || exit_code=$?
+          if [ -s market-probe.json ]; then
+            jq -r '"Durum: \(.status) · Beklenen seans: \(.expected_session) · \(.successful_count)/\(.requested_count) (%\(.coverage_pct)) · SPY: \(.spy_ok)"' market-probe.json >> "$GITHUB_STEP_SUMMARY"
+            jq -r '.rows[]? | .symbol as $symbol | .attempts[] | [$symbol,.source,(.http_status // "-"),(.last_bar_date // "-"),(.status // "-"),(.latency_ms // "-"),(.session_lag // "-")] | @tsv' market-probe.json | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$exit_code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-market-data-probe
+          path: market-probe.json
+          if-no-files-found: ignore
