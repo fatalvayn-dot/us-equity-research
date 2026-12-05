@@ -56,3 +56,9 @@ Canlı Google Finance ve SEC kimlik kanıtı ile güncel resmi liste yalnız kay
 [Doğrulama ve keşif kanıtı](../evidence/us500-google-frontier-pass03-2026-12-05.json). 65 yeni iz ve bir geçici kaynak hatası işlendi. **62** yeni araştırma adayı, birikimli **358** aday ve değişmeyen 101 puan kaydı. Yeni puan, uygunluk veya alım onayı yok. Dışarıda kalanlar: 4; nedenler: entity_type_review: 3, alcohol_or_tobacco_activity_review: 1.
 
 Yeni kuyruk **76 ham iz**: 67 doğrulanan aday sayfalarından, 9 farklı sektörlerden seçilen 20 mevcut Google Finance şirket sayfasından. Yeni keşif SEC/Nasdaq dizininden yapılmadı; bu dizinler yalnız kimlik ve aktif adi hisse kontrolündeydi. Sıradaki çalışmada üç geçmiş paketi birlikte tekilleştir; sadece geçici kaynak hataları ayrı ele alınabilir.
+
+## 5 Aralık 2026: ABD genişletme paketi 4
+
+[Kaynak izleri ve doğrulama](../evidence/us500-google-frontier-pass04-2026-12-05.json). 76 yeni izden **65** araştırma adayı doğrulandı; birikimli **423 aday**, puanlı şirket sayısı **101**. 11 kayıt dışarıda: bank_or_insurance_policy: 7, entity_type_review: 3, investment_vehicle_or_activity_review: 1. Puan veya alım onayı eklenmedi.
+
+Sonraki kuyruk **72 ham iz**: 70 yeni aday sayfalarından, 2 farklı sektörlerden 14 mevcut Google Finance şirket sayfasından. SEC ve Nasdaq Trader yalnız doğrulama kanıtı olarak kullanıldı. Geçmiş paketler ve mevcut puanlar değişmedi.
