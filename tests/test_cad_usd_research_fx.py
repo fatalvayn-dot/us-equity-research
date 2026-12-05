@@ -62,7 +62,7 @@ class CadUsdFxTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 quote_date_pe(**args, spot=invalid)
-        args["eps_available_on"] = date(2026, 3, 17)
+        args["eps_available_on"] = PRICE  # no time proof for a same-date EPS
         with self.assertRaises(ValueError):
             quote_date_pe(**args, spot=CadPerUsdFx(SPOT, D("1.4"), None, PRICE, BANK))
 

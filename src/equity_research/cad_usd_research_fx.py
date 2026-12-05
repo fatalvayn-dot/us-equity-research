@@ -109,7 +109,7 @@ def quote_date_pe(*, symbol: str, earnings_symbol: str, price_usd: Decimal,
             or not price_usd.is_finite() or price_usd <= 0
             or native_eps.currency != "CAD" or native_eps.concept != "diluted_eps"
             or native_eps.start is None or not 350 <= (native_eps.end - native_eps.start).days <= 380
-            or native_eps.value <= 0 or not native_eps.end < eps_available_on <= price_date):
+            or native_eps.value <= 0 or not native_eps.end < eps_available_on < price_date):
         raise ValueError("verified, comparable, already-published native annual EPS and quote required")
     if spot.kind != SPOT or spot.end != price_date:
         raise ValueError("official daily quote-date spot required; no older-date or annual fallback")
