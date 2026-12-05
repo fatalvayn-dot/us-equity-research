@@ -3,6 +3,7 @@ from datetime import datetime
 from pathlib import Path
 import json
 import unittest
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
@@ -139,6 +140,42 @@ class MarketDataProbeTests(unittest.TestCase):
         self.assertEqual((report["status"], report["successful_count"]), ("pass", 13))
         self.assertEqual(report["halted_providers"], {"stooq_daily": "access_challenge"})
         self.assertEqual(sum("stooq" in url for url in attempts), 1)
+
+    def test_live_fetcher_same_sample_requires_spy_and_adjusted_path(self):
+        expected, _ = m.completed_session(TIME)
+        symbols = m.sample_symbols(scores()["scores"])
+        for unavailable, status in (("SPY", "fail"), ("AAPL", "pass")):
+            calls = []
+            def live_fetch(symbol, session):
+                calls.append((symbol, session))
+                if symbol == unavailable:
+                    raise ValueError("current adjusted close unavailable")
+            with patch.object(m, "fetch_market_observation", live_fetch):
+                r = m.live_compatibility(symbols, expected, wait=lambda _: None)
+            self.assertEqual((r["status"], r["successful_count"], r["spy_ok"]),
+                             (status, 12, unavailable != "SPY"))
+            self.assertEqual(calls, [(symbol, "2026-12-04") for symbol in symbols])
+            self.assertEqual(r["rows"][symbols.index(unavailable)]["status"],
+                             "live_series_unavailable")
+
+    def test_live_provider_denial_halts_both_probe_lanes(self):
+        expected, _ = m.completed_session(TIME)
+        symbols = m.sample_symbols(scores()["scores"])
+        for code, reason in ((403, "forbidden"), (429, "rate_limited")):
+            def denied(symbol, session):
+                raise HTTPError("https://example.test", code, "denied", None, None)
+            with patch.object(m, "fetch_market_observation", side_effect=denied) as live:
+                r = m.live_compatibility(symbols, expected, wait=lambda _: None)
+                live.assert_called_once_with("SPY", "2026-12-04")
+            self.assertEqual(r["halted_reason"], reason)
+            self.assertEqual(r["rows"][0]["http_status"], code)
+            def raw(url, timeout):
+                self.assertIn("stooq", url)
+                return 200, stooq()
+            d = m.probe(scores(), now=TIME, fetch=raw, wait=lambda _: None,
+                        initial_halted={m.SOURCES[0]: r["halted_reason"]})
+            self.assertEqual(d["status"], "pass")
+            self.assertEqual(r["status"], "fail")
 
     def test_11_of_13_fails_and_retry_is_provider_budgeted(self):
         attempts = []

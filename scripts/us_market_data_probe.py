@@ -16,6 +16,7 @@ from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 from equity_research.forward_closing import CALENDAR_SOURCE, NY, close_for, utc
 from scripts.forward_score_input import ROOT, load_score_input
+from scripts.forward_closing import fetch_market_observation
 
 PINS = ("SPY", "AAPL", "MSFT")
 SOURCES = ("yahoo_chart_daily", "stooq_daily")
@@ -213,11 +214,50 @@ def _decode(source, symbol, status, raw, now, expected):
     return dict(row, status="stale")
 
 
-def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotonic, timeout=12):
+def live_compatibility(symbols, expected, *, fetch=None, wait=sleep, clock=monotonic):
+    """Use the actual closing fetcher, with one request per symbol and no writes."""
+    fetch = fetch or fetch_market_observation
+    session = expected.isoformat()
+    rows = []
+    halted = None
+    for symbol in symbols:
+        row = {"symbol": symbol, "source": SOURCES[0], "http_status": None,
+               "last_bar_date": None, "latency_ms": None}
+        if halted:
+            rows.append(dict(row, status="not_attempted_provider_halted", blocked_by=halted))
+            continue
+        start = clock()
+        try:
+            fetch(symbol, session)
+            row.update(status="ok", http_status=200, last_bar_date=session)
+        except HTTPError as error:
+            state = HTTP_SEMANTICS.get(error.code, "provider_http_error")
+            row.update(status=state, http_status=error.code)
+            if state in STOP_STATES:
+                halted = state
+            error.close()
+        except TimeoutError:
+            row.update(status="timeout")
+        except (OSError, ValueError, TypeError, KeyError, IndexError, HTTPException) as error:
+            # Only the live fetcher decides compatibility; never substitute a raw bar.
+            row.update(status="live_series_unavailable", error_type=type(error).__name__)
+        row["latency_ms"] = round((clock() - start) * 1000, 2)
+        rows.append(row)
+        if not halted:
+            wait(0.20)
+    good = sum(row["status"] == "ok" for row in rows)
+    spy_ok = any(row["symbol"] == "SPY" and row["status"] == "ok" for row in rows)
+    return {"status": "pass" if spy_ok and good * 10 >= 9 * len(rows) else "fail",
+            "successful_count": good, "requested_count": len(rows),
+            "coverage_pct": round(100 * good / len(rows), 2), "spy_ok": spy_ok,
+            "expected_session": session, "halted_reason": halted, "rows": rows}
+
+
+def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotonic, timeout=12, initial_halted=None):
     now = utc(now if now is not None else datetime.now(timezone.utc))
     expected, market_open = completed_session(now)
     symbols = sample_symbols(score_input["scores"])
-    halted = {}
+    halted = dict(initial_halted or {})
     retry_used = set()
     rows = []
     for symbol in symbols:
@@ -278,7 +318,16 @@ def main():
     parser.add_argument("--out", type=Path, help="İsteğe bağlı bağımsız JSON kanıt dosyası")
     args = parser.parse_args()
     try:
-        result = probe(current_score_input())
+        score_input = current_score_input()
+        now = datetime.now(timezone.utc)
+        expected, _ = completed_session(now)
+        live = live_compatibility(sample_symbols(score_input["scores"]), expected)
+        blocked = {SOURCES[0]: live["halted_reason"]} if live["halted_reason"] else None
+        result = probe(score_input, now=now, initial_halted=blocked)
+        result["raw_probe_status"] = result["status"]
+        result["live_compatibility"] = live
+        if live["status"] != "pass":
+            result["status"] = "fail"
     except (ValueError, KeyError, OSError, TypeError) as error:
         result = {"status": "error", "error_type": type(error).__name__,
                   "reason": str(error), "research_only": True}
