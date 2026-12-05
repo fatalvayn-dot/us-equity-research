@@ -9,6 +9,7 @@ from . import forward_closing
 
 from .forward_closing import HORIZONS, NY, PENDING_PRICE_RULE, close_for, digest, utc
 from .shadow_signal_maturity import evaluate_adjusted_shadow
+from .forward_weight_gate import calendar_mature, first_maturity_schedule, weight_report
 
 ROUND_TRIP = Decimal("0.002")
 SAMPLES = 1000
@@ -213,6 +214,7 @@ def report(rows, as_of, evidence=None):
             calendars[day] = [s for s in full if utc(s["close_at"]) <= as_of]
 
     results, comparisons, quintile_reports = [], [], []
+    weight_population = defaultdict(list)
     counts = {
         h: {k: {m: set() for m in ("eligible", "matured_priced", "fully_compared")}
             for k in ("score_snapshot", "decision")}
@@ -278,6 +280,10 @@ def report(rows, as_of, evidence=None):
                                     **compare(gross, spy["return_value"], draw_benchmark(pool, len(decisions)))))
 
         rankable = [r for r in admitted if r["kind"] == "score_snapshot"]
+        if rankable:
+            mature = calendar_mature(published, calendar, horizon)
+            slot = weight_population[(horizon, rankable[0]["kohort_tarihi"])]
+            slot.extend((r, at(r["symbol"]), mature) for r in rankable)
         if len(rankable) >= 5:
             buckets = quintiles(rankable)
             values = []
@@ -315,6 +321,9 @@ def report(rows, as_of, evidence=None):
             "records_are_not_proof_of_statistical_independence": True,
             "etkin_ornek_sayisi": effective,
             "independent_decision_threshold": MIN_INDEPENDENT_DECISIONS,
+            "independent_decision_threshold_scope": "individual_decision_label_research_only",
+            "weight_change_gate": weight_report(weight_population),
+            "first_cohort_maturity_projection": first_maturity_schedule(),
             "independent_decisions_fully_compared": decision_n,
             "independent_decision_threshold_met": {h: n >= MIN_INDEPENDENT_DECISIONS for h, n in decision_n.items()},
             "matured_with_prices": priced,

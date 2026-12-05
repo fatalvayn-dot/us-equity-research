@@ -53,6 +53,9 @@ class ForwardBenchmarkTests(unittest.TestCase):
     def test_no_adjusted_fixture_cannot_be_mature_proof(self):
         r1 = report(snapshots(), "2027-01-05T23:00:00+00:00")
         self.assertEqual(r1["status"], "nothing_matured_yet")
+        self.assertEqual(r1["weight_change_gate"]["by_horizon"]["21"]["overall_score_condition"]["calendar_matured_cohorts"], 0)
+        self.assertFalse(r1["weight_change_gate"]["by_horizon"]["21"]["component_weight_change_eligible"])
+        self.assertEqual(r1["first_cohort_maturity_projection"]["mode"], "calendar_projection_not_maturity_proof")
         r2 = report(snapshots(), CUTOFF)
         self.assertEqual(r2["status"], "market_evidence_missing")
         self.assertEqual(r2["due_count"], 6)
