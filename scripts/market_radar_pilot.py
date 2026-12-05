@@ -247,10 +247,18 @@ def run(fixture=None, prior=None, feed=None):
         headlines = {"status": "unavailable", "items": [], "risk_count": None}
         errors.append({"source": "news", "reason": type(exc).__name__})
     old = json.loads(pathlib.Path(prior).read_text(encoding="utf-8")) if prior else []
-    review = evaluate(old, history)
+    # The legacy close-to-close comparator can start before actual publication.
+    # Keep it for offline fixtures only. Until the live adapter supplies a
+    # verified adjusted series and exchange sessions, no matured live record.
+    review = evaluate(old, history) if fixture else [
+        {"symbol": p.get("symbol"), "as_of": p.get("as_of"),
+         "status": "pending_adjusted_execution_evidence"} for p in old
+    ]
     dated = datetime.now(timezone.utc).isoformat()
     return {"generated_at_utc": dated, "mode": "historical_fixture" if fixture else "live_attempt",
-            "forecast_status": "uncalibrated_research_only", "news": headlines,
+            "forecast_status": "uncalibrated_research_only",
+            "evaluation_mode": "legacy_fixture_only" if fixture else "shadow_pending_adjusted_execution_evidence",
+            "decision_weight": 0, "news": headlines,
             "forecasts": forecasts, "evaluation": review, "errors": errors,
             "coverage": {"forecast_count": len(forecasts), "requested": sum(map(len, DEFAULT_WATCH.values())),
                          "bist": "sample_only" if "ASELS.IS" in coverage else "unavailable",
