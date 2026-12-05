@@ -62,3 +62,11 @@ Yeni kuyruk **76 ham iz**: 67 doğrulanan aday sayfalarından, 9 farklı sektör
 [Kaynak izleri ve doğrulama](../evidence/us500-google-frontier-pass04-2026-12-05.json). 76 yeni izden **65** araştırma adayı doğrulandı; birikimli **423 aday**, puanlı şirket sayısı **101**. 11 kayıt dışarıda: bank_or_insurance_policy: 7, entity_type_review: 3, investment_vehicle_or_activity_review: 1. Puan veya alım onayı eklenmedi.
 
 Sonraki kuyruk **72 ham iz**: 70 yeni aday sayfalarından, 2 farklı sektörlerden 14 mevcut Google Finance şirket sayfasından. SEC ve Nasdaq Trader yalnız doğrulama kanıtı olarak kullanıldı. Geçmiş paketler ve mevcut puanlar değişmedi.
+
+## 5 Aralık 2026: Beşinci ve altıncı ABD aday paketleri
+
+[us500-google-frontier-pass05-2026-12-05](../evidence/us500-google-frontier-pass05-2026-12-05.json): 72 iz, 58 yeni araştırma adayı, birikimli 481, 14 ayrı bekletme.
+
+[us500-google-frontier-pass06-2026-12-05](../evidence/us500-google-frontier-pass06-2026-12-05.json): 28 iz, 21 yeni araştırma adayı, birikimli 502, 7 ayrı bekletme.
+
+500 araştırma adayı eşiği geçildi: birikimli 502. [Benzersiz aday ve kaynak dosyası](../evidence/us-500-research-milestone-2026-12-05.json). Bu, 500 şirketin puanlandığı ya da uygun bulunduğu anlamına gelmez. Sonraki kuyruk 63 ham iz; 101 şirket puanlı.

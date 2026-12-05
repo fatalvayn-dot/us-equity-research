@@ -1,0 +1,2534 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05T09:04:23.648064+00:00",
+  "research_only": true,
+  "milestone": 500,
+  "active_research_candidates": 502,
+  "existing_scored_count": 101,
+  "existing_full_count": 8,
+  "existing_preliminary_count": 93,
+  "new_scores_in_passes_05_06": 0,
+  "milestone_is_not_investment_approval": true,
+  "evidence_sha256": {
+    "data/expansion/us-200-research-roster-2026-12-04.json": "16c8d27669b448aa45708548be88e993cf81adc0a5b663c1653888ddbc7c3e56",
+    "docs/evidence/us500-google-frontier-pass01-2026-12-04.json": "756ba1b97426f463a3809b39dbdd8ab9b431aadcbfc526269c30b434af127ed6",
+    "docs/evidence/us500-google-frontier-pass02-2026-12-05.json": "2758e14807648fb85922ec70463b1d52a64db32d1f415c0375055c631de64758",
+    "docs/evidence/us500-google-frontier-pass03-2026-12-05.json": "6ebbe3e132d54b430adc18bb4ca21e0bb408fae5de1e70b9b933a86f5cab98fd",
+    "docs/evidence/us500-google-frontier-pass04-2026-12-05.json": "3c81082c7be377a3d18c3a58877b78e3dcfc607ad3e9924523d27dfb7ba7686e",
+    "docs/evidence/us500-google-frontier-pass05-2026-12-05.json": "30dab3647716243d53996932cb281621e442ae90f7a6914066cf513cf507355d",
+    "docs/evidence/us500-google-frontier-pass06-2026-12-05.json": "92d7431f69a48eaa09c636da568d550438b569cf39bc531c0a369b9c819a5061"
+  },
+  "next_unverified_leads": 63,
+  "candidates": [
+    {
+      "symbol": "EW",
+      "issuer_id": "0001099800",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ALGM",
+      "issuer_id": "0000866291",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ACLS",
+      "issuer_id": "0001113232",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "VIAV",
+      "issuer_id": "0000912093",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "LSCC",
+      "issuer_id": "0000855658",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "DOCU",
+      "issuer_id": "0001261333",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ECL",
+      "issuer_id": "0000031462",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MPC",
+      "issuer_id": "0001510295",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ZM",
+      "issuer_id": "0001585521",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "INCY",
+      "issuer_id": "0000879169",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "REGN",
+      "issuer_id": "0000872589",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CF",
+      "issuer_id": "0001324404",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "DVN",
+      "issuer_id": "0001090012",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "EOG",
+      "issuer_id": "0000821189",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ES",
+      "issuer_id": "0000072741",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PEG",
+      "issuer_id": "0000788784",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "WEC",
+      "issuer_id": "0000783325",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CAVA",
+      "issuer_id": "0001639438",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "GEHC",
+      "issuer_id": "0001932393",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "VLO",
+      "issuer_id": "0001035002",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "XOM",
+      "issuer_id": "0002115436",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "FCX",
+      "issuer_id": "0000831259",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PTC",
+      "issuer_id": "0000857005",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ITW",
+      "issuer_id": "0000049826",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "HUBB",
+      "issuer_id": "0000048898",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "HAL",
+      "issuer_id": "0000045012",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "XYL",
+      "issuer_id": "0001524472",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TER",
+      "issuer_id": "0000097210",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "EQT",
+      "issuer_id": "0000033213",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "INDI",
+      "issuer_id": "0001841925",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "GLW",
+      "issuer_id": "0000024741",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "LECO",
+      "issuer_id": "0000059527",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "IEX",
+      "issuer_id": "0000832101",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MLM",
+      "issuer_id": "0000916076",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "HON",
+      "issuer_id": "0000773840",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "DOV",
+      "issuer_id": "0000029905",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ED",
+      "issuer_id": "0001047862",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SHW",
+      "issuer_id": "0000089800",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "BIIB",
+      "issuer_id": "0000875045",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ZTS",
+      "issuer_id": "0001555280",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "WMB",
+      "issuer_id": "0000107263",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "KEYS",
+      "issuer_id": "0001601046",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "IDXX",
+      "issuer_id": "0000874716",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "BSX",
+      "issuer_id": "0000885725",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "FTV",
+      "issuer_id": "0001659166",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "EXC",
+      "issuer_id": "0001109357",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "HCA",
+      "issuer_id": "0000860730",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "IBM",
+      "issuer_id": "0000051143",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "WAB",
+      "issuer_id": "0000943452",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PH",
+      "issuer_id": "0000076334",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "DPZ",
+      "issuer_id": "0001286681",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SYK",
+      "issuer_id": "0000310764",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "EIX",
+      "issuer_id": "0000827052",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CARR",
+      "issuer_id": "0001783180",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "APD",
+      "issuer_id": "0000002969",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CMG",
+      "issuer_id": "0001058090",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ULTA",
+      "issuer_id": "0001403568",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "YUM",
+      "issuer_id": "0001041061",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "LNG",
+      "issuer_id": "0000003570",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CNP",
+      "issuer_id": "0001130310",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CE",
+      "issuer_id": "0001306830",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "EMR",
+      "issuer_id": "0000032604",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SLB",
+      "issuer_id": "0000087347",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AZO",
+      "issuer_id": "0000866787",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "FANG",
+      "issuer_id": "0001539838",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "FE",
+      "issuer_id": "0001031296",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "IQV",
+      "issuer_id": "0001478242",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "OTIS",
+      "issuer_id": "0001781335",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "GNRC",
+      "issuer_id": "0001474735",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "LOW",
+      "issuer_id": "0000060667",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MMM",
+      "issuer_id": "0000066740",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "RS",
+      "issuer_id": "0000861884",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "STLD",
+      "issuer_id": "0001022671",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TSCO",
+      "issuer_id": "0000916365",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "OKE",
+      "issuer_id": "0001039684",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CIEN",
+      "issuer_id": "0000936395",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "BKR",
+      "issuer_id": "0001701605",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "HPQ",
+      "issuer_id": "0000047217",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "RPM",
+      "issuer_id": "0000110621",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "COHR",
+      "issuer_id": "0000820318",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PPG",
+      "issuer_id": "0000079879",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "BROS",
+      "issuer_id": "0001866581",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "DLTR",
+      "issuer_id": "0000935703",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CAH",
+      "issuer_id": "0000721371",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "COR",
+      "issuer_id": "0001140859",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PSX",
+      "issuer_id": "0001534701",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "NTRA",
+      "issuer_id": "0001604821",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "NUE",
+      "issuer_id": "0000073309",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ORLY",
+      "issuer_id": "0000898173",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ROST",
+      "issuer_id": "0000745732",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "D",
+      "issuer_id": "0000715957",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SBUX",
+      "issuer_id": "0000829224",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MCK",
+      "issuer_id": "0000927653",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AEP",
+      "issuer_id": "0000004904",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MOS",
+      "issuer_id": "0001285785",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "FMC",
+      "issuer_id": "0000037785",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ENSG",
+      "issuer_id": "0001125376",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "EXP",
+      "issuer_id": "0000918646",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "GGG",
+      "issuer_id": "0000042888",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MLI",
+      "issuer_id": "0000089439",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TREX",
+      "issuer_id": "0001069878",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "NVDA",
+      "issuer_id": "0001045810",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AAPL",
+      "issuer_id": "0000320193",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MSFT",
+      "issuer_id": "0000789019",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "GOOGL",
+      "issuer_id": "0001652044",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AMZN",
+      "issuer_id": "0001018724",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AVGO",
+      "issuer_id": "0001730168",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "META",
+      "issuer_id": "0001326801",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TSLA",
+      "issuer_id": "0001318605",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "LLY",
+      "issuer_id": "0000059478",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MU",
+      "issuer_id": "0000723125",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AMD",
+      "issuer_id": "0000002488",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "JNJ",
+      "issuer_id": "0000200406",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MA",
+      "issuer_id": "0001141391",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ABBV",
+      "issuer_id": "0001551152",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "INTC",
+      "issuer_id": "0000050863",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PLTR",
+      "issuer_id": "0001321655",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CVX",
+      "issuer_id": "0000093410",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CSCO",
+      "issuer_id": "0000858877",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ORCL",
+      "issuer_id": "0001341439",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PG",
+      "issuer_id": "0000080424",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MRK",
+      "issuer_id": "0000310158",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AMAT",
+      "issuer_id": "0000006951",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "HD",
+      "issuer_id": "0000354950",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "GE",
+      "issuer_id": "0000040545",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "LRCX",
+      "issuer_id": "0000707549",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PANW",
+      "issuer_id": "0001327567",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "DELL",
+      "issuer_id": "0001571996",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CAT",
+      "issuer_id": "0000018230",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TXN",
+      "issuer_id": "0000097476",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "RTX",
+      "issuer_id": "0000101829",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CRWD",
+      "issuer_id": "0001535527",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TMO",
+      "issuer_id": "0000097745",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "NFLX",
+      "issuer_id": "0001065280",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AMGN",
+      "issuer_id": "0000318154",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "GEV",
+      "issuer_id": "0001996810",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ANET",
+      "issuer_id": "0001596532",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "LIN",
+      "issuer_id": "0001707925",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "KLAC",
+      "issuer_id": "0000319201",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ADI",
+      "issuer_id": "0000006281",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "GILD",
+      "issuer_id": "0000882095",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "APH",
+      "issuer_id": "0000820313",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "QCOM",
+      "issuer_id": "0000804328",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SNDK",
+      "issuer_id": "0002023554",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MRVL",
+      "issuer_id": "0001835632",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CRM",
+      "issuer_id": "0001108524",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ABT",
+      "issuer_id": "0000001800",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "COP",
+      "issuer_id": "0001163165",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "UNP",
+      "issuer_id": "0000100885",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "DE",
+      "issuer_id": "0000315189",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "NEE",
+      "issuer_id": "0000753308",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "WELL",
+      "issuer_id": "0000766704",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PFE",
+      "issuer_id": "0000078003",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "DHR",
+      "issuer_id": "0000313616",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ACN",
+      "issuer_id": "0001467373",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SCCO",
+      "issuer_id": "0001001838",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "STX",
+      "issuer_id": "0001137789",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TMUS",
+      "issuer_id": "0001283699",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ISRG",
+      "issuer_id": "0001035267",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TJX",
+      "issuer_id": "0000109198",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ETN",
+      "issuer_id": "0001551182",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "LMT",
+      "issuer_id": "0000936468",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "WDC",
+      "issuer_id": "0000106040",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "VRTX",
+      "issuer_id": "0000875320",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "BA",
+      "issuer_id": "0000012927",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "UBER",
+      "issuer_id": "0001543151",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SPGI",
+      "issuer_id": "0000064040",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ADBE",
+      "issuer_id": "0000796343",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "INTU",
+      "issuer_id": "0000896878",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "NOW",
+      "issuer_id": "0001373715",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SNPS",
+      "issuer_id": "0000883241",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CDNS",
+      "issuer_id": "0000813672",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "FTNT",
+      "issuer_id": "0001262039",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "WDAY",
+      "issuer_id": "0001327811",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ADSK",
+      "issuer_id": "0000769397",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ROP",
+      "issuer_id": "0000882835",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MCHP",
+      "issuer_id": "0000827054",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MPWR",
+      "issuer_id": "0001280452",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ON",
+      "issuer_id": "0001097864",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "SWKS",
+      "issuer_id": "0000004127",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "NTAP",
+      "issuer_id": "0001002047",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AKAM",
+      "issuer_id": "0001086222",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "FFIV",
+      "issuer_id": "0001048695",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TYL",
+      "issuer_id": "0000860731",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "AME",
+      "issuer_id": "0001037868",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "JBL",
+      "issuer_id": "0000898293",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "EXPD",
+      "issuer_id": "0000746515",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "JBHT",
+      "issuer_id": "0000728535",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "CHRW",
+      "issuer_id": "0001043277",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "IDCC",
+      "issuer_id": "0001405495",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "JKHY",
+      "issuer_id": "0000779152",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "MANH",
+      "issuer_id": "0001056696",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "BSY",
+      "issuer_id": "0001031308",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "QLYS",
+      "issuer_id": "0001107843",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "BRKR",
+      "issuer_id": "0001109354",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "TECH",
+      "issuer_id": "0000842023",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "UTHR",
+      "issuer_id": "0001082554",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "PODD",
+      "issuer_id": "0001145197",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "NBIX",
+      "issuer_id": "0000914475",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "IONS",
+      "issuer_id": "0000874015",
+      "origin": "us-200-research-roster-2026-12-04.json"
+    },
+    {
+      "symbol": "ACM",
+      "issuer_id": "0000868857",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "ALLE",
+      "issuer_id": "0001579241",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "ARWR",
+      "issuer_id": "0000879407",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "BBIO",
+      "issuer_id": "0001743881",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "BLDR",
+      "issuer_id": "0001316835",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "CEG",
+      "issuer_id": "0001868275",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "CLH",
+      "issuer_id": "0000822818",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "CNM",
+      "issuer_id": "0001856525",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "CORT",
+      "issuer_id": "0001088856",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "CRDO",
+      "issuer_id": "0001807794",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "CVLT",
+      "issuer_id": "0001169561",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "DXCM",
+      "issuer_id": "0001093557",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "FROG",
+      "issuer_id": "0001800667",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "HSY",
+      "issuer_id": "0000047111",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "IBRX",
+      "issuer_id": "0001326110",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "IMVT",
+      "issuer_id": "0001764013",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "IONQ",
+      "issuer_id": "0001824920",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "JCI",
+      "issuer_id": "0000833444",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "LII",
+      "issuer_id": "0001069202",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "LQDA",
+      "issuer_id": "0001819576",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "LSTR",
+      "issuer_id": "0000853816",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "MNKD",
+      "issuer_id": "0000899460",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "MRNA",
+      "issuer_id": "0001682852",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "MSM",
+      "issuer_id": "0001003078",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "MTZ",
+      "issuer_id": "0000015615",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "MWA",
+      "issuer_id": "0001350593",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "NAVN",
+      "issuer_id": "0001639723",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "PWR",
+      "issuer_id": "0001050915",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "RBRK",
+      "issuer_id": "0001943896",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "ROK",
+      "issuer_id": "0001024478",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "RVMD",
+      "issuer_id": "0001628171",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "RVTY",
+      "issuer_id": "0000031791",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "SAIL",
+      "issuer_id": "0002030781",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "SPCX",
+      "issuer_id": "0001181412",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "STE",
+      "issuer_id": "0001757898",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "STRL",
+      "issuer_id": "0000874238",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "TDG",
+      "issuer_id": "0001260221",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "TENB",
+      "issuer_id": "0001660280",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "TMDX",
+      "issuer_id": "0001756262",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "UPS",
+      "issuer_id": "0001090727",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "VRNS",
+      "issuer_id": "0001361113",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "WERN",
+      "issuer_id": "0000793074",
+      "origin": "us500-google-frontier-pass01-2026-12-04.json"
+    },
+    {
+      "symbol": "AHCO",
+      "issuer_id": "0001725255",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "ALAB",
+      "issuer_id": "0001736297",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "ALKS",
+      "issuer_id": "0001520262",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "ALNY",
+      "issuer_id": "0001178670",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "ARCB",
+      "issuer_id": "0000894405",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "AVXL",
+      "issuer_id": "0001314052",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "BMRN",
+      "issuer_id": "0001048477",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "CWST",
+      "issuer_id": "0000911177",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "EXEL",
+      "issuer_id": "0000939767",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "FERG",
+      "issuer_id": "0002011641",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "FIX",
+      "issuer_id": "0001035983",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "FLS",
+      "issuer_id": "0000030625",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "GD",
+      "issuer_id": "0000040533",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "GIS",
+      "issuer_id": "0000040704",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "GRC",
+      "issuer_id": "0000042682",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "ILMN",
+      "issuer_id": "0001110803",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "INFQ",
+      "issuer_id": "0002007825",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "IOVA",
+      "issuer_id": "0001425205",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "KHC",
+      "issuer_id": "0001637459",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "MDLZ",
+      "issuer_id": "0001103982",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "MTD",
+      "issuer_id": "0001037646",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "NKE",
+      "issuer_id": "0000320187",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "NOC",
+      "issuer_id": "0001133421",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "NVAX",
+      "issuer_id": "0001000694",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "OKLO",
+      "issuer_id": "0001849056",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "P",
+      "issuer_id": "0001474432",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "PDSB",
+      "issuer_id": "0001472091",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "POOL",
+      "issuer_id": "0000945841",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "PPSI",
+      "issuer_id": "0001449792",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "QBTS",
+      "issuer_id": "0001907982",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "QXO",
+      "issuer_id": "0001236275",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "RDDT",
+      "issuer_id": "0001713445",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "RGEN",
+      "issuer_id": "0000730272",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "RKLB",
+      "issuer_id": "0001819994",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "ROIV",
+      "issuer_id": "0001635088",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "RSG",
+      "issuer_id": "0001060391",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "RXRX",
+      "issuer_id": "0001601830",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "SJM",
+      "issuer_id": "0000091419",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "SNDR",
+      "issuer_id": "0001692063",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "SRPT",
+      "issuer_id": "0000873303",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "STZ",
+      "issuer_id": "0000016918",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "TNGX",
+      "issuer_id": "0001819133",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "VKTX",
+      "issuer_id": "0001607678",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "VRT",
+      "issuer_id": "0001674101",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "VST",
+      "issuer_id": "0001692819",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "VZ",
+      "issuer_id": "0000732712",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "WCN",
+      "issuer_id": "0001318220",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "WM",
+      "issuer_id": "0000823768",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "YORW",
+      "issuer_id": "0000108985",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "ZBH",
+      "issuer_id": "0001136869",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "EME",
+      "issuer_id": "0000105634",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "FDX",
+      "issuer_id": "0001048911",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "OKTA",
+      "issuer_id": "0001660134",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "PCOR",
+      "issuer_id": "0001611052",
+      "origin": "us500-google-frontier-pass02-2026-12-05.json"
+    },
+    {
+      "symbol": "ABSI",
+      "issuer_id": "0001672688",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "ACAD",
+      "issuer_id": "0001070494",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "ACET",
+      "issuer_id": "0001720580",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "AIN",
+      "issuer_id": "0000819793",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "ALLO",
+      "issuer_id": "0001737287",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "APLD",
+      "issuer_id": "0001144879",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "APP",
+      "issuer_id": "0001751008",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "AQST",
+      "issuer_id": "0001398733",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "ASTS",
+      "issuer_id": "0001780312",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "AWK",
+      "issuer_id": "0001410636",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "AWR",
+      "issuer_id": "0001056903",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "AXSM",
+      "issuer_id": "0001579428",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "BDX",
+      "issuer_id": "0000010795",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "BFLY",
+      "issuer_id": "0001804176",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "BMEA",
+      "issuer_id": "0001840439",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "CAG",
+      "issuer_id": "0000023217",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "CAPR",
+      "issuer_id": "0001133869",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "CELC",
+      "issuer_id": "0001603454",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "CMCSA",
+      "issuer_id": "0001166691",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "CPB",
+      "issuer_id": "0000016732",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "CPNG",
+      "issuer_id": "0001834584",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "CRK",
+      "issuer_id": "0000023194",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "ENVX",
+      "issuer_id": "0001828318",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "EOSE",
+      "issuer_id": "0001805077",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "FDXF",
+      "issuer_id": "0002082247",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "GKOS",
+      "issuer_id": "0001192448",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "GRAL",
+      "issuer_id": "0001699031",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "GRMN",
+      "issuer_id": "0001121788",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "HRL",
+      "issuer_id": "0000048465",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "INSM",
+      "issuer_id": "0001104506",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "IOT",
+      "issuer_id": "0001642896",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "LEN",
+      "issuer_id": "0000920760",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "LUNR",
+      "issuer_id": "0001844452",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "MDB",
+      "issuer_id": "0001441816",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "MDT",
+      "issuer_id": "0001613103",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "MIRM",
+      "issuer_id": "0001759425",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "MSEX",
+      "issuer_id": "0000066004",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "NET",
+      "issuer_id": "0001477333",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "NKTR",
+      "issuer_id": "0000906709",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "NRG",
+      "issuer_id": "0001013871",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "NVCT",
+      "issuer_id": "0001875558",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "OABI",
+      "issuer_id": "0001846253",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "ODFL",
+      "issuer_id": "0000878927",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "ONDS",
+      "issuer_id": "0001646188",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "PMVP",
+      "issuer_id": "0001699382",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "PNR",
+      "issuer_id": "0000077360",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "Q",
+      "issuer_id": "0002058873",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "QMCO",
+      "issuer_id": "0000709283",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "QUBT",
+      "issuer_id": "0001758009",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "RGTI",
+      "issuer_id": "0001838359",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "SAIA",
+      "issuer_id": "0001177702",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "SLDB",
+      "issuer_id": "0001707502",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "SMR",
+      "issuer_id": "0001822966",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "SOUN",
+      "issuer_id": "0001840856",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "TLN",
+      "issuer_id": "0001622536",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "TNC",
+      "issuer_id": "0000097134",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "TTAN",
+      "issuer_id": "0001638826",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "VMI",
+      "issuer_id": "0000102729",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "WCC",
+      "issuer_id": "0000929008",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "WTRG",
+      "issuer_id": "0000078128",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "ZS",
+      "issuer_id": "0001713683",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "CGON",
+      "issuer_id": "0001991792",
+      "origin": "us500-google-frontier-pass03-2026-12-05.json"
+    },
+    {
+      "symbol": "AAON",
+      "issuer_id": "0000824142",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ABCL",
+      "issuer_id": "0001703057",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ABEO",
+      "issuer_id": "0000318306",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ABM",
+      "issuer_id": "0000771497",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ABOS",
+      "issuer_id": "0001576885",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ACRV",
+      "issuer_id": "0001781174",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ADMA",
+      "issuer_id": "0001368514",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ALDX",
+      "issuer_id": "0001341235",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ALT",
+      "issuer_id": "0001326190",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "AMPX",
+      "issuer_id": "0001899287",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "APRE",
+      "issuer_id": "0001781983",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "APVO",
+      "issuer_id": "0001671584",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "AUPH",
+      "issuer_id": "0001600620",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "BBAI",
+      "issuer_id": "0001836981",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "BBNX",
+      "issuer_id": "0001674632",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "BE",
+      "issuer_id": "0001664703",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "BTSG",
+      "issuer_id": "0001865782",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CHTR",
+      "issuer_id": "0001091667",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CHWY",
+      "issuer_id": "0001766502",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CLIR",
+      "issuer_id": "0001434524",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CMPX",
+      "issuer_id": "0001738021",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CNI",
+      "issuer_id": "0000016868",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CRUS",
+      "issuer_id": "0000772406",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CRWV",
+      "issuer_id": "0001769628",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CSX",
+      "issuer_id": "0000277948",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CVNA",
+      "issuer_id": "0001690820",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CWCO",
+      "issuer_id": "0000928340",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "CYTK",
+      "issuer_id": "0001061983",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "DHI",
+      "issuer_id": "0000882184",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "EL",
+      "issuer_id": "0001001250",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ENPH",
+      "issuer_id": "0001463101",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "ETR",
+      "issuer_id": "0000065984",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "FCFS",
+      "issuer_id": "0000840489",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "FLNC",
+      "issuer_id": "0001868941",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "FUL",
+      "issuer_id": "0000039368",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "LHX",
+      "issuer_id": "0000202058",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "LXEO",
+      "issuer_id": "0001907108",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "MBRX",
+      "issuer_id": "0001659617",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "MMED",
+      "issuer_id": "0002062583",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "MSA",
+      "issuer_id": "0000066570",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "NSC",
+      "issuer_id": "0000702165",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "PNW",
+      "issuer_id": "0000764622",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "QSI",
+      "issuer_id": "0001816431",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "RCAT",
+      "issuer_id": "0000748268",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "RCEL",
+      "issuer_id": "0001762303",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "RCKT",
+      "issuer_id": "0001281895",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "RRC",
+      "issuer_id": "0000315852",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "S",
+      "issuer_id": "0001583708",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "SDGR",
+      "issuer_id": "0001490978",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "SEZL",
+      "issuer_id": "0001662991",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "SNOW",
+      "issuer_id": "0001640147",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "SPWR",
+      "issuer_id": "0001838987",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "SRRK",
+      "issuer_id": "0001727196",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "TEM",
+      "issuer_id": "0001717115",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "TTD",
+      "issuer_id": "0001671933",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "TTEK",
+      "issuer_id": "0000831641",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "TWST",
+      "issuer_id": "0001581280",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "TXG",
+      "issuer_id": "0001770787",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "URGN",
+      "issuer_id": "0001668243",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "VFC",
+      "issuer_id": "0000103379",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "VLTO",
+      "issuer_id": "0001967680",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "VSTM",
+      "issuer_id": "0001526119",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "VYGR",
+      "issuer_id": "0001640266",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "XPO",
+      "issuer_id": "0001166003",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "XYZ",
+      "issuer_id": "0001512673",
+      "origin": "us500-google-frontier-pass04-2026-12-05.json"
+    },
+    {
+      "symbol": "AAL",
+      "issuer_id": "0000006201",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "AAOI",
+      "issuer_id": "0001158114",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ABUS",
+      "issuer_id": "0001447028",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ACRS",
+      "issuer_id": "0001557746",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ADPT",
+      "issuer_id": "0001478320",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "AEE",
+      "issuer_id": "0001002910",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "AEHR",
+      "issuer_id": "0001040470",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ALGS",
+      "issuer_id": "0001799448",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ANIK",
+      "issuer_id": "0000898437",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ANVS",
+      "issuer_id": "0001477845",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "AR",
+      "issuer_id": "0001433270",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ARDX",
+      "issuer_id": "0001437402",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "AVAV",
+      "issuer_id": "0001368622",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "BKSY",
+      "issuer_id": "0001753539",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "BLLN",
+      "issuer_id": "0002070849",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "CDNA",
+      "issuer_id": "0001217234",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "CELH",
+      "issuer_id": "0001341766",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "CETX",
+      "issuer_id": "0001435064",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "CGNX",
+      "issuer_id": "0000851205",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "CNTX",
+      "issuer_id": "0001842952",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "CP",
+      "issuer_id": "0000016875",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "CRBU",
+      "issuer_id": "0001619856",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "DAL",
+      "issuer_id": "0000027904",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "DDOG",
+      "issuer_id": "0001561550",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "DPC",
+      "issuer_id": "0002107018",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "EBAY",
+      "issuer_id": "0001065088",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ELF",
+      "issuer_id": "0001600033",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ENB",
+      "issuer_id": "0000895728",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "EWTX",
+      "issuer_id": "0001710072",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "EXE",
+      "issuer_id": "0000895126",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "FGI",
+      "issuer_id": "0001864943",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "FSLR",
+      "issuer_id": "0001274494",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "GNLX",
+      "issuer_id": "0001231457",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "INOD",
+      "issuer_id": "0000903651",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "IPAR",
+      "issuer_id": "0000822663",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "KTOS",
+      "issuer_id": "0001069258",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "LWLG",
+      "issuer_id": "0001325964",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "MLYS",
+      "issuer_id": "0001933414",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "NUVB",
+      "issuer_id": "0001811063",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "NVTS",
+      "issuer_id": "0001821769",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "OCGN",
+      "issuer_id": "0001372299",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "OPEN",
+      "issuer_id": "0001801169",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "PACB",
+      "issuer_id": "0001299130",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "PYPL",
+      "issuer_id": "0001633917",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "RARE",
+      "issuer_id": "0001515673",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "SEAT",
+      "issuer_id": "0001856031",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "SEDG",
+      "issuer_id": "0001419612",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "SLS",
+      "issuer_id": "0001390478",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "SMMT",
+      "issuer_id": "0001599298",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "SNDX",
+      "issuer_id": "0001395937",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "SNTI",
+      "issuer_id": "0001854270",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "SWK",
+      "issuer_id": "0000093556",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "TEL",
+      "issuer_id": "0001385157",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "TNDM",
+      "issuer_id": "0001438133",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "UAA",
+      "issuer_id": "0001336917",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "UVV",
+      "issuer_id": "0000102037",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "VESI",
+      "issuer_id": "0002000775",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "VWAV",
+      "issuer_id": "0002038439",
+      "origin": "us500-google-frontier-pass05-2026-12-05.json"
+    },
+    {
+      "symbol": "ACMR",
+      "issuer_id": "0001680062",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "ACTU",
+      "issuer_id": "0001652935",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "ADCT",
+      "issuer_id": "0001771910",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "AMRX",
+      "issuer_id": "0001723128",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "ARRY",
+      "issuer_id": "0001820721",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "AXTI",
+      "issuer_id": "0001051627",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "BKNG",
+      "issuer_id": "0001075531",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "BRBR",
+      "issuer_id": "0001772016",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "CCL",
+      "issuer_id": "0000815097",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "CDT",
+      "issuer_id": "0001896212",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "CMI",
+      "issuer_id": "0000026172",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "COTY",
+      "issuer_id": "0001024305",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "CRSP",
+      "issuer_id": "0001674416",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "CRVO",
+      "issuer_id": "0001053691",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "CTY",
+      "issuer_id": "0002143850",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "DNTH",
+      "issuer_id": "0001690585",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "DUK",
+      "issuer_id": "0001326160",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "DYN",
+      "issuer_id": "0001818794",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "EMN",
+      "issuer_id": "0000915389",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "ERAS",
+      "issuer_id": "0001761918",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    },
+    {
+      "symbol": "F",
+      "issuer_id": "0000037996",
+      "origin": "us500-google-frontier-pass06-2026-12-05.json"
+    }
+  ]
+}
