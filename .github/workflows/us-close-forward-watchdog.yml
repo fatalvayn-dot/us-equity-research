@@ -8,6 +8,7 @@ on:
       - '.github/workflows/us-close-forward-watchdog.yml'
       - 'scripts/forward_closing_watchdog.py'
       - 'tests/test_forward_closing_watchdog.py'
+      - 'tests/test_forward_schedule_recovery.py'
       - 'src/equity_research/forward_closing.py'
 permissions:
   contents: read
@@ -60,7 +61,10 @@ jobs:
           [ "$status" = missing_expected_run ] || exit 0
           session="$(jq -r .session <<< "$report")"
           title="ABD kapanış koşusu beklenirken atlandı: $session"
-          body="06.00 Türkiye sonrasında beklenen ABD seansının kalıcı kapanış kaydı bulunamadı. Denetim: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          printf -v body '06.00 Türkiye sonrasında beklenen ABD seansının kalıcı kapanış kaydı bulunamadı.\n\n%s\n%s\n\nDenetim: %s' \
+            'Elle tetikleme son tarihi: seansın ertesi günü 08:00 TSİ' \
+            "GitHub Actions: https://github.com/$GITHUB_REPOSITORY/actions/workflows/us-close-forward-journal.yml . Canlı koşu için main, dry_run kapalı. Taramaya süre bırakmak için son dakikayı beklemeyin." \
+            "https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "in:title \"$title\"" --json title \
             | jq -e --arg t "$title" 'any(.[]; .title==$t)' > /dev/null; then
             exit 0

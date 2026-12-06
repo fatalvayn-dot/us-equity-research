@@ -3,6 +3,11 @@ on:
   schedule:
     # 02:00 Istanbul next day. The script gates launch, weekends, holidays and early closes.
     - cron: '0 23 * * 1-5'
+    - cron: '30 23 * * 1-5'
+    # New York is still on the previous regular-session date after UTC midnight.
+    - cron: '30 0 * * 2-6'
+    - cron: '30 1 * * 2-6'
+    - cron: '30 2 * * 2-6'
     # 12:20 Istanbul on 6 Dec; 12:20 and 16:20 Istanbul on 7 Dec, receipt-gated, 2026 only.
     - cron: '20 9 6 12 *'
     - cron: '20 9 7 12 *'
@@ -43,6 +48,7 @@ on:
       - 'tests/test_forward_close_proof.py'
       - 'tests/fixtures/forward_close/**'
       - 'tests/test_forward_closing.py'
+      - 'tests/test_forward_schedule_recovery.py'
       - 'tests/test_forward_score_policy.py'
       - 'tests/test_forward_cycle_overlay.py'
 
@@ -50,8 +56,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: us-close-forward-journal
+  group: ${{ github.event_name == 'pull_request' && format('us-close-forward-journal-ci-{0}', github.event.pull_request.number) || 'us-close-forward-journal' }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   verify:
@@ -67,6 +74,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_forward_review_selection.py -v
           python -m unittest discover -s tests -p test_forward_closing.py -v
+          python -m unittest discover -s tests -p test_forward_schedule_recovery.py -v
           python -m unittest discover -s tests -p test_forward_close_proof.py -v
           python -m unittest discover -s tests -p test_forward_dryrun_receipt.py -v
           python -m unittest discover -s tests -p test_forward_sector_attribution.py -v
@@ -87,7 +95,11 @@ jobs:
 
   live:
     needs: verify
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.event.schedule == '0 23 * * 1-5') || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'schedule' &&
+      contains(fromJSON('["0 23 * * 1-5","30 23 * * 1-5","30 0 * * 2-6","30 1 * * 2-6","30 2 * * 2-6"]'), github.event.schedule))
+      || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
     runs-on: ubuntu-latest
     timeout-minutes: 48
     permissions:
