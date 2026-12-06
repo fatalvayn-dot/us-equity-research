@@ -1,0 +1,8 @@
+{
+  "source_code_sha": "e64ea103b5df0047f4024192b96334455e785307",
+  "live_ref_before": null,
+  "dry_ref_before": "ce4b95ebbad8353c40b6c52d655171be9aa9d43b",
+  "live_ref_verified_before_dry_push": true,
+  "write_target": "refs/heads/us-forward-ledger-dryrun",
+  "folder": "historical-replays/47646453997-1"
+}

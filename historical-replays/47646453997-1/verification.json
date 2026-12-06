@@ -1,0 +1,47 @@
+{
+  "clock_utc": "2026-12-04T23:00:00+00:00",
+  "real_retrieved_at_utc": "2026-12-06T11:56:39.487939+00:00",
+  "score_input_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be",
+  "v1_universe_sha256": "84cb7a7078655db6c35282c9d87655597a40fc91849ffd8eec78e3c46451a978",
+  "v1_universe_effective_at": "2026-12-05T20:03:10+00:00",
+  "v1_score_generated_at_utc": "2026-12-05T20:00:22.891626+00:00",
+  "point_in_time_scores": false,
+  "not_live_or_backtest_evidence": true,
+  "timestamps_are_replay_clock": true,
+  "events": {
+    "shadow_prediction": 666,
+    "score_snapshot": 666,
+    "closing_run": 1
+  },
+  "hash_chain_valid": true,
+  "verified_events": 1333,
+  "journal_head": "4c96bacdb87de1369e6b23a0222aac942d9b843e273109edfdadb2aa3c8d27bb",
+  "journal_sha256": "ceccdb465c0daadf7456516be0becf50afffc84d3efe3bb9af9164b73db451b4",
+  "ordinary_verifier_rejects": true,
+  "alpaca_close_published": false,
+  "observed": 666,
+  "target": 667,
+  "undecided": 189,
+  "elapsed_seconds": 9.924,
+  "http_counts": {
+    "alpaca_sip_daily": {
+      "200": 14,
+      "401": 0,
+      "403": 0,
+      "429": 0
+    }
+  },
+  "min_coverage_passed": true,
+  "missing": {
+    "TECH": {
+      "class": "halt",
+      "detail": "merger_permanent_trading_suspension",
+      "halt_announcement_date": "2026-12-01",
+      "effective_suspension": "2026-12-03",
+      "evidence": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-890",
+      "provider_status": [
+        "ALPACA_TARGET_BAR_MISSING"
+      ]
+    }
+  }
+}

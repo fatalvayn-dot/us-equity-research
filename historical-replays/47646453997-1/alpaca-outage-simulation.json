@@ -1,0 +1,54 @@
+{
+  "synthetic_provider_failure": true,
+  "total_outage": {
+    "status": "BAŞARISIZ",
+    "writes": 0,
+    "http": {
+      "alpaca_sip_daily": {
+        "200": 0,
+        "429": 0,
+        "403": 0,
+        "503": 1
+      }
+    }
+  },
+  "partial": {
+    "status": "KISMİ",
+    "observed": 1,
+    "target": 3,
+    "missing": [
+      "AAPL",
+      "MSFT"
+    ]
+  },
+  "retry_still_out": {
+    "status": "ATLANDI",
+    "attempted_only": [
+      "AAPL",
+      "MSFT"
+    ],
+    "appended": 0
+  },
+  "outside_window": {
+    "status": "ATLANDI",
+    "provider_requests": 0,
+    "appended": 0
+  },
+  "recovered": {
+    "status": "BAŞARILI",
+    "attempted_only": [
+      "AAPL",
+      "MSFT"
+    ],
+    "appended_shadows": 2,
+    "closing_completion": 1,
+    "snapshots_added": 0,
+    "hash_chain_verified": true,
+    "verified_append_events": 3,
+    "session_completed_run_id": "recovered"
+  },
+  "verified_duplicate": {
+    "status": "DEGISIKLIK_YOK",
+    "provider_requests": 0
+  }
+}
