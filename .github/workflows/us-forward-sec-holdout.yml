@@ -1,0 +1,49 @@
+name: US forward SEC out-of-sample validation
+on:
+  push:
+    branches: [radar/valuation-v2-round15]
+    paths: ['.github/workflows/us-forward-sec-holdout.yml']
+permissions:
+  contents: read
+jobs:
+  holdout:
+    if: github.ref == 'refs/heads/radar/valuation-v2-round15'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: .:src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify pre-run reference and frozen detector
+        run: |
+          set -euo pipefail
+          folder=docs/evidence
+          git diff --exit-code HEAD^ HEAD -- "$folder/us-forward-sec-holdout-reference-round17.json" "$folder/us-forward-sec-holdout-reference-round17.sha256"
+          git cat-file -e "HEAD^:$folder/us-forward-sec-holdout-reference-round17.json"
+          git cat-file -e "HEAD^:$folder/us-forward-sec-holdout-reference-round17.sha256"
+          sha256sum --strict -c "$folder/us-forward-sec-holdout-reference-round17.sha256"
+          printf '%s\n' \
+            'a163aebb134f320333089733ea28b510587e625a44dfeb9ef98a10ebdc978c53  scripts/us_forward_sec_risk.py' \
+            '11e6dbfb2d3e2bd971c1175517cfb68f316ec64785ddf12a6c0b4ae7345d21bf  src/equity_research/forward_sec_risk.py' \
+            '975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be  data/analyst/us-forward-scored-input.json' \
+            'e731c624579adb9f6dc0884a142d529f900556d7a1d609cd12ce4f9d5c93f70a  data/analyst/us-forward-classifications.json.gz' | sha256sum --strict -c -
+          git rev-parse HEAD^ > sec-risk-reference-commit.txt
+      - run: python -m unittest discover -s tests -p 'test_forward_sec_holdout.py'
+      - name: Run read-only SEC comparison
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          reference=docs/evidence/us-forward-sec-holdout-reference-round17.json
+          read -r hash _ < docs/evidence/us-forward-sec-holdout-reference-round17.sha256
+          python -m scripts.us_forward_sec_holdout --reference "$reference" --sha "$hash"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sec-risk-holdout-round17
+          path: |
+            sec-risk-holdout-receipt.json
+            sec-risk-reference-commit.txt
