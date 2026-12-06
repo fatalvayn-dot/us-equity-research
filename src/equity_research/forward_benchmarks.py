@@ -12,6 +12,7 @@ from .forward_universe import ENTRY_KEY, VERSION_KEY
 from .shadow_signal_maturity import evaluate_adjusted_shadow
 from .forward_weight_gate import calendar_mature, first_maturity_schedule, weight_report
 
+from .cyclical_normalization import matched_spearman
 from .forward_sector_attribution import classification_index, cohort_attribution
 
 ROUND_TRIP = Decimal("0.002")
@@ -240,7 +241,7 @@ def report(rows, as_of, evidence=None, classifications=None):
             full = frozen_calendar(day, end)
             calendars[day] = [s for s in full if utc(s["close_at"]) <= as_of]
 
-    results, comparisons, quintile_reports, attribution_reports = [], [], [], []
+    results, comparisons, quintile_reports, attribution_reports, cycle_pair_reports = [], [], [], [], []
     weight_population = defaultdict(list)
     counts = {
         h: {k: {m: set() for m in ("eligible", "matured_priced", "fully_compared")}
@@ -312,16 +313,29 @@ def report(rows, as_of, evidence=None, classifications=None):
             mature = calendar_mature(published, calendar, horizon)
             slot = weight_population[(horizon, rankable[0]["kohort_tarihi"])]
             slot.extend((r, at(r["symbol"]), mature) for r in rankable)
-        cohort_ranking = [r for r in frozen_pool.values()
-                          if eligibility[(r["hash"], horizon)][1] != "watch_only"]
-        if cohort_ranking:
+            cycle_pair_reports.append({"session":session, "kohort_tarihi":rankable[0]["kohort_tarihi"],
+                "horizon_sessions":horizon, VERSION_KEY:version, **matched_spearman(rankable, at, mature=mature)})
+        # Descriptive sector exposure includes watch-only issuers in all-scored,
+        # and separately keeps known-difference/transition records out of every price statistic.
+        all_cohort_rows = dict(frozen_pool)
+        for r in group:
+            issuer, state = eligibility[(r["hash"], horizon)]
+            if (issuer and r["kind"] == "score_snapshot" and r.get("kohort_tarihi") == session
+                    and state in (KNOWN_FLAG, "score_release_transition_diagnostic_only")
+                    and r.get(ENTRY_KEY, "9999-12-31") <= session):
+                all_cohort_rows.setdefault(issuer, r)
+        cohort_ranking = [r for r in all_cohort_rows.values()
+                          if r.get("confidence") != "very_low" and r.get("ranking_eligible") is not False]
+        if all_cohort_rows:
             size = len(cohort_ranking)
+            representative = next(iter(all_cohort_rows.values()))
             attribution_reports.append({
-                "session": session, "kohort_tarihi": cohort_ranking[0]["kohort_tarihi"],
+                "session": session, "kohort_tarihi": representative["kohort_tarihi"],
                 "horizon_sessions": horizon, VERSION_KEY: version,
                 **cohort_attribution(cohort_ranking, size - 4 * size // 5 if size >= 5 else 0,
                                      sector_index, at, mature=calendar_mature(published, calendar, horizon),
-                                     cost=ROUND_TRIP, independent_issuers={r["issuer_id"] for r in rankable}),
+                                     cost=ROUND_TRIP, independent_issuers={r["issuer_id"] for r in rankable},
+                                     all_scored_rows=list(all_cohort_rows.values())),
             })
         if len(rankable) >= 5:
             buckets = quintiles(rankable)
@@ -372,4 +386,5 @@ def report(rows, as_of, evidence=None, classifications=None):
             "classification_evidence_digest": digest(classifications) if classifications is not None else None,
             "classification_evidence_status": classification_status,
             "cohort_sector_theme_attribution": attribution_reports,
+            "paired_cyclical_score_comparison": cycle_pair_reports,
             "theme_attribution_proven": False}

@@ -7,6 +7,9 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from equity_research import cyclical_normalization
+from equity_research.cyclical_risk import FLAG as CYCLE_FLAG
+from equity_research.forward_cycle_overlay import verify_binding as verify_cycle_binding
 from equity_research.forward_score_policy import KNOWN_FLAG, VERSION as SCORE_VERSION, metadata as policy_metadata
 
 from equity_research.forward_universe import ENTRY_KEY, EVIDENCE_DATE_KEY, VERSION_KEY, event_metadata
@@ -191,7 +194,7 @@ def normalized_score(row):
         raise ValueError("explicit score eligibility gates required")
     if confidence == "very_low" and (ranking or decision or row["score_type"] != "preliminary"):
         raise ValueError("very-low-confidence score is list-only")
-    return {
+    normalized = {
         "symbol": symbol, "issuer_id": issuer, "model_version": text(row.get("model_version")),
         "score_type": row["score_type"], "score": number(row.get("score"), max_value=100),
         "coverage_pct": number(row.get("coverage_pct"), max_value=100),
@@ -199,6 +202,10 @@ def normalized_score(row):
         "risk_flags": text_list(row.get("risk_flags")), "score_source": text(row.get("score_source")),
         "puan_hesap_tarihi": iso_day(row.get("puan_hesap_tarihi"), "score calculation date").isoformat(),
     }
+    variants = cyclical_normalization.validate_variants(row.get("score_variants"), normalized["score"])
+    if variants is not None:
+        normalized["score_variants"] = variants
+    return normalized
 
 
 def _decision_rows(rows, score_map, timestamp, session, cohort):
@@ -211,6 +218,8 @@ def _decision_rows(rows, score_map, timestamp, session, cohort):
                 or any(normalized[field] != source[field] for field in
                        ("model_version", "score_type", "score", "coverage_pct", "confidence"))):
             raise ValueError("reviewed decision is not tied to an eligible scored issuer")
+        if cyclical_normalization.requires_review(source, normalized, decision_date=session):
+            raise ValueError("normalized cyclical valuation is required for positive reviewed labels")
         key = normalized["symbol"], normalized["horizon_sessions"]
         if key in seen:
             raise ValueError("duplicate reviewed decision and horizon")
@@ -233,7 +242,7 @@ def _empty(status, reason, **extra):
                      target_shadow_count=0, shadow_coverage_pct=0.0), **extra)
 
 
-def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None):
+def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None, cycle_overlay=None):
     now = utc(now)
     day = now.astimezone(NY).date()
     if now < FIRST_CLOSE_RUN and not dry_run:
@@ -284,6 +293,16 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     for symbol, row in roster.items():
         row.update(memberships[symbol])
         row.update(policy_metadata(score_policy, row["issuer_id"], day))
+        if row.get("score_variants"):
+            verify_cycle_binding(row["score_variants"], row["issuer_id"], day)
+        research = (cycle_overlay or {}).get(row["issuer_id"])
+        if research:
+            row["döngüsel_v1_araştırma_varyantı"] = research
+            if CYCLE_FLAG not in row["risk_flags"]:
+                row["risk_flags"].append(CYCLE_FLAG)
+        if CYCLE_FLAG in row["risk_flags"] and not row.get("score_variants"):
+            row["score_variants"] = cyclical_normalization.missing_variant(
+                row["score"], "current_manifest_has_no_verified_normalized_valuation")
         score_day = iso_day(row["puan_hesap_tarihi"], "score calculation date")
         if score_day > day:
             raise ValueError("score calculation date is after publication")
@@ -307,6 +326,8 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
                                "v1_bilinen_eşleme_farkı_semboller": affected,
                                "kohort_geçiş_kaydı": score_policy[SCORE_VERSION] == "v1" or day < date(2027, 1, 4)})
         proof_metadata["kohort_uygun"] &= not proof_metadata["kohort_geçiş_kaydı"]
+    if cycle_overlay:
+        proof_metadata["döngüsel_v1_araştırma_varyantı_sayı"] = len(cycle_overlay)
     rows = {}
     for item in report.get("forecasts", []):
         symbol = text(item.get("symbol")).upper()

@@ -1,0 +1,64 @@
+{
+  "schema": "us-forward-cycle-diagnostics-v1",
+  "score_input_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be",
+  "records": [
+    {
+      "issuer_id": "0000723125",
+      "symbol": "MU",
+      "sourced_at_utc": "2026-12-06T08:42:46.285627+00:00",
+      "score_model_version": "operating-sector-research-batch-v3",
+      "score": 87,
+      "score_variants": {
+        "method": "cycle-normalized-score-v1",
+        "reported": {
+          "score": "87",
+          "operating_margin": "0.745862990659819202931195002552782532960927410877856863981740",
+          "fcf_margin": "0.442705048502868126257620806679280415653061837402769018229871",
+          "stressed_fcf_yield": "0.0573406056416589268727231815718462762232627549110120051195708"
+        },
+        "normalized": {
+          "score": "77",
+          "operating_margin": "0.35305870853952444452483264426368882510440883548036580347678",
+          "fcf_margin": "0.164049611494146251160592533816518484536740319605811319906039",
+          "estimated_operating_income": "47023183272.9621817173734102241921872380060039799589606334654",
+          "estimated_fcf": "21849439655.6823508995769983939544639184793696876587980756455",
+          "stressed_fcf_yield": "0.0212482421652172666017587113823966666317642289772905566472620",
+          "stressed_capitalization": "1028293987135.0500",
+          "components": {
+            "financial_strength": "20",
+            "valuation": "5",
+            "growth": "20",
+            "profitability": "15",
+            "cash_flow": "10",
+            "risk": "7"
+          },
+          "fiscal_periods": [
+            [
+              "2025-08-29",
+              "2026-09-03"
+            ],
+            [
+              "2024-08-30",
+              "2025-08-28"
+            ],
+            [
+              "2023-09-01",
+              "2024-08-29"
+            ]
+          ],
+          "source_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+          "source_sha256": "56d14301d93e62b0bef324765be8c70ac7519413b0ba005836886532ceb2aa5f",
+          "original_filing_sha256": "2c550ff7f44140176a15d7415488e5644da6ac92ddababfbb17b730054cd3a37",
+          "source_accession": "0000723125-26-000023",
+          "source_filed_on": "2026-10-09"
+        },
+        "research_only": true
+      },
+      "risk_flags": [
+        "döngü zirvesi olabilir"
+      ],
+      "ranking_eligible": false,
+      "decision_eligible": false
+    }
+  ]
+}

@@ -20,6 +20,9 @@ on:
       - 'scripts/forward_closing.py'
       - 'scripts/forward_score_input.py'
       - 'src/equity_research/forward_score_policy.py'
+      - 'src/equity_research/forward_cycle_overlay.py'
+      - 'src/equity_research/cyclical_normalization.py'
+      - 'data/analyst/us-forward-cycle-v1-diagnostics.json'
       - 'data/analyst/us-forward-v1-known-mapping-differences.json'
       - 'data/analyst/us-forward-score-release-v2.json'
       - 'src/equity_research/forward_universe.py'
@@ -31,10 +34,12 @@ on:
       - 'tests/test_forward_dryrun_receipt.py'
       - 'scripts/forward_benchmarks.py'
       - 'src/equity_research/forward_sector_attribution.py'
+      - 'data/analyst/us-forward-classifications.json.gz'
       - 'tests/test_forward_close_proof.py'
       - 'tests/fixtures/forward_close/**'
       - 'tests/test_forward_closing.py'
       - 'tests/test_forward_score_policy.py'
+      - 'tests/test_forward_cycle_overlay.py'
 
 permissions:
   contents: read
@@ -60,6 +65,7 @@ jobs:
           python -m unittest discover -s tests -p test_forward_dryrun_receipt.py -v
           python -m unittest discover -s tests -p test_forward_sector_attribution.py -v
           python -m unittest discover -s tests -p test_forward_score_policy.py -v
+          python -m unittest discover -s tests -p test_forward_cycle_overlay.py -v
       - name: Offline CLI preflight, never writes a branch
         env:
           PYTHONPATH: .:src
@@ -112,6 +118,9 @@ jobs:
                    --score-policy data/analyst/us-forward-v1-known-mapping-differences.json
                    --score-release data/analyst/us-forward-score-release-v2.json)
           fi
+          if [ -f data/analyst/us-forward-cycle-v1-diagnostics.json ]; then
+            args+=(--cycle-overlay data/analyst/us-forward-cycle-v1-diagnostics.json)
+          fi
           if [ -f data/analyst/us-forward-reviewed-top20.json ]; then
             mkdir -p "$RUNNER_TEMP/review-output/data/analyst"
             args+=(--manual-reviews data/analyst/us-forward-reviewed-top20.json
@@ -134,7 +143,9 @@ jobs:
           if [ -f data/analyst/us-forward-adjusted-proof.json ]; then
             args+=(--market data/analyst/us-forward-adjusted-proof.json)
           fi
-          if [ -f data/analyst/us-forward-classifications.json ]; then
+          if [ -f data/analyst/us-forward-classifications.json.gz ]; then
+            args+=(--classifications data/analyst/us-forward-classifications.json.gz)
+          elif [ -f data/analyst/us-forward-classifications.json ]; then
             args+=(--classifications data/analyst/us-forward-classifications.json)
           fi
           python scripts/forward_benchmarks.py --journal "$RUNNER_TEMP/us-forward-ledger/journal.jsonl" \

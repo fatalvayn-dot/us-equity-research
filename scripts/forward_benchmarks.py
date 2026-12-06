@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write an exclusive separate forward benchmark report without editing the journal."""
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -25,7 +26,10 @@ def main():
     classifications = None
     if args.classifications:
         try:
-            classifications = json.loads(args.classifications.read_bytes())
+            raw = args.classifications.read_bytes()
+            if args.classifications.suffix == ".gz":
+                raw = gzip.decompress(raw)
+            classifications = json.loads(raw)
         except (OSError, ValueError):
             classifications = {"invalid": "unreadable_classification_evidence"}
     result = report(rows, args.as_of, evidence, classifications)
