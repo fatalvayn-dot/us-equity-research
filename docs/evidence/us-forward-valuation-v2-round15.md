@@ -74,3 +74,26 @@ MLI +0,001 yüzde puanı; AUPH ve INCY CAPEX nedeniyle karşılaştırılamadı.
 **Sıradaki iş:** otomatik risk kanıtı kapsamını tamamla ve yukarıdaki
 hesap etiketleri için özgün dosya kanıtını bağla. Geçiş koşulunu
 gevşetme; V1 ve 667 sembolü değiştirme.
+
+
+## Prova sonrası SEC risk düzeltmesi (6 Aralık)
+
+Yukarıdaki 9 bayraklı / 2 kanıt eksiği, değiştirilmeyen Actions çıktısıdır.
+Sonraki özgün SEC incelemesiyle aynı 11 sayısal geçişin dağılımı **10 bayraklı /
+1 risk kanıtı eksik** oldu. Bu Risk kaydı düzeltmesidir; fiyat taraması
+veya üretim koşusu tekrarlanmadı ve eski puanlar değişmedi.
+
+- **NBIX:** [30 Eylül 2026 10-Q, Not 3](https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/nbix-20260930.htm#:~:text=percent%20of%20total%20gross%20product%20sales)
+  üç müşterinin dokuz aylık brüt ürün satışlarının %36, %24 ve %29'unu
+  (toplam %89) oluşturduğunu gösteriyor. Aynı dosyada Not 2, 18 Mayıs'ta
+  tamamlanan Soleno alımını ve satın alma sonrası konsolidasyonu belgeliyor.
+  FY2025 tabanı işlem öncesi; karşılaştırma puanı 79 korunur, otomatik kabul yok.
+- **ISRG:** [30 Eylül 2026 10-Q, Bölüm I Madde 4](https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm#:~:text=were%20effective%20at%20the%20reasonable%20assurance%20level)
+  yönetimin raporlama kontrolleri değerlendirmesi için olumlu kanıt sunuyor.
+  Diğer risk başlıklarını kapatmaz.
+- **Kod engeli:** Mevcut çalıştırıcı, iç kontroller, müşteri yoğunlaşması,
+  tek seferlik kalemler ve birleşme/askı için doğrulanmış olumlu kanıt
+  alıp kapıyı açamıyor. Her durum şirket, erişim numarası, dönem/yayım
+  tarihi ve dosya bölümüyle bağlanmalı. Eksik durum açık kalmalı;
+  bayrak ve çelişki otomatik geçmemeli. İlk doğrulama fiyat çağrısını
+  tekrar etmeden test girdileriyle yapılabilir.
