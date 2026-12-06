@@ -22,4 +22,4 @@ Kesişim 5; daha önceki 5 doğrulanmış tam puanın 4'ü A'da (PLTR, NBIX, MU,
 
 Tam değerlendirme ve karar girdisi önce A'dan. MPWR risk bekletmesine rağmen puan sıralamasında kalır; bu yatırım uygunluğu vermez. B-only kayıt kapanış karar girdisine kabul edilmez. Aylık kohortlar yine bütün puanlı evrenden, önceki güven ve bağımsızlık kuralları ile hesaplanır. B'nin ayrı aynı tarihli eşit ağırlık net getiri/SPY kıyası, ancak geçerli kohort ve vade fiyatı varsa raporlanır; B ne karar ne başarı eşiği üretir.
 
-Makinece yeniden üretim: `PYTHONPATH=.:src python -m scripts.report_us_review_selection --selected-at 2026-12-06T10:18:44Z`. Puan dosyası ve 667 sembollük kapanış hedefi değişmedi.
+Makinece yeniden üretim: `PYTHONPATH=.:src python -m scripts.report_us_review_selection --legacy-v1 --selected-at 2026-12-06T10:18:44Z`. Puan dosyası ve 667 sembollük kapanış hedefi değişmedi.
