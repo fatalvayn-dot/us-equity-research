@@ -1,0 +1,50 @@
+name: US forward Alpaca research probes
+on:
+  push:
+    branches: [radar/alpaca-auth-round12]
+    paths: ['.github/workflows/us-forward-alpaca-research.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '10 6 7 12 *'
+permissions:
+  contents: read
+concurrency:
+  group: us-close-forward-journal
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.event_name != 'schedule' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect all 667 frozen symbols without writing to ledger
+        id: volume
+        env:
+          PYTHONPATH: .:src
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(TZ=Europe/Istanbul date +%F)" != 2026-12-07 ]; then
+            echo 'Planlı Alpaca sondası yalnız 7 Aralık 2026.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python -m scripts.us_forward_alpaca_probe volume --out alpaca-volume.json >> "$GITHUB_STEP_SUMMARY"
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+      - name: Check 250 adjusted SIP sessions on A and shared-core candidates
+        if: steps.volume.outputs.passed == 'true' && github.event_name != 'schedule'
+        env:
+          PYTHONPATH: .:src
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: python -m scripts.us_forward_alpaca_probe history --out alpaca-history.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpaca-probe-coverage
+          path: |
+            alpaca-volume.json
+            alpaca-history.json
+          if-no-files-found: ignore
