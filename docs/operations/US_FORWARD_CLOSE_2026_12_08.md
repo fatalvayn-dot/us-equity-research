@@ -39,3 +39,10 @@ Bu ilk entegrasyon iki mevcut ABD hissesine yönelik **sınırlı gölge** üret
 bağlar. Tam ABD evrenindeki günlük yeni finansal veri işleme, canlı doğrulanmış
 karar girdilerinin üretimi, hedefe dokunma/uyarlanmış fiyat, SPY + 1000 rastgele
 portföy karşılaştırması ve öğrenme döngüsü bu PR'ın kabul iddiası değildir.
+
+## Kapanış yedekleri (6 Aralık, dokuzuncu tur)
+
+- Birincil 23:00 ve yedek 23:30 UTC **Pazartesi–Cuma**. Gece yarısı sonrası 00:30, 01:30, 02:30 UTC **Salı–Cumartesi**; New York'ta hâlâ bir önceki seans günü. Türkiye saatiyle aynı sabah sırasıyla 02:00, 02:30, 03:30, 04:30 ve 05:30.
+- Başarılı veya kısmi kapanış deftere yazılmışsa sonraki slot aynı seansı veri çekmeden atlar. Seans yoksa yazmaz. Ana dalın canlı ve prova işleri birbirine karşı seri; PR testleri canlı bekleyen koşuyu değiştiremez.
+- 06:00 TSİ watchdog, beklenen kalıcı kayıt yoksa tek issue açar ve “Elle tetikleme son tarihi: seansın ertesi günü 08:00 TSİ” uyarısını gösterir. Taramaya zaman bırakmak için son dakikayı beklemeyin.
+- Kullanıcının başlattığı prova: Actions → US close forward journal → Run workflow → main → `dry_run` işaretli. Ayrı dal, gözlem/kararsız/anlık görüntü/karar sayıları, hash zinciri ve canlı dalın önce/sonra aynı olması doğrulanmadan prova kabul edilmez.

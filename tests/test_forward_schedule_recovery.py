@@ -1,0 +1,54 @@
+import json
+import re
+import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from equity_research.forward_closing import close_for
+
+ROOT = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+NY = ZoneInfo("America/New_York")
+
+
+class CloseScheduleTest(unittest.TestCase):
+    def setUp(self):
+        self.workflow = (ROOT / "us-close-forward-journal.yml").read_text()
+        cron_match = re.search(r"contains\(fromJSON\('([^']+)'\), github\.event\.schedule\)", self.workflow)
+        self.crons = json.loads(cron_match.group(1))
+
+    def test_live_slots_match_only_the_live_event_guard(self):
+        self.assertEqual(self.crons, ["0 23 * * 1-5", "30 23 * * 1-5", "30 0 * * 2-6",
+                                     "30 1 * * 2-6", "30 2 * * 2-6"])
+        schedules = re.findall(r"- cron: '([^']+)'", self.workflow)
+        self.assertEqual(schedules[:5], self.crons)
+        dry = self.workflow.split("  dry-run:", 1)[1]
+        self.assertEqual(schedules[5:], ["20 9 6 12 *", "20 9 7 12 *", "20 13 7 12 *"])
+        self.assertTrue(all(f"== '{expr}'" in dry for expr in schedules[5:]))
+        self.assertTrue(all(f"== '{expr}'" not in dry for expr in self.crons))
+        self.assertIn("workflow_dispatch' && !inputs.dry_run", self.workflow)
+        self.assertIn("workflow_dispatch' && inputs.dry_run", dry)
+        self.assertIn("cancel-in-progress: false", self.workflow)
+        self.assertIn("queue: max", self.workflow)
+
+    def test_utc_overnight_slots_map_to_monday_and_friday_nyse_seats(self):
+        # Winter and summer regular Monday/Friday; Saturday UTC is still Friday in New York.
+        for day in (date(2026, 12, 7), date(2026, 12, 11), date(2027, 6, 7), date(2027, 6, 11)):
+            for cron in self.crons:
+                minute, hour, _, _, weekdays = cron.split()
+                slot_day = day + timedelta(days=int(hour) < 12)
+                wall = datetime(slot_day.year, slot_day.month, slot_day.day,
+                                int(hour), int(minute), tzinfo=timezone.utc)
+                low, high = map(int, weekdays.split("-"))
+                self.assertTrue(low <= (slot_day.weekday() + 1) % 7 <= high)
+                self.assertEqual(wall.astimezone(NY).date(), day)
+                self.assertGreater(wall, close_for(day))
+
+    def test_watchdog_issue_body_has_requested_manual_deadline(self):
+        watchdog = (ROOT / "us-close-forward-watchdog.yml").read_text()
+        self.assertIn("Elle tetikleme son tarihi: seansın ertesi günü 08:00 TSİ", watchdog)
+        self.assertIn('--body "$body"', watchdog)
+
+
+if __name__ == "__main__":
+    unittest.main()
