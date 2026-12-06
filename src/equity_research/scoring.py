@@ -5,7 +5,7 @@ from datetime import date,datetime,timedelta
 from decimal import Decimal,localcontext
 
 from .cache import encode
-from . import cyclical_risk
+from . import cyclical_risk, cyclical_normalization
 from .companyfacts import SecCompanyFacts,companyfacts_url
 from .comparative import build_comparative_report
 from .fields import SPECS
@@ -310,6 +310,16 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 row['cyclicality_review']=cycle
                 if cycle.get('flagged'):
                     row.setdefault('risk_flags',[]).append(cyclical_risk.FLAG)
+                    try:
+                        row['score_variants']=cyclical_normalization.build_variants(payload,
+                            annual=annual, revenue=facts[rev], operating_income=facts['operating_income'],
+                            operating_cash_flow=facts['operating_cash_flow'], capex=facts[src('capital_expenditure')],
+                            reported_points=points, profit_bands=thresholds, stressed_capitalization=stressed_cap,
+                            source_sha256=cf.sha256, original_body=(
+                                sources[annual.source_url].body if annual.source_url in sources else None))
+                    except (ValueError,KeyError,TypeError,ArithmeticError):
+                        row['score_variants']=cyclical_normalization.missing_variant(
+                            row['total_score'],'historical_comparables_not_verified')
             assumption=shares.get('assumption')
             if assumption:
                 row.setdefault('risk_flags',[]).append(assumption['label'])
@@ -429,6 +439,14 @@ def render_score_markdown(report):
                 '. B ve F için A fiyatı yalnızca değerleme vekilidir; oy ve likidite eşit kabul edilmez. [Ana sözleşme]('+assumption['rights_source']+').')
         if c.get('cyclicality_review',{}).get('flagged'):
             lines.append('Risk bayrağı: '+cell(cyclical_risk.FLAG)+'. Bu uyarı puanı değiştirmez.')
+            pair=c.get('score_variants',{}); adjusted=pair.get('normalized')
+            if adjusted:
+                lines.append('Raporlanan puan: '+cell(pair['reported']['score'])+
+                    ' · Normalleştirilmiş puan: '+cell(adjusted['score'])+
+                    ' · Doğrulanan mali yıl: '+str(len(adjusted['fiscal_periods']))+'.')
+            else:
+                lines.append('Normalleştirilmiş değerleme yok: '+cell(pair.get('reason','kanıt eksik'))+
+                    '. Alım/yatırıma uygunluk etiketi kapalı.')
         lines.extend(['',cell(market['source_url'])+' · SHA-256 '+cell(market['raw_sha256'])+'.',
             cell(c['sector_evidence']['source_url'])+' · SHA-256 '+cell(c['sector_evidence']['raw_sha256'])+'.',
             cell(valuation['disclosed_shares']['original_filing']['url'])+' · SHA-256 '+cell(valuation['disclosed_shares']['original_filing']['raw_sha256'])+'.',

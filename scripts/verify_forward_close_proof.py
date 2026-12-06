@@ -69,6 +69,14 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False):
                        or ((r[KNOWN_FLAG] or r.get("kohort_geçiş_kaydı")) and r.get("kohort_uygun") is not False)
                        for r in snapshots)):
             raise ValueError("score input version, audited exclusions, or transition cohort gate disagree")
+    if "döngüsel_v1_araştırma_varyantı_sayı" in proof:
+        overlays = [r["döngüsel_v1_araştırma_varyantı"] for r in matches
+                    if r["kind"] == "score_snapshot" and "döngüsel_v1_araştırma_varyantı" in r]
+        if (len(overlays) != proof["döngüsel_v1_araştırma_varyantı_sayı"]
+                or len(markers) != 1 or len(overlays) != markers[0].get("döngüsel_v1_araştırma_varyantı_sayı")
+                or any(r.get("decision_eligible") is not False or r.get("forward_success_eligible") is not False
+                       or r.get("research_only") is not True for r in overlays)):
+            raise ValueError("cyclical diagnostics fail required proof fields")
     if any(type(row.get("decision_weight")) is not int or row["decision_weight"] != 0 for row in shadows):
         raise ValueError("shadow weight must remain zero")
     if sum(row.get("direction") == "kararsiz" for row in shadows) != proof.get("undecided_count"):
