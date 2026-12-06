@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-05T20:25:20.908464+00:00",
+    "generated_at_utc": "2026-12-06T02:19:38.604852+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -38,7 +38,7 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-12-05T20:25:20.908464+00:00",
+    "generated_at_utc": "2026-12-06T02:19:38.604852+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
     "evaluation_mode": "shadow_adjusted_evidence_only",
