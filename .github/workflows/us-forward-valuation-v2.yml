@@ -1,0 +1,35 @@
+name: US forward A-v2 Alpaca valuation staging
+on:
+  push:
+    branches: [radar/valuation-v2-round15]
+    paths: ['.github/workflows/us-forward-valuation-v2.yml', 'scripts/us_forward_valuation_v2.py', 'src/equity_research/forward_valuation.py', 'scripts/forward_alpaca.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: us-close-forward-journal
+  cancel-in-progress: false
+jobs:
+  a-valuation:
+    if: github.ref == 'refs/heads/radar/valuation-v2-round15' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: .:src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -p 'test_forward_valuation.py'
+      - name: Calculate ratios from the Alpaca and SEC operands in memory
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m scripts.us_forward_valuation_v2 --out valuation-v2-receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: valuation-v2-receipt
+          path: valuation-v2-receipt.json
+          if-no-files-found: ignore

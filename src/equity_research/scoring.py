@@ -56,6 +56,23 @@ def _at_most(value,bands):
     return next((Decimal(str(points)) for maximum,points in bands if value<=Decimal(str(maximum))),Decimal(0))
 
 
+def operating_components(*, leverage, liquidity, stressed_yield, growth, margin, cash_margin,
+                         model_id, vol, dollar_volume, net_income, watch_flags):
+    """One numerical kernel for validated operating-sector full-score operands."""
+    strength=_at_most(leverage,[('.3',10),('.5',7.5),('.7',5),('1',2.5)])+_at_least(liquidity,[('2',10),('1.5',7.5),('1',5),('.75',2.5)])
+    valuation=_at_least(stressed_yield,[('.08',20),('.06',15),('.04',10),('.02',5)])
+    growth_points=_at_least(growth,[('.20',20),('.10',15),('.05',10),('0',5)])
+    thresholds=PROFIT_BANDS[model_id]
+    profit=_at_least(margin,thresholds)
+    cash_points=_at_least(cash_margin,[('.20',15),('.10',10),('.05',5),('0',2)])
+    vol_penalty=_at_least(vol,[('.60',3),('.40',2),('.25',1)])
+    liquidity_penalty=Decimal(0) if dollar_volume>=50000000 else Decimal(1) if dollar_volume>=10000000 else Decimal(2)
+    income_loss_penalty=Decimal(2) if net_income<0 else Decimal(0)
+    risk=max(Decimal(0),Decimal(10)-2*len(watch_flags)-income_loss_penalty-vol_penalty-liquidity_penalty)
+    points=dict(financial_strength=strength,valuation=valuation,growth=growth_points,profitability=profit,cash_flow=cash_points,risk=risk)
+    return points, thresholds, (income_loss_penalty, vol_penalty, liquidity_penalty)
+
+
 def confirm_score_field(fact, companyfacts, payload, *, annual, original, as_of):
     """Apply the score's exact SEC confirmation to one selected annual fact."""
     spec = SPECS[fact.field]
@@ -252,18 +269,11 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 precision=shares['decimals'];rounding=Decimal(0) if precision=='INF' else Decimal(10)**(-int(precision))
                 stressed_cap=price['value']*(shares['value']+rounding)*(1+SHARE_UPLIFT)
                 stressed_yield=cash/stressed_cap
-                strength=_at_most(leverage,[('.3',10),('.5',7.5),('.7',5),('1',2.5)])+_at_least(liquidity,[('2',10),('1.5',7.5),('1',5),('.75',2.5)])
-                valuation=_at_least(stressed_yield,[('.08',20),('.06',15),('.04',10),('.02',5)])
-                growth_points=_at_least(growth['value'],[('.20',20),('.10',15),('.05',10),('0',5)])
-                thresholds=PROFIT_BANDS[row['model_id']]
-                profit=_at_least(margin,thresholds)
-                cash_points=_at_least(cash_margin,[('.20',15),('.10',10),('.05',5),('0',2)])
-                vol=market['annualized_sample_volatility'];dollar_volume=market['median_63_session_close_times_volume']
-                vol_penalty=_at_least(vol,[('.60',3),('.40',2),('.25',1)])
-                liquidity_penalty=Decimal(0) if dollar_volume>=50000000 else Decimal(1) if dollar_volume>=10000000 else Decimal(2)
-                income_loss_penalty=Decimal(2) if ni<0 else Decimal(0)
-                risk=max(Decimal(0),Decimal(10)-2*len(company['financial_assessment']['watch_flags'])-income_loss_penalty-vol_penalty-liquidity_penalty)
-                points=dict(financial_strength=strength,valuation=valuation,growth=growth_points,profitability=profit,cash_flow=cash_points,risk=risk)
+                points, thresholds, (income_loss_penalty, vol_penalty, liquidity_penalty)=operating_components(
+                    leverage=leverage, liquidity=liquidity, stressed_yield=stressed_yield,
+                    growth=growth['value'], margin=margin, cash_margin=cash_margin, model_id=row['model_id'],
+                    vol=market['annualized_sample_volatility'], dollar_volume=market['median_63_session_close_times_volume'],
+                    net_income=ni, watch_flags=company['financial_assessment']['watch_flags'])
                 if any(not score.is_finite() or not 0<=score<=SCORE_WEIGHTS[name] for name,score in points.items()):
                     raise ValueError('component outside its published weight')
                 row['components']={name:dict(weight=SCORE_WEIGHTS[name],score=score) for name,score in points.items()}
