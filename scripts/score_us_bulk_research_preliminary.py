@@ -11,7 +11,7 @@ from equity_research.transport import Response,strict_json
 from equity_research.providers import ProviderFailure
 from equity_research.preliminary import PRELIMINARY_MODEL_VERSION, preliminary_score
 from equity_research.fields import SPECS
-from equity_research.forward_wide_risk import annotate, receipt_index
+from equity_research.forward_wide_risk import annotate, safe_receipt
 arg=argparse.ArgumentParser(description="Bulk SEC financial-only preliminary scoring of already verified research candidates.")
 arg.add_argument("--data",type=Path,required=True,help="Directory with official companyfacts.zip; outputs written here")
 arg.add_argument("--extra-frontier",type=Path,action="append",default=[],help="Further already validated frontier evidence, in order")
@@ -114,12 +114,12 @@ if (D/'results.jsonl').exists() and (D/'summary.json').exists():
 with ZipFile(D/'companyfacts.zip') as z:
  rows=[old if (old:=cache.get(c['issuer_id'])) and old.get('model_version')==PRELIMINARY_MODEL_VERSION and old.get('reason')!='sec_payload_or_identity_invalid' else score(c,z) for c in queue]
 if args.risk_info or args.risk_receipt:
- if args.risk_receipt:
-  risk_raw=args.risk_receipt.read_bytes()
-  risk_idx=receipt_index(json.loads(risk_raw),now.date())
- else:
+ try:
+  risk_raw=args.risk_receipt.read_bytes() if args.risk_receipt else None
+  risk_idx,risk_status=safe_receipt(risk_raw,now.date())
+ except OSError:
   risk_raw=None
-  risk_idx={}
+  risk_idx,risk_status={},"receipt_unreadable"
  # A cache may contain a previous sidecar: replace only that projection, never fields or score.
  rows=[annotate({k:v for k,v in row.items() if k!="sec_risk_info"},risk_idx,now.date()) for row in rows]
 else:
@@ -133,6 +133,7 @@ report={'as_of':now,'cohort':len(queue)+101,'prior_scored_unchanged':101,'attemp
 if args.risk_info or args.risk_receipt:
  report["sec_risk_info"]={"mode":"informational_only","affects_score_or_gate":False,
      "rows_with_any_check":sum(r["sec_risk_info"]["coverage"]>0 for r in rows),
+     "receipt_status":risk_status,
      "receipt_sha256":sha256(risk_raw).hexdigest() if risk_raw else None}
 (D/'results.jsonl').write_text(''.join(dump(r)+'\n' for r in rows))
 (D/'summary.json').write_text(json.dumps(report,default=str,ensure_ascii=True,indent=2)+'\n')

@@ -4,6 +4,7 @@ Absence, date mismatch, identity mismatch, or missing source proof never means c
 This projection does not calculate, accept, or reject a score.
 """
 from datetime import date
+import json
 import re
 from urllib.parse import urlsplit
 
@@ -47,6 +48,17 @@ def receipt_index(receipt, as_of):
             raise ValueError("invalid or duplicate risk identity")
         index[k] = (cutoff, row.get("checks", {}))
     return index
+
+
+def safe_receipt(raw, as_of):
+    if raw is None:
+        return {}, "not_supplied"
+    try:
+        return receipt_index(json.loads(raw),as_of), "validated"
+    except (TypeError, ValueError, KeyError, AttributeError):
+        # Risk information must never stall an otherwise valid scoring stage.
+        return {}, "bad_or_future_receipt"
+
 
 
 def annotate(row, index, as_of):

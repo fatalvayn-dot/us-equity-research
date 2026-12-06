@@ -11,6 +11,7 @@ A missing stage is pending, never a completed validation.
 import argparse
 from collections import Counter, defaultdict
 from datetime import date
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import gzip
 import json
@@ -108,6 +109,14 @@ def pick(week, cutoff, scored, classified, excluded, *, size=20):
     raise AssertionError("eligible pool did not fill")
 
 
+def is_scored(row):
+    try:
+        value=Decimal(str(row.get("score")))
+        return row.get("score_type")!="unscored" and value.is_finite() and 0<=value<=100
+    except InvalidOperation:
+        return False
+
+
 def enroll(week,cutoff,score_path,class_path,additional_seen):
     # All ever planned samples (even failed or cancelled) leave the eligible pool.
     # Round-17 exclusions encode known A-v1 and individual development/probe issuers.
@@ -121,7 +130,7 @@ def enroll(week,cutoff,score_path,class_path,additional_seen):
         document=load(p)
         rows=document["members"] if p==B else document["rows"]
         extra.update(pair(row)[0] for row in rows)
-    plan=pick(week,cutoff,json.loads(score)["scores"],classes,extra)
+    plan=pick(week,cutoff,[row for row in json.loads(score)["scores"] if is_scored(row)],classes,extra)
     plan["input_sha256"]={str(score_path):digest(score),str(class_path):digest(classifications)}
     plan["seen_source_sha256"]={str(p):digest(p.read_bytes()) for p in sources}
     return plan
@@ -141,7 +150,7 @@ def verify_data(plan, raw_ref, expected_hash):
         raise ValueError("manual reference scope mismatch")
     planned=[pair(x) for x in plan["rows"]]
     given=[pair(x) for x in ref["rows"]]
-    if len(planned)!=20 or len({p[0] for p in planned})!=20 or sorted(planned)!=sorted(given):
+    if len(planned)!=20 or any(len({p[i] for p in planned})!=20 for i in (0,1)) or sorted(planned)!=sorted(given):
         raise ValueError("reference must label the exact fresh 20 issuers")
     adjudicated=0
     for r in ref["rows"]:

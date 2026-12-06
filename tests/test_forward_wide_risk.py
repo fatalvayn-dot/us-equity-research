@@ -1,7 +1,7 @@
 from datetime import date
 import unittest
 
-from equity_research.forward_wide_risk import annotate, receipt_index
+from equity_research.forward_wide_risk import annotate, receipt_index, safe_receipt
 
 
 class WideRiskInfo(unittest.TestCase):
@@ -32,3 +32,10 @@ class WideRiskInfo(unittest.TestCase):
         self.assertIsNone(annotate(self.row,index,self.cutoff)["sec_risk_info"]["risk_as_of"])
         with self.assertRaises(ValueError):
             receipt_index({"risk_as_of":"2026-12-09","rows":[]},self.cutoff)
+
+
+    def test_risk_receipt_errors_fall_back_without_veto(self):
+        for raw in (b"not JSON",b'{"risk_as_of":"2026-12-09","rows":[]}'):
+            index,status=safe_receipt(raw,self.cutoff)
+            self.assertEqual(status,"bad_or_future_receipt")
+            self.assertEqual(annotate(self.row,index,self.cutoff).get("automatic_full_score"),"82")

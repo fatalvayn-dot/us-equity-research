@@ -69,7 +69,7 @@ def run(head, out):
     # Commit files from the parser and its direct SEC/evidence dependencies, not
     # unrelated broad-score/document edits, into the measurement version.
     index=git("ls-tree",head,*DETECTOR_PATHS)
-    if len(index.splitlines())!=len(DETECTOR_PATHS):
+    if len(index.splitlines())!=len(DETECTOR_PATHS) or index!=git("ls-tree",seal,*DETECTOR_PATHS):
         raise ValueError("detector source proof incomplete")
     code=sha256(index).hexdigest()
     as_of=date.fromisoformat(ref["risk_as_of"])
