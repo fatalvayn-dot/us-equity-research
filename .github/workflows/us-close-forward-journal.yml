@@ -27,6 +27,7 @@ on:
       - 'scripts/forward_dryrun_receipt.py'
       - 'tests/test_forward_dryrun_receipt.py'
       - 'scripts/forward_benchmarks.py'
+      - 'src/equity_research/forward_sector_attribution.py'
       - 'tests/test_forward_close_proof.py'
       - 'tests/fixtures/forward_close/**'
       - 'tests/test_forward_closing.py'
@@ -53,6 +54,7 @@ jobs:
           python -m unittest discover -s tests -p test_forward_closing.py -v
           python -m unittest discover -s tests -p test_forward_close_proof.py -v
           python -m unittest discover -s tests -p test_forward_dryrun_receipt.py -v
+          python -m unittest discover -s tests -p test_forward_sector_attribution.py -v
       - name: Offline CLI preflight, never writes a branch
         env:
           PYTHONPATH: .:src
@@ -124,6 +126,9 @@ jobs:
           args=()
           if [ -f data/analyst/us-forward-adjusted-proof.json ]; then
             args+=(--market data/analyst/us-forward-adjusted-proof.json)
+          fi
+          if [ -f data/analyst/us-forward-classifications.json ]; then
+            args+=(--classifications data/analyst/us-forward-classifications.json)
           fi
           python scripts/forward_benchmarks.py --journal "$RUNNER_TEMP/us-forward-ledger/journal.jsonl" \
             --as-of "$(date -u +%FT%TZ)" --out forward-benchmarks-report.json "${args[@]}"
