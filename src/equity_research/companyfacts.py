@@ -39,9 +39,16 @@ class SecCompanyFacts:
         if response.url != companyfacts_url(cik) or not aware(response.retrieved_at):
             raise ProviderFailure(Status.INVALID_DATA)
         payload = strict_json(response.body)
-        if not isinstance(payload, dict) or type(payload.get("cik")) is not int:
+        if not isinstance(payload, dict):
             raise ProviderFailure(Status.INVALID_DATA)
-        if payload["cik"] != int(cik):
+        observed_cik = payload.get("cik")
+        # SEC responses may encode this exact identity as a zero-padded string.
+        # Do not coerce irregular strings or modify the original source bytes.
+        if type(observed_cik) is str and re.fullmatch(r"[0-9]{10}", observed_cik):
+            observed_cik = int(observed_cik)
+        if type(observed_cik) is not int:
+            raise ProviderFailure(Status.INVALID_DATA)
+        if observed_cik != int(cik):
             raise ProviderFailure(Status.SYMBOL_MISMATCH)
         if not isinstance(payload.get("facts"), dict) or not isinstance(payload.get("entityName"), str):
             raise ProviderFailure(Status.INVALID_DATA)

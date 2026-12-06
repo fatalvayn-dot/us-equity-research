@@ -120,6 +120,29 @@ class CompanyFactsTests(unittest.TestCase):
             self.provider(data).fetch(req())
         self.assertEqual(ctx.exception.status, Status.SYMBOL_MISMATCH)
 
+    def test_exact_padded_companyfacts_identity_preserves_original_source(self):
+        data = dict(payload(), cik=CIK)
+        provider = self.provider(data)
+        original = provider.transport.body
+        fact = provider.fetch(req())
+        self.assertEqual(fact.value, Decimal(123))
+        source = Response(companyfacts_url(CIK), original, NOW)
+        self.assertEqual(fact.raw_sha256, source.sha256)
+        self.assertEqual(SecCompanyFacts._parse(source, CIK)[1]["cik"], CIK)
+
+    def test_string_identity_does_not_accept_other_or_irregular_ciks(self):
+        for value, status in (
+            ("0000789019", Status.SYMBOL_MISMATCH),
+            ("320193", Status.INVALID_DATA),
+            (" 0000320193", Status.INVALID_DATA),
+            ("000０320193", Status.INVALID_DATA),
+            (True, Status.INVALID_DATA),
+            (320193.0, Status.INVALID_DATA),
+        ):
+            with self.subTest(value=value), self.assertRaises(ProviderFailure) as ctx:
+                self.provider(dict(payload(), cik=value)).fetch(req())
+            self.assertEqual(ctx.exception.status, status)
+
     def test_ifrs_is_unsupported_not_missing(self):
         data=payload();data["facts"]={"ifrs-full": {}}
         with self.assertRaises(ProviderFailure) as ctx:
