@@ -44,6 +44,51 @@ class ReviewedMulticlassTests(unittest.TestCase):
             with self.subTest(row=row),patch.object(mc,"FILING_SHA256",self.filing.sha256),self.assertRaises(ProviderFailure):
                 mc.review(self.metadata([row]),self.filing,as_of=self.now,ttl=timedelta(hours=6))
 
+    def test_reviewed_issuers_bind_distinct_share_classes_and_exact_documents(self):
+        from dataclasses import replace
+
+        cases = (
+            ("0001585521", "ZM", 289587390, {"A": "observed", "B": "A"}, "INF"),
+            ("0000872589", "REGN", 103447859, {"Common": "observed", "A": "Common"}, "0"),
+            ("0001713445", "RDDT", 193093731,
+             {"A": "observed", "B": "A", "C": "not_outstanding"}, "INF"),
+        )
+        for cik, symbol, shares, proxy, decimals in cases:
+            with self.subTest(symbol=symbol):
+                identity = cik, symbol
+                spec = mc._REVIEWED[identity]
+                filing = Response(mc.filing_url(*identity), b"untrusted until hash matches", self.now)
+                fields = ("accessionNumber", "form", "filingDate", "reportDate",
+                          "primaryDocument", "acceptanceDateTime", "items")
+                original = (spec.accession, "10-Q", spec.filed.isoformat(), spec.end.isoformat(),
+                            spec.filing.rsplit("/", 1)[-1], f"{spec.filed}T18:00:00Z", "")
+
+                def run(*additional, data=filing):
+                    columns = dict(zip(fields, map(list, zip(original, *additional, strict=True)), strict=True))
+                    metadata = Response(submissions_url(cik), json.dumps(dict(cik=cik, name=symbol,
+                        tickers=[symbol], filings=dict(recent=columns,files=[]))).encode(), self.now)
+                    return mc.review(metadata, data, as_of=self.now, ttl=timedelta(hours=6), cik=cik, symbol=symbol)
+
+                self.assertFalse(mc.reviewed_multiclass(cik, "PLTR"))
+                with self.assertRaises(ProviderFailure):
+                    run()
+                with patch.dict(mc._REVIEWED, {identity: replace(spec, filing_sha256=filing.sha256)}):
+                    result = run()
+                    self.assertEqual(result["value"], Decimal(shares))
+                    self.assertEqual(result["decimals"], decimals)
+                    self.assertEqual(result["assumption"]["price_proxy_by_class"], proxy)
+                    self.assertFalse(result["scope_approved"])
+                    for extra in (
+                        ("0000000001-26-000010", "8-K/A", "2026-12-05", "2026-12-05",
+                         "charter.htm", "2026-12-05T20:01:00Z", "5.03,9.01"),
+                        ("0000000001-26-000011", "10-Q/A", "2026-12-06", spec.end.isoformat(),
+                         "amended.htm", "2026-12-06T00:00:00Z", ""),
+                    ):
+                        with self.assertRaises(ProviderFailure):
+                            run(extra)
+                    with self.assertRaises(ProviderFailure):
+                        run(data=Response(mc.FILING, filing.body, self.now))
+
 
 class CyclicalRiskTests(unittest.TestCase):
     def data(self,capex="150",oi="20"):

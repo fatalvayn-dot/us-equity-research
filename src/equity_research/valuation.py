@@ -297,7 +297,7 @@ def indicative_valuation(*, price_response, identity, companyfacts, metadata, fi
     stage('disclosed_shares')
     if reviewed_classes and multiclass.reviewed_multiclass(cik,symbol):
         stage('reviewed_multiclass_original')
-        proof=multiclass.review(metadata,filing,as_of=as_of,ttl=SNAPSHOT_TTL)
+        proof=multiclass.review(metadata,filing,as_of=as_of,ttl=SNAPSHOT_TTL,cik=cik,symbol=symbol)
         shares={'end':proof['disclosed_on'],'available_at':proof['available_at'],'value':proof['value']}
         proof['companyfacts']=dict(source_url=companyfacts.url,raw_sha256=companyfacts.sha256,
             retrieved_at=companyfacts.retrieved_at, used_as_share_source=False)
@@ -399,7 +399,8 @@ def build_valuation_report(batch, responses, *, as_of, market_ttl=PRICE_TTL, rev
             if row['missing_source_urls']:companies.append(row);continue
             diagnostics['validation_stage']='disclosed_shares'
             if reviewed_classes and multiclass.reviewed_multiclass(cik,symbol):
-                candidates=[latest[multiclass.FILING]] if multiclass.FILING in latest else []
+                filing_url=multiclass.filing_url(cik,symbol)
+                candidates=[latest[filing_url]] if filing_url in latest else []
             else:
                 shares=disclosed_shares(cf,cik=cik,as_of=as_of)
                 if shares is None:

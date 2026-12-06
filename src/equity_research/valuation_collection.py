@@ -200,8 +200,8 @@ class ValuationSourceCollector:
                 cf = self.get(companyfacts_url(cik), SNAPSHOT_TTL, result['attempts'], 'companyfacts')
                 if multiclass.reviewed_multiclass(cik,symbol):
                     meta = self.get(submissions_url(cik), SNAPSHOT_TTL, result['attempts'], 'submissions')
-                    filing = self.get(multiclass.FILING, SNAPSHOT_TTL, result['attempts'], 'original_share_filing')
-                    verified = multiclass.review(meta, filing, as_of=self.clock(), ttl=SNAPSHOT_TTL)
+                    filing = self.get(multiclass.filing_url(cik,symbol), SNAPSHOT_TTL, result['attempts'], 'original_share_filing')
+                    verified = multiclass.review(meta, filing, as_of=self.clock(), ttl=SNAPSHOT_TTL,cik=cik,symbol=symbol)
                     shares = {'end': verified['disclosed_on']}
                     result['share_check'] = dict(status='verified_dated_share_class', evidence=verified)
                 else:
