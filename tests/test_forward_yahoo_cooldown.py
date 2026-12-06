@@ -8,8 +8,10 @@ from scripts.forward_yahoo_cooldown import KEY, lookup, resolve
 
 
 class CooldownArtifactTest(unittest.TestCase):
-    def runner(self, *, deadline, attempt="2"):
+    def runner(self, *, deadline, attempt="2", volume=False):
         def fake(endpoint):
+            if endpoint.endswith("per_page=10") and ("us-forward-volume-probe" in endpoint) != volume:
+                return '{"workflow_runs":[]}'
             if endpoint.endswith("per_page=10"):
                 return json.dumps({"workflow_runs": [{"id": 42, "updated_at": "2026-12-07T23:12:00Z",
                     "head_branch": "main", "event": "schedule", "run_attempt": 2},
@@ -17,11 +19,12 @@ class CooldownArtifactTest(unittest.TestCase):
                      "head_branch": "main", "event": "schedule", "run_attempt": 1}]})
             if endpoint.endswith("per_page=15"):
                 self.assertIn("/42/", endpoint)
-                return json.dumps({"artifacts": [{"name": "us-close-forward-proof", "id": 50, "expired": False}]})
+                return json.dumps({"artifacts": [{"name": "us-forward-volume-probe" if volume else "us-close-forward-proof", "id": 50, "expired": False}]})
             self.assertTrue(endpoint.endswith("/50/zip"))
             b = BytesIO()
             with ZipFile(b, "w") as archive:
-                archive.writestr("close-proof.json", json.dumps({"mode":"live", "actions_run_id":"42",
+                archive.writestr("us-forward-volume-probe.json" if volume else "close-proof.json",
+                     json.dumps({"mode":"provider_probe" if volume else "live", "actions_run_id":"42",
                     "actions_run_attempt": attempt, KEY: deadline, "status": "BAŞARISIZ"}))
             return b.getvalue()
         return fake
@@ -31,6 +34,10 @@ class CooldownArtifactTest(unittest.TestCase):
         self.assertEqual(deadline.isoformat(), "2026-12-08T01:12:00+00:00")
         self.assertEqual(run, "42-2")
         self.assertEqual(lookup("o/r", "43", api=self.runner(deadline=None)), (None, "42-2"))
+
+    def test_read_only_volume_receipt_can_yield_a_hard_yahoo_deadline(self):
+        deadline, run = lookup("o/r", "43", api=self.runner(deadline="2026-12-08T04:12:00Z", volume=True))
+        self.assertEqual((deadline.hour, run), (4, "42-2"))
 
     def test_wrong_attempt_cannot_authorize_yahoo(self):
         now = datetime(2026, 12, 8, tzinfo=timezone.utc)

@@ -9,7 +9,12 @@ from zipfile import BadZipFile, ZipFile
 
 from equity_research.forward_closing import utc
 
-PROOF = "us-close-forward-proof"
+# Both workflows share a concurrency group; the latest observed hard
+# deadline can come from either read-only volume or actual publication.
+LANES = (
+    ("us-close-forward-journal.yml", "us-close-forward-proof", "close-proof.json", "live"),
+    ("us-forward-volume-probe.yml", "us-forward-volume-probe", "us-forward-volume-probe.json", "provider_probe"),
+)
 MAX_PROOF_BYTES = 700_000
 KEY = "market_yahoo_retry_not_before_utc"
 
@@ -23,28 +28,30 @@ def lookup(repo, current_run, *, api=github_api):
         raise ValueError("invalid Actions lookup")
     root = f"repos/{repo}/actions"
     candidates = {}
-    for event in ("schedule", "workflow_dispatch"):
-        runs = json.loads(api(f"{root}/workflows/us-close-forward-journal.yml/runs?"
-                              f"branch=main&event={event}&status=completed&per_page=10"))
-        for row in runs["workflow_runs"]:
-            if str(row["id"]) != current_run and row["head_branch"] == "main" and row["event"] == event:
-                candidates[row["id"]] = row
-    for row in sorted(candidates.values(), key=lambda r: (r["updated_at"], r["id"]), reverse=True):
+    for workflow, receipt, member, mode in LANES:
+        for event in ("schedule", "workflow_dispatch"):
+            runs = json.loads(api(f"{root}/workflows/{workflow}/runs?"
+                                  f"branch=main&event={event}&status=completed&per_page=10"))
+            for row in runs["workflow_runs"]:
+                if str(row["id"]) != current_run and row["head_branch"] == "main" and row["event"] == event:
+                    candidates[row["id"]] = (row, receipt, member, mode)
+    for row, receipt, member, mode in sorted(candidates.values(),
+            key=lambda item: (item[0]["updated_at"], item[0]["id"]), reverse=True):
         artifacts = json.loads(api(f"{root}/runs/{row['id']}/artifacts?per_page=15"))
         for artifact in sorted(artifacts["artifacts"], key=lambda a: a["id"], reverse=True):
-            if artifact["name"] != PROOF or artifact["expired"]:
+            if artifact["name"] != receipt or artifact["expired"]:
                 continue
             raw = api(f"{root}/artifacts/{artifact['id']}/zip")
             if not raw or len(raw) > MAX_PROOF_BYTES:
                 raise ValueError("invalid closing proof archive size")
             with ZipFile(BytesIO(raw)) as archive:
-                entry = archive.getinfo("close-proof.json")
+                entry = archive.getinfo(member)
                 if entry.file_size > MAX_PROOF_BYTES:
                     raise ValueError("closing proof exceeds safe read limit")
                 proof = json.loads(archive.read(entry))
             if KEY not in proof:
                 continue
-            if (proof.get("mode") != "live" or proof.get("actions_run_id") != str(row["id"])
+            if (proof.get("mode") != mode or proof.get("actions_run_id") != str(row["id"])
                     or proof.get("actions_run_attempt") != str(row["run_attempt"])):
                 raise ValueError("Yahoo deadline evidence does not match its live run and attempt")
             deadline = proof[KEY]

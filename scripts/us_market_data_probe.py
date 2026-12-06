@@ -16,7 +16,7 @@ from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 from equity_research.forward_closing import CALENDAR_SOURCE, NY, close_for, utc
 from scripts.forward_score_input import ROOT, load_score_input
-from scripts.forward_closing import fetch_market_observation
+from scripts.forward_closing import fetch_market_observation, market_source_chain
 from scripts import stooq_forward_prices as stooq
 
 PINS = ("SPY", "AAPL", "MSFT")
@@ -233,7 +233,9 @@ def live_compatibility(symbols, expected, *, fetch=None, fallback_fetch=None, wa
             start = clock()
             try:
                 getter(symbol, session)
-                row.update(status="ok", http_status=200, last_bar_date=session)
+                row.update(status="ok", http_status=200, last_bar_date=session, currency="USD",
+                           exchange_timezone=NY.key, granularity="1d",
+                           regular_session=session)
             except HTTPError as error:
                 state = HTTP_SEMANTICS.get(error.code, "provider_http_error")
                 row.update(status=state, http_status=error.code)
@@ -264,7 +266,7 @@ def live_compatibility(symbols, expected, *, fetch=None, fallback_fetch=None, wa
             "halted_providers": halted, "rows": rows}
 
 
-def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotonic, timeout=12, initial_halted=None):
+def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotonic, timeout=12, initial_halted=None, diagnostic_sources=(SOURCES[0],)):
     now = utc(now if now is not None else datetime.now(timezone.utc))
     expected, market_open = completed_session(now)
     symbols = sample_symbols(score_input["scores"])
@@ -273,7 +275,7 @@ def probe(score_input, *, now=None, fetch=fetch_http, wait=sleep, clock=monotoni
     rows = []
     for symbol in symbols:
         attempts = []
-        for provider in SOURCES:
+        for provider in diagnostic_sources:
             if provider in halted:
                 attempts.append({"source": provider, "status": "not_attempted_provider_halted",
                                  "blocked_by": halted[provider], "http_status": None,
@@ -332,14 +334,27 @@ def main():
         score_input = current_score_input()
         now = datetime.now(timezone.utc)
         expected, _ = completed_session(now)
-        live = live_compatibility(sample_symbols(score_input["scores"]), expected,
-                                  fallback_fetch=stooq.fetch_market_observation)
-        blocked = live["halted_providers"]
-        result = probe(score_input, now=now, initial_halted=blocked)
-        result["raw_probe_status"] = result["status"]
-        result["live_compatibility"] = live
-        if live["status"] != "pass":
-            result["status"] = "fail"
+        symbols = sample_symbols(score_input["scores"])
+        live = live_compatibility(symbols, expected)
+        # Reuse the production-compatible attempt, not a second burst of
+        # equivalent requests. No independent source has been verified.
+        result = {"status": live["status"], "checked_at_utc": now.isoformat(),
+                  "expected_session": expected.isoformat(), "calendar_source": CALENDAR_SOURCE,
+                  "sample_seed": SAMPLE_SEED, "selected_symbols": symbols,
+                  "score_model_version": score_input.get("model_version"),
+                  "score_input_mode": score_input.get("mode"),
+                  "score_reference_at": score_input.get("reference_at"),
+                  "successful_count": live["successful_count"], "requested_count": live["requested_count"],
+                  "coverage_pct": live["coverage_pct"], "spy_ok": live["spy_ok"],
+                  "halted_providers": live["halted_providers"], "rows": live["rows"],
+                  "raw_probe_status": "not_repeated", "live_compatibility": live, "research_only": True,
+                  "market_source_chain": market_source_chain(),
+                  "independent_source_candidate": {
+                      "provider": "alpaca_market_data", "status": "not_attempted_authorized_access_missing",
+                      "expected_session": expected.isoformat(), "same_13_symbols": symbols,
+                      "coverage_pct": None, "verified_as_live_fallback": False,
+                      "reference": "https://docs.alpaca.markets/us/reference/stockbars",
+              }}
     except (ValueError, KeyError, OSError, TypeError) as error:
         result = {"status": "error", "error_type": type(error).__name__,
                   "reason": str(error), "research_only": True}
