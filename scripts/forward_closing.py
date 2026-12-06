@@ -1,7 +1,7 @@
 """Bounded public-data writer for every verified US score plus SPY."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from http.client import HTTPException
@@ -12,7 +12,7 @@ from pathlib import Path
 from threading import Lock
 from time import monotonic, sleep
 from urllib.error import HTTPError
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 from scripts import market_radar_pilot as pilot, stooq_forward_prices as stooq
@@ -21,13 +21,38 @@ from equity_research.forward_review_selection import restrict_review_intake, sel
 from equity_research.forward_cycle_overlay import load as load_cycle_overlay
 from equity_research.forward_score_policy import load as load_score_policy
 from equity_research.forward_universe import fixture as fixture_universe, load as load_universe
-from equity_research.forward_closing import closing_deadline, closing_run, utc, NY
+from equity_research.forward_closing import close_for, closing_deadline, closing_run, utc, NY
+
+
+YAHOO_SOURCE = "yahoo_chart_daily"
+LIVE_MAX_WORKERS = 12
+LIVE_PACE_SECONDS = 0.35
+LIVE_TOTAL_BUDGET_SECONDS = 31 * 60
+LIVE_RETRY_DELAYS = (60, 300, 900)
+
+
+def market_source_chain():
+    return {"mode": "single_source", "enabled": [YAHOO_SOURCE],
+            "independent_secondary_verified": False,
+            "disabled": {"stooq_daily": "provider_access_challenge",
+                         "yfinance_daily": "not_independent_of_yahoo"}}
+
+
+def yahoo_chart_url(symbol, session):
+    expected = date.fromisoformat(session)
+    if expected.isoformat() != session or close_for(expected) is None:
+        raise ValueError("Yahoo closing evidence requires a reviewed regular NY session")
+    provider_symbol = symbol.replace(".", "-")
+    start = datetime.combine(expected - timedelta(days=100), time.min, NY)
+    exclusive_end = datetime.combine(expected + timedelta(days=1), time.min, NY)
+    return ("https://query1.finance.yahoo.com/v8/finance/chart/" + quote(provider_symbol, safe="")
+            + "?" + urlencode({"period1": int(start.timestamp()), "period2": int(exclusive_end.timestamp()),
+                               "interval":"1d", "includePrePost":"false"}))
 
 
 def fetch_market_observation(symbol, session, timeout=12):
     provider_symbol = symbol.replace(".", "-")
-    endpoint = "https://query1.finance.yahoo.com/v8/finance/chart/"
-    url = endpoint + quote(provider_symbol, safe="") + "?range=3mo&interval=1d&includePrePost=false"
+    url = yahoo_chart_url(symbol, session)
     request = Request(url, headers={"User-Agent": pilot.UA, "Accept": "application/json"})
     with urlopen(request, timeout=timeout) as response:
         raw = response.read(1_000_000)
@@ -82,15 +107,15 @@ def provider_retry_after(value, now):
     return 30.0
 
 
-def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=None,
-            fetch=None, fallback_fetch=None, max_workers=12, pace_seconds=0.35,
-            monotonic_fn=monotonic, total_budget=31 * 60, primary_budget=15 * 60,
+def collect(now, symbols, *, retry_delays=LIVE_RETRY_DELAYS, sleep_fn=sleep, clock=None,
+            fetch=None, fallback_fetch=None, max_workers=LIVE_MAX_WORKERS, pace_seconds=LIVE_PACE_SECONDS,
+            monotonic_fn=monotonic, total_budget=LIVE_TOTAL_BUDGET_SECONDS, primary_budget=15 * 60,
             fallback_pace=1.25, session=None, yahoo_not_before=None):
     """Bound independent providers; try only missing symbols and count actual responses."""
     clock = clock or (lambda: datetime.now(timezone.utc))
-    if fetch is None:
-        fetch = fetch_market_observation
-        fallback_fetch = fallback_fetch or stooq.fetch_market_observation
+    fetch = fetch or fetch_market_observation
+    # fallback_fetch is an explicit test seam, never supplied by production.
+    # Old proof schemas retain Stooq zero counters, not an attempted source.
     session = session or now.astimezone(NY).date().isoformat()
     pending = {symbol: [] for symbol in symbols}
     forecasts = {}
@@ -106,8 +131,7 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
     def lane(source, provider, limit, delays, workers, initial_pace):
         generic = source == providers[0]
         if generic and yahoo_not_before and yahoo_not_before > clock():
-            # The independent fallback can run immediately; an Actions slot
-            # must not renew Yahoo traffic until the prior hard deadline.
+            # Do not renew Yahoo traffic until the prior hard deadline.
             for symbol in pending:
                 pending[symbol].append("provider_cooldown_from_prior_run")
             return
@@ -192,6 +216,7 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
     return {"generated_at_utc": clock().isoformat(), "mode": "live_attempt", "decision_weight": 0,
             "forecasts": list(forecasts.values()), "pending_symbols": pending,
             "market_provider_http_counts": counters,
+            "market_source_chain": market_source_chain(),
             "market_yahoo_retry_not_before_utc": yahoo_not_before.isoformat() if yahoo_not_before else None}
 
 
@@ -205,7 +230,7 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
             remaining = (closing_deadline(now.astimezone(NY).date()) - now).total_seconds()
             # Leave room for a bounded in-flight GET and proof publication. A
             # backup started near the deadline may not keep scanning past it.
-            last.update(collect(now, symbols, total_budget=max(0, min(31 * 60, remaining - 15))))
+            last.update(collect(now, symbols, total_budget=max(0, min(LIVE_TOTAL_BUDGET_SECONDS, remaining - 15))))
         else:
             last.update(market(now))
         return last
@@ -220,6 +245,8 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
                   "observed_shadow_count": 0, "target_shadow_count": 0, "shadow_coverage_pct": 0.0}
     if last.get("pending_symbols"):
         result["pending_symbols"] = last["pending_symbols"]
+    if "market_source_chain" in last:
+        result["market_source_chain"] = last["market_source_chain"]
     if "market_provider_http_counts" in last:
         result["market_provider_http_counts"] = last["market_provider_http_counts"]
         result["market_yahoo_retry_not_before_utc"] = last.get("market_yahoo_retry_not_before_utc")

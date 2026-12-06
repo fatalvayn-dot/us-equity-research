@@ -120,7 +120,7 @@ class MarketDataProbeTests(unittest.TestCase):
                     return 403, b"access denied"
                 symbol = parse_qs(urlsplit(url).query)["s"][0]
                 return 200, b"No data" if symbol == optional_missing else stooq()
-            report = m.probe(scores(), now=TIME, fetch=fetch, wait=lambda _: None)
+            report = m.probe(scores(), now=TIME, fetch=fetch, wait=lambda _: None, diagnostic_sources=m.SOURCES)
             self.assertEqual(report["status"], outcome)
             self.assertEqual(report["successful_count"], 12)
             self.assertEqual(report["coverage_pct"], 92.31)
@@ -136,7 +136,7 @@ class MarketDataProbeTests(unittest.TestCase):
             if "stooq" in url:
                 return 200, b"<html>This site requires JavaScript to verify your browser.</html>"
             return 200, yahoo(urlsplit(url).path.rsplit("/", 1)[-1])
-        report = m.probe(scores(), now=TIME, fetch=fetch, wait=lambda _: None)
+        report = m.probe(scores(), now=TIME, fetch=fetch, wait=lambda _: None, diagnostic_sources=m.SOURCES)
         self.assertEqual((report["status"], report["successful_count"]), ("pass", 13))
         self.assertEqual(report["halted_providers"], {"stooq_daily": "access_challenge"})
         self.assertEqual(sum("stooq" in url for url in attempts), 1)
@@ -173,7 +173,7 @@ class MarketDataProbeTests(unittest.TestCase):
                 self.assertIn("stooq", url)
                 return 200, stooq()
             d = m.probe(scores(), now=TIME, fetch=raw, wait=lambda _: None,
-                        initial_halted={m.SOURCES[0]: r["halted_reason"]})
+                        initial_halted={m.SOURCES[0]: r["halted_reason"]}, diagnostic_sources=m.SOURCES)
             self.assertEqual(d["status"], "pass")
             self.assertEqual(r["status"], "fail")
 
@@ -185,7 +185,7 @@ class MarketDataProbeTests(unittest.TestCase):
                 return 503, b"unavailable"
             symbol = parse_qs(urlsplit(url).query)["s"][0]
             return 200, b"No data" if symbol in ("aapl.us", "msft.us") else stooq()
-        report = m.probe(scores(), now=TIME, fetch=fetch, wait=lambda _: None)
+        report = m.probe(scores(), now=TIME, fetch=fetch, wait=lambda _: None, diagnostic_sources=m.SOURCES)
         self.assertEqual((report["status"], report["successful_count"], report["spy_ok"]),
                          ("fail", 11, True))
         self.assertEqual(sum("yahoo" in u for u in attempts), 14)
