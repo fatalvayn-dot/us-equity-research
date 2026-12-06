@@ -9,6 +9,7 @@ from unittest.mock import patch
 from equity_research.forward_closing import (close_for, month_cohort_date, read, append_correction,
                                              PENDING_PRICE_RULE, STALE_SCORE_WARNING)
 from scripts.forward_closing import collect, execute, fetch_market_observation
+from scripts.verify_forward_close_proof import verify
 from equity_research.forward_universe import ENTRY_KEY, VERSION_KEY, SCHEMA, fixture, from_history
 from scripts.forward_score_input import load_scores, load_score_input
 
@@ -87,6 +88,22 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertIsNone(rows[1]["target_price"])
         self.assertTrue(rows[2]["research_hypothesis"])
         self.assertFalse(rows[1]["investment_order"])
+
+    def test_live_market_source_and_cooldown_are_sealed_in_acceptance(self):
+        market = sample()
+        market["forecasts"][0]["source"] = "stooq_daily"
+        market["market_provider_http_counts"] = {
+            "yahoo_chart_daily": {"429": 1, "403": 0}, "stooq_daily": {"429": 0, "403": 0}}
+        market["market_yahoo_retry_not_before_utc"] = "2026-12-08T00:30:00Z"
+        result = self.run_with(market)
+        self.assertEqual(result["market_source_by_symbol"], {"AAPL": "stooq_daily"})
+        self.assertEqual(result["market_price_basis_by_symbol"],
+                         {"AAPL": "stooq_latest_daily_adjusted_series_not_raw"})
+        # The CLI records the live/dry lane after executing; reproduce it here.
+        self.assertEqual(verify(self.path, dict(result, mode="live"), require_market_telemetry=True), 3)
+        result["market_yahoo_retry_not_before_utc"] = "2026-12-08T00:00:00Z"
+        with self.assertRaisesRegex(ValueError, "not sealed"):
+            verify(self.path, dict(result, mode="live"), require_market_telemetry=True)
 
     def test_zero_shadows_or_missing_scores_fail_without_create(self):
         for sample_row in (dict(sample(), forecasts=[]), sample(session="2026-12-04")):

@@ -4,12 +4,12 @@ import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from equity_research.forward_closing import iso_day, read
+from equity_research.forward_closing import OBSERVATION_BASIS, iso_day, read, utc
 from equity_research.forward_score_policy import KNOWN_FLAG, VERSION as SCORE_VERSION
 from equity_research.forward_universe import ENTRY_KEY, VERSION_KEY
 
 
-def verify(journal, proof, *, append_prefix=b"", dry_run=False):
+def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_telemetry=False):
     if proof.get("status") not in ("BAŞARILI", "KISMİ") or proof.get("mode") != ("dry_run" if dry_run else "live"):
         raise ValueError("proof mode or status disagrees with target lane")
     rows, current = read(journal)
@@ -36,6 +36,18 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False):
             type(proof.get("target_shadow_count")) is not int or
             (len(seen), len(targets)) != (proof["observed_shadow_count"], proof["target_shadow_count"])):
         raise ValueError("observed/target counts disagree with durable records")
+    # Older receipts predate provider telemetry; a new receipt that has it
+    # must bind per-symbol provenance to the sealed predictions.
+    if require_market_telemetry or "market_source_by_symbol" in proof or "market_provider_http_counts" in proof:
+        sources, counts = proof.get("market_source_by_symbol"), proof.get("market_provider_http_counts")
+        if (dry_run or not isinstance(sources, dict) or
+                sources != {r["symbol"]: r.get("source") for r in shadows}):
+            raise ValueError("market provider source map disagrees with sealed predictions")
+        if (not isinstance(counts, dict) or set(counts) != {"yahoo_chart_daily", "stooq_daily"}
+                or any(not isinstance(x, dict) or set(x) != {"429", "403"} or
+                       any(type(v) is not int or v < 0 for v in x.values()) for x in counts.values())
+                or any(v not in counts for v in sources.values())):
+            raise ValueError("market provider HTTP telemetry malformed")
     try:
         pct = Decimal(str(proof.get("shadow_coverage_pct")))
     except InvalidOperation as exc:
@@ -45,6 +57,20 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False):
             proof["status"] != ("KISMİ" if len(seen) * 10 < len(targets) * 9 else "BAŞARILI")):
         raise ValueError("coverage percentage or threshold status disagrees with durable records")
     markers = [row for row in matches if row["kind"] == "closing_run"]
+    if require_market_telemetry and (len(markers) != 1 or any(
+            proof.get(key) != markers[0].get(key) for key in
+            ("market_source_by_symbol", "market_provider_http_counts", "market_yahoo_retry_not_before_utc", "market_price_basis_by_symbol"))):
+        raise ValueError("market provider telemetry was not sealed by the closing marker")
+    if require_market_telemetry:
+        bases = proof.get("market_price_basis_by_symbol")
+        if (not isinstance(bases, dict)
+                or bases != {r["symbol"]: r.get("observation_close_basis") for r in shadows}
+                or any(bases.get(r["symbol"]) != OBSERVATION_BASIS[r["source"]] for r in shadows)):
+            raise ValueError("market price basis disagrees with sealed predictions")
+        if "market_yahoo_retry_not_before_utc" not in proof or "market_yahoo_retry_not_before_utc" not in markers[0]:
+            raise ValueError("market provider cooldown telemetry is missing")
+        if proof["market_yahoo_retry_not_before_utc"] is not None:
+            utc(proof["market_yahoo_retry_not_before_utc"])
     if VERSION_KEY in proof or any(VERSION_KEY in row for row in matches):
         version = proof.get(VERSION_KEY)
         if (type(version) is not int or version < 1 or len(markers) != 1 or
@@ -94,10 +120,11 @@ def main():
     ap.add_argument("--proof", type=Path, required=True)
     ap.add_argument("--prior", type=Path)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--require-market-telemetry", action="store_true")
     args = ap.parse_args()
     count = verify(args.journal, json.loads(args.proof.read_bytes()),
                    append_prefix=args.prior.read_bytes() if args.prior else b"",
-                   dry_run=args.dry_run)
+                   dry_run=args.dry_run, require_market_telemetry=args.require_market_telemetry)
     print(f"{count} append-only events verified")
 
 

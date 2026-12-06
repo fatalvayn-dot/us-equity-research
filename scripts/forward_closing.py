@@ -1,12 +1,13 @@
 """Bounded public-data writer for every verified US score plus SPY."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from http.client import HTTPException
 import json
 import math
+import os
 from pathlib import Path
 from threading import Lock
 from time import monotonic, sleep
@@ -14,7 +15,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from scripts import market_radar_pilot as pilot
+from scripts import market_radar_pilot as pilot, stooq_forward_prices as stooq
 from scripts.forward_score_input import load_score_input
 from equity_research.forward_review_selection import restrict_review_intake, selection_a
 from equity_research.forward_cycle_overlay import load as load_cycle_overlay
@@ -63,7 +64,7 @@ def fetch_market_observation(symbol, session, timeout=12):
     signal = pilot.signal(history)
     return dict(signal, symbol=symbol, source="yahoo_chart_daily",
                 asset_group="benchmark" if symbol == "SPY" else "ABD_HISSE",
-                close=raw_close, history_sha256=sha256(raw).hexdigest())
+                close=raw_close, close_basis="yahoo_raw_regular_close", history_sha256=sha256(raw).hexdigest())
 
 
 def provider_retry_after(value, now):
@@ -82,62 +83,116 @@ def provider_retry_after(value, now):
 
 
 def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=None,
-            fetch=None, max_workers=12, pace_seconds=0.20):
-    """Only missing symbols are retried; use one bounded public-provider lane."""
+            fetch=None, fallback_fetch=None, max_workers=12, pace_seconds=0.35,
+            monotonic_fn=monotonic, total_budget=31 * 60, primary_budget=15 * 60,
+            fallback_pace=1.25, session=None, yahoo_not_before=None):
+    """Bound independent providers; try only missing symbols and count actual responses."""
     clock = clock or (lambda: datetime.now(timezone.utc))
-    fetch = fetch or fetch_market_observation
-    session = now.astimezone(NY).date().isoformat()
+    if fetch is None:
+        fetch = fetch_market_observation
+        fallback_fetch = fallback_fetch or stooq.fetch_market_observation
+    session = session or now.astimezone(NY).date().isoformat()
     pending = {symbol: [] for symbol in symbols}
     forecasts = {}
-    gate = Lock()
-    next_slot, cooldown, halted = 0.0, 0.0, None
-    cutoff = monotonic() + 31 * 60
+    providers = ("yahoo_chart_daily", "stooq_daily")
+    counters = {source: {"429": 0, "403": 0} for source in providers}
+    started = monotonic_fn()
+    deadline = started + total_budget
+    previous = yahoo_not_before
+    if previous is None:
+        previous = os.environ.get("US_CLOSE_YAHOO_NOT_BEFORE_UTC")
+    yahoo_not_before = utc(previous) if previous else None
 
-    def single(symbol):
-        nonlocal next_slot, cooldown, halted
-        with gate:
-            if halted:
-                return symbol, None, halted
-            earliest = max(next_slot, cooldown)
-            if earliest >= cutoff or monotonic() >= cutoff:
-                return symbol, None, "run_budget_pending"
-            wait = earliest - monotonic()
-            if wait > 0:
+    def lane(source, provider, limit, delays, workers, initial_pace):
+        generic = source == providers[0]
+        if generic and yahoo_not_before and yahoo_not_before > clock():
+            # The independent fallback can run immediately; an Actions slot
+            # must not renew Yahoo traffic until the prior hard deadline.
+            for symbol in pending:
+                pending[symbol].append("provider_cooldown_from_prior_run")
+            return
+        gate = Lock()
+        next_slot = cooldown = started
+        pace, halted = initial_pace, None
+
+        def single(symbol):
+            nonlocal next_slot, cooldown, pace, halted, yahoo_not_before
+            while True:
+                with gate:
+                    if halted:
+                        return symbol, None, halted
+                    current = monotonic_fn()
+                    earliest = max(next_slot, cooldown)
+                    if max(earliest, current) >= limit:
+                        return symbol, None, "run_budget_pending"
+                    wait = earliest - current
+                    if wait <= 0:
+                        next_slot = current + pace
+                        break
+                # Re-check the shared gate after waiting. In-flight responses
+                # may have extended it; do not send early or sleep with its lock.
                 sleep_fn(wait)
-            next_slot = monotonic() + pace_seconds
-        try:
-            return symbol, fetch(symbol, session), None
-        except HTTPError as exc:
-            if exc.code == 429:
-                retry_hint = exc.headers.get("Retry-After") if exc.headers else None
+            try:
+                return symbol, provider(symbol, session), None
+            except HTTPError as exc:
+                code = exc.code
+                hint = exc.headers.get("Retry-After") if exc.headers else None
+                exc.close()
                 with gate:
-                    cooldown = max(cooldown, monotonic() + provider_retry_after(retry_hint, clock()))
-            elif exc.code in (401, 403):
+                    if str(code) in counters[source]:
+                        counters[source][str(code)] += 1
+                    if code == 429:
+                        # Independent Stooq quota is respected too. A 429 on
+                        # that final lane ends it without more requests.
+                        if generic:
+                            received = utc(clock())
+                            seconds = provider_retry_after(hint, received)
+                            # Clamp unrepresentable date arithmetic, not the
+                            # server cooldown. An unbounded wait means no call.
+                            try:
+                                requested = received + timedelta(seconds=seconds)
+                            except OverflowError:
+                                requested = datetime.max.replace(tzinfo=timezone.utc)
+                            yahoo_not_before = (max(yahoo_not_before, requested)
+                                                if yahoo_not_before else requested)
+                            cooldown = max(cooldown, monotonic_fn() + seconds)
+                            pace = min(3.0, max(0.7, 2 * pace))
+                        else:
+                            halted = "provider_halted_http_429"
+                    elif code in (401, 403):
+                        halted = f"provider_halted_http_{code}"
+                return symbol, None, f"http_{code}"
+            except stooq.ProviderAccessChallenge:
                 with gate:
-                    halted = f"provider_halted_http_{exc.code}"
-            return symbol, None, f"http_{exc.code}"
-        except TimeoutError:
-            return symbol, None, "timeout"
-        except (OSError, KeyError, TypeError, ValueError, IndexError, HTTPException):
-            return symbol, None, "source_or_current_observation_unavailable"
+                    halted = "provider_halted_access_challenge"
+                return symbol, None, "access_challenge"
+            except TimeoutError:
+                return symbol, None, "timeout"
+            except (OSError, KeyError, TypeError, ValueError, IndexError, OverflowError, HTTPException):
+                return symbol, None, "source_or_current_observation_unavailable"
 
-    with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        for delay in (0, *retry_delays):
-            if delay:
-                if monotonic() + delay >= cutoff:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for delay in (0, *delays):
+                if not pending or halted or monotonic_fn() + delay >= limit:
                     break
-                sleep_fn(delay)
-            remaining = tuple(sorted(pending, key=lambda s: (s != "SPY", s)))
-            for symbol, result, failure in pool.map(single, remaining):
-                if result is not None:
-                    forecasts[symbol] = result
-                    pending.pop(symbol, None)
-                else:
-                    pending[symbol].append(failure)
-            if not pending or halted:
-                break
+                if delay:
+                    sleep_fn(delay)
+                remaining = tuple(sorted(pending, key=lambda s: (s != "SPY", s)))
+                for symbol, result, failure in pool.map(single, remaining):
+                    if result is not None:
+                        forecasts[symbol] = dict(result, source=source)
+                        pending.pop(symbol)
+                    else:
+                        pending[symbol].append(failure if generic else f"stooq:{failure}")
+
+    lane(providers[0], fetch, min(deadline, started + primary_budget) if fallback_fetch else deadline,
+         retry_delays, max_workers, pace_seconds)
+    if pending and fallback_fetch:
+        lane(providers[1], fallback_fetch, deadline, (), 1, fallback_pace)
     return {"generated_at_utc": clock().isoformat(), "mode": "live_attempt", "decision_weight": 0,
-            "forecasts": list(forecasts.values()), "pending_symbols": pending}
+            "forecasts": list(forecasts.values()), "pending_symbols": pending,
+            "market_provider_http_counts": counters,
+            "market_yahoo_retry_not_before_utc": yahoo_not_before.isoformat() if yahoo_not_before else None}
 
 
 def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None, cycle_overlay=None):
@@ -159,6 +214,17 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
                   "observed_shadow_count": 0, "target_shadow_count": 0, "shadow_coverage_pct": 0.0}
     if last.get("pending_symbols"):
         result["pending_symbols"] = last["pending_symbols"]
+    if "market_provider_http_counts" in last:
+        result["market_provider_http_counts"] = last["market_provider_http_counts"]
+        result["market_yahoo_retry_not_before_utc"] = last.get("market_yahoo_retry_not_before_utc")
+        # Use only hash-sealed observed shadows, never provider rows rejected by the ledger.
+        from equity_research.forward_closing import read
+        included = set(result.get("shadow_hashes", []))
+        shadows = [r for r in read(journal)[0] if r["hash"] in included] if included else []
+        result["market_source_by_symbol"] = {r["symbol"]: r["source"] for r in shadows}
+        result["market_price_basis_by_symbol"] = {
+            r["symbol"]: r["observation_close_basis"] for r in shadows if "observation_close_basis" in r
+        }
     return result
 
 

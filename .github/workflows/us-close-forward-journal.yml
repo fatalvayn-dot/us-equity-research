@@ -23,6 +23,10 @@ on:
       - '.github/workflows/us-close-forward-journal.yml'
       - 'src/equity_research/forward_closing.py'
       - 'scripts/forward_closing.py'
+      - 'scripts/stooq_forward_prices.py'
+      - 'scripts/forward_yahoo_cooldown.py'
+      - 'tests/test_forward_market_sources.py'
+      - 'tests/test_forward_yahoo_cooldown.py'
       - 'scripts/forward_score_input.py'
       - 'src/equity_research/forward_score_policy.py'
       - 'src/equity_research/forward_cycle_overlay.py'
@@ -75,6 +79,8 @@ jobs:
           python -m unittest discover -s tests -p test_forward_review_selection.py -v
           python -m unittest discover -s tests -p test_forward_closing.py -v
           python -m unittest discover -s tests -p test_forward_schedule_recovery.py -v
+          python -m unittest discover -s tests -p test_forward_market_sources.py -v
+          python -m unittest discover -s tests -p test_forward_yahoo_cooldown.py -v
           python -m unittest discover -s tests -p test_forward_close_proof.py -v
           python -m unittest discover -s tests -p test_forward_dryrun_receipt.py -v
           python -m unittest discover -s tests -p test_forward_sector_attribution.py -v
@@ -105,6 +111,7 @@ jobs:
     permissions:
       contents: write
       issues: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -123,6 +130,22 @@ jobs:
             git -C "$state" switch --orphan us-forward-ledger
             touch "$RUNNER_TEMP/prior.jsonl"
           fi
+      - name: Carry a prior Yahoo Retry-After into this slot
+        env:
+          PYTHONPATH: .:src
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          session="$(TZ=America/New_York date +%F)"
+          if jq -se --arg session "$session" 'any(.[]; .kind=="closing_run" and .session==$session)' \
+            "$RUNNER_TEMP/prior.jsonl" >/dev/null; then
+            exit 0
+          fi
+          report="$(python -m scripts.forward_yahoo_cooldown --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID")"
+          if [ "$(jq -r '.source_run // empty' <<< "$report")" = prior_rate_limit_state_unavailable ]; then
+            echo 'Yahoo önceki bekleme kanıtı okunamadı; bu slotta yalnız bağımsız yedek denenebilir.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          printf '%s\n' "US_CLOSE_YAHOO_NOT_BEFORE_UTC=$(jq -r '.not_before_utc // empty' <<< "$report")" >> "$GITHUB_ENV"
       - name: Produce current-session research only
         id: close_run
         env:
@@ -185,7 +208,7 @@ jobs:
           fi
           state="$RUNNER_TEMP/us-forward-ledger"
           python -m scripts.verify_forward_close_proof --journal "$state/journal.jsonl" \
-            --proof close-proof.json --prior "$RUNNER_TEMP/prior.jsonl"
+            --proof close-proof.json --prior "$RUNNER_TEMP/prior.jsonl" --require-market-telemetry
           mkdir -p "$state/runs"
           legacy_evaluate_disabled=false
           if PYTHONPATH=.:src python - <<'PY'
@@ -267,6 +290,9 @@ jobs:
             fi
           fi
           if [ -f close-proof.json ]; then
+            jq --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" \
+              '.actions_run_id=$run | .actions_run_attempt=$attempt' close-proof.json > close-proof.tmp
+            mv close-proof.tmp close-proof.json
             if [ "$(jq -r '.decision_input_missing // false' close-proof.json)" = true ]; then
               echo 'Karar girişi yok.' >> "$GITHUB_STEP_SUMMARY"
             fi

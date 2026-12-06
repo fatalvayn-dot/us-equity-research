@@ -26,6 +26,9 @@ HOLIDAYS = frozenset("""2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26
 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24""".split())
 EARLY = frozenset(("2026-12-24", "2027-11-26"))
 MARKET_SOURCES = frozenset(("yfinance_daily", "yahoo_chart_daily", "stooq_daily"))
+OBSERVATION_BASIS = {"yahoo_chart_daily": "yahoo_raw_regular_close",
+                     "stooq_daily": "stooq_latest_daily_adjusted_series_not_raw"}
+
 PENDING_PRICE_RULE = "first_regular_close_strictly_after_publication"
 DIRECTIONS = ("yukari", "asagi", "kararsiz")
 
@@ -346,8 +349,17 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
             "abstained": item["direction"] == "kararsiz", "benchmark": symbol == "SPY",
             "method": text(item.get("method")), "observation_close": number(item.get("close"), positive=True),
             "history_sha256": history_digest,
+            **({"observation_close_basis": OBSERVATION_BASIS[item["source"]]}
+               if not dry_run and "market_provider_http_counts" in report and item["source"] in OBSERVATION_BASIS else {}),
             **memberships[symbol],
         }
+    if not dry_run and "market_provider_http_counts" in report:
+        proof_metadata["market_provider_http_counts"] = report["market_provider_http_counts"]
+        proof_metadata["market_yahoo_retry_not_before_utc"] = report.get("market_yahoo_retry_not_before_utc")
+        proof_metadata["market_source_by_symbol"] = {symbol: row["source"] for symbol, row in sorted(rows.items())}
+        proof_metadata["market_price_basis_by_symbol"] = {
+            symbol: row["observation_close_basis"] for symbol, row in sorted(rows.items())
+            if "observation_close_basis" in row}
     decision_input_missing = not (decisions or manual_reviews)
     if not rows:
         return _empty("BAŞARISIZ", "guncel_abd_seansinda_yeni_gozlem_yok", session=session,

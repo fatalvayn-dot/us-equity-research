@@ -10,6 +10,7 @@ on:
     paths:
       - '.github/workflows/us-market-data-probe.yml'
       - 'scripts/us_market_data_probe.py'
+      - 'scripts/stooq_forward_prices.py'
       - 'tests/test_us_market_data_probe.py'
       - 'scripts/forward_score_input.py'
       - 'scripts/forward_closing.py'
