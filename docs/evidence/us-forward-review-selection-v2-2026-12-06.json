@@ -1,0 +1,377 @@
+{
+  "A": {
+    "label": "Puan sırası ilk 20",
+    "selection_rule": "Puan, gözlenen bileşen sayısı, veri kapsamı ve güven azalan; son eşitlikte sembol alfabetik artan. Çok düşük güven, sıralama dışı ve kesin eleme hariç.",
+    "selection_date": "2026-12-06T10:39:01Z",
+    "selected_by": "Çırak",
+    "symbols": [
+      "ALAB",
+      "CRDO",
+      "MPWR",
+      "MU",
+      "NBIX",
+      "PLTR",
+      "RDDT",
+      "ZM",
+      "AUPH",
+      "ISRG",
+      "RIGL",
+      "ADI",
+      "INCY",
+      "MLI",
+      "REGN",
+      "CF",
+      "FSLR",
+      "NVDA",
+      "DVN",
+      "EOG"
+    ],
+    "sector_counts": {
+      "communication_services": 1,
+      "energy": 2,
+      "health_care": 5,
+      "industrials": 2,
+      "information_technology": 8,
+      "materials": 2
+    },
+    "documented_theme_count": 16,
+    "population": 20,
+    "documented_theme_ratio": 0.8,
+    "selection_version": "A-v2",
+    "rows": [
+      {
+        "symbol": "ALAB",
+        "rank": 1,
+        "score": "100",
+        "observed_components": 4,
+        "coverage_pct": "70",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "CRDO",
+        "rank": 2,
+        "score": "100",
+        "observed_components": 4,
+        "coverage_pct": "70",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "MPWR",
+        "rank": 3,
+        "score": "100",
+        "observed_components": 4,
+        "coverage_pct": "70",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "MU",
+        "rank": 4,
+        "score": "100",
+        "observed_components": 4,
+        "coverage_pct": "70",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "NBIX",
+        "rank": 5,
+        "score": "100",
+        "observed_components": 4,
+        "coverage_pct": "70",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "PLTR",
+        "rank": 6,
+        "score": "100",
+        "observed_components": 4,
+        "coverage_pct": "70",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "RDDT",
+        "rank": 7,
+        "score": "100",
+        "observed_components": 4,
+        "coverage_pct": "70",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "ZM",
+        "rank": 8,
+        "score": "100",
+        "observed_components": 4,
+        "coverage_pct": "60",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "AUPH",
+        "rank": 9,
+        "score": "100",
+        "observed_components": 3,
+        "coverage_pct": "55",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "ISRG",
+        "rank": 10,
+        "score": "100",
+        "observed_components": 3,
+        "coverage_pct": "55",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "RIGL",
+        "rank": 11,
+        "score": "100",
+        "observed_components": 3,
+        "coverage_pct": "55",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "ADI",
+        "rank": 12,
+        "score": "100",
+        "observed_components": 3,
+        "coverage_pct": "50",
+        "confidence": "medium"
+      },
+      {
+        "symbol": "INCY",
+        "rank": 13,
+        "score": "100",
+        "observed_components": 3,
+        "coverage_pct": "45",
+        "confidence": "low"
+      },
+      {
+        "symbol": "MLI",
+        "rank": 14,
+        "score": "100",
+        "observed_components": 3,
+        "coverage_pct": "45",
+        "confidence": "low"
+      },
+      {
+        "symbol": "REGN",
+        "rank": 15,
+        "score": "100",
+        "observed_components": 3,
+        "coverage_pct": "45",
+        "confidence": "low"
+      },
+      {
+        "symbol": "CF",
+        "rank": 16,
+        "score": "100",
+        "observed_components": 3,
+        "coverage_pct": "37",
+        "confidence": "low"
+      },
+      {
+        "symbol": "FSLR",
+        "rank": 17,
+        "score": "100",
+        "observed_components": 2,
+        "coverage_pct": "35",
+        "confidence": "low"
+      },
+      {
+        "symbol": "NVDA",
+        "rank": 18,
+        "score": "100",
+        "observed_components": 2,
+        "coverage_pct": "35",
+        "confidence": "low"
+      },
+      {
+        "symbol": "DVN",
+        "rank": 19,
+        "score": "100",
+        "observed_components": 2,
+        "coverage_pct": "17",
+        "confidence": "low"
+      },
+      {
+        "symbol": "EOG",
+        "rank": 20,
+        "score": "100",
+        "observed_components": 2,
+        "coverage_pct": "17",
+        "confidence": "low"
+      }
+    ]
+  },
+  "B": {
+    "label": "Tema odaklı inceleme kuyruğu",
+    "selection_rule": "Arşivlenmiş Pass12 araştırma kuyruğu; P70 üstü, kapsam en az %70, orta/yüksek güven ve MPWR/SEZL risk bekletmesi, ardından manuel iş sırası. Geriye dönük olarak tema odaklı ek kıyas; tema, belgelenmiş ilk seçim filtresi değildi.",
+    "selection_date": "2026-12-06T05:51:45Z",
+    "selected_by": "Çırak",
+    "symbols": [
+      "ALAB",
+      "CRDO",
+      "MU",
+      "NBIX",
+      "PLTR",
+      "RDDT",
+      "HRMY",
+      "META",
+      "SNDK",
+      "UTHR",
+      "AVGO",
+      "WDC",
+      "APH",
+      "BMRN",
+      "EVTC",
+      "EXEL",
+      "INTU",
+      "KLAC",
+      "STX",
+      "VRTX"
+    ],
+    "sector_counts": {
+      "communication_services": 2,
+      "financials": 1,
+      "health_care": 6,
+      "information_technology": 11
+    },
+    "documented_theme_count": 20,
+    "population": 20,
+    "documented_theme_ratio": 1.0
+  },
+  "overlap": [
+    "ALAB",
+    "CRDO",
+    "MU",
+    "NBIX",
+    "PLTR",
+    "RDDT"
+  ],
+  "cohort_scope": "Puanlı evren; A ve B üyeliği kohort filtresi değildir.",
+  "decision_review_priority": "A",
+  "B_is_secondary_descriptive_only": true,
+  "A_v1_comparison": {
+    "selection_version": "A-v1",
+    "rule": "Puan azalan; eşitlikte sembol ters alfabetik (mevcut rapor düzeni); çok düşük güven, sıralama dışı ve kesin eleme hariç; tema/kapsam kotası yok.",
+    "symbols": [
+      "ZM",
+      "WEC",
+      "RIGL",
+      "REGN",
+      "RDDT",
+      "PLTR",
+      "PEG",
+      "NVDA",
+      "NBIX",
+      "MU",
+      "MPWR",
+      "MLI",
+      "ISRG",
+      "INCY",
+      "FSLR",
+      "ES",
+      "EOG",
+      "DVN",
+      "CRDO",
+      "CF"
+    ],
+    "entered": [
+      "ALAB",
+      "AUPH",
+      "ADI"
+    ],
+    "exited": [
+      "WEC",
+      "PEG",
+      "ES"
+    ],
+    "retained": [
+      {
+        "symbol": "CRDO",
+        "old_rank": 19,
+        "new_rank": 2
+      },
+      {
+        "symbol": "MPWR",
+        "old_rank": 11,
+        "new_rank": 3
+      },
+      {
+        "symbol": "MU",
+        "old_rank": 10,
+        "new_rank": 4
+      },
+      {
+        "symbol": "NBIX",
+        "old_rank": 9,
+        "new_rank": 5
+      },
+      {
+        "symbol": "PLTR",
+        "old_rank": 6,
+        "new_rank": 6
+      },
+      {
+        "symbol": "RDDT",
+        "old_rank": 5,
+        "new_rank": 7
+      },
+      {
+        "symbol": "ZM",
+        "old_rank": 1,
+        "new_rank": 8
+      },
+      {
+        "symbol": "ISRG",
+        "old_rank": 13,
+        "new_rank": 10
+      },
+      {
+        "symbol": "RIGL",
+        "old_rank": 3,
+        "new_rank": 11
+      },
+      {
+        "symbol": "INCY",
+        "old_rank": 14,
+        "new_rank": 13
+      },
+      {
+        "symbol": "MLI",
+        "old_rank": 12,
+        "new_rank": 14
+      },
+      {
+        "symbol": "REGN",
+        "old_rank": 4,
+        "new_rank": 15
+      },
+      {
+        "symbol": "CF",
+        "old_rank": 20,
+        "new_rank": 16
+      },
+      {
+        "symbol": "FSLR",
+        "old_rank": 15,
+        "new_rank": 17
+      },
+      {
+        "symbol": "NVDA",
+        "old_rank": 8,
+        "new_rank": 18
+      },
+      {
+        "symbol": "DVN",
+        "old_rank": 18,
+        "new_rank": 19
+      },
+      {
+        "symbol": "EOG",
+        "old_rank": 17,
+        "new_rank": 20
+      }
+    ]
+  },
+  "score_input_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be",
+  "classification_score_input_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be"
+}

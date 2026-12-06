@@ -16,7 +16,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from scripts import market_radar_pilot as pilot, stooq_forward_prices as stooq
-from scripts.forward_score_input import load_score_input
+from scripts.forward_score_input import load_score_input, review_component_counts
 from equity_research.forward_review_selection import restrict_review_intake, selection_a
 from equity_research.forward_cycle_overlay import load as load_cycle_overlay
 from equity_research.forward_score_policy import load as load_score_policy
@@ -271,6 +271,7 @@ def main():
     manual, review_feed = available_reviewed_document(args.manual_reviews, session, "us-forward-reviewed-top20-v1", "reviews")
     market = None
     rejected_by_a = 0
+    review_version_status = "A-v2"
     if dry:
         fixture = json.loads(args.dry_run_report.read_bytes())
         if fixture.get("mode") not in ("synthetic_dry_run_fixture", "dry_run"):
@@ -281,8 +282,14 @@ def main():
         scores = score_input.pop("scores")
         if args.exclusion_registry:
             exclusions = json.loads(args.exclusion_registry.read_bytes())["exclusions"]
-            decisions, manual, rejected_by_a = restrict_review_intake(
-                decisions, manual, selection_a(scores, exclusions))
+            try:
+                ranked = selection_a(scores, exclusions, component_counts=review_component_counts(args.score_input, scores))
+                decisions, manual, rejected_by_a = restrict_review_intake(decisions, manual, ranked)
+            except (ValueError, KeyError, TypeError, OSError, ArithmeticError):
+                # No unaudited decision ordering; price observations and all-universe
+                # snapshots must still be collected even without ranking evidence.
+                rejected_by_a = len(decisions) + len(manual)
+                decisions, manual, review_version_status = [], [], "A-v2_component_evidence_unavailable"
         universe = (fixture_universe(scores, at=now) if dry else
                     load_universe(args.universe_history, score_input.get("manifest_sha256"), scores, at=now))
         policy = (load_score_policy(args.score_policy, args.score_release, manifest_sha=score_input.get("manifest_sha256"),
@@ -297,6 +304,7 @@ def main():
                   "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0}
     if args.exclusion_registry:
         result["decision_review_list"] = "A"
+        result["decision_review_selection_status"] = review_version_status
         result["decision_candidates_not_admitted_to_A"] = rejected_by_a
     result["mode"] = "dry_run" if dry else "live"
     result["decision_feed_status"] = feed
