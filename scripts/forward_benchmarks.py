@@ -14,12 +14,14 @@ def main():
     parser.add_argument("--journal", type=Path, required=True)
     parser.add_argument("--market", type=Path, help="Optional reviewed-adjusted OHLC bundle")
     parser.add_argument("--classifications", type=Path, help="Optional reviewed point-in-time sector/theme sidecar")
+    parser.add_argument("--review-selection", type=Path)
+    parser.add_argument("--theme-queue", type=Path)
     parser.add_argument("--as-of", required=True, help="ISO timestamp including timezone")
     parser.add_argument("--out", type=Path, required=True, help="New JSON file, never overwrites")
     args = parser.parse_args()
     journal = args.journal.resolve()
     target = args.out.resolve()
-    if journal == target or any(p and p.resolve() == target for p in (args.market, args.classifications)):
+    if journal == target or any(p and p.resolve() == target for p in (args.market, args.classifications, args.review_selection, args.theme_queue)):
         parser.error("report output must not be a journal or evidence file")
     rows, _ = read(journal)
     evidence = json.loads(args.market.read_bytes()) if args.market else None
@@ -32,7 +34,9 @@ def main():
             classifications = json.loads(raw)
         except (OSError, ValueError):
             classifications = {"invalid": "unreadable_classification_evidence"}
-    result = report(rows, args.as_of, evidence, classifications)
+    theme_queue = json.loads(args.theme_queue.read_bytes()) if args.theme_queue else None
+    selection = json.loads(args.review_selection.read_bytes()) if args.review_selection else None
+    result = report(rows, args.as_of, evidence, classifications, theme_queue, selection)
     with target.open("x", encoding="utf-8") as out:
         out.write(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
     target.chmod(0o444)

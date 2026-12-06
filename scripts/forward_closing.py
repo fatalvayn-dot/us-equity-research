@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 
 from scripts import market_radar_pilot as pilot
 from scripts.forward_score_input import load_score_input
+from equity_research.forward_review_selection import restrict_review_intake, selection_a
 from equity_research.forward_cycle_overlay import load as load_cycle_overlay
 from equity_research.forward_score_policy import load as load_score_policy
 from equity_research.forward_universe import fixture as fixture_universe, load as load_universe
@@ -185,6 +186,7 @@ def main():
     parser.add_argument("--score-policy", type=Path, help="Verified V1 known-differences sidecar (live only)")
     parser.add_argument("--cycle-overlay", type=Path, help="Optional research-only V1 paired score evidence")
     parser.add_argument("--score-release", type=Path, help="Verified later V2 freeze and prior acceptance proof (live only)")
+    parser.add_argument("--exclusion-registry", type=Path, help="Restrict live reviewed decisions to score-ranked A")
     parser.add_argument("--decisions", type=Path, help="Optional current reviewed decision evidence; never synthesized")
     parser.add_argument("--manual-reviews", type=Path, help="Optional actual completed and approved top-20 review records")
     parser.add_argument("--decision-output", type=Path, help="Write reviewed decision file only if validated approved inputs yield records")
@@ -194,7 +196,7 @@ def main():
     dry = bool(args.dry_run_report)
     if dry != bool(args.dry_run_clock) or (dry and not args.score_input):
         parser.error("dry run requires fixture, clock, and explicitly supplied fixture score input")
-    if dry and (args.decisions or args.manual_reviews or args.decision_output or args.score_policy or args.score_release or args.cycle_overlay or args.journal.exists()
+    if dry and (args.decisions or args.manual_reviews or args.decision_output or args.score_policy or args.score_release or args.cycle_overlay or args.exclusion_registry or args.journal.exists()
                 or not args.journal.name.startswith("dry-run-") or not args.out.name.startswith("dry-run-")):
         parser.error("dry run requires an isolated new dry-run journal/proof and cannot consume or emit decisions")
     now = utc(args.dry_run_clock) if dry else datetime.now(timezone.utc)
@@ -202,6 +204,7 @@ def main():
     decisions, feed = available_reviewed_document(args.decisions, session, "us-forward-reviewed-decisions-v1", "decisions")
     manual, review_feed = available_reviewed_document(args.manual_reviews, session, "us-forward-reviewed-top20-v1", "reviews")
     market = None
+    rejected_by_a = 0
     if dry:
         fixture = json.loads(args.dry_run_report.read_bytes())
         if fixture.get("mode") not in ("synthetic_dry_run_fixture", "dry_run"):
@@ -210,6 +213,10 @@ def main():
     try:
         score_input = load_score_input(args.score_input)
         scores = score_input.pop("scores")
+        if args.exclusion_registry:
+            exclusions = json.loads(args.exclusion_registry.read_bytes())["exclusions"]
+            decisions, manual, rejected_by_a = restrict_review_intake(
+                decisions, manual, selection_a(scores, exclusions))
         universe = (fixture_universe(scores, at=now) if dry else
                     load_universe(args.universe_history, score_input.get("manifest_sha256"), scores, at=now))
         policy = (load_score_policy(args.score_policy, args.score_release, manifest_sha=score_input.get("manifest_sha256"),
@@ -222,6 +229,9 @@ def main():
         result = {"status": "BAŞARISIZ", "reason": str(exc), "session": session, "new_shadow_count": 0,
                   "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],
                   "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0}
+    if args.exclusion_registry:
+        result["decision_review_list"] = "A"
+        result["decision_candidates_not_admitted_to_A"] = rejected_by_a
     result["mode"] = "dry_run" if dry else "live"
     result["decision_feed_status"] = feed
     result["manual_review_feed_status"] = review_feed

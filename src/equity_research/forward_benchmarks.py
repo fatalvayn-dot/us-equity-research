@@ -215,7 +215,28 @@ def first_records(events):
     return scope
 
 
-def report(rows, as_of, evidence=None, classifications=None):
+def theme_queue_diagnostic(queue, admitted, at, spy, session, published, horizon, version):
+    if not queue or utc(queue["first_documented_at"]) > utc(published):
+        return None
+    members = {(x["issuer_id"], x["symbol"]) for x in queue["members"]}
+    matching = [r for r in admitted if r["kind"] == "score_snapshot"
+                and (r["issuer_id"], r["symbol"]) in members]
+    if not matching:
+        return None
+    values = [at(r["symbol"]).get("return_value") for r in matching]
+    priced = [x for x in values if x is not None]
+    net = average(priced) - ROUND_TRIP if len(priced) == len(matching) else None
+    spy_return = spy.get("return_value")
+    return {"label": "Tema odaklı inceleme kuyruğu (B)", "session": session,
+            "horizon_sessions": horizon, VERSION_KEY: version,
+            "selected_at": queue["first_documented_at"], "matched_population": len(matching),
+            "queue_population": len(members), "priced": len(priced),
+            "net_equal_weight_return": str(net) if net is not None else None,
+            "excess_vs_spy": str(net - spy_return) if net is not None and spy_return is not None else None,
+            "descriptive_only": True, "counts_toward_success": False}
+
+
+def report(rows, as_of, evidence=None, classifications=None, theme_queue=None, review_selection=None):
     """Compute separately from decisions; never edits or produces advice."""
     as_of = utc(as_of)
     try:
@@ -242,6 +263,7 @@ def report(rows, as_of, evidence=None, classifications=None):
             calendars[day] = [s for s in full if utc(s["close_at"]) <= as_of]
 
     results, comparisons, quintile_reports, attribution_reports, cycle_pair_reports = [], [], [], [], []
+    theme_queue_reports = []
     weight_population = defaultdict(list)
     counts = {
         h: {k: {m: set() for m in ("eligible", "matured_priced", "fully_compared")}
@@ -308,6 +330,9 @@ def report(rows, as_of, evidence=None, classifications=None):
                                     cohort_size=len(pool), **{VERSION_KEY: version},
                                     **compare(gross, spy["return_value"], draw_benchmark(pool, len(decisions)))))
 
+        b = theme_queue_diagnostic(theme_queue, admitted, at, spy, session, published, horizon, version)
+        if b:
+            theme_queue_reports.append(b)
         rankable = [r for r in admitted if r["kind"] == "score_snapshot"]
         if rankable:
             mature = calendar_mature(published, calendar, horizon)
@@ -387,4 +412,6 @@ def report(rows, as_of, evidence=None, classifications=None):
             "classification_evidence_status": classification_status,
             "cohort_sector_theme_attribution": attribution_reports,
             "paired_cyclical_score_comparison": cycle_pair_reports,
+            "review_selection_A_B": review_selection,
+            "secondary_theme_queue_B_comparison": theme_queue_reports,
             "theme_attribution_proven": False}

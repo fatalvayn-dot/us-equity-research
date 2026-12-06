@@ -33,6 +33,11 @@ on:
       - 'scripts/forward_dryrun_receipt.py'
       - 'tests/test_forward_dryrun_receipt.py'
       - 'scripts/forward_benchmarks.py'
+      - 'scripts/report_us_review_selection.py'
+      - 'src/equity_research/forward_review_selection.py'
+      - 'tests/test_forward_review_selection.py'
+      - 'data/analyst/us-forward-theme-review-queue.json'
+      - 'docs/evidence/us-definite-exclusions.json'
       - 'src/equity_research/forward_sector_attribution.py'
       - 'data/analyst/us-forward-classifications.json.gz'
       - 'tests/test_forward_close_proof.py'
@@ -60,6 +65,7 @@ jobs:
         env:
           PYTHONPATH: .:src
         run: |
+          python -m unittest discover -s tests -p test_forward_review_selection.py -v
           python -m unittest discover -s tests -p test_forward_closing.py -v
           python -m unittest discover -s tests -p test_forward_close_proof.py -v
           python -m unittest discover -s tests -p test_forward_dryrun_receipt.py -v
@@ -113,7 +119,8 @@ jobs:
           set -euo pipefail
           args=()
           if [ -f data/analyst/us-forward-scored-input.json ]; then
-            args+=(--score-input data/analyst/us-forward-scored-input.json
+            args+=(--exclusion-registry docs/evidence/us-definite-exclusions.json
+                   --score-input data/analyst/us-forward-scored-input.json
                    --universe-history data/analyst/us-forward-universe-history.json
                    --score-policy data/analyst/us-forward-v1-known-mapping-differences.json
                    --score-release data/analyst/us-forward-score-release-v2.json)
@@ -148,6 +155,11 @@ jobs:
           elif [ -f data/analyst/us-forward-classifications.json ]; then
             args+=(--classifications data/analyst/us-forward-classifications.json)
           fi
+          if [ -f data/analyst/us-forward-classifications.json.gz ]; then
+            python -m scripts.report_us_review_selection --selected-at "$(date -u +%FT%TZ)" > forward-review-selection.json
+            args+=(--review-selection forward-review-selection.json)
+          fi
+          args+=(--theme-queue data/analyst/us-forward-theme-review-queue.json)
           python scripts/forward_benchmarks.py --journal "$RUNNER_TEMP/us-forward-ledger/journal.jsonl" \
             --as-of "$(date -u +%FT%TZ)" --out forward-benchmarks-report.json "${args[@]}"
       - name: Validate and persist actual new records
