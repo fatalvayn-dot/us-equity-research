@@ -298,13 +298,15 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     risk_flags=['participation_screen_pending','alcohol_activity_screen_pending'])
                 if model_version == PRELIMINARY_MODEL_VERSION:
                     row.update(ranking_eligible=True, decision_eligible=True)
-            if model_version==V3_MODEL_VERSION and cyclical_risk.applicable(snapshot.sic_label):
+            if model_version==V3_MODEL_VERSION and cyclical_risk.applicable(snapshot.sic_label,cik):
                 # This optional risk note never changes an accepted total.
                 try:
                     cycle=cyclical_risk.historical_cyclical_risk(payload, annual=annual,
                         capex=facts[src('capital_expenditure')], revenue=facts[rev], operating_income=facts['operating_income'])
                 except (ValueError,KeyError,TypeError,ArithmeticError):
                     cycle={'status':'unavailable_historical_comparables','risk_only':True}
+                source=cyclical_risk.REVIEWED_NONSTANDARD_SIC.get((cik,snapshot.sic_label))
+                if source:cycle['business_classification_source']=source
                 row['cyclicality_review']=cycle
                 if cycle.get('flagged'):
                     row.setdefault('risk_flags',[]).append(cyclical_risk.FLAG)

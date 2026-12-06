@@ -70,6 +70,10 @@ class CyclicalRiskTests(unittest.TestCase):
         a,p,f=self.data(capex="110",oi="20")
         self.assertTrue(cycle.applicable("3674"))
         self.assertFalse(cycle.applicable("7372"))
+        self.assertTrue(cycle.applicable("3572", "0002023554"))
+        self.assertTrue(cycle.applicable("3827", "0000319201"))
+        self.assertFalse(cycle.applicable("3572", "0000106040"))
+        self.assertFalse(cycle.applicable("3827"))
         out=cycle.historical_cyclical_risk(p,annual=a,capex=f[0],revenue=f[1],operating_income=f[2])
         self.assertTrue(out["margin_trigger"])
         p["facts"]["us-gaap"]["OperatingIncomeLoss"]["units"]["USD"][-1]["accn"]="different"

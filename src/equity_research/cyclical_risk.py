@@ -7,10 +7,19 @@ from .fields import SPECS
 FLAG = "döngü zirvesi olabilir"
 
 
-def applicable(sic):
+# Issuer-specific proof avoids treating every storage/optical instruments
+# company as a chip producer or chip equipment vendor.
+REVIEWED_NONSTANDARD_SIC = {
+    ("0002023554", "3572"): "https://www.sec.gov/Archives/edgar/data/2023554/000162828026057406/sndk-20260703.htm",
+    ("0000319201", "3827"): "https://www.sec.gov/Archives/edgar/data/319201/000031920126000027/klac-20260630.htm",
+}
+
+
+def applicable(sic, issuer_id=None):
     # SIC broad classes classify the report warning only; they do not expand
     # the valuation model's exact issuer/sector admission.
-    return sic in {"3674", "3559"} or sic[:2] in {"10", "12", "13", "14", "28", "29"}
+    return ((issuer_id, sic) in REVIEWED_NONSTANDARD_SIC
+            or sic in {"3674", "3559"} or sic[:2] in {"10", "12", "13", "14", "28", "29"})
 
 
 def historical_cyclical_risk(payload, *, annual, capex, revenue, operating_income):
