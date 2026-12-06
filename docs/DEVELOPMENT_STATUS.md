@@ -1,3 +1,16 @@
+## 6 Aralık 2026 — İzole 4 Aralık V1 kapanış replay kanıtı
+
+GitHub Actions run [47646453997](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47646453997), artifact [15986371320](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47646453997) gerçek Alpaca SIP günlük fiyatlarıyla, yalnız `us-forward-ledger-dryrun` dalına tarihsel replay yazdı. Main/live dalı öncesi ve sonrası boş referans olarak doğrulandı; dry dalı önce `ce4b95ebbad8353c40b6c52d655171be9aa9d43b`, sonrasında `7e896ca4d486ad0de45f5a01057c5fd097345427`. Replay clock 04.12.2026 23:00 UTC; gerçek veri erişim zamanı 06.12.2026 11:56:39 UTC. Bu canlı kapanış, gerçek eski tahmin veya backtest kabulü değildir.
+
+- Giriş puanı SHA-256 `975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be`; V1 evren SHA-256 `84cb7a7078655db6c35282c9d87655597a40fc91849ffd8eec78e3c46451a978`. Eski V1, SPY ile 667 sembollük sabit hedef olarak korundu.
+- Replay journal: 666 `shadow_prediction`, 666 `score_snapshot`, 1 `closing_run`; 1.333 olaylık hash zinciri geçerli. 189 kayıt kararsız; ağırlık 0, emir 0. `observation_close` kaydı yok; Alpaca kapanış alanı yayımlanmadı.
+- Gözlenen 666/667 (%99,85); kalan tek sembol TECH. Kanıt: Nasdaq'ın 01.12.2026 merger kalıcı işlem durdurma bildirimi, etkin tarih 03.12.2026; sınıf `halt`. Günlük Alpaca kaynağı 14 adet HTTP 200, 401/403/429 sıfır; süre 9,924 sn. Minimum kapsam kontrolü geçti.
+- `verify_forward_close_proof` artefakt adımı başarılı ve hash zinciri doğrulandı; live/ordinary verifier replay'i doğru olarak reddetti. `session_complete=false`, completion run ID yok; dolayısıyla sonuç yalnız izole replay provasıdır.
+
+İlk 20 A değerlendirmesi son main durumunda 4/20 tam inceleme; bu replay yeni şirket incelemesi veya tam puan üretmedi. Güncel sonuç ve kabul sayıları birbirine karıştırılmamalıdır. 08.12.2026 ilk gerçek kapanış kabulü hâlâ beklenmektedir; canlı V1 ve genişleme bu kanıtla tamamlanmış sayılmaz.
+
+**Tek sonraki iş:** 08.12 ilk gerçek kapanışını V1 hash'i ve bu replay'de doğrulanan kabul maddeleriyle denetle; tarihli üyelik/evren değişim makbuzunu, hedef/erişilen/kararsız sayılarını, en az bir shadow ve snapshot'ı ve canlı hash zincirini kontrol et. İlk 20 A incelemesi PR #292 ile sürüyor; eşdeğer incelemeyi kopyalama. Genişleme dondurulmuş kalır.
+
 ## 6 Aralık 2026: Sekizinci tur, A/B ayrımı ve SEC denetimleri
 
 - [A/B seçim izi](evidence/us-forward-review-selection-2026-12-06.md): A kesin eleme/çok düşük güven hariç puan sırasındaki gerçek ilk 20; B eski Pass12 temalı ek kıyas. A ve B, tüm puanlı evrenin aylık kohortunu değiştirmez. İki listenin beş ortak şirketi var.
