@@ -12,6 +12,8 @@ from .forward_universe import ENTRY_KEY, VERSION_KEY
 from .shadow_signal_maturity import evaluate_adjusted_shadow
 from .forward_weight_gate import calendar_mature, first_maturity_schedule, weight_report
 
+from .forward_sector_attribution import classification_index, cohort_attribution
+
 ROUND_TRIP = Decimal("0.002")
 SAMPLES = 1000
 SEED = 20261205
@@ -205,9 +207,15 @@ def first_records(events):
     return scope
 
 
-def report(rows, as_of, evidence=None):
+def report(rows, as_of, evidence=None, classifications=None):
     """Compute separately from decisions; never edits or produces advice."""
     as_of = utc(as_of)
+    try:
+        sector_index = classification_index(classifications)
+        classification_status = "loaded" if classifications is not None else "missing"
+    except (ValueError, TypeError, AttributeError, KeyError):
+        sector_index = classification_index(None)
+        classification_status = "invalid_sidecar"
     market = (evidence or {}).get("symbols", {})
     if evidence is not None and evidence.get("source_verification") != "reviewed_adjusted_bundle":
         raise ValueError("reviewed adjusted evidence required")
@@ -225,7 +233,7 @@ def report(rows, as_of, evidence=None):
             full = frozen_calendar(day, end)
             calendars[day] = [s for s in full if utc(s["close_at"]) <= as_of]
 
-    results, comparisons, quintile_reports = [], [], []
+    results, comparisons, quintile_reports, attribution_reports = [], [], [], []
     weight_population = defaultdict(list)
     counts = {
         h: {k: {m: set() for m in ("eligible", "matured_priced", "fully_compared")}
@@ -297,6 +305,17 @@ def report(rows, as_of, evidence=None):
             mature = calendar_mature(published, calendar, horizon)
             slot = weight_population[(horizon, rankable[0]["kohort_tarihi"])]
             slot.extend((r, at(r["symbol"]), mature) for r in rankable)
+        cohort_ranking = [r for r in frozen_pool.values()
+                          if eligibility[(r["hash"], horizon)][1] != "watch_only"]
+        if cohort_ranking:
+            size = len(cohort_ranking)
+            attribution_reports.append({
+                "session": session, "kohort_tarihi": cohort_ranking[0]["kohort_tarihi"],
+                "horizon_sessions": horizon, VERSION_KEY: version,
+                **cohort_attribution(cohort_ranking, size - 4 * size // 5 if size >= 5 else 0,
+                                     sector_index, at, mature=calendar_mature(published, calendar, horizon),
+                                     cost=ROUND_TRIP, independent_issuers={r["issuer_id"] for r in rankable}),
+            })
         if len(rankable) >= 5:
             buckets = quintiles(rankable)
             values = []
@@ -342,4 +361,8 @@ def report(rows, as_of, evidence=None):
             "matured_with_prices": priced,
             "fully_compared": sum("success" in x for x in results),
             "adjusted_source_loaded": evidence is not None, "results": results,
-            "decision_portfolios": comparisons, "score_quintiles": quintile_reports}
+            "decision_portfolios": comparisons, "score_quintiles": quintile_reports,
+            "classification_evidence_digest": digest(classifications) if classifications is not None else None,
+            "classification_evidence_status": classification_status,
+            "cohort_sector_theme_attribution": attribution_reports,
+            "theme_attribution_proven": False}

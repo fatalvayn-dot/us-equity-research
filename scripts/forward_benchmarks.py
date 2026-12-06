@@ -12,16 +12,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--journal", type=Path, required=True)
     parser.add_argument("--market", type=Path, help="Optional reviewed-adjusted OHLC bundle")
+    parser.add_argument("--classifications", type=Path, help="Optional reviewed point-in-time sector/theme sidecar")
     parser.add_argument("--as-of", required=True, help="ISO timestamp including timezone")
     parser.add_argument("--out", type=Path, required=True, help="New JSON file, never overwrites")
     args = parser.parse_args()
     journal = args.journal.resolve()
     target = args.out.resolve()
-    if journal == target or (args.market and args.market.resolve() == target):
+    if journal == target or any(p and p.resolve() == target for p in (args.market, args.classifications)):
         parser.error("report output must not be a journal or evidence file")
     rows, _ = read(journal)
     evidence = json.loads(args.market.read_bytes()) if args.market else None
-    result = report(rows, args.as_of, evidence)
+    classifications = None
+    if args.classifications:
+        try:
+            classifications = json.loads(args.classifications.read_bytes())
+        except (OSError, ValueError):
+            classifications = {"invalid": "unreadable_classification_evidence"}
+    result = report(rows, args.as_of, evidence, classifications)
     with target.open("x", encoding="utf-8") as out:
         out.write(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
     target.chmod(0o444)
