@@ -8,8 +8,11 @@ from .concept_diagnostics import Inventory
 CHECKS = (
     "late_filing", "auditor_or_restatement", "going_concern", "internal_controls",
     "customer_concentration", "material_acquisition", "nonrecurring_items",
-    "share_classes", "merger_or_halt", "cycle_peak",
+    "share_classes", "trading_halt", "cycle_peak", "hard_exclusion_suspicion",
 )
+CRITICAL = frozenset(("late_filing", "auditor_or_restatement", "going_concern",
+                      "internal_controls", "trading_halt", "hard_exclusion_suspicion"))
+INFO = frozenset(CHECKS) - CRITICAL
 RATIO_LIMIT = Decimal(".10")   # Provisional reporting threshold, not a new investment rule.
 ANNUAL = frozenset(("10-K","10-K/A"))
 PERIODIC = ANNUAL | {"10-Q","10-Q/A"}
@@ -24,9 +27,14 @@ MONEY = {
 CONTROL = re.compile(
     r"(?<!no )\b(?:identified|had|has|have|reported|disclosed|continues to have)\b.{0,65}"
     r"\bmaterial weakness(?:es)?\b|\bmaterial weakness(?:es)?\b.{0,100}"
-    r"\b(?:not (?:yet )?remediated|continued to exist|remains? unremediated|was identified|were identified)\b",
+    r"\b(?:not (?:yet )?remediated|continued to exist|remains? unremediated|was identified|were identified)\b"
+    r"|\bmaterial weakness(?:es)?\b.{0,105}\b(?:in (?:our |the )?internal control|\bremain(?:s|ed)? outstanding)\b",
     re.I,
 )
+REMEDIATION = re.compile(r"\b(?:remediated|remediation (?:was |is )?(?:completed|successful)|no longer exists?)\b", re.I)
+ONGOING = re.compile(r"\b(?:not (?:yet |fully )?remediated|not been (?:fully )?remediated|"
+                     r"unremediated|remediation (?:is |was )?(?:ongoing|in progress)|"
+                     r"working to remediate|plan(?:s|ned)? to remediate|not yet completed)\b", re.I)
 CONTROL_CLEAR = re.compile(
     r"disclosure controls and procedures (?:were|are|was) effective|"
     r"internal control over financial reporting (?:was|were|is) effective",re.I)
@@ -177,22 +185,55 @@ def quote(match):
     return " ".join(match.group(0).split()[:15])
 
 
+def controls_evidence(rec, plain):
+    """Review weakness statements in their own sentence, not all text together."""
+    clauses = re.split(r"(?<=[.!?])\s+(?=[A-Z])|(?<=;)\s+", plain)
+    positives = []
+    effective = bool(CONTROL_CLEAR.search(plain))
+    past_resolution = bool(re.search(r"\b(?:we have|we successfully|management (?:has|had))\s+remediated "
+                                     r"(?:the |our )?(?:previously identified |previously reported )?"
+                                     r"(?:two |all )?material weakness(?:es)?\b",plain,re.I))
+    for i, clause in enumerate(clauses):
+        for match in CONTROL.finditer(clause):
+            left = clause[max(0,match.start()-42):match.start()]
+            if re.search(r"\b(?:no|not|if|may|could)\s+(?:\w+\s+){0,3}$",left,re.I) or re.search(
+                    r"\b(?:no|not any|any) material weakness",match.group(0),re.I):
+                continue
+            # Annual narratives often repeat last year's finding in a risk factor
+            # and explicitly resolve it later in the controls section.
+            if (effective and past_resolution and not ONGOING.search(clause)
+                    and re.search(r"\bpreviously (?:identified|reported)|\bmaterial weakness(?:es)? existed during the (?:fiscal )?year|\b(?:measures|actions) to remediate "
+                                  r"(?:our |the )?previously",clause,re.I)
+                    and not re.search(r"\b(?:currently|continues? to have|remain(?:s|ed)? outstanding|was not effective|were not effective)\b",
+                                      clause,re.I)):
+                continue
+            remediated = REMEDIATION.search(clause)
+            following = clauses[i+1] if i+1<len(clauses) else ""
+            # Adjacent sentences may resolve the same weakness only via explicit coreference.
+            linked = re.search(r"\b(?:this|these|such|the (?:above|previously (?:identified|reported))) "
+                               r"material weakness(?:es)?\b",following,re.I)
+            context = clause
+            if linked and REMEDIATION.search(following) and not ONGOING.search(following):
+                remediated = True
+                context += " " + following
+            if (remediated and not ONGOING.search(context)
+                    and not re.search(r"\b(?:additional|another|new|except|however|but)\b.{0,80}\b(?:material weakness|not|remain)",context,re.I)
+                    and not re.search(r"\b(?:will|must|to be|expect(?:s|ed)? to be)\s+(?:fully )?remediated",context,re.I)):
+                continue
+            positives.append(dict(rec,locator="Controls and procedures / filing text",context=quote(match)))
+            break
+    return positives[:1], effective
+
+
 def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
     end = rec["period_end"]
     out = {name:[] for name in ("going_concern","internal_controls","customer_concentration",
-                                 "material_acquisition","nonrecurring_items","merger_or_halt","share_classes")}
+                                 "material_acquisition","nonrecurring_items","trading_halt","share_classes")}
     supported = set()
-    controls = []
-    for m in CONTROL.finditer(filing.plain):
-        left = filing.plain[max(0,m.start()-34):m.start()]
-        clause = m.group(0).lower()
-        if re.search(r"(?:\bno|\bnot|\bif|\bmay|\bcould)\s+(?:\w+\s+){0,2}$",left,re.I) or re.search(
-                r"\b(?:no|not any|any) material weakness",clause):
-            continue
-        controls.append(dict(rec, locator="Controls and procedures / filing text", context=quote(m)))
+    controls, effective = controls_evidence(rec, filing.plain)
     if controls:
-        out["internal_controls"].extend(controls[:1])
-    elif CONTROL_CLEAR.search(filing.plain):
+        out["internal_controls"].extend(controls)
+    elif effective:
         supported.add("internal_controls")
     going = GOING.search(filing.plain)
     if going and not re.search(r"\b(?:no|not|would|could)\s+(?:\w+\s+){0,2}$",
@@ -200,7 +241,7 @@ def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
         out["going_concern"].append(dict(rec,locator="Going concern / filing text",context=quote(going)))
     m = HALT.search(filing.plain)
     if m:
-        out["merger_or_halt"].append(dict(rec,locator="Trading halt / filing text",context=quote(m)))
+        out["trading_halt"].append(dict(rec,locator="Trading halt / filing text",context=quote(m)))
     recent_context_facts = []
     # CompanyFacts intentionally omits dimensional facts. Use rendered inline
     # XBRL with exact issuer, period, namespace and unit instead.
@@ -244,8 +285,6 @@ def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
             for event, day in dated_events(block,as_of):
                 evidence=dict(rec,tag=name,context_id=a.get("contextref"),event_on=str(day),context=quote(event))
                 out["material_acquisition"].append(evidence)
-                if "merger" in event.group(0).lower():
-                    out["merger_or_halt"].append(evidence)
     if re.search(r"\bno (?:single |individual )?customer (?:accounted for|represented) "
                  r"(?:more than |at least )?10\s*% (?:or more )?of (?:our |the |total )?"
                  r"(?:revenue|sales|net sales)",filing.plain,re.I):
@@ -282,12 +321,33 @@ def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
     return out, supported
 
 
-def classify(checks, numeric):
+def classify(checks, numeric, base_confidence="yüksek"):
     if set(checks) != set(CHECKS) or any(v["state"] not in ("clear","flagged","unknown") for v in checks.values()):
         raise ValueError("risk contract incomplete")
-    flagged = [k for k,v in checks.items() if v["state"]=="flagged"]
-    unknown = [k for k,v in checks.items() if v["state"]=="unknown"]
-    status = "bayraklı" if flagged else "kanıt eksik" if unknown else "temiz"
-    return {"risk_class":status,"flags":flagged,"unknown":unknown,
-            "auto_full":numeric and status=="temiz",
-            "queue":"insan incelemesi" if flagged else "yeniden dene" if unknown else "sayısal kapı" if not numeric else "otomatik tam"}
+    levels = ("çok düşük","düşük","orta","yüksek")
+    confidence = levels.index(base_confidence)
+    flags = sorted(k for k,v in checks.items() if v["state"]=="flagged")
+    unknown = sorted(k for k,v in checks.items() if v["state"]=="unknown")
+    critical = sorted(CRITICAL.intersection(flags))
+    info = sorted(INFO.intersection(flags))
+    missing_critical = sorted(CRITICAL.intersection(unknown))
+    missing_info = sorted(INFO.intersection(unknown))
+    if missing_info:
+        confidence = max(0,confidence-1)  # one step total, relative to base confidence
+    if info:
+        confidence = min(2,confidence)
+    risk_class = ("kritik bekleyen" if critical else "kanıt eksik" if unknown else
+                  "bilgi bayraklı" if info else "temiz")
+    auto_full = bool(numeric and not critical and not missing_critical)
+    return {"risk_class":risk_class,"flags":flags,"unknown":unknown,
+            "critical_flags":critical,"info_flags":info,"missing_critical":missing_critical,
+            "missing_info":missing_info,"auto_full":auto_full,"confidence":levels[confidence],
+            "queue":("insan incelemesi" if critical else "kritik kanıtı yeniden dene" if missing_critical
+                     else "sayısal kapı" if not numeric else "otomatik tam")}
+
+
+def positive_candidate(checks, *, full_score, cyclical, normalized_valuation, participation_confirmed, human_review):
+    """Necessary review gates, never an AL decision or a trading action."""
+    gating = classify(checks,full_score)
+    return bool(full_score and not gating["critical_flags"] and not gating["missing_critical"]
+                and (not cyclical or normalized_valuation) and participation_confirmed and human_review)

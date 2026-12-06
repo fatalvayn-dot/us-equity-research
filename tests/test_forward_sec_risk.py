@@ -1,6 +1,7 @@
 import unittest
 from datetime import date
-from equity_research.forward_sec_risk import CHECKS, Filing, checked, classify, filed_signals, dated_events
+from equity_research.forward_sec_risk import CHECKS, Filing, checked, classify, filed_signals, dated_events, controls_evidence, positive_candidate
+from scripts.us_forward_sec_risk import notice_narrative
 
 def synthetic(content):
     return Filing(f"""<html xmlns:us-gaap="https://fasb.org/us-gaap/2025">
@@ -22,8 +23,19 @@ class SecurityRiskTests(unittest.TestCase):
         self.assertFalse(classify(checks,False)["auto_full"])
         checks["customer_concentration"]=checked("unknown")
         self.assertEqual(classify(checks,True)["risk_class"],"kanıt eksik")
+        self.assertTrue(classify(checks,True)["auto_full"])
+        self.assertEqual(classify(checks,True)["confidence"],"orta")
+        self.assertEqual(classify(checks,True,"orta")["confidence"],"düşük")
+        checks["trading_halt"]=checked("unknown")
+        self.assertFalse(classify(checks,True)["auto_full"])
+        checks["trading_halt"]=checked("clear")
+        checks["share_classes"]=checked("flagged")
+        out=classify(checks,True)
+        self.assertEqual(out["info_flags"],["share_classes"])
+        self.assertEqual(out["missing_info"],["customer_concentration"])
+        self.assertTrue(out["auto_full"])
         checks["late_filing"]=checked("flagged")
-        self.assertEqual(classify(checks,True)["risk_class"],"bayraklı")
+        self.assertEqual(classify(checks,True)["risk_class"],"kritik bekleyen")
         self.assertFalse(classify(checks,True)["auto_full"])
 
     def test_exact_concentration_above_ten_and_right_issuer(self):
@@ -58,3 +70,37 @@ class SecurityRiskTests(unittest.TestCase):
             '<ix:continuation id="more">On May 18, 2026, we completed our acquisition.</ix:continuation>')
         proof=filed_signals("0000000123",{"period_end":"2026-09-30"},company,end)[0]["material_acquisition"][0]
         self.assertEqual(proof["event_on"],"2026-05-18")
+
+    def test_delayed_nt_narrative_and_current_control(self):
+        rec={"form":"NT 10-Q","source":"https://www.sec.gov/filing"}
+        story=notice_narrative("Part II Refer to Part III of this form. PART III - NARRATIVE "
+                               "State below in reasonable detail why the report is late. "
+                               "The board began an independent investigation. The company "
+                               "identified material weaknesses in its internal control over financial reporting. "
+                               "Part IV Other Information")
+        self.assertNotIn("Part II",story)
+        self.assertEqual(controls_evidence(rec,story)[0][0]["form"],"NT 10-Q")
+
+    def test_remediation_context_is_not_a_blanket_exemption(self):
+        historical=("We previously identified material weaknesses in our internal control over financial reporting. "
+                    "We have remediated the material weaknesses through testing. "
+                    "Our internal control over financial reporting was effective.")
+        self.assertEqual(controls_evidence({},historical),([],True))
+        current="Management identified a material weakness in internal control; it was not remediated."
+        self.assertTrue(controls_evidence({},historical+" "+current)[0])
+        adjacent=("Management identified a material weakness in internal control. "
+                  "This material weakness was remediated.")
+        self.assertFalse(controls_evidence({},adjacent)[0])
+        self.assertTrue(controls_evidence({},adjacent.replace("was remediated","was not remediated"))[0])
+
+    def test_full_does_not_imply_positive_decision_gate(self):
+        checks={k:checked("clear") for k in CHECKS}
+        checks["cycle_peak"]=checked("flagged")
+        args={"full_score":True,"cyclical":True,"normalized_valuation":True,
+              "participation_confirmed":True,"human_review":True}
+        self.assertTrue(positive_candidate(checks,**args))
+        for k in args:
+            if k!="cyclical":
+                self.assertFalse(positive_candidate(checks,**dict(args,**{k:False})),k)
+        checks["internal_controls"]=checked("unknown")
+        self.assertFalse(positive_candidate(checks,**args))

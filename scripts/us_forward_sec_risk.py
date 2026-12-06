@@ -12,7 +12,11 @@ from types import SimpleNamespace
 from equity_research.companyfacts import SecCompanyFacts, companyfacts_url
 from equity_research.cyclical_risk import applicable, historical_cyclical_risk
 from equity_research.fields import SPECS
-from equity_research.forward_sec_risk import ANNUAL, CHECKS, PERIODIC, Filing, checked, classify, dated_events, filed_record, filed_signals, quote
+from equity_research.forward_sec_risk import (
+    ANNUAL, CHECKS, HALT, PERIODIC, Filing, checked, classify, controls_evidence,
+    dated_events, filed_record, filed_signals, key, quote,
+)
+from equity_research.sector_policy import definite_primary_activity_exclusion, excluded_banking_or_insurance
 from equity_research.forward_valuation import annual_cells
 from equity_research.providers import ProviderFailure
 from equity_research.submissions import parse_submissions, submissions_url
@@ -21,6 +25,7 @@ from equity_research.transport import HttpTransport, RateLimiter, strict_json
 INPUT = Path("docs/evidence/us-forward-a-numeric-proof-round16.json")
 TARGET = date(2026, 12, 4)  # Pinned numerical session only.
 RISK_AS_OF = date(2026, 12, 6) # SEC filing dates through Dec 5 inclusive.
+OLD_SCORES = {"ALAB":77,"CRDO":77,"MU":87,"NBIX":79,"PLTR":77}
 MANUAL = {
     "ALAB":{"cycle_peak"}, "CRDO":{"customer_concentration","cycle_peak"}, "MU":{"cycle_peak"},
     "NBIX":{"customer_concentration","material_acquisition"}, "PLTR":{"share_classes"},
@@ -46,6 +51,40 @@ def history(source, cik):
     return [(d,r) for d,r in rows if d>=start], not truncated
 
 
+def notice_narrative(plain):
+    # Exclude Part II instructions and Part IV signatures.
+    match = re.search(r"\bPART\s+III\s*[-–:]?\s*NARRATIVE\b(.+?)\bPART\s+IV\b",plain,re.I)
+    if not match:
+        return None
+    reason = re.sub(r"^\s*State below[^.]+\.\s*","",match.group(1),flags=re.I).strip()
+    return reason if len(reason) >= 45 else None
+
+
+def disclose_classes(rec, filing):
+    # On an actual SEC cover, only DEI trading symbols and issuer share tags
+    # taken together may affirm coverage of one/multiple economic classes.
+    classes = set()
+    seen = 0
+    for f in filing.facts:
+        a=f["attrs"]; name=a.get("name","").lower()
+        if name != "dei:entitycommonstocksharesoutstanding" or not filing.namespaces.get("dei"):
+            continue
+        c=filing.contexts.get(a.get("contextref"),{})
+        if not c:
+            continue
+        seen += 1
+        classes.update(m for d,m in zip(c.get("dimensions",[]),c.get("members",[]))
+                       if "classofstock" in d.lower() and m)
+    if len(classes) >= 2:
+        return checked("flagged",[dict(rec,locator="SEC DEI pay sınıfları",classes=sorted(classes))])
+    if seen and re.search(r"\b(?:dual.class|multiple classes) (?:of (?:common )?stock|structure)\b",
+                         filing.plain[:6000],re.I):
+        return checked("flagged",[dict(rec,locator="SEC kapak/metin pay sınıfları")])
+    # A single share tag on a cover is not proof that all economic classes were disclosed.
+    return checked("unknown",reason="bağımsız pay sınıfı mutabakatı tamamlanmadı")
+
+
+
 def check_company(row, json_client, html_client):
     cik,symbol=row["issuer_id"],row["symbol"]
     checks = {k:checked("unknown",reason="kanıt bulunamadı veya kontrol tamamlanmadı") for k in CHECKS}
@@ -63,14 +102,39 @@ def check_company(row, json_client, html_client):
     except (ProviderFailure,ValueError,KeyError,TypeError):
         return checks, ["sec_submissions"], src
     forms = [filed_record(cik,r) for _,r in rows if r["form"] in ("NT 10-K","NT 10-Q","NT 10-K/A","NT 10-Q/A")]
-    metadata_check("late_filing",forms,coverage,"SEC 12 aylık geç bildirim denetimi")
+    notice_findings = []
+    for rec in forms:
+        try:
+            doc = Filing(html_client.get(rec["source"]).body)
+            reason = notice_narrative(doc.plain)
+            if reason is None:
+                raise ValueError("missing NT Part III narrative")
+            rec["reason_context"]=" ".join(reason.split()[:20])
+            rec["source_type"]="SEC NT / 12b-25 Part III"
+            proof,_=controls_evidence(rec,reason)
+            notice_findings.extend(proof)
+        except (ProviderFailure,ValueError,TypeError,UnicodeError):
+            rec["reason_context"]=None
+            rec["reason_status"]="bildirim gerekçesi doğrulanamadı"
+            missing_docs.append(rec["source"])
+    metadata_check("late_filing",forms,coverage,"SEC 12 aylık geç bildirim ve Part III gerekçesi")
     events = [(filed_record(cik,r),set(re.split(r"[,;\s]+",r["items"].strip())))
               for _,r in rows if r["form"] in ("8-K","8-K/A")]
     event_coverage = coverage and all(tokens!={""} for _,tokens in events)
+    halt_coverage = event_coverage
+    legal = [dict(d,items=["1.03"],locator="SEC Form 8-K Item 1.03: Bankruptcy or Receivership")
+             for d,tokens in events if "1.03" in tokens]
+    sic = snapshot.sic_label
+    sic_reason = definite_primary_activity_exclusion(sic) or (
+        "bank_or_insurance_screen" if excluded_banking_or_insurance(sic) else None)
+    if sic_reason:
+        legal.append({"source":src,"locator":"SEC SIC","sic":sic,"basis":sic_reason})
+    metadata_check("hard_exclusion_suspicion",legal,event_coverage and bool(sic and re.fullmatch(r"[0-9]{4}",sic)),
+                   "kesin eleme şüphesi: SIC ve SEC 8-K 1.03; katılım teyidi değildir")
     audit = [dict(d,items=sorted(tokens&{"4.01","4.02"})) for d,tokens in events if tokens&{"4.01","4.02"}]
     metadata_check("auditor_or_restatement",audit,event_coverage,"SEC 8-K 4.01 / 4.02")
     acquisitions = [d for d,tokens in events if "2.01" in tokens]
-    alerts = [dict(d,items=sorted(tokens&{"3.01","5.01"})) for d,tokens in events if tokens&{"3.01","5.01"}]
+    alerts = [dict(d,items=sorted(tokens&{"3.01"})) for d,tokens in events if tokens&{"3.01"}]
     # 8-K 2.01 alone is acquisition OR disposition. Read it before classifying.
     for rec in acquisitions:
         try:
@@ -80,8 +144,6 @@ def check_company(row, json_client, html_client):
             for match, day in completions[:1]:
                 proof=dict(rec,items=["2.01"],event_on=str(day),context=quote(match))
                 checks["material_acquisition"]["evidence"].append(proof)
-                if "merger" in match.group(0).lower():
-                    checks["merger_or_halt"]["evidence"].append(proof)
             if not completions:
                 # A disposition label or boilerplate heading is not positive
                 # acquisition evidence or complete scope clearance.
@@ -94,15 +156,16 @@ def check_company(row, json_client, html_client):
         for rec in alerts:
             try:
                 doc = Filing(html_client.get(rec["source"]).body)
-                m = re.search(r"\btrading\b.{0,90}\b(?:halted|suspended)\b|\bcompleted\b.{0,70}\bmerger\b",
-                              doc.plain,re.I)
+                m = HALT.search(doc.plain)
+                # A definite future exchange suspension in a 3.01 notice is also material.
+                m = m or re.search(r"\b(?:trading|listing)\b.{0,95}\b(?:will be|has been) suspended\b",doc.plain,re.I)
                 if m:
-                    checks["merger_or_halt"]["evidence"].append(dict(rec,context=quote(m)))
-                else:
-                    event_coverage=False
+                    checks["trading_halt"]["evidence"].append(dict(rec,context=quote(m)))
+                elif not re.search(r"\b(?:deficiency|minimum bid price|listing requirement|delist)\b",doc.plain,re.I):
+                    halt_coverage=False
             except (ValueError,ProviderFailure):
                 missing_docs.append(rec["source"])
-                event_coverage=False
+                halt_coverage=False
 
     periodic = {}
     for d,r in sorted(rows,key=lambda x:(x[0],x[1]["accessionNumber"])):
@@ -118,21 +181,35 @@ def check_company(row, json_client, html_client):
             signals, clear = filed_signals(cik,rec,doc)
             documents.append((rec,doc,clear))
             for k,v in signals.items():
-                checks[k]["evidence"].extend(v[:8])
+                if k != "internal_controls":
+                    checks[k]["evidence"].extend(v[:8])
+            clear = set(clear)
+            if signals["internal_controls"]:
+                clear.discard("internal_controls")
+                checks["internal_controls"]["evidence"].extend(signals["internal_controls"])
         except (ProviderFailure,ValueError,KeyError,TypeError,ArithmeticError):
             missing_docs.append(rec["source"])
     has_annual = any(rec["form"] in ANNUAL for rec,_,_ in documents)
     complete = bool(statements and has_annual and len(documents)==len(statements))
     latest=documents[0] if documents else None
+    controls = checks["internal_controls"]["evidence"]
+    # A later affirmative controls statement supersedes older weakness evidence.
+    # Keep NT disclosures that post-date it, even if their reporting period is older.
+    if latest and "internal_controls" in latest[2]:
+        controls[:] = [e for e in controls if e["filed_on"] >= latest[0]["filed_on"]]
+    controls.extend(e for e in notice_findings if not latest or
+                    e["filed_on"] >= latest[0]["filed_on"] or "internal_controls" not in latest[2])
+    unread_notice = any(not r.get("reason_context") and
+                        (not latest or r["filed_on"] >= latest[0]["filed_on"]) for r in forms)
     next_state = lambda k: "flagged" if checks[k]["evidence"] else "unknown"
-    for k in ("going_concern","internal_controls","customer_concentration","nonrecurring_items","material_acquisition","merger_or_halt"):
+    for k in ("going_concern","internal_controls","customer_concentration","nonrecurring_items","material_acquisition","trading_halt"):
         state = next_state(k)
         evidence = checks[k]["evidence"]
         if state=="unknown" and complete:
-            if k in ("material_acquisition","merger_or_halt") and event_coverage:
+            if (k=="material_acquisition" and event_coverage) or (k=="trading_halt" and halt_coverage):
                 state="clear"
                 evidence=[{"source":src,"locator":"SEC 8-K ve 10-K/10-Q son 12 ay","as_of":str(RISK_AS_OF)}]
-            elif k in latest[2]:
+            elif k in latest[2] and not (k=="internal_controls" and unread_notice):
                 state="clear"
                 evidence=[dict(latest[0],locator="döneme özgü olumlu SEC beyanı")]
             elif k=="going_concern" and any("report of independent registered public accounting firm" in d.plain.lower()
@@ -146,6 +223,9 @@ def check_company(row, json_client, html_client):
     if row.get("shares_source"):
         checks["share_classes"]=checked("flagged" if row.get("multi_class") else "clear",
            [{"source":row["shares_source"],"locator":"SEC kapak DEI / şirket sınıfı doğrulaması"}])
+
+    elif latest:
+        checks["share_classes"]=disclose_classes(latest[0],latest[1])
 
     if not applicable(snapshot.sic_label or "",cik):
         if snapshot.sic_label:
@@ -202,16 +282,27 @@ def run():
         comparison=None if expect is None else {
             "manual":sorted(expect),"caught":sorted(expect&set(status["flags"])),
             "missed":sorted(expect-set(status["flags"])),"additional":sorted(set(status["flags"])-expect)}
+        rank_score = row["numeric_research_score"]
+        historic = OLD_SCORES.get(symbol)
+        auto = status["auto_full"]
         out.append(dict(symbol=symbol,issuer_id=row["issuer_id"],source=source,**status,
                         numerical_gate=row["numeric_pass"],model_blocked=row["model_blocked"],
                         numeric_research_score=row["numeric_research_score"],
-                        score_type="tam puan (otomatik)" if status["auto_full"] else None,
+                        score_type=(("tam puan (otomatik, bayraklı)" if status["info_flags"] else
+                                     "tam puan (otomatik, kanıt eksik)" if status["missing_info"] else
+                                     "tam puan (otomatik)") if auto else None),
+                        historical_manual_score=historic,
+                        delta_to_historical_manual=(float(rank_score)-historic if historic is not None and auto else None),
                         price_source="alpaca_sip_daily" if status["auto_full"] else None,
                         automatic_full_score=row["numeric_research_score"] if status["auto_full"] else None,
                         checks=checks,missing_filings=missing,comparison=comparison))
-    return dict(schema="us-forward-sec-risk-round16-v1",target_session=str(TARGET),risk_as_of=str(RISK_AS_OF),decision_weight=0,orders=0,
+    return dict(schema="us-forward-sec-risk-round17-v1",target_session=str(TARGET),risk_as_of=str(RISK_AS_OF),decision_weight=0,orders=0,
         numeric_source_run=dataset["source_run"],numeric_input_sha256=sha256(raw).hexdigest(),population=len(out),
         counts=dict(Counter(r["risk_class"] for r in out)),auto_full=sum(r["auto_full"] for r in out),
+        automatic_flagged=sum(r["auto_full"] and bool(r["info_flags"]) for r in out),
+        critical_waiting=sum(bool(r["critical_flags"]) for r in out),
+        missing_evidence=sum(bool(r["unknown"]) for r in out),
+        missing_critical=sum(bool(r["missing_critical"]) for r in out),
         models_blocked=sum(r["model_blocked"] for r in out),numeric_blocked=sum(not r["numerical_gate"] for r in out),
         covered_metadata=sum(r["checks"]["late_filing"]["state"]!="unknown" for r in out),rows=out)
 
