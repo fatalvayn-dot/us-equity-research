@@ -4,7 +4,7 @@ Missing inputs are omitted and the original component weights are renormalized.
 This module never turns absent data into a zero or a neutral imputation.
 """
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from statistics import median
 
@@ -46,6 +46,46 @@ def _fact(company, name):
     if not item or not isinstance(item.get("fact"), dict):
         return None
     return item["fact"]
+
+
+def revenue_stage(facts, issuer_id, observed_components):
+    """Explicit audited issuer-level nonpositive revenue, never missing/annualized."""
+    if len(observed_components) != 1 or set(observed_components) & {"growth", "cash_flow", "profitability"}:
+        return None
+    verified = []
+    for field in ("revenue", "revenue_total"):
+        f = facts.get(field)
+        if (not isinstance(f, dict) or not issuer_id or f.get("issuer_id") != issuer_id
+                or f.get("consolidation_scope") != "SEC_companyfacts_entire_filing_entity"
+                or f.get("form") not in {"10-K", "10-K/A"} or f.get("currency") != "USD"
+                or not f.get("filing_accession") or not f.get("accounting_definition")
+                or any(f.get(k) for k in ("segments", "dimensions", "segment", "dimension"))):
+            continue
+        try:
+            start, end = (date.fromisoformat(str(f[k])) for k in ("period_start", "period_end"))
+            value = Decimal(str(f["value"]))
+        except (KeyError, ValueError, ArithmeticError):
+            continue
+        if 350 <= (end - start).days + 1 <= 380 and value.is_finite():
+            verified.append((field, f, value))
+    # Different verified periods or a positive audited total take precedence over zero.
+    if (not verified or len({(str(f["period_start"]), str(f["period_end"]))
+                             for _, f, _ in verified}) != 1 or any(v > 0 for _, _, v in verified)):
+        return None
+    field, fact, _ = verified[0]
+    return dict(field=field, **{k: fact[k] for k in ("period_start", "period_end", "currency",
+                 "value", "accounting_definition", "filing_accession", "form")})
+
+
+def revenue_stage_diagnostics(evidence):
+    if evidence is None:
+        return {}
+    return {
+        "company_stage": "gelirsiz_evre",
+        "component_status": {component: {"state": "structurally_not_applicable",
+                             "reason": "nonpositive_revenue"} for component in ("growth", "cash_flow")},
+        "revenue_stage_evidence": evidence,
+    }
 
 
 def _same_period(*facts):
@@ -195,8 +235,8 @@ def preliminary_score(company, peer, valuation_row, price_response=None, *,
         gross_profit = _fact(company, "gross_profit")
         gross_revenue = revenue or _fact(company, "revenue_total")
         if gross_profit and gross_revenue and _same_period(gross_profit, gross_revenue):
-            gross_margin = Decimal(gross_profit["value"]) / Decimal(gross_revenue["value"])
             if Decimal(gross_revenue["value"]) > 0:
+                gross_margin = Decimal(gross_profit["value"]) / Decimal(gross_revenue["value"])
                 available["profitability"] = _bands(gross_margin, ((".40", 15), (".25", 10), (".10", 5), ("0", 2)))
                 component_weights["profitability"] = CORE_WEIGHTS["profitability"]
                 bases["profitability"] = {"formula": "gross_profit/revenue_total; gross-margin bands",
@@ -312,7 +352,19 @@ def preliminary_score(company, peer, valuation_row, price_response=None, *,
                          "used_weight_pct": used_weights.get(name),
                          "basis": bases.get(name)} for name, weight in CORE_WEIGHTS.items()}
     missing.update(field for name, fields in CORE_FIELDS.items() if name not in available for field in fields)
+    stage_evidence = (revenue_stage({**facts, "revenue_total": _fact(company, "revenue_total")},
+                                    company.get("issuer_id"), available) if list_only_model else None)
+    if stage_evidence is not None:
+        missing.discard("prior_revenue")
+        missing.discard("revenue")
+        if stage_evidence["field"] == "revenue_total":
+            missing.discard("revenue_total")
+        # These fields may still be legitimately missing for valuation; do not
+        # report a verified cash input as missing solely because of the margin.
+        missing.difference_update(name for name in ("operating_cash_flow", "capital_expenditure")
+                                  if facts.get(name) is not None)
     result = {
+        **revenue_stage_diagnostics(stage_evidence),
         "score_type": "preliminary" if eligible else "unscored",
         "model_version": model_version,
         "total_score": total,

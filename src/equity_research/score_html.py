@@ -49,6 +49,8 @@ Bu, gerçek hisse sayısı veya istatistiksel güven aralığı değildir. Böl�
                 extra+='<p>Risk bayrağı: döngü zirvesi olabilir. Bu uyarı puanı değiştirmez.</p>'
         elif c['total_score'] is not None:
             extra='<p>Eksik alanlar: '+e(', '.join(c.get('missing_fields',[])) or 'yok')+'</p><p>Risk bayrakları: '+e(', '.join(c.get('risk_flags',[])) or 'yok')+'</p><p>Kullanılan ağırlıklar (yeniden ölçeklenmiş): '+e(json.dumps(c.get('used_weights',{}),ensure_ascii=False,default=str))+'</p>'
+            if c.get('company_stage') == 'gelirsiz_evre':
+                extra += '<p>Gelirsiz evre (gelirsiz_evre): Denetlenen yıllık gelir pozitif değil. Büyüme ve nakit akışı marjı bu evrede uygulanamaz; eksik veri olarak sayılmaz.</p>'
             for name,component in c['components'].items():
                 if component.get('basis'):
                     extra += '<p>'+e(name)+': '+e(json.dumps(component['basis'],ensure_ascii=False,default=str))+'</p>'

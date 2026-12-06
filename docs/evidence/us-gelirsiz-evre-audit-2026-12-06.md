@@ -1,0 +1,9 @@
+# Tek bileşen ve gelirsiz evre, 6 Aralık 2026
+
+7. turdaki 84 kayıtlık denetimde kalan 18 tek bileşenli şirketin 14'ünün son denetlenmiş mali yılı için konsolide USD geliri sıfır: **AARD, ADGM, ALLO, AMLX, CAPR, CMPX, DNLI, MBRX, PRAX, RCKT, RVMD, SRRK, SYRE, VKTX**. BDX'in geliri pozitiftir. ABOS, LHX ve SMMT için bu denetimde kabul edilebilir güncel konsolide yıllık gelir alanı doğrulanmadı; gelirsiz evre etiketi verilmedi. Kaynak erişimi ya da kavram yokluğu tek başına sıfır gelir kanıtı değildir. Bu 18, donmuş V1'deki 117 kaydın ya da farklı okuyucuların ayrı tek bileşen listelerinin sayısı değildir.
+
+Her kabul edilen tutar, dönem, form, accession, veri kaynağı URL'si ve SHA-256 ile [denetim JSON'unda](us-gelirsiz-evre-audit-2026-12-06.json) bağlıdır. [SEC CompanyFacts sözleşmesi](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) standart taksonomi ve tüm dosyalayan şirket kapsamını belirtir. Kural yalnız açıkça belgelenen pozitif olmayan tutarı kabul eder. Çeyrek, eksik gelir, kapsamı belirsiz veya segmentli satır etiket değildir.
+
+- Mevcut tek bileşen puanı, kapsam, güven, sıralama ve karar kuralları değişmez. Büyüme ve nakit akışı **marjı** `nonpositive_revenue` nedeniyle yapısal olarak uygulanamaz. Nakit akışı ve yatırım harcaması, değerleme girdisi olarak gerçekten eksikse ayrı görünür ve risk analizinde incelenmeye devam eder.
+- V3 puan girdisi yapılacaklar: likidite süresi belirleyicisi olarak serbest nakit ve kısa vadeli yatırımlar / son dört çeyreğin doğrulanmış nakit yakımı. Dönemler ve birimler eşleştirilecek; kısıtlı nakit, çeyrek üst üste binmesi ve pozitif/sıfır yakım durumları ayrı tasarlanacak. Bu bileşen uygulanmadı, ağırlığı ve sayısal etkisi yok.
+- V1 dosyasına yazılmadı; değerlendirme çıktısı araştırma ve sürüm hazırlığı içindir.
