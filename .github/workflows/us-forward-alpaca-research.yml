@@ -27,11 +27,12 @@ jobs:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
         run: |
+          set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(TZ=Europe/Istanbul date +%F)" != 2026-12-07 ]; then
             echo 'Planlı Alpaca sondası yalnız 7 Aralık 2026.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          python -m scripts.us_forward_alpaca_probe volume --out alpaca-volume.json >> "$GITHUB_STEP_SUMMARY"
+          python -m scripts.us_forward_alpaca_probe volume --out alpaca-volume.json | tee -a "$GITHUB_STEP_SUMMARY"
           echo "passed=true" >> "$GITHUB_OUTPUT"
       - name: Check 250 adjusted SIP sessions on A and shared-core candidates
         if: steps.volume.outputs.passed == 'true' && github.event_name != 'schedule'
@@ -39,7 +40,8 @@ jobs:
           PYTHONPATH: .:src
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
-        run: python -m scripts.us_forward_alpaca_probe history --out alpaca-history.json >> "$GITHUB_STEP_SUMMARY"
+        run: python -m scripts.us_forward_alpaca_probe history --out alpaca-history.json | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
       - uses: actions/upload-artifact@v4
         if: always()
         with:

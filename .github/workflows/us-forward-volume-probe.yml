@@ -1,9 +1,5 @@
-name: US forward volume probe (read only)
+name: Legacy volume probe compatibility (offline)
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: '40 11 6 12 *' # 6 Dec 2026 14:40 TRT; recent manual success suppresses scheduled duplicate.
-    - cron: '10 6 7 12 *'  # 7 Dec 2026 09:10 TRT.
   pull_request:
     paths:
       - '.github/workflows/us-forward-volume-probe.yml'
@@ -35,55 +31,3 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_us_forward_volume_probe.py -v
           python -m unittest discover -s tests -p test_forward_yahoo_cooldown.py -v
-  probe:
-    needs: verify
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
-    timeout-minutes: 42
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Probe actual public closing prices without a journal
-        env:
-          PYTHONPATH: .:src
-          GH_TOKEN: ${{ github.token }}
-          US_FORWARD_VOLUME_AUTHORIZED: ${{ vars.US_FORWARD_VOLUME_AUTHORIZED }}
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            day="$(TZ=Europe/Istanbul date +%F)"
-            if [[ "$day" != '2026-12-06' && "$day" != '2026-12-07' ]]; then
-              echo 'Planlı hacim sondası yalnız 6 ve 7 Aralık 2026.' >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            if gh api "repos/$GITHUB_REPOSITORY/actions/workflows/us-forward-volume-probe.yml/runs?branch=main&status=success&per_page=8" |
-              jq -e --arg day "$day" 'any(.workflow_runs[]; (((.created_at | fromdateiso8601)+10800)|strftime("%Y-%m-%d"))==$day)' >/dev/null; then
-              echo 'Bugün başarılı hacim sondası zaten var; yinelenmedi.' >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-          fi
-          if [ "${US_FORWARD_VOLUME_AUTHORIZED:-}" = true ]; then
-            carry="$(python -m scripts.forward_yahoo_cooldown --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID")"
-            export US_CLOSE_YAHOO_NOT_BEFORE_UTC="$(jq -r '.not_before_utc // empty' <<< "$carry")"
-          fi
-          result=0
-          python -m scripts.us_forward_volume_probe --out us-forward-volume-probe.json || result=$?
-          if [ -s us-forward-volume-probe.json ]; then
-            jq --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" \
-              '.mode="provider_probe" | .actions_run_id=$run | .actions_run_attempt=$attempt' \
-              us-forward-volume-probe.json > volume.tmp
-            mv volume.tmp us-forward-volume-probe.json
-            jq -c 'del(.market_source_by_symbol,.market_price_basis_by_symbol,.pending_symbols,.missing_symbols,.symbol_results)' \
-              us-forward-volume-probe.json | cut -c1-4000 >> "$GITHUB_STEP_SUMMARY"
-          fi
-          exit "$result"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: us-forward-volume-probe
-          path: us-forward-volume-probe.json
-          if-no-files-found: ignore

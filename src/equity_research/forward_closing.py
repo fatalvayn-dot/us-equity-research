@@ -26,9 +26,10 @@ CALENDAR_SOURCE = "https://www.nyse.com/trade/hours-calendars"
 HOLIDAYS = frozenset("""2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26
 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24""".split())
 EARLY = frozenset(("2026-12-24", "2027-11-26"))
-MARKET_SOURCES = frozenset(("yfinance_daily", "yahoo_chart_daily", "stooq_daily"))
+MARKET_SOURCES = frozenset(("yfinance_daily", "yahoo_chart_daily", "stooq_daily", "alpaca_sip_daily"))
 OBSERVATION_BASIS = {"yahoo_chart_daily": "yahoo_raw_regular_close",
-                     "stooq_daily": "stooq_latest_daily_adjusted_series_not_raw"}
+                     "stooq_daily": "stooq_latest_daily_adjusted_series_not_raw",
+                     "alpaca_sip_daily": "alpaca_sip_adjustment_all_not_published"}
 
 PENDING_PRICE_RULE = "first_regular_close_strictly_after_publication"
 DIRECTIONS = ("yukari", "asagi", "kararsiz")
@@ -277,10 +278,13 @@ def _shadow_rows(report, targets, session, memberships, *, dry_run):
         history_digest = text(item.get("history_sha256"))
         if not re.fullmatch(r"[0-9a-f]{64}", history_digest):
             raise ValueError("unverified historical input digest")
+        validated_close = number(item.get("close"), positive=True)
+        # Public receipts preserve source and digest, never Alpaca market prices.
+        price = {} if item["source"] == "alpaca_sip_daily" else {"observation_close":validated_close}
         rows[symbol] = {
             "symbol": symbol, "source": item["source"], "direction": item["direction"],
             "abstained": item["direction"] == "kararsiz", "benchmark": symbol == "SPY",
-            "method": text(item.get("method")), "observation_close": number(item.get("close"), positive=True),
+            "method": text(item.get("method")), **price,
             "history_sha256": history_digest,
             **({"observation_close_basis": OBSERVATION_BASIS[item["source"]]}
                if not dry_run and "market_provider_http_counts" in report and item["source"] in OBSERVATION_BASIS else {}),

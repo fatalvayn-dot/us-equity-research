@@ -46,11 +46,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Observe live public sources, never touch the journal
+      - name: Observe the 13-symbol sample on Alpaca SIP, never write to journal
         env:
           PYTHONPATH: src:.
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
         run: |
-          set -euo pipefail
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
             today="$(date -u +%F)"
             if [[ "$today" != '2026-12-06' && "$today" != '2026-12-07' ]]; then
@@ -58,16 +59,7 @@ jobs:
               exit 0
             fi
           fi
-          exit_code=0
-          python -m scripts.us_market_data_probe --out market-probe.json || exit_code=$?
-          if [ -s market-probe.json ]; then
-            jq -r '"Durum: \(.status) · Beklenen seans: \(.expected_session) · \(.successful_count)/\(.requested_count) (%\(.coverage_pct)) · SPY: \(.spy_ok)"' market-probe.json >> "$GITHUB_STEP_SUMMARY"
-            jq -r '.rows[]? | .symbol as $symbol | .attempts[] | [$symbol,.source,(.http_status // "-"),(.last_bar_date // "-"),(.status // "-"),(.latency_ms // "-"),(.session_lag // "-")] | @tsv' market-probe.json | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
-          fi
-          if jq -e '.live_compatibility' market-probe.json >/dev/null 2>&1; then
-            jq -r '"Canlı kapanış yolu: \(.live_compatibility.status) · \(.live_compatibility.successful_count)/\(.live_compatibility.requested_count) (%\(.live_compatibility.coverage_pct)) · SPY: \(.live_compatibility.spy_ok)"' market-probe.json >> "$GITHUB_STEP_SUMMARY"
-          fi
-          exit "$exit_code"
+          python -m scripts.us_forward_alpaca_probe sample --out market-probe.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
