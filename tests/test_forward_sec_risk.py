@@ -140,6 +140,13 @@ class SecurityRiskTests(unittest.TestCase):
         self.assertFalse(controls_evidence({},rvmd)[0])
         fresh="The latest operating losses raise substantial doubt about our ability to continue as a going concern."
         self.assertTrue(going_evidence({},sbet+" "+fresh)[0])
+        earlier=("Opinion on the Consolidated Financial Statements We have audited the consolidated "
+                 "balance sheet as of December 31, 2024. Explanatory Paragraph – Going Concern "
+                 "The accompanying statements assume the company will continue. ")
+        self.assertEqual(going_evidence({"period_end":"2025-12-31"},earlier+fresh+" "+sbet),([],True))
+        # Identical language scoped to the actual current-period opinion stays flagged.
+        self.assertTrue(going_evidence({"period_end":"2025-12-31"},
+                                     earlier.replace("2024","2025")+fresh+" "+sbet)[0])
         self.assertEqual(going_evidence({},fresh.replace("raise","could raise")),([],False))
 
     def test_zs_grouped_channels_and_receivables_are_not_sales_by_customer(self):
@@ -155,7 +162,7 @@ class SecurityRiskTests(unittest.TestCase):
     def test_asts_exact_accession_same_scope_satellite_loss(self):
         def f(n,v,extra=""):
             return f'<ix:nonFraction name="us-gaap:{n}" contextRef="parent" unitRef="usd" {extra}>{v}</ix:nonFraction>'
-        doc=synthetic("Loss on satellite held for launch."
+        doc=synthetic("Loss on Involuntary Conversion consists of the loss recognized for the asset write-off of the BB7 satellite, net of related insurance recoveries."
                       + f("LossContingencyLossInPeriod","125958")
                       + f("ProfitLoss","721288",'sign="-"')
                       + f("NetIncomeLoss","554301",'sign="-"'))

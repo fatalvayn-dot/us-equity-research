@@ -210,7 +210,7 @@ def control_review_evidence(rec, plain):
         if (CONTROL_SUBJECT.search(clause) and CONTROL_ASSESSMENT.search(clause)
                 and not CONDITIONAL.search(clause) and not CONTROL_CLEAR.search(clause)):
             return [dict(rec,locator="Controls and procedures / unparsed filing text",
-                         context=" ".join(clause.split()[:23]))]
+                         context=" ".join(clause[max(0,CONTROL_SUBJECT.search(clause).start()-30):].split()[:23]))]
     return []
 
 
@@ -218,7 +218,10 @@ def going_evidence(rec, plain):
     """Separate scoped assertions from comparisons and conditional risk factors."""
     evidence = []
     resolved = False
+    cursor = 0
     for clause in split_clauses(plain):
+        offset = plain.find(clause,cursor)
+        cursor = max(cursor,offset+len(clause))
         topic = GOING_TOPIC.search(clause)
         if not topic:
             continue
@@ -227,11 +230,32 @@ def going_evidence(rec, plain):
             resolved = True
             continue
         going = GOING.search(clause)
+        if going and prior_audit_scope(plain,offset,rec.get("period_end")):
+            continue
         if going and not (CONDITIONAL.search(clause[:going.end()]) or re.search(
                 r"\b(?:prior (?:year|period)|previously disclosed|former (?:auditor|accountant)|no substantial doubt|"
                 r"(?:no|not|does not|did not)\s+(?:\w+\s+){0,2}raise[sd]?)\b",clause,re.I)):
             evidence.append(dict(rec,locator="Going concern / filing text",context=quote(going)))
     return evidence[:1], resolved
+
+
+def prior_audit_scope(plain, offset, end):
+    if offset<0 or not end:
+        return False
+    # An opinion for earlier comparative statements is present verbatim in some
+    # annual filings. Identify the nearest opinion's audit date and explanatory
+    # paragraph; the date of the enclosing 10-K is not that opinion's date.
+    before=plain[max(0,offset-1800):offset]
+    opinions=list(re.finditer(r"\bOpinion on the (?:Consolidated )?Financial Statements\b",before,re.I))
+    if not opinions:
+        return False
+    report=before[opinions[-1].start():]
+    section=re.search(r"\bExplanatory Paragraph\s*[–—:-]\s*Going Concern\b",report,re.I)
+    if not section:
+        return False
+    dates=[datetime.strptime(m.group().title(),"%B %d, %Y").date()
+           for m in DATE.finditer(report[:section.start()])]
+    return bool(dates and max(dates)<date.fromisoformat(end))
 
 
 def standard_gaap(name, filing):
@@ -249,7 +273,7 @@ def money_concept(cik, rec, name, filing):
     # line, not a globally interchangeable loss-contingency concept.
     return (cik=="0001780312" and rec.get("accession")=="0001193125-26-453759"
             and key(name)=="losscontingencylossinperiod"
-            and re.search(r"\bloss on satellite\b|\bsatellite\b[^.!?]{0,95}\bwrite.off\b",filing.plain,re.I))
+            and re.search(r"\bloss on satellite\b|\bsatellite\b[^.!?]{0,95}\bwrite.off\b|\bwrite.off of the BB7 satellite\b",filing.plain,re.I))
 
 
 

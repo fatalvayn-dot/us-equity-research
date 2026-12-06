@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - run: python -m unittest discover -s tests -p 'test_forward_sec_weekly.py'
+      - run: python -m unittest discover -s tests -p 'test_forward_sec_weekly*.py'
       - name: Verify sealed manual cohort and measure
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}

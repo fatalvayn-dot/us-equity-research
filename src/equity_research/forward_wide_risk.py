@@ -64,6 +64,8 @@ def annotate(row, index, as_of):
             claim={}
         state=claim.get("state","unknown")
         sources=source_links(claim.get("evidence",[]))
+        if state=="unknown" and claim.get("manual_review") is True and sources:
+            state="human_review"
         if state not in ("flagged","clear","review","human_review","unknown") or not sources:
             state="unknown"
         rows[key] = {"state":state,"level":"critical" if key in CRITICAL else "info","sources":sources}

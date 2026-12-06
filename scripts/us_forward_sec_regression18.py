@@ -9,11 +9,11 @@ from scripts.us_forward_sec_risk import INPUT, RISK_AS_OF, check_company
 EXPECTED = {
     "PLTR":{"internal_controls":{"clear"}},
     "DVN":{"internal_controls":{"clear"}, "going_concern":{"clear","unknown"}},
-    "SBET":{"going_concern":{"clear","unknown"}},
+    "SBET":{"going_concern":{"clear"}},
     "RVMD":{"internal_controls":{"clear"}},
-    "ZS":{"customer_concentration":{"clear","unknown"}},
-    "ASTS":{"nonrecurring_items":{"flagged","unknown"}},
-    "EXP":{"cycle_peak":{"flagged","unknown"}},
+    "ZS":{"customer_concentration":{"clear"}},
+    "ASTS":{"nonrecurring_items":{"flagged"}},
+    "EXP":{"cycle_peak":{"flagged"}},
     "ALAB":{"internal_controls":{"clear"}},
     "NVDA":{"internal_controls":{"flagged"},"late_filing":{"flagged"}},
 }

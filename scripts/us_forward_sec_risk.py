@@ -214,8 +214,8 @@ def check_company(row, json_client, html_client, *, as_of=RISK_AS_OF):
                 checks["internal_controls"]["evidence"].extend(signals["internal_controls"])
         except (ProviderFailure,ValueError,KeyError,TypeError,ArithmeticError):
             missing_docs.append(rec["source"])
-    has_annual = any(rec["form"] in ANNUAL for rec,_,_ in documents)
-    complete = bool(statements and has_annual and len(documents)==len(statements))
+    has_annual = any(rec["form"]=="10-K" for rec,_,_ in documents)
+    complete = bool(coverage and statements and has_annual and len(documents)==len(statements))
     latest=documents[0] if documents else None
     latest_original=next((d for d in documents if not d[0]["form"].endswith("/A")),None)
     # A sparse amendment is not a negative or an affirmative control assertion.
@@ -241,7 +241,8 @@ def check_company(row, json_client, html_client, *, as_of=RISK_AS_OF):
         checks["going_concern"]["evidence"]=[e for e in checks["going_concern"]["evidence"]
                if e["period_end"]>=latest_relief[0]["period_end"]]
     review = (control_review_evidence(latest[0],latest[1].plain)
-              if latest and complete and not unread_notice and not controls and
+              if latest and statements and latest[0]["period_end"]==statements[0]["period_end"]
+                 and not unread_notice and not controls and
                  "internal_controls" not in latest[2] else [])
     next_state = lambda k: "flagged" if checks[k]["evidence"] else "unknown"
     for k in ("going_concern","internal_controls","customer_concentration","nonrecurring_items","material_acquisition","trading_halt"):

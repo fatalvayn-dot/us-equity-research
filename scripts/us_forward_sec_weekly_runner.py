@@ -15,6 +15,14 @@ from scripts.us_forward_sec_weekly import WEEKLY, build_receipt, cumulative, mon
 
 
 REQUEST_ROOT = WEEKLY / "requests"
+DETECTOR_PATHS = (
+    "scripts/us_forward_sec_risk.py", "src/equity_research/forward_sec_risk.py",
+    "src/equity_research/concept_diagnostics.py", "src/equity_research/forward_valuation.py",
+    "src/equity_research/cyclical_risk.py", "src/equity_research/fields.py",
+    "src/equity_research/sector_policy.py", "src/equity_research/companyfacts.py",
+    "src/equity_research/submissions.py", "src/equity_research/transport.py",
+    "src/equity_research/models.py", "src/equity_research/providers.py",
+)
 
 
 def git(*args):
@@ -24,9 +32,11 @@ def git(*args):
 def load_request(head):
     if not re.fullmatch(r"[0-9a-f]{40}",head):
         raise ValueError("expected exact checked-out commit")
+    if git("rev-parse","HEAD").decode().strip()!=head:
+        raise ValueError("checked-out scanner commit mismatch")
     candidates=[]
     for path in git("diff-tree","--no-commit-id","--diff-filter=A","--name-only","-r",head).decode().splitlines():
-        m=re.fullmatch(re.escape(REQUEST_ROOT.as_posix())+r"/(\d{4}-W\d{2})\.json",path)
+        m=re.fullmatch(re.escape(REQUEST_ROOT.as_posix())+r"/(\d{4}-\d{2}-\d{2})\.json",path)
         if m:
             candidates.append((path,m.group(1)))
     if len(candidates)!=1:
@@ -56,9 +66,12 @@ def run(head, out):
     week,seal=load_request(head)
     ref,ref_sha=verify(week,seal,head)  # Check against prior commit before contacting SEC.
     identities=[{k:r[k] for k in ("issuer_id","symbol")} for r in ref["rows"]]
-    # Full source-tree object for dependencies plus the entry point; any source change
-    # separates versions conservatively even if unrelated to this risk parser.
-    code=sha256(git("ls-tree",head,"src/equity_research","scripts/us_forward_sec_risk.py")).hexdigest()
+    # Commit files from the parser and its direct SEC/evidence dependencies, not
+    # unrelated broad-score/document edits, into the measurement version.
+    index=git("ls-tree",head,*DETECTOR_PATHS)
+    if len(index.splitlines())!=len(DETECTOR_PATHS):
+        raise ValueError("detector source proof incomplete")
+    code=sha256(index).hexdigest()
     as_of=date.fromisoformat(ref["risk_as_of"])
     limiter=RateLimiter(interval=.35)
     ua=os.environ["SEC_USER_AGENT"]
@@ -68,7 +81,7 @@ def run(head, out):
                        limiter=limiter,max_bytes=30_000_000,max_attempts=2)
     observations=scan_issuer_rows(identities,as_of,sec,html)
     if sum(bool(x) and x.get("late_filing",{}).get("state") in {"clear","flagged"}
-           for x in observations.values()) < 18:
+           for x in observations.values()) != len(identities):
         raise ValueError("SEC access or scope incomplete for the sample; no valid weekly performance receipt")
     receipt=build_receipt(week,seal,head,code,observations)
     if receipt["reference_sha256"]!=ref_sha:
