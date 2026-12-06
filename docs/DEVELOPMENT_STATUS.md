@@ -1,3 +1,10 @@
+## 6 Aralık 2026: Sekizinci tur, A/B ayrımı ve SEC denetimleri
+
+- [A/B seçim izi](evidence/us-forward-review-selection-2026-12-06.md): A kesin eleme/çok düşük güven hariç puan sırasındaki gerçek ilk 20; B eski Pass12 temalı ek kıyas. A ve B, tüm puanlı evrenin aylık kohortunu değiştirmez. İki listenin beş ortak şirketi var.
+- [A incelemesi](evidence/us-rank-a-first-review-2026-12-06.md): 7 yeni özgün kaynak/risk incelemesi; tam puan 4/20, yeni tam puan 0. Sonraki iş: araştırılmış şirketlerin kesin kapılarını ayrı çöz, kalan A şirketlerini sırayla incele. A tamamlanmadan genişleme kilidi kalkmaz.
+- [SEC mali yıl denetimi](evidence/us-fiscal-calendar-audit-2026-12-06.md) ve [gelirsiz evre ek kanıtı](evidence/us-gelirsiz-evre-supplement-2026-12-06.md): V1 ve evren dokunulmadan araştırma/staging. Gölge karar ağırlığı sıfır, yatırım emri yok.
+- 6 Aralık 13:24 TRT kontrolünde zamanlanmış prova kaydı veya prova dalı yok: deneme doğrulanmadı. Yerel fixture ya da PR doğrulaması, kalıcı GitHub prova kanıtı değildir.
+
 ## 1 Aralık 2026 — Fresh100 run 6 handoff ve skor zinciri başarılı
 
 Yeni Fresh100 [run 46611758147](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/46611758147), main `0224372ce812d465ae4319d5b666514eace0150f` üzerinde 01.12.2026 08:57–09:43 UTC arasında tamamlandı. Bu koşu eski run'ın Re-run işlemi değildir; ayrı push tetiklemeli run'dır. Finansal, değerleme, karşılaştırma, skor, aynı-kohort handoff ve dört artifact yükleme adımının tamamı başarılıdır.
