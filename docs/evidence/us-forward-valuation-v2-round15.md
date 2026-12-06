@@ -20,3 +20,14 @@ V1, canlı evren ve defter değişmez. Bu hat, yalnız mevcut A-v2 listesinin
   puanları ile üçüncü taraf çapraz kontrolleri ayrı alanlarda tutulur.
 - [Alpaca bar parametreleri](https://docs.alpaca.markets/us/reference/stockbars) ·
   [SEC EDGAR API](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+
+## İlk gerçek prova: 4 Aralık seansı
+
+[Actions 47681121480](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47681121480):
+20/20 ham fiyat, SEC pay sayısı ve 250 seans; 16/20 SNAG getirisi;
+11 nicel kapısı açık, risk incelemesinde; 9 veri/model engeli.
+Ham/split/düzeltilmiş sorgular 3 HTTP 200, 401/403/429 sıfır.
+Karşılaştırılabilen beş eski puanın farkı sıfır (ALAB 77, CRDO 77, MU 87,
+NBIX 79, PLTR 77). ISRG, ADI ve MLI'nin üç çapraz kontrol farkı 0,01
+yüzde puanı altında. AUPH ve INCY üretim yatırım harcaması kalemi
+kanıtlanmadığından önceki yaklaşık FCF göstergesi puana aktarılmadı.

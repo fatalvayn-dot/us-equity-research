@@ -17,6 +17,7 @@ CASH = SPECS["cash_equivalents"].tag
 # Only explicitly tagged totals; do not add parent totals to their children
 # or use total liabilities as interest-bearing debt.
 DEBT = "LongTermDebtAndFinanceLeaseObligationsCurrent", "LongTermDebtAndFinanceLeaseObligationsNoncurrent"
+DEBT_PLAIN = "LongTermDebtCurrent", "LongTermDebtNoncurrent"
 
 
 def annual_cells(payload, annual, *, with_starts=False, alternates=False):
@@ -25,7 +26,8 @@ def annual_cells(payload, annual, *, with_starts=False, alternates=False):
     if alternates:
         for alternate in ("revenue_total", "productive_asset_cash_payments"):
             fields[alternate] = SPECS[alternate].tag, False
-    fields.update(cash=(CASH, True), debt_current=(DEBT[0], True), debt_noncurrent=(DEBT[1], True))
+    fields.update(cash=(CASH, True), debt_current=(DEBT[0], True), debt_noncurrent=(DEBT[1], True),
+                  plain_debt_current=(DEBT_PLAIN[0], True), plain_debt_noncurrent=(DEBT_PLAIN[1], True))
     taxonomy = payload["facts"].get("us-gaap", {})
     values, reasons = {}, {}
     for name, (tag, instant) in fields.items():
@@ -99,8 +101,11 @@ def ratios(raw_close, shares, cells):
     rev, income = cells.get("revenue"), cells.get("net_income")
     cashflow, capex = cells.get("operating_cash_flow"), cells.get("capital_expenditure")
     fcf = None if cashflow is None or capex is None or capex < 0 else cashflow - capex
-    cash, current, noncurrent = (cells.get(k) for k in ("cash", "debt_current", "debt_noncurrent"))
-    ev = cap + current + noncurrent - cash if all(v is not None and v >= 0 for v in (cash, current, noncurrent)) else None
+    cash = cells.get("cash")
+    pairs = (("debt_current", "debt_noncurrent"), ("plain_debt_current", "plain_debt_noncurrent"))
+    debt = next((sum(cells[k] for k in pair) for pair in pairs
+                 if all(k in cells and cells[k] >= 0 for k in pair)), None)
+    ev = cap + debt - cash if debt is not None and cash is not None and cash >= 0 else None
     return dict(fcf_yield_pct=round_ratio(100*fcf/cap) if fcf is not None else None,
         price_to_earnings=round_ratio(cap/income) if income is not None and income > 0 else None,
         price_to_sales=round_ratio(cap/rev) if rev is not None and rev > 0 else None,

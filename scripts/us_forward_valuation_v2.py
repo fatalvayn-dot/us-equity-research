@@ -38,6 +38,18 @@ PRIOR_CROSSCHECK_FCF_YIELD_PCT = {"AUPH":"6.846", "ISRG":"1.704", "ADI":"3.227",
 KNOWN_FLAGS = {"NVDA":{"internal_controls"}, "MPWR":{"internal_controls"},
     "CRDO":{"customer_concentration"}, "MU":{"cycle_peak"}, "INCY":{"nonrecurring_items"},
     "MLI":{"nonrecurring_items"}, "RIGL":{"nonrecurring_items"}}
+# Affirmative manual-review evidence, following the initial automated run.
+# No qualitative score delta is inferred from these review notes.
+REVIEW_EVIDENCE = {
+    "CF": ("nonrecurring_items", "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000025/cf-20260930.htm",
+           "2026 dokuz ay: 137 milyon USD sigorta tahsilatı, yaklaşık 170 milyon USD dava uzlaşması kazancı."),
+    "FSLR": ("customer_concentration", "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000021/fslr-20251231.htm",
+             "2025 net satışlarının en az %10'u ayrı ayrı Silicon Ranch ve NextEra kaynaklı."),
+    "DVN": ("merger_or_suspension", "https://www.sec.gov/Archives/edgar/data/1090012/000119312526451216/dvn-20260930.htm",
+            "Coterra 7 Mayıs 2026'da birleşti; 2025 tek başına Devon nakit akışı bugünkü grubu temsil etmiyor."),
+    "EOG": ("merger_or_suspension", "https://www.sec.gov/Archives/edgar/data/821189/000082118926000227/eog-20260930.htm",
+            "Encino satın alımının muhasebe dağıtımı 2026 üçüncü çeyreğinde kesinleşti; baz dönem farkı var.")
+}
 
 
 def original_url(metadata, cik, accession):
@@ -149,6 +161,10 @@ def run():
         row = {"symbol":symbol, "issuer_id":cik, "prior_full_score":PRIOR_SCORES.get(symbol),
                "prior_crosscheck_fcf_yield_pct":PRIOR_CROSSCHECK_FCF_YIELD_PCT.get(symbol)}
         results.append(row)
+        if symbol in REVIEW_EVIDENCE:
+            flag, source, note = REVIEW_EVIDENCE[symbol]
+            states[flag] = "flagged"
+            row["filed_risk_review"] = dict(flag=flag, sec_source=source, finding=note)
         stage = "sec_named_access"
         sic = None
         missing = []
@@ -215,9 +231,11 @@ def run():
             derived = ratios(market[0], shares["value"], cells)
             row.update(indicators=derived, target_session=target, price_source=SOURCE,
                        share_split_test="raw_vs_split_since_dated_cover", history_sessions=250)
+            if derived["enterprise_value_to_sales"] is not None or derived["enterprise_value_to_fcf"] is not None:
+                row["ev_scope"] = "long_term_debt_current_and_noncurrent_less_cash_proxy"
             old = row["prior_crosscheck_fcf_yield_pct"]
             if old is not None and derived["fcf_yield_pct"] is not None:
-                row["fcf_yield_difference_pp"] = str((Decimal(derived["fcf_yield_pct"])-Decimal(old)).quantize(Decimal(".01")))
+                row["fcf_yield_difference_pp"] = str((Decimal(derived["fcf_yield_pct"])-Decimal(old)).quantize(Decimal(".001")))
             stage = "full_component_validation"
             points, reasons = components(cells=candidate_cells,payload=payload,annual=annual,cf=cf,
                 snap=snap,filing=filing,shares=shares,market=market,cutoff=cutoff,states=states,row=row)
