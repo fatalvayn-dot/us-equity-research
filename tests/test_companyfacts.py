@@ -130,10 +130,22 @@ class CompanyFactsTests(unittest.TestCase):
         self.assertEqual(fact.raw_sha256, source.sha256)
         self.assertEqual(SecCompanyFacts._parse(source, CIK)[1]["cik"], CIK)
 
+    def test_exact_unpadded_companyfacts_identity_preserves_original_source(self):
+        decimal_form = str(int(CIK))
+        provider = self.provider(dict(payload(), cik=decimal_form))
+        original = provider.transport.body
+        fact = provider.fetch(req())
+        self.assertEqual(fact.value, Decimal(123))
+        source = Response(companyfacts_url(CIK), original, NOW)
+        self.assertEqual(fact.raw_sha256, source.sha256)
+        self.assertEqual(SecCompanyFacts._parse(source, CIK)[1]["cik"], decimal_form)
+
     def test_string_identity_does_not_accept_other_or_irregular_ciks(self):
         for value, status in (
             ("0000789019", Status.SYMBOL_MISMATCH),
-            ("320193", Status.INVALID_DATA),
+            ("0320193", Status.INVALID_DATA),
+            ("+320193", Status.INVALID_DATA),
+            ("320194", Status.INVALID_DATA),
             (" 0000320193", Status.INVALID_DATA),
             ("000０320193", Status.INVALID_DATA),
             (True, Status.INVALID_DATA),
