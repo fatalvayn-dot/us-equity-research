@@ -31,3 +31,46 @@ Karşılaştırılabilen beş eski puanın farkı sıfır (ALAB 77, CRDO 77, MU 
 NBIX 79, PLTR 77). ISRG, ADI ve MLI'nin üç çapraz kontrol farkı 0,01
 yüzde puanı altında. AUPH ve INCY üretim yatırım harcaması kalemi
 kanıtlanmadığından önceki yaklaşık FCF göstergesi puana aktarılmadı.
+
+## İkinci prova: doğrulanmış sonuç
+
+[GitHub Actions 47681315328](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47681315328),
+seans 4 Aralık; code head `3c825e0af0ce1fbcbf68dc337e45ba7b9119d5ff`.
+[Kanıt ZIP](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47681315328/artifacts/16001470456)
+doğrulanan SHA-256: `a33b8a7d7986b385b5e5c139b5191124f3a105fd45b36c6120ea9504c888295d`.
+
+20/20 ham kapanış + SEC kapak kimliği + 250 seans. 16 SNAG, 4 EV
+göstergesi (ADI/NVDA/DVN/EOG). Alpaca erişimi 3,44 saniye; 3 HTTP 200;
+401/403/429 sıfır. Risk nedeniyle yeni yayımlanmış otomatik tam puan **0**.
+9 aday nicel kapıyı geçti ve somut risk bayrağıyla incelemede:
+ALAB, CRDO, MPWR, MU, PLTR, ZM, REGN, FSLR, NVDA. NBIX ve ISRG
+nicel kapıyı geçti; somut bayrak yok ama risk kanıtı henüz tam değil.
+Bu ikisi bayraklı insan incelemesiyle aynı sınıfa alınmaz.
+
+| Veri/model engeli | Semboller |
+|---|---|
+| Model yok | RDDT, INCY, MLI, CF |
+| Kapsamı doğrulanmış yatırım harcaması yok | AUPH, RIGL, INCY, EOG |
+| Literal yükümlülük; ayrıca DVN faaliyet kârı | ADI, DVN, EOG |
+
+Engel sınıfları kesişir; toplam 9 farklı şirket. Birleşme sonrası
+dönem uyumu ve tek seferlik kalemler normalleştirilene kadar risk bayrağı korunur.
+Eski beş toplam aynı: ALAB 77, CRDO 77, MU 87 (raporlanan varyant),
+NBIX 79, PLTR 77. Beş çapraz kontrol: ISRG -0,004, ADI +0,003,
+MLI +0,001 yüzde puanı; AUPH ve INCY CAPEX nedeniyle karşılaştırılamadı.
+Çapraz kontrol değerleri üretim puanına girdi değil.
+
+### Bu oturumun kaynaklı risk incelemesi
+
+- [CF](https://www.sec.gov/Archives/edgar/data/1324404/000132440426000025/cf-20260930.htm):
+  Dokuz aylık sonuçta 137 milyon USD sigorta ve yaklaşık 170 milyon USD dava uzlaşması kazancı.
+- [FSLR](https://www.sec.gov/Archives/edgar/data/1274494/000127449426000021/fslr-20251231.htm):
+  İki müşteri 2025 net satışlarının ayrı ayrı en az %10'unu oluşturdu.
+- [DVN](https://www.sec.gov/Archives/edgar/data/1090012/000119312526451216/dvn-20260930.htm):
+  Coterra birleşmesi sonrası eski tek şirket mali yılıyla yeni birleşik pay tabanı aynı kapsam değil.
+- [EOG](https://www.sec.gov/Archives/edgar/data/821189/000082118926000227/eog-20260930.htm):
+  Encino satın alımı karşılaştırma dönemlerini etkiliyor; 2026 üçüncü çeyreğinde dağılım kesinleşti.
+
+**Sıradaki iş:** otomatik risk kanıtı kapsamını tamamla ve yukarıdaki
+hesap etiketleri için özgün dosya kanıtını bağla. Geçiş koşulunu
+gevşetme; V1 ve 667 sembolü değiştirme.
