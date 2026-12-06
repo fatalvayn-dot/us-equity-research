@@ -1,0 +1,135 @@
+{
+  "documented_holds_by_symbol": [
+    {
+      "symbol": "ZM",
+      "primary": "fiyat_geçmişi",
+      "categories": [
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": true
+    },
+    {
+      "symbol": "WEC",
+      "primary": "sektör_modeli_yok",
+      "categories": [
+        "sektör_modeli_yok",
+        "diğer",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": false,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "RIGL",
+      "primary": "diğer",
+      "categories": [
+        "diğer",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "REGN",
+      "primary": "fiyat_geçmişi",
+      "categories": [
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": true
+    },
+    {
+      "symbol": "RDDT",
+      "primary": "sektör_modeli_yok",
+      "categories": [
+        "sektör_modeli_yok",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": true
+    },
+    {
+      "symbol": "PEG",
+      "primary": "sektör_modeli_yok",
+      "categories": [
+        "sektör_modeli_yok",
+        "diğer",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": false,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "NVDA",
+      "primary": "kontrol_zayıflığı",
+      "categories": [
+        "kontrol_zayıflığı",
+        "diğer",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": false
+    }
+  ],
+  "documented_full_reviews": {
+    "population": 7,
+    "primary": {
+      "fiyat_geçmişi": 2,
+      "sektör_modeli_yok": 3,
+      "diğer": 1,
+      "kontrol_zayıflığı": 1
+    },
+    "any_occurrence": {
+      "fiyat_geçmişi": 7,
+      "sektör_modeli_yok": 3,
+      "diğer": 4,
+      "kontrol_zayıflığı": 1
+    }
+  },
+  "documented_full_reviews_in_A_v2": {
+    "population": 5,
+    "primary": {
+      "fiyat_geçmişi": 2,
+      "diğer": 1,
+      "sektör_modeli_yok": 1,
+      "kontrol_zayıflığı": 1
+    },
+    "any_occurrence": {
+      "fiyat_geçmişi": 5,
+      "diğer": 2,
+      "sektör_modeli_yok": 1,
+      "kontrol_zayıflığı": 1
+    }
+  },
+  "sic_registry_gap": {
+    "universe_scored": 666,
+    "universe_without_exact_model": 284,
+    "A_v1_without_exact_model": 6,
+    "A_v2_without_exact_model": 4
+  },
+  "largest_potential_model_reach": {
+    "sic": "3841",
+    "description": "Surgical & Medical Instruments & Apparatus",
+    "scored": 21,
+    "rankable": 19,
+    "A_v1": 0,
+    "A_v2": 0,
+    "eligible_model_research": true
+  },
+  "largest_potential_A_reach": {
+    "sic": "7374",
+    "description": "Services-Computer Processing & Data Preparation",
+    "scored": 8,
+    "rankable": 8,
+    "A_v1": 1,
+    "A_v2": 1,
+    "eligible_model_research": true
+  },
+  "resolved_multiclass_symbols": [
+    "RDDT",
+    "REGN",
+    "ZM"
+  ],
+  "scope_note": "Bir SIC modülü yalnız model kapısını açar; tam puanı veya uygunluğu garanti etmez."
+}

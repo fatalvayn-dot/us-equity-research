@@ -1,0 +1,1353 @@
+{
+  "documented_holds_by_symbol": [
+    {
+      "symbol": "ZM",
+      "primary": "çok_sınıflı_değerleme",
+      "categories": [
+        "çok_sınıflı_değerleme",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "WEC",
+      "primary": "sektör_modeli_yok",
+      "categories": [
+        "sektör_modeli_yok",
+        "diğer",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": false,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "RIGL",
+      "primary": "diğer",
+      "categories": [
+        "diğer",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "REGN",
+      "primary": "çok_sınıflı_değerleme",
+      "categories": [
+        "çok_sınıflı_değerleme",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "RDDT",
+      "primary": "sektör_modeli_yok",
+      "categories": [
+        "sektör_modeli_yok",
+        "çok_sınıflı_değerleme",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "PEG",
+      "primary": "sektör_modeli_yok",
+      "categories": [
+        "sektör_modeli_yok",
+        "diğer",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": false,
+      "multiclass_removed_if_verified": false
+    },
+    {
+      "symbol": "NVDA",
+      "primary": "kontrol_zayıflığı",
+      "categories": [
+        "kontrol_zayıflığı",
+        "diğer",
+        "fiyat_geçmişi"
+      ],
+      "in_A_v2": true,
+      "multiclass_removed_if_verified": false
+    }
+  ],
+  "documented_full_reviews": {
+    "population": 7,
+    "primary": {
+      "çok_sınıflı_değerleme": 2,
+      "sektör_modeli_yok": 3,
+      "diğer": 1,
+      "kontrol_zayıflığı": 1
+    },
+    "any_occurrence": {
+      "çok_sınıflı_değerleme": 3,
+      "fiyat_geçmişi": 7,
+      "sektör_modeli_yok": 3,
+      "diğer": 4,
+      "kontrol_zayıflığı": 1
+    }
+  },
+  "documented_full_reviews_in_A_v2": {
+    "population": 5,
+    "primary": {
+      "çok_sınıflı_değerleme": 2,
+      "diğer": 1,
+      "sektör_modeli_yok": 1,
+      "kontrol_zayıflığı": 1
+    },
+    "any_occurrence": {
+      "çok_sınıflı_değerleme": 3,
+      "fiyat_geçmişi": 5,
+      "diğer": 2,
+      "sektör_modeli_yok": 1,
+      "kontrol_zayıflığı": 1
+    }
+  },
+  "sic_registry_gap": {
+    "universe_scored": 666,
+    "universe_without_exact_model": 284,
+    "A_v1_without_exact_model": 6,
+    "A_v2_without_exact_model": 4,
+    "SIC_rows": [
+      {
+        "sic": "3841",
+        "description": "Surgical & Medical Instruments & Apparatus",
+        "scored": 21,
+        "rankable": 19,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7374",
+        "description": "Services-Computer Processing & Data Preparation",
+        "scored": 8,
+        "rankable": 8,
+        "A_v1": 1,
+        "A_v2": 1,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3826",
+        "description": "Laboratory Analytical Instruments",
+        "scored": 8,
+        "rankable": 7,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4213",
+        "description": "Trucking (No Local)",
+        "scored": 7,
+        "rankable": 5,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2000",
+        "description": "Food and Kindred Products",
+        "scored": 6,
+        "rankable": 6,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3690",
+        "description": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+        "scored": 6,
+        "rankable": 6,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4512",
+        "description": "Air Transportation, Scheduled",
+        "scored": 6,
+        "rankable": 6,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4941",
+        "description": "Water Supply",
+        "scored": 6,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "8071",
+        "description": "Services-Medical Laboratories",
+        "scored": 6,
+        "rankable": 4,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "8731",
+        "description": "Services-Commercial Physical & Biological Research",
+        "scored": 5,
+        "rankable": 4,
+        "A_v1": 1,
+        "A_v2": 1,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2844",
+        "description": "Perfumes, Cosmetics & Other Toilet Preparations",
+        "scored": 5,
+        "rankable": 4,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3561",
+        "description": "Pumps & Pumping Equipment",
+        "scored": 5,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4931",
+        "description": "Electric & Other Services Combined",
+        "scored": 5,
+        "rankable": 4,
+        "A_v1": 2,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7011",
+        "description": "Hotels & Motels",
+        "scored": 5,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3620",
+        "description": "Electrical Industrial Apparatus",
+        "scored": 4,
+        "rankable": 4,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3812",
+        "description": "Search, Detection, Navigation, Guidance, Aeronautical Sys",
+        "scored": 4,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4953",
+        "description": "Refuse Systems",
+        "scored": 4,
+        "rankable": 4,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5122",
+        "description": "Wholesale-Drugs, Proprietaries & Druggists' Sundries",
+        "scored": 4,
+        "rankable": 4,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "1700",
+        "description": "Construction - Special Trade Contractors",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "1731",
+        "description": "Electrical Work",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2821",
+        "description": "Plastic Materials, Synth Resins & Nonvulcan Elastomers",
+        "scored": 3,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2835",
+        "description": "In Vitro & In Vivo Diagnostic Substances",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3569",
+        "description": "General Industrial Machinery & Equipment, NEC",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3585",
+        "description": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3825",
+        "description": "Instruments For Meas & Testing of  Electricity & Elec Signals",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3845",
+        "description": "Electromedical & Electrotherapeutic Apparatus",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4400",
+        "description": "Water Transportation",
+        "scored": 3,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4700",
+        "description": "Transportation Services",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4899",
+        "description": "Communications Services, NEC",
+        "scored": 3,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7373",
+        "description": "Services-Computer Integrated Systems Design",
+        "scored": 3,
+        "rankable": 3,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2870",
+        "description": "Agricultural Chemicals",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 1,
+        "A_v2": 1,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3350",
+        "description": "Rolling Drawing & Extruding of  Nonferrous Metals",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 1,
+        "A_v2": 1,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "1389",
+        "description": "Oil & Gas Field Services, NEC",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "1400",
+        "description": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "1531",
+        "description": "Operative Builders",
+        "scored": 2,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "1600",
+        "description": "Heavy Construction Other Than Bldg Const - Contractors",
+        "scored": 2,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "1623",
+        "description": "Water, Sewer, Pipeline, Comm & Power Line Construction",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2833",
+        "description": "Medicinal Chemicals & Botanical Products",
+        "scored": 2,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2851",
+        "description": "Paints, Varnishes, Lacquers, Enamels & Allied Prods",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3312",
+        "description": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3490",
+        "description": "Miscellaneous Fabricated Metal Products",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3510",
+        "description": "Engines & Turbines",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3679",
+        "description": "Electronic Components, NEC",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3728",
+        "description": "Aircraft Parts & Auxiliary Equipment, NEC",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3844",
+        "description": "X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
+        "scored": 2,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4513",
+        "description": "Air Courier Services",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4731",
+        "description": "Arrangement of  Transportation of  Freight & Cargo",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4841",
+        "description": "Cable & Other Pay Television Services",
+        "scored": 2,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4922",
+        "description": "Natural Gas Transmission",
+        "scored": 2,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5200",
+        "description": "Retail-Building Materials, Hardware, Garden Supply",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5531",
+        "description": "Retail-Auto & Home Supply Stores",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5810",
+        "description": "Retail-Eating & Drinking Places",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5990",
+        "description": "Retail-Retail Stores, NEC",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7340",
+        "description": "Services-To Dwellings & Other Buildings",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7371",
+        "description": "Services-Computer Programming Services",
+        "scored": 2,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7510",
+        "description": "Services-Auto Rental & Leasing (No Drivers)",
+        "scored": 2,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "8082",
+        "description": "Services-Home Health Care Services",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "8711",
+        "description": "Services-Engineering Services",
+        "scored": 2,
+        "rankable": 2,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "1520",
+        "description": "General Bldg Contractors - Residential Bldgs",
+        "scored": 1,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2011",
+        "description": "Meat Packing Plants",
+        "scored": 1,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2015",
+        "description": "Poultry Slaughtering and Processing",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2020",
+        "description": "Dairy Products",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2030",
+        "description": "Canned, Frozen & Preservd Fruit, Veg & Food Specialties",
+        "scored": 1,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2033",
+        "description": "Canned, Fruits, Veg, Preserves, Jams & Jellies",
+        "scored": 1,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2040",
+        "description": "Grain Mill Products",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2060",
+        "description": "Sugar & Confectionery Products",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2086",
+        "description": "Bottled & Canned Soft Drinks & Carbonated Waters",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2221",
+        "description": "Broadwoven Fabric Mills, Man Made Fiber & Silk",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2273",
+        "description": "Carpets & Rugs",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2300",
+        "description": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2320",
+        "description": "Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2400",
+        "description": "Lumber & Wood Products (No Furniture)",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2621",
+        "description": "Paper Mills",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2670",
+        "description": "Converted Paper & Paperboard Prods (No Contaners/Boxes)",
+        "scored": 1,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2800",
+        "description": "Chemicals & Allied Products",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2820",
+        "description": "Plastic Material, Synth Resin/Rubber, Cellulos (No Glass)",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "2891",
+        "description": "Adhesives & Sealants",
+        "scored": 1,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3021",
+        "description": "Rubber & Plastics Footwear",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3080",
+        "description": "Miscellaneous Plastics Products",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3241",
+        "description": "Cement, Hydraulic",
+        "scored": 1,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3357",
+        "description": "Drawing & Insulating of  Nonferrous Wire",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3420",
+        "description": "Cutlery, Handtools & General Hardware",
+        "scored": 1,
+        "rankable": 0,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3430",
+        "description": "Heating Equip, Except Elec & Warm Air; & Plumbing Fixtures",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3440",
+        "description": "Fabricated Structural Metal Products",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3443",
+        "description": "Fabricated Plate Work (Boiler Shops)",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3530",
+        "description": "Construction, Mining & Materials Handling Machinery & Equip",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3533",
+        "description": "Oil & Gas Field Machinery & Equipment",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3540",
+        "description": "Metalworkg Machinery & Equipment",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3550",
+        "description": "Special Industry Machinery (No Metalworking Machinery)",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3560",
+        "description": "General Industrial Machinery & Equipment",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3580",
+        "description": "Refrigeration & Service Industry Machinery",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3621",
+        "description": "Motors & Generators",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3661",
+        "description": "Telephone & Telegraph Apparatus",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3669",
+        "description": "Communications Equipment, NEC",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3670",
+        "description": "Electronic Components & Accessories",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3672",
+        "description": "Printed Circuit Boards",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3714",
+        "description": "Motor Vehicle Parts & Accessories",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3730",
+        "description": "Ship & Boat Building & Repairing",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3743",
+        "description": "Railroad Equipment",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3751",
+        "description": "Motorcycles, Bicycles & Parts",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3861",
+        "description": "Photographic Equipment & Supplies",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "3873",
+        "description": "Watches, Clocks, Clockwork Operated Devices/Parts",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4210",
+        "description": "Trucking & Courier Services (No Air)",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4832",
+        "description": "Radio Broadcasting Stations",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4923",
+        "description": "Natural Gas Transmisison & Distribution",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4924",
+        "description": "Natural Gas Distribution",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "4955",
+        "description": "Hazardous Waste Management",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5030",
+        "description": "Wholesale-Lumber & Other Construction Materials",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5051",
+        "description": "Wholesale-Metals Service Centers & of fices",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5063",
+        "description": "Wholesale-Electrical Apparatus & Equipment, Wiring Supplies",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5065",
+        "description": "Wholesale-Electronic Parts & Equipment, NEC",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5084",
+        "description": "Wholesale-Industrial Machinery & Equipment",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5090",
+        "description": "Wholesale-Misc Durable Goods",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5099",
+        "description": "Wholesale-Durable Goods, NEC",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5140",
+        "description": "Wholesale-Groceries & Related Products",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5150",
+        "description": "Wholesale-Farm Product Raw Materials",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5311",
+        "description": "Retail-Department Stores",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5411",
+        "description": "Retail-Grocery Stores",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5500",
+        "description": "Retail-Auto Dealers & Gasoline Stations",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5600",
+        "description": "Retail-Apparel & Accessory Stores",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5700",
+        "description": "Retail-Home Furniture, Furnishings & Equipment Stores",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5734",
+        "description": "Retail-Computer & Computer Software Stores",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "5900",
+        "description": "Retail-Miscellaneous Retail",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "6199",
+        "description": "Finance Services",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": false
+      },
+      {
+        "sic": "6531",
+        "description": "Real Estate Agents & Managers (For Others)",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "6794",
+        "description": "Patent Owners & Lessors",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": false
+      },
+      {
+        "sic": "6798",
+        "description": "Real Estate Investment Trusts",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": false
+      },
+      {
+        "sic": "7363",
+        "description": "Services-Help Supply Services",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7381",
+        "description": "Services-Detective, Guard & Armored Car Services",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7830",
+        "description": "Services-Motion Picture Theaters",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "7900",
+        "description": "Services-Amusement & Recreation Services",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "8051",
+        "description": "Services-Skilled Nursing Care Facilities",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "8062",
+        "description": "Services-General Medical & Surgical Hospitals, NEC",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "8093",
+        "description": "Services-Specialty Outpatient Facilities, NEC",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      },
+      {
+        "sic": "8741",
+        "description": "Services-Management Services",
+        "scored": 1,
+        "rankable": 1,
+        "A_v1": 0,
+        "A_v2": 0,
+        "eligible_model_research": true
+      }
+    ]
+  },
+  "largest_potential_model_reach": {
+    "sic": "3841",
+    "description": "Surgical & Medical Instruments & Apparatus",
+    "scored": 21,
+    "rankable": 19,
+    "A_v1": 0,
+    "A_v2": 0,
+    "eligible_model_research": true
+  },
+  "largest_potential_A_reach": {
+    "sic": "7374",
+    "description": "Services-Computer Processing & Data Preparation",
+    "scored": 8,
+    "rankable": 8,
+    "A_v1": 1,
+    "A_v2": 1,
+    "eligible_model_research": true
+  },
+  "resolved_multiclass_symbols": [],
+  "scope_note": "Bir SIC modülü yalnız model kapısını açar; tam puanı veya uygunluğu garanti etmez."
+}
