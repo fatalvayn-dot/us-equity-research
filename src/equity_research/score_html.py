@@ -40,6 +40,13 @@ Bu, gerçek hisse sayısı veya istatistiksel güven aralığı değildir. Böl�
 63 seanslık medyan kapanış × hacim: {e(number(market['median_63_session_close_times_volume'],2))} USD.</p>
 <p><a href="{e(market['source_url'])}" target="_blank" rel="noopener noreferrer">Piyasa geçmişi</a><small>{e(market['raw_sha256'])}</small></p>
 <div class="scroll"><table><thead><tr><th>Alan</th><th>Değer</th><th>Dönem</th><th>İlk kaynak</th><th>Bağımsız kontrol</th></tr></thead><tbody>{''.join(proof)}</tbody></table></div>'''
+            assumption=s.get('assumption')
+            if assumption:
+                extra+=('<p>Risk bayrağı: '+e(assumption['label'])+
+                    '. B ve F için A fiyatı yalnızca değerleme vekilidir. '
+                    '<a href="'+e(assumption['rights_source'])+'" rel="noopener noreferrer">Ana sözleşme</a>.</p>')
+            if c.get('cyclicality_review',{}).get('flagged'):
+                extra+='<p>Risk bayrağı: döngü zirvesi olabilir. Bu uyarı puanı değiştirmez.</p>'
         elif c['total_score'] is not None:
             extra='<p>Eksik alanlar: '+e(', '.join(c.get('missing_fields',[])) or 'yok')+'</p><p>Risk bayrakları: '+e(', '.join(c.get('risk_flags',[])) or 'yok')+'</p><p>Kullanılan ağırlıklar (yeniden ölçeklenmiş): '+e(json.dumps(c.get('used_weights',{}),ensure_ascii=False,default=str))+'</p>'
             for name,component in c['components'].items():

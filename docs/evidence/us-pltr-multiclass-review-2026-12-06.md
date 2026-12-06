@@ -1,0 +1,11 @@
+# PLTR: sınıf bazlı değerleme, 6 Aralık 2026
+
+**Tam araştırma puanı: 77/100.** Araştırma sonucudur; alım onayı değildir. V1 canlı kapanış puan dosyası değiştirilmedi.
+
+- [Ana sözleşme, Madde IV.A.3–4](https://investors.palantir.com/files/Certificate%20of%20Incorporation.pdf#page=5): Temettü ve dağıtımlarda pay başına varsayılan eşitlik; tasfiye önceliği ve pay başına dağıtım da aynı. Her sınıfın çoğunluğunun ayrı onayıyla farklı muamele mümkün, imtiyazlı pay hakları önce gelebilir. A/B/F oy hakları ve likiditesi eşit sayılmadı. B/F için kendi gözlenen fiyatı yok.
+- [SEC 2026 üçüncü çeyrek 10-Q](https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm), özgün kapak, 26 Ekim: A 2.306.705.341 / B 101.787.133 / F 1.005.000. Toplam 2.409.497.474. Kaynak SHA-256 d2425f3c4e2ef5700e1678ae4c8a4d6acba5e9bb508580c33f57781cf0ae404f.
+- 4 Aralık normal [Yahoo kapanışı](https://query1.finance.yahoo.com/v8/finance/chart/PLTR?interval=1d&range=5d): 177,92 USD. A fiyatı B ve F için vekil kabul edilince tahmini sermaye değeri 428,70 milyar USD. Bu gerçek piyasa değeri kaydı değildir. Rozet: **çok_sınıflı_varsayım**.
+- [SEC FY2025 10-K](https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm), [SEC CompanyFacts](https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json) ve doğrulanmış piyasa geçmişi ile altı bileşen: finansal güç 20, değerleme 0, büyüme 20, kârlılık 15, nakit akışı 15, risk 7. Yıllık faaliyet marjı %31,6; hasılat büyümesi %56,2. Stresli nakit akışı getirisi %0,392. Nicel eşikte kritik tetik görülmedi; kurucu kontrolü ve değerleme riski sürüyor. Katılım veya gerçek emir yok.
+- Dış kaynaklardan alınan girdiler gerçek. Üretim puanlama fonksiyonu ve sıralı kaynak çözümleyiciyle yerel doğrulama: 6 Aralık 07:25:28 UTC. Yerel sonuç SHA-256 2bb349a8fe36aa90a4ac0e3e8e76aa0e072cef82066aaf0f28e2615f38d7f8e4. Bu bir canlı kapanış koşusu veya kapanış defteri kaydı değildir.
+
+Mevcut GOOGL eski inceleme kodunda A/B/C kapak denetimi var; kabul edilmiş üretim değerleme istisnası yok. PLTR için eşit ekonomik hak ilkesi, yalnız doğrulanmış bu form ve kimlikte uygulandı. Yeni dönem bildirimi, yeni esas sözleşme değişikliği veya dosya parmak izi farkı tekrar inceleme gerektirir; diğer hisselerin kapısı değişmedi.
