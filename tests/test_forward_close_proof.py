@@ -10,7 +10,7 @@ class ForwardCloseProofTests(unittest.TestCase):
     def proof(self, path, *, dry=False, snapshot=True, weight=0, targets=("SPY",), observed=None):
         meta = {"run_id":"1-1","session":"2026-12-07","published_at_utc":"2026-12-07T23:00:05Z"}
         observed = targets if observed is None else observed
-        rows = [dict(meta, kind="shadow_prediction", symbol=s, direction="kararsiz", decision_weight=weight,
+        rows = [dict(meta, kind="shadow_prediction", symbol=s, source="yahoo_chart_daily", direction="kararsiz", decision_weight=weight,
                      investment_order=False) for s in observed]
         if snapshot:
             rows.append(dict(meta, kind="score_snapshot", symbol="AAPL", investment_order=False))
@@ -67,6 +67,21 @@ class ForwardCloseProofTests(unittest.TestCase):
             self.assertEqual(verify(journal, proof), 11)
             with self.assertRaisesRegex(ValueError, "counts"):
                 verify(journal, {**proof, "observed_shadow_count": 10})
+
+    def test_live_provider_telemetry_matches_sealed_shadow_source(self):
+        with TemporaryDirectory() as work:
+            journal = Path(work) / "journal.jsonl"
+            proof = self.proof(journal)
+            counts = {"yahoo_chart_daily": {"429": 1, "403": 0}, "stooq_daily": {"429": 0, "403": 0}}
+            proof.update(market_source_by_symbol={"SPY": "yahoo_chart_daily"}, market_provider_http_counts=counts)
+            self.assertEqual(verify(journal, proof), 3)
+            with self.assertRaisesRegex(ValueError, "source map"):
+                verify(journal, {**proof, "market_source_by_symbol": {"SPY": "stooq_daily"}})
+            with self.assertRaisesRegex(ValueError, "not sealed"):
+                verify(journal, proof, require_market_telemetry=True)
+            counts["stooq_daily"]["403"] = True
+            with self.assertRaisesRegex(ValueError, "HTTP telemetry"):
+                verify(journal, proof)
 
     def test_rejects_nonzero_weight(self):
         with TemporaryDirectory() as work:
