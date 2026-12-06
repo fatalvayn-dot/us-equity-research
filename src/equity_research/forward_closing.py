@@ -398,10 +398,18 @@ def _finish_closing_session(path, prior, raw_bytes, state, now, day, close, get_
             "score_snapshot_hashes": [], "journal_head": sealed[-1]["hash"]}
 
 
-def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None, cycle_overlay=None):
+def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None, cycle_overlay=None, historical_replay=None):
     now = utc(now)
+    replay = historical_replay is not None
+    if replay and (dry_run or decisions or manual_reviews or Path(path).name != "historical-replay-journal.jsonl"
+                   or Path(path).exists() or not str(run_id).startswith("historical-replay-")
+                   or now != utc("2026-12-04T23:00:00Z")
+                   or historical_replay.get("clock_utc") != now.isoformat()
+                   or historical_replay.get("score_input_sha256") != universe["manifest_sha256"]
+                   or historical_replay.get("v1_universe_effective_at") != universe["effective_at"]):
+        raise ValueError("historical replay requires its isolated new exact V1 proof file")
     day = now.astimezone(NY).date()
-    if now < FIRST_CLOSE_RUN and not dry_run:
+    if now < FIRST_CLOSE_RUN and not (dry_run or replay):
         return _empty("ATLANDI", "ilk_canli_calisma_zamani_gelmedi")
     close = close_for(day)
     if close is None or now <= close:
@@ -429,7 +437,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
         return _empty("BAŞARISIZ", "dogrulanmis_puan_anlik_kaydi_yok", session=session)
     targets = sorted(set(roster) | {"SPY"})
     if (not universe or bool(universe["synthetic"]) != bool(dry_run)
-            or utc(universe["effective_at"]) > now or set(universe["members"]) != set(targets)
+            or (not replay and utc(universe["effective_at"]) > now) or set(universe["members"]) != set(targets)
             or any(universe["members"][sym]["issuer_id"] != row["issuer_id"] for sym, row in roster.items())):
         raise ValueError("current exact versioned universe is required for every closing write")
     universe_proof = {VERSION_KEY: universe["version"], "evren_manifest_sha256": universe["manifest_sha256"],
@@ -444,7 +452,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     input_generated = input_meta.get("generated_at")
     input_reference = input_generated or input_meta.get("reference_at")
     input_age = None if input_reference is None else published - utc(input_reference)
-    if input_age is not None and input_age < timedelta():
+    if input_age is not None and input_age < timedelta() and not replay:
         raise ValueError("score input provenance is after publication")
     input_stale = input_age is not None and input_age > timedelta(days=7)
     for symbol, row in roster.items():
@@ -461,7 +469,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
             row["score_variants"] = cyclical_normalization.missing_variant(
                 row["score"], "current_manifest_has_no_verified_normalized_valuation")
         score_day = iso_day(row["puan_hesap_tarihi"], "score calculation date")
-        if score_day > day:
+        if score_day > day and not replay:
             raise ValueError("score calculation date is after publication")
         row["stale_score"] = input_stale or (day - score_day).days > 7
         row["score_warnings"] = [STALE_SCORE_WARNING] if row["stale_score"] else []
@@ -483,6 +491,8 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
                                "v1_bilinen_eşleme_farkı_semboller": affected,
                                "kohort_geçiş_kaydı": score_policy[SCORE_VERSION] == "v1" or day < date(2027, 1, 4)})
         proof_metadata["kohort_uygun"] &= not proof_metadata["kohort_geçiş_kaydı"]
+    if replay:
+        proof_metadata.update(historical_replay=historical_replay, kohort_uygun=False)
     if cycle_overlay:
         proof_metadata["döngüsel_v1_araştırma_varyantı_sayı"] = len(cycle_overlay)
     rows = _shadow_rows(report, targets, session, memberships, dry_run=dry_run)
@@ -514,11 +524,13 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     pending_entry = dict(published_at_utc=timestamp, session=session, entry_rule=PENDING_PRICE_RULE,
                          entry_price_status="pending", investment_order=False, **event_common)
     shadows = [dict(row, kind="shadow_prediction", layer="momentum", horizon_sessions=5,
-                    decision_weight=0, **pending_entry) for _, row in sorted(rows.items())]
+                    decision_weight=0, **({"historical_replay": historical_replay} if replay else {}),
+                    **pending_entry) for _, row in sorted(rows.items())]
     snapshots = [dict(row, kind="score_snapshot", horizons_sessions=list(HORIZONS), decision_label=None,
                       target_price=None, research_hypothesis=True, kohort_tarihi=cohort,
-                      kohort_uygun=session == cohort and row[ENTRY_KEY] <= cohort
-                      and not (row.get(KNOWN_FLAG) or row.get("kohort_geçiş_kaydı")), **pending_entry)
+                      kohort_uygun=not replay and session == cohort and row[ENTRY_KEY] <= cohort
+                      and not (row.get(KNOWN_FLAG) or row.get("kohort_geçiş_kaydı")),
+                      **({"historical_replay": historical_replay} if replay else {}), **pending_entry)
                  for _, row in sorted(roster.items())]
     missing = sorted(set(targets) - rows.keys())
     undecided_count = sum(row["abstained"] for row in rows.values())
@@ -548,7 +560,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
             "decision_input_missing": decision_input_missing,
             "approved_review_decisions": approved,
             "decision_count": len(decisions), "journal_head": sealed[-1]["hash"],
-            "mode": "dry_run" if dry_run else "live", **proof_metadata}
+            "mode": "historical_replay" if replay else ("dry_run" if dry_run else "live"), **proof_metadata}
 
 
 def append_correction(path, original_hash, replacement, *, recorded_at, reason):

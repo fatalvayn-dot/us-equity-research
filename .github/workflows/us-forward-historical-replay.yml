@@ -1,0 +1,72 @@
+name: US forward real historical replay (isolated)
+on:
+  push:
+    branches: [radar/alpaca-replay-round13]
+    paths: ['.github/workflows/us-forward-historical-replay.yml']
+permissions:
+  contents: write
+concurrency:
+  group: us-forward-historical-replay-isolated
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/radar/alpaca-replay-round13'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: .:src:tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Record current live and dry ref without checking out live data
+        run: |
+          set -euo pipefail
+          live_before="$(git ls-remote origin refs/heads/us-forward-ledger | cut -f1)"
+          dry_before="$(git ls-remote origin refs/heads/us-forward-ledger-dryrun | cut -f1)"
+          test -n "$dry_before"
+          printf '%s\n' "LIVE_BEFORE=$live_before" "DRY_BEFORE=$dry_before" "OUT=$RUNNER_TEMP/historical-replay-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Validate outage behavior offline
+        run: |
+          python -m unittest discover -s tests -p 'test_forward*.py'
+          python tests/test_forward_alpaca_outage.py > "$RUNNER_TEMP/alpaca-outage-simulation.json"
+      - name: Run real 4 December Alpaca prices with frozen V1
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          US_FORWARD_ENABLE_YAHOO_FALLBACK: 'false'
+        run: python -m scripts.us_forward_historical_replay --out "$OUT" --id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Verify proof and append evidence only to dryrun branch
+        run: |
+          set -euo pipefail
+          python -m scripts.verify_forward_close_proof --journal "$OUT/historical-replay-journal.jsonl"             --proof "$OUT/proof.json" --historical-replay --require-market-telemetry
+          cp "$RUNNER_TEMP/alpaca-outage-simulation.json" "$OUT/alpaca-outage-simulation.json"
+          live_now="$(git ls-remote origin refs/heads/us-forward-ledger | cut -f1)"
+          test "$live_now" = "$LIVE_BEFORE"
+          git fetch --no-tags --depth=1 origin refs/heads/us-forward-ledger-dryrun
+          test "$(git rev-parse FETCH_HEAD)" = "$DRY_BEFORE"
+          worktree="$RUNNER_TEMP/dryrun-branch"
+          git worktree add --detach "$worktree" FETCH_HEAD
+          rel="historical-replays/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$worktree/$rel"
+          mkdir -p "$worktree/$rel"
+          jq -n --arg live "$LIVE_BEFORE" --arg dry "$DRY_BEFORE" --arg git "$GITHUB_SHA" --arg rel "$rel"             '{source_code_sha:$git,live_ref_before:($live|if .=="" then null else . end),dry_ref_before:$dry,
+              live_ref_verified_before_dry_push:true,write_target:"refs/heads/us-forward-ledger-dryrun",folder:$rel}' > "$OUT/isolation.json"
+          cp "$OUT/"{historical-replay-journal.jsonl,proof.json,verification.json,alpaca-outage-simulation.json,isolation.json} "$worktree/$rel/"
+          git -C "$worktree" config user.name "radar-research-bot"
+          git -C "$worktree" config user.email "radar-research-bot@users.noreply.github.com"
+          git -C "$worktree" add -- "$rel"
+          git -C "$worktree" commit -m "evidence: isolated historical Alpaca replay $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -C "$worktree" push origin HEAD:refs/heads/us-forward-ledger-dryrun
+          live_after="$(git ls-remote origin refs/heads/us-forward-ledger | cut -f1)"
+          dry_after="$(git ls-remote origin refs/heads/us-forward-ledger-dryrun | cut -f1)"
+          test "$live_after" = "$LIVE_BEFORE"
+          test "$dry_after" = "$(git -C "$worktree" rev-parse HEAD)"
+          jq --arg live "$live_after" --arg dry "$dry_after"             '. + {dry_ref_after:$dry,live_ref_after:($live|if .=="" then null else . end),live_ref_unchanged:true}'             "$OUT/isolation.json" > "$OUT/post-publish-verification.json"
+          cat "$OUT/"{verification.json,post-publish-verification.json,alpaca-outage-simulation.json} >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated-real-alpaca-replay-proof
+          path: ${{ env.OUT }}
+          if-no-files-found: warn

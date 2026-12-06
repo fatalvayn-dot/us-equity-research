@@ -12,8 +12,9 @@ from equity_research.forward_score_policy import KNOWN_FLAG, VERSION as SCORE_VE
 from equity_research.forward_universe import ENTRY_KEY, EVIDENCE_DATE_KEY, VERSION_KEY
 
 
-def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_telemetry=False):
-    if proof.get("status") not in ("BAŞARILI", "KISMİ") or proof.get("mode") != ("dry_run" if dry_run else "live"):
+def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_telemetry=False, historical_replay=False):
+    expected_mode = "historical_replay" if historical_replay else ("dry_run" if dry_run else "live")
+    if proof.get("status") not in ("BAŞARILI", "KISMİ") or proof.get("mode") != expected_mode:
         raise ValueError("proof mode or status disagrees with target lane")
     rows, current = read(journal)
     if not current.startswith(append_prefix):
@@ -31,6 +32,17 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
         expected_empty = is_completion and k == "score_snapshot"
         if (bool(actual) == expected_empty or actual != proof.get(hashes) or len(actual) != proof.get(count)):
             raise ValueError(f"no matching new journal evidence: {k}")
+    if historical_replay:
+        replay = proof.get("historical_replay") or {}
+        if (dry_run or prefix_count or proof.get("session") != "2026-12-04"
+                or proof.get("decision_count") != 0 or proof.get("event_type") != "closing_run"
+                or replay.get("clock_utc") != "2026-12-04T23:00:00+00:00"
+                or replay.get("not_live_or_backtest_evidence") is not True
+                or replay.get("score_input_sha256") != proof.get("evren_manifest_sha256")
+                or not utc(replay["clock_utc"]) < utc(replay["real_retrieved_at_utc"])
+                or any(row.get("historical_replay") != replay or "observation_close" in row
+                       or row.get("kohort_uygun") is True for row in fresh)):
+            raise ValueError("historical replay segregation, provenance or redaction failed")
     new_shadows = [row for row in matches if row["kind"] == "shadow_prediction"]
     marker_type = "closing_completion" if is_completion else "closing_run"
     markers = [row for row in matches if row["kind"] == marker_type]
@@ -98,7 +110,8 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
         snapshots = [row for row in matches if row["kind"] == "score_snapshot"]
         session = iso_day(proof["session"], "closing session")
         if (len(snapshots) != len(targets)-1 or {row.get("symbol") for row in snapshots} != set(targets)-{"SPY"} or
-                any(row.get(VERSION_KEY) != version or iso_day(row.get(ENTRY_KEY), "universe entry") > session
+                any(row.get(VERSION_KEY) != version or iso_day(row.get(ENTRY_KEY), "universe entry") > (
+                    utc(proof["historical_replay"]["v1_universe_effective_at"]).date() if historical_replay else session)
                     for row in snapshots + shadows)):
             raise ValueError("version-date membership is missing or inconsistent")
     if SCORE_VERSION in proof:
@@ -207,10 +220,12 @@ def main():
     ap.add_argument("--prior", type=Path)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--require-market-telemetry", action="store_true")
+    ap.add_argument("--historical-replay", action="store_true")
     args = ap.parse_args()
     count = verify(args.journal, json.loads(args.proof.read_bytes()),
                    append_prefix=args.prior.read_bytes() if args.prior else b"",
-                   dry_run=args.dry_run, require_market_telemetry=args.require_market_telemetry)
+                   dry_run=args.dry_run, require_market_telemetry=args.require_market_telemetry,
+                   historical_replay=args.historical_replay)
     print(f"{count} append-only events verified")
 
 
