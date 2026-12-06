@@ -78,3 +78,39 @@ class AnnualLabelTests(unittest.TestCase):
         self.assertEqual(x.report_end,END)
         self.assertEqual(x.previous_end,OLD)
         self.assertEqual(set(x.accepted),{BASE,AMEND})
+
+    def test_audited_week_calendar_accepts_both_seven_day_boundaries_not_eight(self):
+        from dataclasses import replace
+        from datetime import timedelta
+        audited = replace(AN, week_calendar_source="official-10k-calendar")
+        for offset in (-8, -7, 0, 7, 8):
+            with self.subTest(offset=offset):
+                end = END + timedelta(days=offset)
+                row = fact(end=end.isoformat(), start=(end-timedelta(days=363)).isoformat())
+                x, reasons = inspect_tag({TAG: {"units":{"USD":[row]}}}, TAG,
+                    anchor=audited, target=END, as_of=AT)
+                self.assertEqual(x is not None, abs(offset) <= 7)
+                if x and offset:
+                    self.assertEqual(x["period_end_offset_days"], offset)
+                    self.assertEqual(x["period_end_anchor"], END)
+                if offset:
+                    self.assertIn("end_not_latest_completed_fiscal_year", inspect({"USD":[row]})[1])
+
+    def test_week_tolerance_does_not_admit_quarter_segment_wrong_currency_or_wrong_accession(self):
+        from dataclasses import replace
+        audited = replace(AN, week_calendar_source="official-10k-calendar")
+        rows = {"USD": [fact(end="2025-12-27", start="2025-09-28"),
+                        fact(end="2025-12-27", segment={"x":"y"}),
+                        fact(end="2025-12-27", accn="0000000001-26-000099")],
+                "CAD":[fact(end="2025-12-27")]}
+        x, reasons = inspect_tag({TAG: {"units":rows}}, TAG, anchor=audited, target=END, as_of=AT)
+        self.assertIsNone(x)
+        self.assertEqual(set(reasons), {"duration_days:91", "segment_or_dimensions",
+                                      "not_verified_matching_annual_accession", "not_usd:CAD"})
+
+    def test_multiple_accepted_period_ends_are_not_silently_chosen(self):
+        from dataclasses import replace
+        x, reasons = inspect_tag({TAG: {"units":{"USD":[fact(), fact(end="2025-12-27")]}}},
+            TAG, anchor=replace(AN, week_calendar_source="official-10k-calendar"), target=END, as_of=AT)
+        self.assertIsNone(x)
+        self.assertIn("conflicting_annual_values_or_starts", reasons)

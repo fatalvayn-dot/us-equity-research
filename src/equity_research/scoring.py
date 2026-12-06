@@ -424,6 +424,8 @@ def render_score_markdown(report):
         lines.extend(['','## '+cell(c['symbol']),'','| Bileşen | Puan | Ağırlık |','| --- | ---: | ---: |'])
         for name,r in c['components'].items():lines.append('| '+' | '.join(cell(v) for v in (name,r['score'],r.get('effective_weight',r['weight'])))+' |')
         if c.get('score_type')=='preliminary':
+            if c.get('company_stage') == 'gelirsiz_evre':
+                lines.extend(['', 'Gelirsiz evre (`gelirsiz_evre`): Denetlenen yıllık gelir pozitif değil. Büyüme ve nakit akışı marjı bu evrede uygulanamaz; eksik veri olarak sayılmaz.'])
             lines.extend(['','Skor türü: ön puan; veri kapsamı '+cell(c.get('data_coverage_pct'))+'%; güven '+cell(c.get('confidence'))+'.',
                 'Eksik alanlar: '+cell(', '.join(c.get('missing_fields',[])) or 'yok')+'.',
                 'Risk bayrakları: '+cell(', '.join(c.get('risk_flags',[])) or 'yok')+'.',

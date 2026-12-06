@@ -21,6 +21,16 @@ REVIEWED_OTHER_PPE = {
         "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"),
 }
 
+# Sources are audited 10-K fiscal-calendar disclosures, not inferred from the
+# mere proximity of a date to month-end or from CompanyFacts duration alone.
+WEEK_BASED_CALENDARS = {
+    "0000006281": (date(2026, 11, 24), "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/adi-20261031.htm"),
+    "0000021535": (date(2026, 2, 17), "https://www.sec.gov/Archives/edgar/data/21535/000143774926004339/cohu20251227_10k.htm"),
+    "0000202058": (date(2026, 2, 12), "https://www.sec.gov/Archives/edgar/data/202058/000020205826000015/hrs-20260102.htm"),
+    "0000320193": (date(2026, 11, 3), "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"),
+}
+WEEK_BASED_END_TOLERANCE = 7
+
 SCOPE_SOURCE = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
 # Entire-entity non-custom facts is the SEC CompanyFacts publication contract.
 # An explicit nonempty context marker always takes precedence over that contract.
@@ -33,6 +43,7 @@ class AnnualAnchor:
     report_end: date
     accepted: dict
     previous_end: date | None
+    week_calendar_source: str | None = None
 
 
 def _day(s):
@@ -67,8 +78,11 @@ def annual_anchor(response, cik, as_of):
     end = max(r[2] for r in records.values())
     forms = {r[0] for r in records.values() if r[2] == end}
     anchor_form = "10-K" if "10-K" in forms else sorted(forms)[0]
-    previous_end = max((r[2] for r in records.values() if r[2] < end), default=None)
-    return AnnualAnchor(anchor_form, end, records, previous_end)
+    disclosed = WEEK_BASED_CALENDARS.get(cik)
+    calendar = disclosed[1] if disclosed is not None and disclosed[0] < as_of.date() else None
+    previous_end = max((r[2] for r in records.values() if r[2] < end
+                        and (calendar is None or (end-r[2]).days > WEEK_BASED_END_TOLERANCE)), default=None)
+    return AnnualAnchor(anchor_form, end, records, previous_end, calendar)
 
 
 def inspect_tag(taxonomy, tag, *, anchor, target, as_of, instant=False):
@@ -93,7 +107,9 @@ def inspect_tag(taxonomy, tag, *, anchor, target, as_of, instant=False):
                 rejects["unreadable_dates"] += 1
                 continue
             # Report useful rejection reasons at the actual annual end before suppressing unrelated periods.
-            if end != target:
+            offset = (end - target).days
+            tolerance = WEEK_BASED_END_TOLERANCE if anchor.week_calendar_source else 0
+            if abs(offset) > tolerance:
                 rejects["end_not_latest_completed_fiscal_year"] += 1
                 continue
             if any(row.get(k) for k in DIMENSIONS):
@@ -136,10 +152,13 @@ def inspect_tag(taxonomy, tag, *, anchor, target, as_of, instant=False):
         rejects["conflicting_annual_values_or_starts"] += len(accepted)
         return None, dict(rejects)
     start, end, value, filed, acc, form = max(accepted, key=lambda r: (r[3], r[5] == "10-K/A", r[4]))
+    calendar_basis = ({"period_end_anchor": target, "period_end_offset_days": (end-target).days,
+                       "fiscal_calendar_source": anchor.week_calendar_source}
+                      if end != target else {})
     return {"period_start": start, "period_end": end, "currency": "USD", "value": value,
             "accounting_definition": f"us-gaap:{tag}", "filing_accession": acc, "filed_on": filed,
             "form": form, "duration_days": (end-start).days+1 if start else None,
-            "consolidation_scope": "SEC_companyfacts_entire_filing_entity", "scope_basis": SCOPE_SOURCE}, dict(rejects)
+            "consolidation_scope": "SEC_companyfacts_entire_filing_entity", "scope_basis": SCOPE_SOURCE, **calendar_basis}, dict(rejects)
 
 
 def annual_tags(field, cik):
@@ -202,7 +221,7 @@ def replay_annual(facts_response, submission_response, cik, symbol, as_of):
         tag = revenue["accounting_definition"].split(":", 1)[1]
         previous, reasons = inspect_tag(taxonomy, tag, anchor=anchor, target=previous_end, as_of=as_of)
         diagnosis["prior_revenue"] = {tag: {"verified": previous is not None, "rejections": reasons}}
-        if previous is not None and revenue["period_start"] - previous_end == timedelta(days=1):
+        if previous is not None and revenue["period_start"] - previous["period_end"] == timedelta(days=1):
             if revenue["value"] > 0 and previous["value"] > 0:
                 previous = dict(previous, issuer_id=cik)
                 peer = {"symbol": symbol, "status": "review_required", "calculations": [{
@@ -212,6 +231,11 @@ def replay_annual(facts_response, submission_response, cik, symbol, as_of):
                 diagnosis["prior_revenue"][tag]["growth_block"] = "nonpositive_revenue"
         elif previous is not None:
             diagnosis["prior_revenue"][tag]["growth_block"] = "prior_period_not_adjacent"
+    cash_inputs = [evidence[f] for f in ("operating_cash_flow", "capital_expenditure", "revenue") if f in evidence]
+    mismatched_cash = (len(cash_inputs) == 3
+                       and len({(f["period_start"], f["period_end"]) for f in cash_inputs}) != 1)
+    if mismatched_cash:
+        diagnosis["cash_flow_period"] = {"verified": False, "reason": "nonmatching_annual_cash_flow_periods"}
     company = dict(symbol=symbol, issuer_id=cik, scope_status="research_candidate",
                    fields=[dict(query={"field": f}, state="collected", fact=v) for f, v in evidence.items()],
                    financial_assessment={"unresolved_checks": ["full_financial_risk_review_not_run"]})
@@ -220,4 +244,6 @@ def replay_annual(facts_response, submission_response, cik, symbol, as_of):
     return dict(state="staged_research_only", year_end=anchor.report_end, prior_year_end=previous_end,
                 facts=evidence, alternate_accounting_definitions=alternates, diagnosis=diagnosis, score=sc["total_score"], confidence=sc["confidence"],
                 components=sc["observed_component_count"], components_observed=sorted(sc["used_weights"]),
-                missing_fields=sc["missing_fields"], approved_for_live=False, investment_approved=False, **source)
+                missing_fields=sc["missing_fields"], approved_for_live=False, investment_approved=False,
+                **{k: sc[k] for k in ("company_stage", "component_status", "revenue_stage_evidence") if k in sc},
+                **source)

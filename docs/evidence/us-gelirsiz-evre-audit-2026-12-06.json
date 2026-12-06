@@ -1,0 +1,467 @@
+{
+  "schema": "us-gelirsiz-evre-audit-v1",
+  "audit_source": "docs/evidence/us-annual-label-audit-2026-12-06.json.gz",
+  "audit_cutoff": "2026-12-06 08:44:11.491938+00:00",
+  "research_only": true,
+  "frozen_input_modified": false,
+  "examined_single_component": 18,
+  "flagged": 14,
+  "rows": [
+    {
+      "symbol": "AARD",
+      "issuer_id": "0001774857",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001774857.json",
+      "facts_sha256": "a4db7c650e724ef998556bb6c9b92097c3f758a82a52005f4839ff0210675bab",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001774857.json",
+      "submissions_sha256": "31b5c47a602ec97f03900b7f2eb6f1f40fc00188b9f04a1457821bc63f768765",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+        "filing_accession": "0001193125-26-119770",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "ABOS",
+      "issuer_id": "0001576885",
+      "audit_status": "no_verified_annual_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001576885.json",
+      "facts_sha256": "b1c35d61667b04d2171e307af3e6e740238f3a27b215720daef729c603c82dee",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001576885.json",
+      "submissions_sha256": "b3a816f940cbc6960a57644be6f5de49a23fe5699e33effa87b374e2985f1d46"
+    },
+    {
+      "symbol": "ADGM",
+      "issuer_id": "0002006986",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002006986.json",
+      "facts_sha256": "503d898bc4bb0a07b961738f40f9a4cb466cd18058a768d30772971a0af15357",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0002006986.json",
+      "submissions_sha256": "60bc7c2f3cac9d7da39343c1392cbc662eed4e4e7c49e254a97c12e8d77af983",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0002006986-26-000003",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "ALLO",
+      "issuer_id": "0001737287",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001737287.json",
+      "facts_sha256": "d24fe55c7170ca2fd86b5d66946cce01f6ce959640e97edfee595180d78e7e9e",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001737287.json",
+      "submissions_sha256": "76d9ec4094e95b7c81f890ff25795122fd02d5bdf08329befc63aacead73ce3b",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0001628280-26-017242",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "AMLX",
+      "issuer_id": "0001658551",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001658551.json",
+      "facts_sha256": "1e6dd826949cbb44b4978a38ebb2a8f45b0c6a5dec075f3a587b89e5ce281082",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001658551.json",
+      "submissions_sha256": "b508580350163417da0df92e789808b1d9ed24f15cdb29bf7f24f2e407f70354",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0001193125-26-086645",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "BDX",
+      "issuer_id": "0000010795",
+      "audit_status": "positive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000010795.json",
+      "facts_sha256": "83230dbe21b0d5b98f1ae6f444c8d8837e362c4b40ef1deedf47ebf1e8dd182d",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000010795.json",
+      "submissions_sha256": "7f7b5d3a9e0d782abfaf03094322d4e3990adbbb0553d01b49184032484bf124"
+    },
+    {
+      "symbol": "CAPR",
+      "issuer_id": "0001133869",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001133869.json",
+      "facts_sha256": "7bf380b61e239f7c17113f904ed37ba7b615f20e856eec82851d209a7ec049f9",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001133869.json",
+      "submissions_sha256": "40304e2bb36e2c85f4f55eefe6f865b50afb8fab90f46ae1714794b2b0a3274b",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:Revenues",
+        "filing_accession": "0001104659-26-029580",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "CMPX",
+      "issuer_id": "0001738021",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001738021.json",
+      "facts_sha256": "5a0ef290851c33aa2d0f20ae8058e2f1f90b1f43cefbc01737748d3812ff8c7d",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001738021.json",
+      "submissions_sha256": "47e97a8c807948aa7a46946cc509829a5a98ec12ac03480229903002fa2e0c63",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+        "filing_accession": "0001171843-26-001337",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "DNLI",
+      "issuer_id": "0001714899",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001714899.json",
+      "facts_sha256": "7e22feefff25d2302c3b474afa8157a9c81b52fe8556ba098aeba520f1a5dcf8",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001714899.json",
+      "submissions_sha256": "42589ce130cc3f63d43756aafa4646ff937a489a086648da0d6fefc424dd3fa1",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0001714899-26-000021",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "LHX",
+      "issuer_id": "0000202058",
+      "audit_status": "no_verified_annual_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000202058.json",
+      "facts_sha256": "1ad218fa34b3618900cbe3758bb0efce217de5260bbcf0a7f43f26dbf2f278c0",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000202058.json",
+      "submissions_sha256": "33b5078a8aee8a91e5467d76219001adae738969ba3af5ded3ec010f1c5dee9c"
+    },
+    {
+      "symbol": "MBRX",
+      "issuer_id": "0001659617",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001659617.json",
+      "facts_sha256": "9529ffcecc75cc5be228ff2dffbeedc7511d337bb61fabf7a5861923b07ff842",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001659617.json",
+      "submissions_sha256": "b0cbda2660425b5804143c6ed29d9786e29a744904aadc7c316d21eb83828aa4",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:Revenues",
+        "filing_accession": "0001437749-26-008841",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "PRAX",
+      "issuer_id": "0001689548",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001689548.json",
+      "facts_sha256": "253c7c4081cf319d22cd528fc877dba3b8cb0a3d6b2cc2c362286accb809c007",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001689548.json",
+      "submissions_sha256": "eb179a293094df3cf381fec06cf67b35959c57e51e59b42df8d76b5d372877ae",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:Revenues",
+        "filing_accession": "0001689548-26-000029",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "RCKT",
+      "issuer_id": "0001281895",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001281895.json",
+      "facts_sha256": "c54a3328bb7a33b588db9b880817d9f52a16fe3c149cf72137d40f283a635f60",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001281895.json",
+      "submissions_sha256": "58766494b360d98799d0233572e5aa2c3d4b81ff605018cb59e4f6ceed2910ac",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0001193125-26-076551",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "RVMD",
+      "issuer_id": "0001628171",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001628171.json",
+      "facts_sha256": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001628171.json",
+      "submissions_sha256": "468b434a955a3add7c5ba21f1a2d92f6e7132264b33c087aa250d95e50e448e3",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0001193125-26-071563",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "SMMT",
+      "issuer_id": "0001599298",
+      "audit_status": "no_verified_annual_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001599298.json",
+      "facts_sha256": "2518bff62a0938dc0999e0f7a5d10d00e7de9e8380227c13e0076709c046f79e",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001599298.json",
+      "submissions_sha256": "253c91b890976a4c69e0c6440a0836e98194eb6fb420fab43f563a3818727dc8"
+    },
+    {
+      "symbol": "SRRK",
+      "issuer_id": "0001727196",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001727196.json",
+      "facts_sha256": "4b3eff149f8ccf25da39041d72aa93167e8542cde6884687a022833e0d92c1ed",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001727196.json",
+      "submissions_sha256": "5770c6abf96422525d57845db96bcc668f25bc24177038f4a1ee4e5fbb5c55a3",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0001104659-26-022551",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "SYRE",
+      "issuer_id": "0001636282",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001636282.json",
+      "facts_sha256": "39fbc2985f83099750915814bab54cf8ea5478a8ffef77aa9fed31059c6a6aa1",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001636282.json",
+      "submissions_sha256": "52ba8ad8fcb9c1df4ff2db20f9000e8ff734b59dd71584483d30709881111695",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0001636282-26-000020",
+        "form": "10-K"
+      }
+    },
+    {
+      "symbol": "VKTX",
+      "issuer_id": "0001607678",
+      "audit_status": "nonpositive_revenue",
+      "facts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001607678.json",
+      "facts_sha256": "241a95ababc989a9ff39a500926c90c737f0deb85a7fa913ac156de36120196c",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001607678.json",
+      "submissions_sha256": "2ec62f5b0a36157085f240c8ef71e99ab210b683fd606d3f6800b1baa967019e",
+      "company_stage": "gelirsiz_evre",
+      "component_status": {
+        "growth": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        },
+        "cash_flow": {
+          "state": "structurally_not_applicable",
+          "reason": "nonpositive_revenue"
+        }
+      },
+      "revenue_stage_evidence": {
+        "field": "revenue",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "currency": "USD",
+        "value": "0",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "filing_accession": "0001193125-26-046876",
+        "form": "10-K"
+      }
+    }
+  ]
+}
