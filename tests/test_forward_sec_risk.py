@@ -1,7 +1,10 @@
 import unittest
 from datetime import date
 from equity_research.forward_sec_risk import CHECKS, Filing, checked, classify, filed_signals, dated_events, controls_evidence, positive_candidate
-from scripts.us_forward_sec_risk import notice_narrative
+from scripts.us_forward_sec_risk import notice_narrative, cycle_scope, exact_capex_change
+from equity_research.forward_sec_risk import control_review_evidence, going_evidence
+from decimal import Decimal
+from types import SimpleNamespace
 
 def synthetic(content):
     return Filing(f"""<html xmlns:us-gaap="https://fasb.org/us-gaap/2025">
@@ -104,3 +107,75 @@ class SecurityRiskTests(unittest.TestCase):
                 self.assertFalse(positive_candidate(checks,**dict(args,**{k:False})),k)
         checks["internal_controls"]=checked("unknown")
         self.assertFalse(positive_candidate(checks,**args))
+
+
+    def test_pltr_and_dvn_qualified_current_controls(self):
+        pltr="Our disclosure controls and procedures were, in design and operation, effective at a reasonable assurance level."
+        dvn=("Our disclosure controls and procedures (as defined in Rules 13a-15(e) "
+             "and 15d-15(e) under the Securities Exchange Act of 1934) were effective as of September 30, 2026.")
+        for sentence in (pltr,dvn,"Our disclosure controls and procedures were designed and operating effectively."):
+            self.assertTrue(controls_evidence({},sentence)[1],sentence)
+        self.assertFalse(controls_evidence({},pltr.replace("were,","were not,"))[1])
+
+    def test_ambiguous_controls_have_raw_review_evidence_not_missing(self):
+        phrase="Management concluded that the disclosure controls and procedures were generally satisfactory."
+        evidence=control_review_evidence({"source":"https://www.sec.gov/filing"},phrase)
+        self.assertEqual(evidence[0]["context"],phrase)
+        checks={k:checked("clear") for k in CHECKS}
+        checks["internal_controls"]=dict(checked("unknown",evidence),manual_review=True)
+        result=classify(checks,True)
+        self.assertFalse(result["auto_full"])
+        self.assertEqual(result["manual_review"],["internal_controls"])
+        self.assertEqual(result["missing_critical"],[])
+        self.assertFalse(control_review_evidence({},"No filing finding appeared."))
+
+    def test_sbet_resolved_and_rvmd_conditional(self):
+        sbet=("The substantial doubt about the Company's ability to continue as a going concern "
+              "as previously disclosed was alleviated as of December 31, 2025.")
+        rvmd=("Furthermore, if we have a material weakness in our internal controls over financial "
+              "reporting, we may not detect errors on a timely basis. Further, failure to remedy any "
+              "material weakness in our internal control over financial reporting could also restrict "
+              "our future access to the capital markets.")
+        self.assertEqual(going_evidence({},sbet),([],True))
+        self.assertFalse(controls_evidence({},rvmd)[0])
+        fresh="The latest operating losses raise substantial doubt about our ability to continue as a going concern."
+        self.assertTrue(going_evidence({},sbet+" "+fresh)[0])
+        self.assertEqual(going_evidence({},fresh.replace("raise","could raise")),([],False))
+
+    def test_zs_grouped_channels_and_receivables_are_not_sales_by_customer(self):
+        f=lambda n:f'<ix:nonFraction name="us-gaap:ConcentrationRiskPercentage1" contextRef="current" unitRef="p" scale="-2">{n}</ix:nonFraction>'
+        for member in ("x:ChannelPartnersMember","x:DirectCustomersMember","us-gaap:AccountsReceivableMember"):
+            doc=synthetic(f(84))
+            doc.contexts["current"]["members"]=["x:OneChannelPartnerMember",member]
+            self.assertFalse(filed_signals("0000000123",{"period_end":"2026-09-30"},doc)[0]["customer_concentration"])
+        proof=synthetic(f(13))
+        proof.contexts["current"]["members"]=["x:CustomerAMember","us-gaap:SalesRevenueNetMember"]
+        self.assertTrue(filed_signals("0000000123",{"period_end":"2026-09-30"},proof)[0]["customer_concentration"])
+
+    def test_asts_exact_accession_same_scope_satellite_loss(self):
+        def f(n,v,extra=""):
+            return f'<ix:nonFraction name="us-gaap:{n}" contextRef="parent" unitRef="usd" {extra}>{v}</ix:nonFraction>'
+        doc=synthetic("Loss on satellite held for launch."
+                      + f("LossContingencyLossInPeriod","125958")
+                      + f("ProfitLoss","721288",'sign="-"')
+                      + f("NetIncomeLoss","554301",'sign="-"'))
+        doc.contexts["parent"]["identifier"]="1780312"
+        rec={"period_end":"2026-09-30","accession":"0001193125-26-453759"}
+        findings=filed_signals("0001780312",rec,doc)[0]["nonrecurring_items"]
+        self.assertEqual([x["abs_item_to_abs_net_income_pct"] for x in findings],["17.46"])
+        self.assertEqual(findings[0]["denominator_tag"],"profitloss")
+        self.assertFalse(filed_signals("0001780312",dict(rec,accession="other"),doc)[0]["nonrecurring_items"])
+
+    def test_exp_does_not_become_clear_without_annual_comparables(self):
+        self.assertTrue(cycle_scope("3241","0000918646"))
+        self.assertFalse(cycle_scope("3241","0000000123"))
+        annual=SimpleNamespace(accession="exp",filed_on=date(2026,5,21),form="10-K")
+        current=SimpleNamespace(period_start=date(2025,4,1),field="capital_expenditure",
+                                currency="USD",value=Decimal(416742))
+        self.assertIsNone(exact_capex_change({"facts":{}},annual,current))
+        item={"form":"10-K","filed":"2026-05-21","accn":"exp","start":"2024-04-01",
+              "end":"2025-03-31","val":195281}
+        payload={"facts":{"us-gaap":{"PaymentsToAcquirePropertyPlantAndEquipment":{"units":{"USD":[item]}}}}}
+        self.assertGreater(exact_capex_change(payload,annual,current),Decimal("1.13"))
+        item["accn"]="unrelated"
+        self.assertIsNone(exact_capex_change(payload,annual,current))

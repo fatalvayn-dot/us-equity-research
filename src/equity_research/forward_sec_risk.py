@@ -31,13 +31,26 @@ CONTROL = re.compile(
     r"|\bmaterial weakness(?:es)?\b.{0,105}\b(?:in (?:our |the )?internal control|\bremain(?:s|ed)? outstanding)\b",
     re.I,
 )
-REMEDIATION = re.compile(r"\b(?:remediated|remediation (?:was |is )?(?:completed|successful)|no longer exists?)\b", re.I)
+REMEDIATION = re.compile(r"\b(?:remediated|resolved|remediation (?:was |is )?(?:completed|successful)|no longer exists?)\b", re.I)
 ONGOING = re.compile(r"\b(?:not (?:yet |fully )?remediated|not been (?:fully )?remediated|"
                      r"unremediated|remediation (?:is |was )?(?:ongoing|in progress)|"
                      r"working to remediate|plan(?:s|ned)? to remediate|not yet completed)\b", re.I)
 CONTROL_CLEAR = re.compile(
-    r"disclosure controls and procedures (?:were|are|was) effective|"
-    r"internal control over financial reporting (?:was|were|is) effective",re.I)
+    r"(?:disclosure controls and procedures|internal controls? over financial reporting)"
+    r"(?:\s*\([^.!?]{1,130}\))?\s+(?:was|were|is|are)\b"
+    r"(?:\s*,\s*(?:in design and operation|as designed and operating|as designed and implemented)\s*,"
+    r"|\s+(?:designed and operating|designed and operated|designed and implemented)(?:\s+to be)?"
+    r"|\s+operating)?(?:\s+at (?:the|a) reasonable assurance level)?\s+effective(?:ly)?\b",re.I)
+CONTROL_SUBJECT = re.compile(r"\b(?:disclosure controls and procedures|internal controls? over financial reporting)\b",re.I)
+CONTROL_ASSESSMENT = re.compile(r"\b(?:we (?:evaluated|concluded)|management (?:has )?(?:concluded|evaluated)|"
+                                r"concluded that|(?:were|are|was|is) (?:not |in)?effective|adequately designed|"
+                                r"reasonable assurance level|operating effectiveness)\b",re.I)
+CONDITIONAL = re.compile(r"\b(?:if|hypothetically|could|may|might|would|in the event|failure to|risk that)\b",re.I)
+CURRENT = re.compile(r"\b(?:currently|remains? unremediated|remain(?:s|ed)? outstanding|not been remediated|"
+                     r"were not effective|was not effective|are not effective|continues? to have)\b",re.I)
+RESOLVED_GOING = re.compile(r"\b(?:was |were |has been |had been )?(?:alleviated|resolved|removed|no longer exists?)\b",re.I)
+GOING_TOPIC = re.compile(r"\bsubstantial doubt\b[^.!?]{0,245}\bgoing concern\b",re.I)
+
 GOING = re.compile(r"rais(?:e|es|ed|ing) substantial doubt about (?:the |our |its )?[^.]{0,90}"
                    r"ability to continue as a going concern",re.I)
 EVENT = re.compile(
@@ -185,11 +198,77 @@ def quote(match):
     return " ".join(match.group(0).split()[:15])
 
 
+def split_clauses(plain):
+    # Do not break on SEC rule references and preserve the sentence's modality.
+    return re.split(r"(?<=[.!?])\s+(?=[A-Z])|(?<=;)\s+",plain)
+
+
+def control_review_evidence(rec, plain):
+    # Call on the newest usable primary filing only. The existence of a
+    # substantive but unparsed statement is a manual queue, not a missing file.
+    for clause in split_clauses(plain):
+        if (CONTROL_SUBJECT.search(clause) and CONTROL_ASSESSMENT.search(clause)
+                and not CONDITIONAL.search(clause) and not CONTROL_CLEAR.search(clause)):
+            return [dict(rec,locator="Controls and procedures / unparsed filing text",
+                         context=" ".join(clause.split()[:23]))]
+    return []
+
+
+def going_evidence(rec, plain):
+    """Separate scoped assertions from comparisons and conditional risk factors."""
+    evidence = []
+    resolved = False
+    for clause in split_clauses(plain):
+        topic = GOING_TOPIC.search(clause)
+        if not topic:
+            continue
+        if (RESOLVED_GOING.search(clause) and not re.search(
+                r"\b(?:not|never|may|might|could|cannot|would)\b.{0,30}\b(?:alleviated|resolved|removed)\b",clause,re.I)):
+            resolved = True
+            continue
+        going = GOING.search(clause)
+        if going and not (CONDITIONAL.search(clause[:going.end()]) or re.search(
+                r"\b(?:prior (?:year|period)|previously disclosed|former (?:auditor|accountant)|no substantial doubt|"
+                r"(?:no|not|does not|did not)\s+(?:\w+\s+){0,2}raise[sd]?)\b",clause,re.I)):
+            evidence.append(dict(rec,locator="Going concern / filing text",context=quote(going)))
+    return evidence[:1], resolved
+
+
+def standard_gaap(name, filing):
+    namespace = filing.namespaces.get(name.split(":")[0],"")
+    return bool(re.fullmatch(r"https?://(?:fasb\.org|xbrl\.fasb\.org|xbrl\.us)/us-gaap(?:/.*)?",namespace,re.I))
+
+
+def money_concept(cik, rec, name, filing):
+    if not standard_gaap(name,filing):
+        return False
+    if key(name) in MONEY:
+        return True
+    # The ASTS primary filing labels its BB7 satellite write-off with a generic
+    # GAAP contingency tag. Admit only that filing and the specific statement
+    # line, not a globally interchangeable loss-contingency concept.
+    return (cik=="0001780312" and rec.get("accession")=="0001193125-26-453759"
+            and key(name)=="losscontingencylossinperiod"
+            and re.search(r"\bloss on satellite\b|\bsatellite\b[^.!?]{0,95}\bwrite.off\b",filing.plain,re.I))
+
+
+
+def single_customer_sales(tag,c):
+    axes=" ".join(c.get("dimensions",[]))
+    members=" ".join(c.get("members",[]))
+    exclusions=r"accounts?receivable|contractasset|creditrisk|supplier|vendor|directcustomersmember|channelpartnersmember"
+    if re.search(exclusions,axes+" "+members+" "+tag,re.I):
+        return False
+    return bool(re.search(r"customer|majorcustomer",axes,re.I)
+                or "customer" in tag and ("concentration" in tag or "revenue" in tag or "sales" in tag))
+
+
 def controls_evidence(rec, plain):
     """Review weakness statements in their own sentence, not all text together."""
-    clauses = re.split(r"(?<=[.!?])\s+(?=[A-Z])|(?<=;)\s+", plain)
+    clauses = split_clauses(plain)
     positives = []
-    effective = bool(CONTROL_CLEAR.search(plain))
+    effective = any(CONTROL_CLEAR.search(clause) and not CONDITIONAL.search(clause)
+                    for clause in clauses)
     past_resolution = bool(re.search(r"\b(?:we have|we successfully|management (?:has|had))\s+remediated "
                                      r"(?:the |our )?(?:previously identified |previously reported )?"
                                      r"(?:two |all )?material weakness(?:es)?\b",plain,re.I))
@@ -198,6 +277,12 @@ def controls_evidence(rec, plain):
             left = clause[max(0,match.start()-42):match.start()]
             if re.search(r"\b(?:no|not|if|may|could)\s+(?:\w+\s+){0,3}$",left,re.I) or re.search(
                     r"\b(?:no|not any|any) material weakness",match.group(0),re.I):
+                continue
+            # Hypothetical risks/forward-looking caveats are not reported current deficiencies.
+            if CONDITIONAL.search(clause[:match.end()]) and not CURRENT.search(clause):
+                continue
+            if re.search(r"\b(?:prior|previous) (?:period|year)\b|\b(?:previously|historically) (?:identified|reported)\b",clause,re.I) \
+                    and not (CURRENT.search(clause) or ONGOING.search(clause)):
                 continue
             # Annual narratives often repeat last year's finding in a risk factor
             # and explicitly resolve it later in the controls section.
@@ -235,10 +320,10 @@ def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
         out["internal_controls"].extend(controls)
     elif effective:
         supported.add("internal_controls")
-    going = GOING.search(filing.plain)
-    if going and not re.search(r"\b(?:no|not|would|could)\s+(?:\w+\s+){0,2}$",
-                               filing.plain[max(0,going.start()-28):going.start()],re.I):
-        out["going_concern"].append(dict(rec,locator="Going concern / filing text",context=quote(going)))
+    going, resolved = going_evidence(rec,filing.plain)
+    out["going_concern"].extend(going)
+    if resolved:
+        supported.add("going_concern")
     m = HALT.search(filing.plain)
     if m:
         out["trading_halt"].append(dict(rec,locator="Trading halt / filing text",context=quote(m)))
@@ -258,9 +343,7 @@ def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
             if pct is not None and 0 <= pct <= 1:
                 # Generic concentration tags may refer to suppliers or plants.
                 # Require issuer-specific customer tag or a customer dimension.
-                axes = " ".join(c.get("dimensions", []))
-                if not (re.search(r"customer|majorcustomer",axes,re.I)
-                        or "customer" in tag and "concentration" in tag):
+                if not single_customer_sales(tag,c):
                     continue
                 if pct > RATIO_LIMIT:
                     out["customer_concentration"].append(dict(rec,tag=name,
@@ -279,8 +362,9 @@ def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
             continue
         block=filing.text_block(item)
         if "goingconcern" in tag and ("substantialdoubt" in tag or "disclosure" in tag):
-            if GOING.search(block) and not re.search(r"\bno substantial doubt|does not raise substantial doubt",block,re.I):
-                out["going_concern"].append(dict(rec,tag=name,context_id=a.get("contextref")))
+            risk,_ = going_evidence(rec,block)
+            if risk and not resolved:
+                out["going_concern"].append(dict(risk[0],tag=name,context_id=a.get("contextref")))
         if tag in ("businesscombinationdisclosuretextblock","businesscombinationtextblock"):
             for event, day in dated_events(block,as_of):
                 evidence=dict(rec,tag=name,context_id=a.get("contextref"),event_on=str(day),context=quote(event))
@@ -299,24 +383,27 @@ def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
         # Same non-dimensional annual/quarter/YTD contexts, no duplicates.
         if c["dimensional"] or "startdate" not in c:
             continue
-        if tag not in MONEY | {"netincomeloss","netincomelossavailabletocommonstockholdersbasic"}:
+        if not money_concept(cik,rec,name,filing) and tag not in {"netincomeloss","netincomelossavailabletocommonstockholdersbasic","profitloss"}:
+            continue
+        if tag in {"netincomeloss","netincomelossavailabletocommonstockholdersbasic","profitloss"} and not standard_gaap(name,filing):
             continue
         v = checked_number(filing,f,"iso4217:usd")
         if v is not None:
             values.setdefault(c["startdate"].strip(),{}).setdefault(tag,set()).add(v)
     for period, entries in sorted(values.items()):
         denominator = "netincomeloss" if "netincomeloss" in entries else "netincomelossavailabletocommonstockholdersbasic"
-        base = entries.get(denominator)
         item_rows = {tag:next(iter(vals)) for tag,vals in entries.items()
-                     if tag in MONEY and len(vals)==1 and next(iter(vals)) != 0}
-        if not item_rows or not base or len(base)!=1 or not next(iter(base)):
-            continue
-        denom = abs(next(iter(base)))
+                     if tag not in {"netincomeloss","netincomelossavailabletocommonstockholdersbasic","profitloss"}
+                     and len(vals)==1 and next(iter(vals)) != 0}
         # Each item is tested independently. No double-counting of a parent and child.
         for tag, value in item_rows.items():
-            pct = abs(value)/denom*100
+            denominator_key = "profitloss" if tag=="losscontingencylossinperiod" else denominator
+            base = entries.get(denominator_key)
+            if not base or len(base)!=1 or not next(iter(base)):
+                continue
+            pct = abs(value)/abs(next(iter(base)))*100
             if pct > RATIO_LIMIT*100:
-                out["nonrecurring_items"].append(dict(rec,tag=tag,period_start=period,denominator_tag=denominator,
+                out["nonrecurring_items"].append(dict(rec,tag=tag,period_start=period,denominator_tag=denominator_key,
                     abs_item_to_abs_net_income_pct=str(pct.quantize(Decimal(".01")))))
     return out, supported
 
@@ -327,7 +414,8 @@ def classify(checks, numeric, base_confidence="yüksek"):
     levels = ("çok düşük","düşük","orta","yüksek")
     confidence = levels.index(base_confidence)
     flags = sorted(k for k,v in checks.items() if v["state"]=="flagged")
-    unknown = sorted(k for k,v in checks.items() if v["state"]=="unknown")
+    review = sorted(k for k,v in checks.items() if v.get("manual_review") and v["state"]=="unknown")
+    unknown = sorted(k for k,v in checks.items() if v["state"]=="unknown" and k not in review)
     critical = sorted(CRITICAL.intersection(flags))
     info = sorted(INFO.intersection(flags))
     missing_critical = sorted(CRITICAL.intersection(unknown))
@@ -336,18 +424,18 @@ def classify(checks, numeric, base_confidence="yüksek"):
         confidence = max(0,confidence-1)  # one step total, relative to base confidence
     if info:
         confidence = min(2,confidence)
-    risk_class = ("kritik bekleyen" if critical else "kanıt eksik" if unknown else
+    risk_class = ("kritik bekleyen" if critical else "insan incelemesi" if review else "kanıt eksik" if unknown else
                   "bilgi bayraklı" if info else "temiz")
-    auto_full = bool(numeric and not critical and not missing_critical)
+    auto_full = bool(numeric and not critical and not missing_critical and not review)
     return {"risk_class":risk_class,"flags":flags,"unknown":unknown,
             "critical_flags":critical,"info_flags":info,"missing_critical":missing_critical,
-            "missing_info":missing_info,"auto_full":auto_full,"confidence":levels[confidence],
-            "queue":("insan incelemesi" if critical else "kritik kanıtı yeniden dene" if missing_critical
+            "missing_info":missing_info,"manual_review":review,"auto_full":auto_full,"confidence":levels[confidence],
+            "queue":("insan incelemesi" if critical or review else "kritik kanıtı yeniden dene" if missing_critical
                      else "sayısal kapı" if not numeric else "otomatik tam")}
 
 
 def positive_candidate(checks, *, full_score, cyclical, normalized_valuation, participation_confirmed, human_review):
     """Necessary review gates, never an AL decision or a trading action."""
     gating = classify(checks,full_score)
-    return bool(full_score and not gating["critical_flags"] and not gating["missing_critical"]
+    return bool(full_score and not gating["critical_flags"] and not gating["missing_critical"] and not gating["manual_review"]
                 and (not cyclical or normalized_valuation) and participation_confirmed and human_review)

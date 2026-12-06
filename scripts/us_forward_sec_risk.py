@@ -1,7 +1,8 @@
-"""Run round 16 against EDGAR only, reusing the pinned A-v2 numerical proof."""
+"""Run the isolated A-v2 risk check against EDGAR only, reusing the pinned A-v2 numerical proof."""
 import argparse
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
+from decimal import Decimal
 from hashlib import sha256
 import json
 import os
@@ -14,7 +15,7 @@ from equity_research.cyclical_risk import applicable, historical_cyclical_risk
 from equity_research.fields import SPECS
 from equity_research.forward_sec_risk import (
     ANNUAL, CHECKS, HALT, PERIODIC, Filing, checked, classify, controls_evidence,
-    dated_events, filed_record, filed_signals, key, quote,
+    control_review_evidence, dated_events, filed_record, filed_signals, key, quote,
 )
 from equity_research.sector_policy import definite_primary_activity_exclusion, excluded_banking_or_insurance
 from equity_research.forward_valuation import annual_cells
@@ -34,7 +35,7 @@ MANUAL = {
 }
 
 
-def history(source, cik):
+def history(source, cik, *, as_of=RISK_AS_OF):
     p = strict_json(source.body)
     issues = p["filings"]["recent"]
     keys = ("accessionNumber","form","filingDate","reportDate","primaryDocument","items")
@@ -43,9 +44,9 @@ def history(source, cik):
         row = dict(zip(keys, values))
         d = date.fromisoformat(row["filingDate"])
         # With SEC date as the conservative bound, do not use same-day filings.
-        if d < RISK_AS_OF:
+        if d < as_of:
             rows.append((d, row))
-    start = RISK_AS_OF.replace(year=RISK_AS_OF.year-1)
+    start = as_of - timedelta(days=365)
     truncated = bool(p["filings"]["files"]) and (
         not rows or min(d for d,_ in rows)>start)
     return [(d,r) for d,r in rows if d>=start], not truncated
@@ -85,20 +86,46 @@ def disclose_classes(rec, filing):
 
 
 
-def check_company(row, json_client, html_client):
+def cycle_scope(sic, cik):
+    # This exception is approved only for the issuer whose original cement 10-K
+    # was adjudicated. It does not admit a sector to the pricing or score model.
+    return applicable(sic or "",cik) or (sic,cik)==("3241","0000918646")
+
+
+def exact_capex_change(payload, annual, fact):
+    """Annual same-accession CAPEX test, independent of margin availability."""
+    rows=payload["facts"].get("us-gaap",{}).get(SPECS[fact.field].tag,{}).get("units",{}).get(fact.currency,[])
+    prior=set()
+    prior_end=fact.period_start-timedelta(days=1)
+    for row in rows:
+        if (row.get("accn"),row.get("filed"),row.get("form"),row.get("end")) != (
+                annual.accession,annual.filed_on.isoformat(),annual.form,prior_end.isoformat()):
+            continue
+        if not row.get("start") or type(row.get("val")) not in (int,Decimal):
+            continue
+        days=(prior_end-date.fromisoformat(row["start"])).days+1
+        v=Decimal(row["val"])
+        if 350<=days<=380 and v.is_finite():
+            prior.add(v)
+    if len(prior)==1 and (v:=next(iter(prior)))>0 and fact.value>=0:
+        return fact.value/v-1
+    return None
+
+
+def check_company(row, json_client, html_client, *, as_of=RISK_AS_OF):
     cik,symbol=row["issuer_id"],row["symbol"]
     checks = {k:checked("unknown",reason="kanıt bulunamadı veya kontrol tamamlanmadı") for k in CHECKS}
     missing_docs = []
     src = submissions_url(cik)
     def metadata_check(name, matches, coverage, reason):
         checks[name] = checked("flagged" if matches else "clear" if coverage else "unknown",
-            matches or [{"source":src,"locator":"filings.recent","as_of":str(RISK_AS_OF)}],reason)
+            matches or [{"source":src,"locator":"filings.recent","as_of":str(as_of)}],reason)
     try:
         submission = json_client.get(src)
         snapshot = parse_submissions(submission,cik)
         if symbol not in snapshot.tickers:
             raise ValueError("symbol mismatch")
-        rows,coverage = history(submission,cik)
+        rows,coverage = history(submission,cik,as_of=as_of)
     except (ProviderFailure,ValueError,KeyError,TypeError):
         return checks, ["sec_submissions"], src
     forms = [filed_record(cik,r) for _,r in rows if r["form"] in ("NT 10-K","NT 10-Q","NT 10-K/A","NT 10-Q/A")]
@@ -139,7 +166,7 @@ def check_company(row, json_client, html_client):
     for rec in acquisitions:
         try:
             doc = Filing(html_client.get(rec["source"]).body)
-            completions = [(m,day) for m,day in dated_events(doc.plain,RISK_AS_OF)
+            completions = [(m,day) for m,day in dated_events(doc.plain,as_of)
                            if abs((date.fromisoformat(rec["filed_on"])-day).days)<=15]
             for match, day in completions[:1]:
                 proof=dict(rec,items=["2.01"],event_on=str(day),context=quote(match))
@@ -167,18 +194,16 @@ def check_company(row, json_client, html_client):
                 missing_docs.append(rec["source"])
                 halt_coverage=False
 
-    periodic = {}
-    for d,r in sorted(rows,key=lambda x:(x[0],x[1]["accessionNumber"])):
-        if r["form"] in PERIODIC:
-            periodic[r["form"].split("/")[0],r["reportDate"]] = filed_record(cik,r)
-    statements = sorted(periodic.values(),key=lambda r:r["period_end"],reverse=True)
+    # A Part III-only amendment cannot displace the original audit or control evidence.
+    statements = [filed_record(cik,r) for _,r in rows if r["form"] in PERIODIC]
+    statements.sort(key=lambda r:(r["period_end"],r["filed_on"]),reverse=True)
     documents=[]
     for rec in statements:
         try:
             doc = Filing(html_client.get(rec["source"]).body)
             if not doc.contexts or len(doc.plain)<1000:
                 raise ValueError("incomplete annual/quarter inline document")
-            signals, clear = filed_signals(cik,rec,doc)
+            signals, clear = filed_signals(cik,rec,doc,as_of=as_of)
             documents.append((rec,doc,clear))
             for k,v in signals.items():
                 if k != "internal_controls":
@@ -192,6 +217,14 @@ def check_company(row, json_client, html_client):
     has_annual = any(rec["form"] in ANNUAL for rec,_,_ in documents)
     complete = bool(statements and has_annual and len(documents)==len(statements))
     latest=documents[0] if documents else None
+    latest_original=next((d for d in documents if not d[0]["form"].endswith("/A")),None)
+    # A sparse amendment is not a negative or an affirmative control assertion.
+    latest_control=next((d for d in documents if "internal_controls" in d[2] or
+                        any(e["accession"]==d[0]["accession"] for e in checks["internal_controls"]["evidence"])),None)
+    if latest and latest[0]["form"].endswith("/A") and latest_original and (
+            latest[0]["period_end"]==latest_original[0]["period_end"]):
+        if not latest_control or latest_control[0]["period_end"]!=latest[0]["period_end"]:
+            latest=latest_original
     controls = checks["internal_controls"]["evidence"]
     # A later affirmative controls statement supersedes older weakness evidence.
     # Keep NT disclosures that post-date it, even if their reporting period is older.
@@ -201,6 +234,15 @@ def check_company(row, json_client, html_client):
                     e["filed_on"] >= latest[0]["filed_on"] or "internal_controls" not in latest[2])
     unread_notice = any(not r.get("reason_context") and
                         (not latest or r["filed_on"] >= latest[0]["filed_on"]) for r in forms)
+    # Explicit latest-period relief supersedes prior-period coverage; current
+    # assertions in the same or a more recent period remain reportable.
+    latest_relief=next((d for d in documents if "going_concern" in d[2]),None)
+    if latest_relief:
+        checks["going_concern"]["evidence"]=[e for e in checks["going_concern"]["evidence"]
+               if e["period_end"]>=latest_relief[0]["period_end"]]
+    review = (control_review_evidence(latest[0],latest[1].plain)
+              if latest and complete and not unread_notice and not controls and
+                 "internal_controls" not in latest[2] else [])
     next_state = lambda k: "flagged" if checks[k]["evidence"] else "unknown"
     for k in ("going_concern","internal_controls","customer_concentration","nonrecurring_items","material_acquisition","trading_halt"):
         state = next_state(k)
@@ -208,43 +250,57 @@ def check_company(row, json_client, html_client):
         if state=="unknown" and complete:
             if (k=="material_acquisition" and event_coverage) or (k=="trading_halt" and halt_coverage):
                 state="clear"
-                evidence=[{"source":src,"locator":"SEC 8-K ve 10-K/10-Q son 12 ay","as_of":str(RISK_AS_OF)}]
-            elif k in latest[2] and not (k=="internal_controls" and unread_notice):
+                evidence=[{"source":src,"locator":"SEC 8-K ve 10-K/10-Q son 12 ay","as_of":str(as_of)}]
+            elif (k in latest[2] or k=="going_concern" and latest_relief) and not (k=="internal_controls" and unread_notice):
                 state="clear"
-                evidence=[dict(latest[0],locator="döneme özgü olumlu SEC beyanı")]
-            elif k=="going_concern" and any("report of independent registered public accounting firm" in d.plain.lower()
-                                            for r,d,_ in documents if r["form"] in ANNUAL):
-                state="clear"
-                evidence=[dict(r,locator="bağımsız denetçi raporu ve mevcut 10-Q taraması") for r,_,_ in documents if r["form"] in ANNUAL][:1]
+                evidence=[dict((latest_relief if k=="going_concern" and latest_relief else latest)[0],
+                               locator="döneme özgü olumlu SEC beyanı")]
+            elif k=="going_concern":
+                opinion=next((dict(r,locator="bağımsız denetçi görüşü + mevcut 10-Q kapsamı",context=quote(m))
+                              for r,d,_ in documents if r["form"]=="10-K"
+                              and (m:=re.search(r"\bin our opinion,\s+(?:the accompanying |the )?(?:consolidated |combined )?"
+                                               r"financial statements referred to above present fairly\b|"
+                                               r"\bin our opinion,\s+(?:the accompanying |the )?(?:consolidated |combined )?"
+                                               r"financial statements present fairly\b",d.plain,re.I))),None)
+                if opinion:
+                    state,evidence="clear",[opinion]
         checks[k]=checked(state,evidence,None if state!="unknown" else
                             "etiket/beyan veya dönem kapsamı yetersiz")
+    if review and checks["internal_controls"]["state"]=="unknown":
+        checks["internal_controls"]=dict(checked("unknown",review,"mevcut beyan ayrıştırılamadı"),manual_review=True)
     # The independent round-15 receipt already reconciled the cover via
     # exact original SEC DEI and a controlled multis-class exception policy.
-    if row.get("shares_source"):
+    if row.get("shares_source") and type(row.get("multi_class")) is bool:
         checks["share_classes"]=checked("flagged" if row.get("multi_class") else "clear",
            [{"source":row["shares_source"],"locator":"SEC kapak DEI / şirket sınıfı doğrulaması"}])
 
     elif latest:
         checks["share_classes"]=disclose_classes(latest[0],latest[1])
 
-    if not applicable(snapshot.sic_label or "",cik):
-        if snapshot.sic_label:
-            checks["cycle_peak"]=checked("clear",[{"source":src,"locator":"SEC SIC","sic":snapshot.sic_label}])
+    if not cycle_scope(snapshot.sic_label,cik):
+        checks["cycle_peak"]=checked("unknown",reason="SIC için doğrulanmış döngü kapsamı yok")
     else:
         try:
-            annual_record=next(r for r,_,_ in documents if r["form"] in ANNUAL)
+            annual_record=next(r for r,_,_ in documents if r["form"]=="10-K")
             annual = next(a for a in snapshot.annual_filings if a.accession==annual_record["accession"])
             cf=json_client.get(companyfacts_url(cik))
             payload=SecCompanyFacts._parse(cf,cik)[1]
             cells,_=annual_cells(payload,annual,with_starts=True,alternates=True)
             ns = {}
             for aliases in (("capital_expenditure","productive_asset_cash_payments"),("revenue","revenue_total"),("operating_income",)):
-                f = next(k for k in aliases if k in cells)
+                f = next((k for k in aliases if k in cells),None)
+                if f is None:
+                    continue
                 start,v=cells[f]
                 ns[aliases[0]]=SimpleNamespace(field=f,period_start=start,period_end=annual.report_end,
                     value=v,currency="USD",accounting_definition=SPECS[f].accounting_definition)
-            cyc=historical_cyclical_risk(payload,annual=annual,capex=ns["capital_expenditure"],
-                    revenue=ns["revenue"],operating_income=ns["operating_income"])
+            capex=ns["capital_expenditure"]
+            capex_delta=exact_capex_change(payload,annual,capex)
+            if capex_delta is not None and abs(capex_delta)>Decimal(".50"):
+                cyc={"flagged":True,"capex_change":capex_delta,"margin_trigger":None}
+            else:
+                cyc=historical_cyclical_risk(payload,annual=annual,capex=capex,
+                        revenue=ns["revenue"],operating_income=ns["operating_income"])
             if cyc["flagged"] or {"capex_change","mean_prior_operating_margin"}<=cyc.keys():
                 checks["cycle_peak"]=checked("flagged" if cyc["flagged"] else "clear",[
                     dict(annual_record,locator="aynı erişim numarasındaki yıllık CAPEX ve faaliyet marjı",
@@ -296,12 +352,13 @@ def run():
                         price_source="alpaca_sip_daily" if status["auto_full"] else None,
                         automatic_full_score=row["numeric_research_score"] if status["auto_full"] else None,
                         checks=checks,missing_filings=missing,comparison=comparison))
-    return dict(schema="us-forward-sec-risk-round17-v1",target_session=str(TARGET),risk_as_of=str(RISK_AS_OF),decision_weight=0,orders=0,
+    return dict(schema="us-forward-sec-risk-round18-v1",target_session=str(TARGET),risk_as_of=str(RISK_AS_OF),decision_weight=0,orders=0,
         numeric_source_run=dataset["source_run"],numeric_input_sha256=sha256(raw).hexdigest(),population=len(out),
         counts=dict(Counter(r["risk_class"] for r in out)),auto_full=sum(r["auto_full"] for r in out),
         automatic_flagged=sum(r["auto_full"] and bool(r["info_flags"]) for r in out),
         critical_waiting=sum(bool(r["critical_flags"]) for r in out),
         missing_evidence=sum(bool(r["unknown"]) for r in out),
+        manual_review=sum(bool(r["manual_review"]) for r in out),
         missing_critical=sum(bool(r["missing_critical"]) for r in out),
         models_blocked=sum(r["model_blocked"] for r in out),numeric_blocked=sum(not r["numerical_gate"] for r in out),
         covered_metadata=sum(r["checks"]["late_filing"]["state"]!="unknown" for r in out),rows=out)
