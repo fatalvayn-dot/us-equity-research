@@ -16,6 +16,7 @@ from equity_research.forward_universe import ENTRY_KEY, EVIDENCE_DATE_KEY, VERSI
 
 GENESIS = "0" * 64
 NY = ZoneInfo("America/New_York")
+ISTANBUL = ZoneInfo("Europe/Istanbul")
 FIRST_CLOSE_RUN = datetime(2026, 12, 7, 23, tzinfo=timezone.utc)
 HORIZONS = (21, 63, 126)
 STALE_SCORE_WARNING = "ESKİ PUAN GİRDİSİ"
@@ -245,6 +246,154 @@ def _empty(status, reason, **extra):
                      target_shadow_count=0, shadow_coverage_pct=0.0), **extra)
 
 
+def closing_deadline(day):
+    """Stop at NY midnight, or 08:00 Istanbul on the following day if earlier."""
+    next_day = day + timedelta(days=1)
+    return min(utc(datetime.combine(next_day, time(), NY)),
+               utc(datetime.combine(next_day, time(8), ISTANBUL)))
+
+
+def _report_publication(report, now, close, day, *, dry_run=False):
+    published = utc(report["generated_at_utc"])
+    if (report.get("mode") != ("dry_run" if dry_run else "live_attempt") or published < now or published <= close
+            or published.astimezone(NY).date() != day or published - now > timedelta(minutes=45)
+            or (not dry_run and published >= closing_deadline(day))
+            or type(report.get("decision_weight")) is not int or report.get("decision_weight") != 0):
+        raise ValueError("current-session live, shadow-only report required")
+    return published
+
+
+def _shadow_rows(report, targets, session, memberships, *, dry_run):
+    rows = {}
+    for item in report.get("forecasts", []):
+        symbol = text(item.get("symbol")).upper()
+        if (symbol not in targets or item.get("as_of") != session
+                or item.get("source") not in MARKET_SOURCES or item.get("direction") not in DIRECTIONS
+                or item.get("investment_advice") is not False
+                or item.get("asset_group") != ("benchmark" if symbol == "SPY" else "ABD_HISSE")):
+            continue
+        if symbol in rows:
+            raise ValueError("duplicate shadow symbol")
+        history_digest = text(item.get("history_sha256"))
+        if not re.fullmatch(r"[0-9a-f]{64}", history_digest):
+            raise ValueError("unverified historical input digest")
+        rows[symbol] = {
+            "symbol": symbol, "source": item["source"], "direction": item["direction"],
+            "abstained": item["direction"] == "kararsiz", "benchmark": symbol == "SPY",
+            "method": text(item.get("method")), "observation_close": number(item.get("close"), positive=True),
+            "history_sha256": history_digest,
+            **({"observation_close_basis": OBSERVATION_BASIS[item["source"]]}
+               if not dry_run and "market_provider_http_counts" in report and item["source"] in OBSERVATION_BASIS else {}),
+            **memberships[symbol],
+        }
+    return rows
+
+
+def closing_session_state(rows, session):
+    """Resolve frozen targets and prior observations solely from the sealed ledger."""
+    scoped = [row for row in rows if row.get("session") == session]
+    markers = [r for r in scoped if r.get("kind") in {"closing_run", "closing_completion"}]
+    if not markers:
+        return None
+    first, latest = markers[0], markers[-1]
+    if first["kind"] != "closing_run" or any(r["kind"] != "closing_completion" for r in markers[1:]):
+        raise ValueError("ambiguous closing session markers")
+    snapshots = [r for r in scoped if r.get("kind") == "score_snapshot"]
+    targets = sorted({r["symbol"] for r in snapshots} | {"SPY"})
+    shadows = {r["symbol"]: r for r in scoped if r.get("kind") == "shadow_prediction"}
+    if (len(shadows) != sum(r.get("kind") == "shadow_prediction" for r in scoped)
+            or len(snapshots) != len(targets) - 1
+            or any(r.get("run_id") != first["run_id"] for r in snapshots)
+            or targets != first.get("shadow_universe_symbols", targets)
+            or not shadows.keys() <= set(targets)
+            or len(targets) != first.get("target_shadow_count")
+            or len(shadows) != latest.get("observed_shadow_count")):
+        raise ValueError("frozen closing session membership or coverage is inconsistent")
+    return first, latest, targets, snapshots, shadows
+
+
+def _attempt_telemetry(report, observed, attempt):
+    if "market_provider_http_counts" not in report:
+        return {}
+    def sources(rows):
+        return {symbol: row["source"] for symbol, row in sorted(rows.items())}
+    def bases(rows):
+        return {symbol: row["observation_close_basis"] for symbol, row in sorted(rows.items())
+                if "observation_close_basis" in row}
+    return {"market_provider_http_counts": report["market_provider_http_counts"],
+            "market_yahoo_retry_not_before_utc": report.get("market_yahoo_retry_not_before_utc"),
+            "market_source_by_symbol": sources(observed), "market_price_basis_by_symbol": bases(observed),
+            "attempt_market_source_by_symbol": sources(attempt), "attempt_market_price_basis_by_symbol": bases(attempt)}
+
+
+def _finish_closing_session(path, prior, raw_bytes, state, now, day, close, get_report, run_id, universe, scores):
+    first, latest, targets, snapshots, prior_shadows = state
+    session = day.isoformat()
+    pending = [symbol for symbol in targets if symbol not in prior_shadows]
+    if not pending:
+        return _empty("DEGISIKLIK_YOK", "seans_daha_once_islendi", session=session,
+                      previous_run_id=latest["run_id"], data_sha256=latest["data_sha256"],
+                      session_complete=True, session_completed_run_id=latest["run_id"],
+                      observed_shadow_count=len(prior_shadows), target_shadow_count=len(targets),
+                      shadow_coverage_pct=100.0, missing_shadow_count=0, missing_shadow_symbols=[],
+                      shadow_universe_symbols=targets)
+    if now >= closing_deadline(day):
+        return _empty("ATLANDI", "seans_tamamlama_penceresi_disinda", session=session)
+    if (not universe or universe["synthetic"] or utc(universe["effective_at"]) > now
+            or universe["version"] != first.get(VERSION_KEY)
+            or universe["manifest_sha256"] != first.get("evren_manifest_sha256")
+            or set(universe["members"]) != set(targets)):
+        raise ValueError("completion requires the original frozen session manifest")
+    ids = [(row["symbol"], row["issuer_id"]) for row in snapshots]
+    supplied = [(row["symbol"], row["issuer_id"]) for row in map(normalized_score, scores)]
+    if (sorted(supplied) != sorted(ids)
+            or any(universe["members"][symbol]["issuer_id"] != cik for symbol, cik in ids)):
+        raise ValueError("completion requires the original frozen session roster")
+    memberships = {symbol: event_metadata(universe, symbol) for symbol in targets}
+    bound = (*snapshots, *prior_shadows.values())
+    if any(any(row.get(key) != value for key, value in memberships[row["symbol"]].items()) for row in bound):
+        raise ValueError("completion requires the original frozen session memberships")
+    run_id = text(run_id)
+    if any(r.get("run_id") == run_id for r in prior):
+        raise ValueError("completion run ID already exists")
+    report = get_report(tuple(pending))
+    published = _report_publication(report, now, close, day)
+    if published <= utc(latest["published_at_utc"]):
+        raise ValueError("completion publication must follow the prior closing marker")
+    fresh = _shadow_rows(report, pending, session, memberships, dry_run=False)
+    observed = dict(prior_shadows, **fresh)
+    missing = [symbol for symbol in pending if symbol not in fresh]
+    counts = dict(observed_shadow_count=len(observed), target_shadow_count=len(targets),
+                  shadow_coverage_pct=coverage_pct(len(observed), len(targets)), missing_shadow_count=len(missing),
+                  session_complete=not missing, missing_shadow_symbols=missing, shadow_universe_symbols=targets,
+                  new_shadow_count=len(fresh), score_snapshot_count=0, decision_count=0,
+                  prior_observed_shadow_count=len(prior_shadows), initial_run_id=first["run_id"],
+                  initial_closing_hash=first["hash"], previous_closing_hash=latest["hash"],
+                  completion_run_id=run_id, session_completed_run_id=None if missing else run_id,
+                  undecided_count=sum(r["abstained"] for r in observed.values()),
+                  new_undecided_count=sum(r["abstained"] for r in fresh.values()))
+    telemetry = _attempt_telemetry(report, observed, fresh)
+    if not fresh:
+        return _empty("ATLANDI", "eksik_semboller_icin_yeni_gozlem_yok", session=session,
+                      event_type="closing_completion", **counts, **telemetry)
+    status = "KISMİ" if len(observed) * 100 < MIN_CLOSING_COVERAGE * len(targets) else "BAŞARILI"
+    data_sha = digest({"session": session, "observations": fresh, "initial_closing_hash": first["hash"],
+                       "previous_closing_hash": latest["hash"], "frozen_target_symbols": targets})
+    common = dict(session=session, published_at_utc=published.isoformat(), run_id=run_id, data_sha256=data_sha)
+    shadows = [dict(row, kind="shadow_prediction", layer="momentum", horizon_sessions=5, decision_weight=0,
+                    entry_rule=PENDING_PRICE_RULE, entry_price_status="pending", investment_order=False,
+                    **common) for _, row in sorted(fresh.items())]
+    marker = dict(kind="closing_completion", status=status, calendar_source=CALENDAR_SOURCE,
+                  regular_close_utc=close.isoformat(), **{VERSION_KEY: first[VERSION_KEY],
+                  "evren_manifest_sha256": first["evren_manifest_sha256"]},
+                  **counts, **telemetry, **common)
+    sealed = write_events(path, prior, raw_bytes, shadows + [marker])
+    return {**{key: value for key, value in marker.items() if key != "kind"}, "mode": "live",
+            "event_type": "closing_completion", "entry_rule": PENDING_PRICE_RULE,
+            "shadow_hashes": [row["hash"] for row in sealed[:-1]], "snapshot_hashes": [],
+            "score_snapshot_hashes": [], "journal_head": sealed[-1]["hash"]}
+
+
 def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None, cycle_overlay=None):
     now = utc(now)
     day = now.astimezone(NY).date()
@@ -257,8 +406,13 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     prior, raw_bytes = read(path)
     previous_run = next((row for row in reversed(prior) if row["kind"] == "closing_run" and row["session"] == session), None)
     if previous_run is not None:
-        return _empty("DEGISIKLIK_YOK", "seans_daha_once_islendi", session=session,
-                      previous_run_id=previous_run["run_id"], data_sha256=previous_run["data_sha256"])
+        if dry_run:
+            return _empty("DEGISIKLIK_YOK", "seans_daha_once_islendi", session=session,
+                          previous_run_id=previous_run["run_id"], data_sha256=previous_run["data_sha256"])
+        return _finish_closing_session(path, prior, raw_bytes, closing_session_state(prior, session), now, day,
+                                       close, get_report, run_id, universe, scores)
+    if not dry_run and now >= closing_deadline(day):
+        return _empty("ATLANDI", "seans_tamamlama_penceresi_disinda", session=session)
     roster = {}
     identities = set()
     for item in scores:
@@ -279,11 +433,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
                          row.get(VERSION_KEY) == universe["version"] for row in prior) else universe["last_change"]}
     memberships = {symbol: event_metadata(universe, symbol) for symbol in targets}
     report = get_report(tuple(targets))
-    published = utc(report["generated_at_utc"])
-    if (report.get("mode") != ("dry_run" if dry_run else "live_attempt") or published < now or published <= close
-            or published.astimezone(NY).date() != day or published - now > timedelta(minutes=45)
-            or type(report.get("decision_weight")) is not int or report.get("decision_weight") != 0):
-        raise ValueError("current-session live, shadow-only report required")
+    published = _report_publication(report, now, close, day, dry_run=dry_run)
     timestamp = published.isoformat()
     cohort = month_cohort_date(day).isoformat()
     input_meta = dict(score_metadata or {})
@@ -331,28 +481,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
         proof_metadata["kohort_uygun"] &= not proof_metadata["kohort_geçiş_kaydı"]
     if cycle_overlay:
         proof_metadata["döngüsel_v1_araştırma_varyantı_sayı"] = len(cycle_overlay)
-    rows = {}
-    for item in report.get("forecasts", []):
-        symbol = text(item.get("symbol")).upper()
-        if (symbol not in targets or item.get("as_of") != session
-                or item.get("source") not in MARKET_SOURCES or item.get("direction") not in DIRECTIONS
-                or item.get("investment_advice") is not False
-                or item.get("asset_group") != ("benchmark" if symbol == "SPY" else "ABD_HISSE")):
-            continue
-        if symbol in rows:
-            raise ValueError("duplicate shadow symbol")
-        history_digest = text(item.get("history_sha256"))
-        if not re.fullmatch(r"[0-9a-f]{64}", history_digest):
-            raise ValueError("unverified historical input digest")
-        rows[symbol] = {
-            "symbol": symbol, "source": item["source"], "direction": item["direction"],
-            "abstained": item["direction"] == "kararsiz", "benchmark": symbol == "SPY",
-            "method": text(item.get("method")), "observation_close": number(item.get("close"), positive=True),
-            "history_sha256": history_digest,
-            **({"observation_close_basis": OBSERVATION_BASIS[item["source"]]}
-               if not dry_run and "market_provider_http_counts" in report and item["source"] in OBSERVATION_BASIS else {}),
-            **memberships[symbol],
-        }
+    rows = _shadow_rows(report, targets, session, memberships, dry_run=dry_run)
     if not dry_run and "market_provider_http_counts" in report:
         proof_metadata["market_provider_http_counts"] = report["market_provider_http_counts"]
         proof_metadata["market_yahoo_retry_not_before_utc"] = report.get("market_yahoo_retry_not_before_utc")
@@ -394,6 +523,10 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     ratio = coverage_pct(observed, target)
     status = "KISMİ" if observed * 100 < MIN_CLOSING_COVERAGE * target else "BAŞARILI"
     proof_metadata.update(observed_shadow_count=observed, target_shadow_count=target, shadow_coverage_pct=ratio)
+    if not dry_run:
+        proof_metadata.update(event_type="closing_run", shadow_universe_symbols=targets,
+                              missing_shadow_count=len(missing), session_complete=not missing,
+                              session_completed_run_id=None if missing else run_id)
     events = shadows + snapshots + [dict(row, **event_common) for row in decisions] + [
         dict(kind="closing_run", published_at_utc=timestamp, session=session, calendar_source=CALENDAR_SOURCE,
              regular_close_utc=close.isoformat(), new_shadow_count=len(shadows), score_snapshot_count=len(snapshots),

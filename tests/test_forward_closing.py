@@ -1,12 +1,12 @@
 """Offline acceptance of the same closing entry point used by GitHub Actions."""
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from equity_research.forward_closing import (close_for, month_cohort_date, read, append_correction,
+from equity_research.forward_closing import (close_for, closing_run, closing_deadline, month_cohort_date, read, append_correction,
                                              PENDING_PRICE_RULE, STALE_SCORE_WARNING)
 from scripts.forward_closing import collect, execute, fetch_market_observation
 from scripts.verify_forward_close_proof import verify
@@ -134,12 +134,113 @@ class ForwardClosingTests(unittest.TestCase):
             self.assertEqual(self.run_with(report)["status"], "BAŞARISIZ")
             self.assertFalse(self.path.exists())
 
+    @staticmethod
+    def market_for(*symbols, when=NOW, telemetry=False):
+        report = sample()
+        report["generated_at_utc"] = (when + timedelta(seconds=2)).isoformat()
+        report["forecasts"] = [dict(sample(direction="kararsiz")["forecasts"][0], symbol=symbol,
+                                    asset_group="benchmark" if symbol == "SPY" else "ABD_HISSE")
+                               for symbol in symbols]
+        if telemetry:
+            report["market_provider_http_counts"] = {"yahoo_chart_daily": {"429": 0, "403": 0}}
+            report["market_yahoo_retry_not_before_utc"] = None
+        return report
+
     def test_dedup_does_not_fetch_same_session_or_append(self):
-        first = self.run_with()
+        first = self.run_with(self.market_for("AAPL", "SPY"))
         before = self.path.read_bytes()
         result = execute(self.path, NOW, "repeat", market=lambda _: self.fail("duplicate fetched data"))
         self.assertEqual(result["status"], "DEGISIKLIK_YOK")
         self.assertEqual(result["data_sha256"], first["data_sha256"])
+        self.assertTrue(result["session_complete"])
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_partial_same_session_fills_only_missing_and_seals_receipt(self):
+        rows = [score(), score(symbol="MSFT", issuer_id="0000789019")]
+        u = test_universe(rows)
+        first = self.run_with(self.market_for("AAPL", telemetry=True), scores=rows, universe=u)
+        self.assertEqual(first["status"], "KISMİ")
+        self.assertEqual(first["missing_shadow_count"], 2)
+        self.assertFalse(first["session_complete"])
+        before = self.path.read_bytes()
+        when = NOW + timedelta(minutes=30)
+
+        def add_only_missing(targets):
+            self.assertEqual(targets, ("MSFT", "SPY"))
+            return self.market_for("AAPL", "SPY", "MSFT", when=when, telemetry=True)
+
+        out = closing_run(self.path, when, add_only_missing, run_id="fill", scores=rows, universe=u,
+                          decisions=[decision()], manual_reviews=[{"approved": True}])
+        self.assertEqual(out["event_type"], "closing_completion")
+        self.assertEqual(out["status"], "BAŞARILI")
+        self.assertEqual(out["new_shadow_count"], 2)
+        self.assertEqual(out["observed_shadow_count"], 3)
+        self.assertEqual(out["score_snapshot_count"], 0)
+        self.assertEqual(out["decision_count"], 0)
+        self.assertEqual(out["missing_shadow_count"], 0)
+        self.assertEqual(out["session_completed_run_id"], "fill")
+        self.assertEqual(out["published_at_utc"], (when + timedelta(seconds=2)).isoformat())
+        self.assertTrue(self.path.read_bytes().startswith(before))
+        events, _ = read(self.path)
+        self.assertEqual([r["kind"] for r in events], ["shadow_prediction", "score_snapshot", "score_snapshot",
+                                                     "closing_run", "shadow_prediction", "shadow_prediction",
+                                                     "closing_completion"])
+        self.assertTrue(all(r["entry_rule"] == PENDING_PRICE_RULE for r in events[4:6]))
+        self.assertEqual(verify(self.path, out, append_prefix=before, require_market_telemetry=True), 3)
+        with self.assertRaisesRegex(ValueError, "cumulative|sealed"):
+            verify(self.path, {**out, "missing_shadow_count": 1}, append_prefix=before)
+        with self.assertRaisesRegex(ValueError, "cumulative|sealed"):
+            verify(self.path, {**out, "previous_closing_hash": "0" * 64}, append_prefix=before)
+        out = closing_run(self.path, when + timedelta(minutes=30), lambda _: self.fail("full requested quotes"),
+                          run_id="later", scores=rows, universe=u)
+        self.assertEqual(out["status"], "DEGISIKLIK_YOK")
+
+    def test_accepted_threshold_still_has_open_missing_slot(self):
+        symbols = [f"T{i}" for i in range(9)]
+        scores = [score(symbol=symbol, issuer_id=f"{idx:010d}") for idx, symbol in enumerate(symbols, 1)]
+        u = test_universe(scores)
+        first = self.run_with(self.market_for(*symbols), scores=scores, universe=u)
+        self.assertEqual(first["status"], "BAŞARILI")
+        self.assertFalse(first["session_complete"])
+        before = self.path.read_bytes()
+        when = NOW + timedelta(minutes=30)
+        empty = closing_run(self.path, when, lambda _: self.market_for(when=when, telemetry=True),
+                            run_id="nothing", scores=scores, universe=u)
+        self.assertEqual(empty["status"], "ATLANDI")
+        self.assertEqual(empty["missing_shadow_symbols"], ["SPY"])
+        self.assertEqual(self.path.read_bytes(), before)
+        out = closing_run(self.path, when, lambda targets: self.market_for(*targets, when=when),
+                          run_id="fill", scores=scores, universe=u)
+        self.assertEqual(out["new_shadow_count"], 1)
+        self.assertTrue(out["session_complete"])
+        self.assertEqual(verify(self.path, out, append_prefix=before), 2)
+
+    def test_completion_outside_window_never_fetches_or_appends(self):
+        rows = [score()]
+        u = test_universe(rows)
+        self.run_with(self.market_for("AAPL"), scores=rows, universe=u)
+        day = NOW.date()
+        self.assertEqual(closing_deadline(day).isoformat(), "2026-12-08T05:00:00+00:00")
+        before = self.path.read_bytes()
+        stop = closing_deadline(day)
+        out = closing_run(self.path, stop, lambda _: self.fail("outside window queried prices"),
+                          run_id="expired", scores=rows, universe=u)
+        self.assertEqual(out["status"], "ATLANDI")
+        self.assertEqual(self.path.read_bytes(), before)
+        when = stop - timedelta(seconds=1)
+        with self.assertRaisesRegex(ValueError, "current-session"):
+            closing_run(self.path, when, lambda _: self.market_for("SPY", when=when),
+                        run_id="published_late", scores=rows, universe=u)
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_completion_rejects_changed_frozen_manifest_before_fetching(self):
+        rows = [score()]
+        u = test_universe(rows)
+        self.run_with(self.market_for("AAPL"), scores=rows, universe=u)
+        before = self.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "original frozen session manifest"):
+            closing_run(self.path, NOW + timedelta(minutes=30), lambda _: self.fail("changed manifest queried"),
+                        run_id="bad", scores=rows, universe={**u, "manifest_sha256": "f" * 64})
         self.assertEqual(self.path.read_bytes(), before)
 
     def test_decision_rejects_very_low_confidence_unverified_buy_and_bad_horizon(self):

@@ -4,9 +4,12 @@ import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from equity_research.forward_closing import OBSERVATION_BASIS, iso_day, read, utc
+from equity_research.forward_closing import (
+    MARKET_SOURCES, OBSERVATION_BASIS, PENDING_PRICE_RULE, close_for, closing_deadline,
+    closing_session_state, iso_day, read, utc,
+)
 from equity_research.forward_score_policy import KNOWN_FLAG, VERSION as SCORE_VERSION
-from equity_research.forward_universe import ENTRY_KEY, VERSION_KEY
+from equity_research.forward_universe import ENTRY_KEY, EVIDENCE_DATE_KEY, VERSION_KEY
 
 
 def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_telemetry=False):
@@ -15,7 +18,9 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
     rows, current = read(journal)
     if not current.startswith(append_prefix):
         raise ValueError("journal prefix changed")
-    fresh = rows[len(append_prefix.splitlines()):]
+    prefix_count = len(append_prefix.splitlines())
+    fresh = rows[prefix_count:]
+    is_completion = proof.get("event_type") == "closing_completion"
     matches = [row for row in fresh if row.get("run_id") == proof.get("run_id")
                and row.get("session") == proof.get("session")]
     if not matches or len(matches) != len(fresh) or any(row.get("investment_order") is True for row in matches):
@@ -23,9 +28,17 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
     for k, count, hashes in (("shadow_prediction", "new_shadow_count", "shadow_hashes"),
                              ("score_snapshot", "score_snapshot_count", "snapshot_hashes")):
         actual = [row["hash"] for row in matches if row["kind"] == k]
-        if not actual or actual != proof.get(hashes) or len(actual) != proof.get(count):
+        expected_empty = is_completion and k == "score_snapshot"
+        if (bool(actual) == expected_empty or actual != proof.get(hashes) or len(actual) != proof.get(count)):
             raise ValueError(f"no matching new journal evidence: {k}")
-    shadows = [row for row in matches if row["kind"] == "shadow_prediction"]
+    new_shadows = [row for row in matches if row["kind"] == "shadow_prediction"]
+    marker_type = "closing_completion" if is_completion else "closing_run"
+    markers = [row for row in matches if row["kind"] == marker_type]
+    if is_completion:
+        previous = _verify_completion_context(rows[:prefix_count], fresh, proof, markers, new_shadows, dry_run)
+        shadows = list(previous.values()) + new_shadows
+    else:
+        shadows = new_shadows
     targets = proof.get("shadow_universe_symbols")
     seen = [row.get("symbol") for row in shadows]
     if (not isinstance(targets, list) or not targets or
@@ -43,10 +56,10 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
         if (dry_run or not isinstance(sources, dict) or
                 sources != {r["symbol"]: r.get("source") for r in shadows}):
             raise ValueError("market provider source map disagrees with sealed predictions")
-        if (not isinstance(counts, dict) or set(counts) != {"yahoo_chart_daily", "stooq_daily"}
+        if (not isinstance(counts, dict) or not counts or not set(counts) <= MARKET_SOURCES
                 or any(not isinstance(x, dict) or set(x) != {"429", "403"} or
                        any(type(v) is not int or v < 0 for v in x.values()) for x in counts.values())
-                or any(v not in counts for v in sources.values())):
+                or any(r.get("source") not in counts for r in new_shadows)):
             raise ValueError("market provider HTTP telemetry malformed")
     try:
         pct = Decimal(str(proof.get("shadow_coverage_pct")))
@@ -56,7 +69,6 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
     if (not pct.is_finite() or abs(pct - expected) > Decimal("0.01") or
             proof["status"] != ("KISMİ" if len(seen) * 10 < len(targets) * 9 else "BAŞARILI")):
         raise ValueError("coverage percentage or threshold status disagrees with durable records")
-    markers = [row for row in matches if row["kind"] == "closing_run"]
     if require_market_telemetry and (len(markers) != 1 or any(
             proof.get(key) != markers[0].get(key) for key in
             ("market_source_by_symbol", "market_provider_http_counts", "market_yahoo_retry_not_before_utc", "market_price_basis_by_symbol"))):
@@ -64,14 +76,16 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
     if require_market_telemetry:
         bases = proof.get("market_price_basis_by_symbol")
         if (not isinstance(bases, dict)
-                or bases != {r["symbol"]: r.get("observation_close_basis") for r in shadows}
-                or any(bases.get(r["symbol"]) != OBSERVATION_BASIS[r["source"]] for r in shadows)):
+                or bases != {r["symbol"]: r.get("observation_close_basis") for r in shadows
+                             if "observation_close_basis" in r}
+                or any(not bases.get(r["symbol"]) or bases[r["symbol"]] != OBSERVATION_BASIS.get(r["source"])
+                       for r in new_shadows)):
             raise ValueError("market price basis disagrees with sealed predictions")
         if "market_yahoo_retry_not_before_utc" not in proof or "market_yahoo_retry_not_before_utc" not in markers[0]:
             raise ValueError("market provider cooldown telemetry is missing")
         if proof["market_yahoo_retry_not_before_utc"] is not None:
             utc(proof["market_yahoo_retry_not_before_utc"])
-    if VERSION_KEY in proof or any(VERSION_KEY in row for row in matches):
+    if not is_completion and (VERSION_KEY in proof or any(VERSION_KEY in row for row in matches)):
         version = proof.get(VERSION_KEY)
         if (type(version) is not int or version < 1 or len(markers) != 1 or
                 markers[0].get(VERSION_KEY) != version or
@@ -111,8 +125,76 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
         raise ValueError("journal head hash mismatch")
     if sum(row["kind"] == "decision" for row in matches) != proof.get("decision_count"):
         raise ValueError("decision count disagrees with durable records")
+    if not dry_run and proof.get("event_type") == "closing_run":
+        missing = sorted(set(targets) - set(seen))
+        if (len(markers) != 1 or fresh[-1] != markers[0]
+                or any(r["kind"] not in {"shadow_prediction", "score_snapshot", "decision"} for r in fresh[:-1])
+                or proof.get("missing_shadow_symbols") != missing
+                or proof.get("missing_shadow_count") != len(missing)
+                or proof.get("session_complete") is not (not missing)
+                or proof.get("session_completed_run_id") != (None if missing else proof.get("run_id"))
+                or any(markers[0].get(key) != proof.get(key) for key in
+                       ("event_type", "shadow_universe_symbols", "missing_shadow_count",
+                        "session_complete", "session_completed_run_id"))):
+            raise ValueError("initial closing completeness disagrees with durable records")
     return len(fresh)
 
+
+
+def _verify_completion_context(prior, fresh, proof, markers, new_shadows, dry_run):
+    if (dry_run or len(markers) != 1 or fresh[-1] != markers[0]
+            or any(r["kind"] != "shadow_prediction" for r in fresh[:-1])
+            or proof["decision_count"] != 0 or proof["score_snapshot_count"] != 0
+            or proof.get("score_snapshot_hashes") != []):
+        raise ValueError("completion must append only new shadows and one closing_completion marker")
+    marker = markers[0]
+    state = closing_session_state(prior, proof["session"])
+    if state is None:
+        raise ValueError("completion absent initial closing")
+    initial, latest, targets, snapshots, original_shadows = state
+    day = iso_day(proof["session"], "closing session")
+    publish = utc(proof["published_at_utc"])
+    close = close_for(day)
+    if close is None or not max(close, utc(latest["published_at_utc"])) < publish < closing_deadline(day):
+        raise ValueError("completion publication outside the same-session window")
+    added = [r["symbol"] for r in new_shadows]
+    if len(set(added)) != len(added) or not set(added) <= set(targets) - original_shadows.keys():
+        raise ValueError("completion attempted original or out-of-universe observations")
+    if any(r.get("run_id") == proof.get("run_id") for r in prior):
+        raise ValueError("completion reused a prior run identifier")
+    frozen = {r["symbol"]: r for r in snapshots}
+    for row in new_shadows:
+        if (row.get("published_at_utc") != proof["published_at_utc"]
+                or row.get("entry_rule") != PENDING_PRICE_RULE or row.get("entry_price_status") != "pending"
+                or row.get("investment_order") is not False or row.get(VERSION_KEY) != initial.get(VERSION_KEY)
+                or iso_day(row.get(ENTRY_KEY), "completion universe entry") > day
+                or (row["symbol"] in frozen and any(row.get(key) != frozen[row["symbol"]].get(key)
+                                                    for key in (ENTRY_KEY, EVIDENCE_DATE_KEY)))):
+            raise ValueError("completion time, entry rule or frozen membership is not sealed")
+    missing = sorted(set(targets) - set(added) - original_shadows.keys())
+    expected = {
+        "shadow_universe_symbols": targets, "initial_run_id": initial["run_id"], "initial_closing_hash": initial["hash"],
+        "previous_closing_hash": latest["hash"], "completion_run_id": proof["run_id"],
+        "prior_observed_shadow_count": len(original_shadows),
+        "missing_shadow_symbols": missing, "missing_shadow_count": len(missing), "session_complete": not missing,
+        "session_completed_run_id": None if missing else proof["run_id"],
+        "new_undecided_count": sum(r.get("direction") == "kararsiz" for r in new_shadows), VERSION_KEY: initial.get(VERSION_KEY),
+        "evren_manifest_sha256": initial.get("evren_manifest_sha256"), "regular_close_utc": close.isoformat(),
+    }
+    if (any(marker.get(k) != value or proof.get(k) != value for k, value in expected.items())
+            or any(proof.get(k) != marker.get(k) for k in ("status", "published_at_utc", "data_sha256",
+                       "observed_shadow_count", "target_shadow_count", "shadow_coverage_pct", "undecided_count",
+                       "new_shadow_count", "score_snapshot_count", "decision_count"))):
+        raise ValueError("completion does not bind the initial and cumulative sealed closing state")
+    if "market_provider_http_counts" in proof:
+        sources = {r["symbol"]: r["source"] for r in new_shadows}
+        bases = {r["symbol"]: r["observation_close_basis"] for r in new_shadows if "observation_close_basis" in r}
+        if (proof.get("attempt_market_source_by_symbol") != sources
+                or marker.get("attempt_market_source_by_symbol") != sources
+                or proof.get("attempt_market_price_basis_by_symbol") != bases
+                or marker.get("attempt_market_price_basis_by_symbol") != bases):
+            raise ValueError("completion attempt sources do not match new sealed observations")
+    return original_shadows
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)

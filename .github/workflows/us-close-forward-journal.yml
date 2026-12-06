@@ -137,7 +137,7 @@ jobs:
         run: |
           set -euo pipefail
           session="$(TZ=America/New_York date +%F)"
-          if jq -se --arg session "$session" 'any(.[]; .kind=="closing_run" and .session==$session)' \
+          if jq -se --arg session "$session" 'any(.[]; (.kind=="closing_run" or .kind=="closing_completion") and .session==$session and (.target_shadow_count // 0)>0 and .observed_shadow_count==.target_shadow_count)' \
             "$RUNNER_TEMP/prior.jsonl" >/dev/null; then
             exit 0
           fi
@@ -296,7 +296,14 @@ jobs:
             if [ "$(jq -r '.decision_input_missing // false' close-proof.json)" = true ]; then
               echo 'Karar girişi yok.' >> "$GITHUB_STEP_SUMMARY"
             fi
-            jq -r 'select(.target_shadow_count > 0) | "Gözlem/hedef: \(.observed_shadow_count)/\(.target_shadow_count) (%\(.shadow_coverage_pct)) · \(.status)"' close-proof.json >> "$GITHUB_STEP_SUMMARY"
+            jq -r 'select(.target_shadow_count > 0) |
+              "Seans: \(.session) · Gözlem/hedef: \(.observed_shadow_count)/\(.target_shadow_count) (%\(.shadow_coverage_pct)) · \(.status) · Eksik: \(.missing_shadow_symbols | length)"' close-proof.json >> "$GITHUB_STEP_SUMMARY"
+            jq -r 'select(.event_type=="closing_completion") |
+              "Tamamlama koşusu: \(.completion_run_id // .run_id) · İlk koşu: \(.initial_run_id) · Yeni gölge: \(.new_shadow_count) · Tüm semboller tamamlandı: \(.session_complete)"' close-proof.json >> "$GITHUB_STEP_SUMMARY"
+            jq -r 'select(.market_source_by_symbol | type=="object") |
+              "Biriken kaynak dağılımı: \(.market_source_by_symbol | to_entries | group_by(.value) | map({key:.[0].value,value:length}) | from_entries)"' close-proof.json >> "$GITHUB_STEP_SUMMARY"
+            jq -r 'select(.market_provider_http_counts | type=="object") |
+              "Bu denemenin sağlayıcı HTTP sayaçları: \(.market_provider_http_counts)"' close-proof.json >> "$GITHUB_STEP_SUMMARY"
             if [ "$(jq -r '.score_input_stale // false' close-proof.json)" = true ]; then
               echo 'ESKİ PUAN GİRDİSİ: anlık görüntüler uyarı etiketiyle kaydedildi.' >> "$GITHUB_STEP_SUMMARY"
             fi
