@@ -21,7 +21,7 @@ from equity_research.forward_review_selection import restrict_review_intake, sel
 from equity_research.forward_cycle_overlay import load as load_cycle_overlay
 from equity_research.forward_score_policy import load as load_score_policy
 from equity_research.forward_universe import fixture as fixture_universe, load as load_universe
-from equity_research.forward_closing import closing_run, utc, NY
+from equity_research.forward_closing import closing_deadline, closing_run, utc, NY
 
 
 def fetch_market_observation(symbol, session, timeout=12):
@@ -201,7 +201,13 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
     def report(symbols):
         if dry_run and market is None:
             raise ValueError("offline dry run requires an explicit synthetic market source")
-        last.update(collect(now, symbols) if market is None else market(now))
+        if market is None:
+            remaining = (closing_deadline(now.astimezone(NY).date()) - now).total_seconds()
+            # Leave room for a bounded in-flight GET and proof publication. A
+            # backup started near the deadline may not keep scanning past it.
+            last.update(collect(now, symbols, total_budget=max(0, min(31 * 60, remaining - 15))))
+        else:
+            last.update(market(now))
         return last
     try:
         result = closing_run(journal, now, report, decisions=decisions, run_id=run_id, scores=scores,
@@ -221,10 +227,10 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
         from equity_research.forward_closing import read
         included = set(result.get("shadow_hashes", []))
         shadows = [r for r in read(journal)[0] if r["hash"] in included] if included else []
-        result["market_source_by_symbol"] = {r["symbol"]: r["source"] for r in shadows}
-        result["market_price_basis_by_symbol"] = {
+        result.setdefault("market_source_by_symbol", {r["symbol"]: r["source"] for r in shadows})
+        result.setdefault("market_price_basis_by_symbol", {
             r["symbol"]: r["observation_close_basis"] for r in shadows if "observation_close_basis" in r
-        }
+        })
     return result
 
 
