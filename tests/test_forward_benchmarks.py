@@ -74,18 +74,21 @@ class ForwardBenchmarkTests(unittest.TestCase):
 
     def test_unverified_membership_is_excluded_from_quintile_and_random_pool(self):
         rows = snapshots()
-        rows[4].pop(VERSION_KEY)
-        rows[5][ENTRY_KEY] = "2027-01-05"
+        outside = dict(rows[0], symbol="GGG", hash="outside", issuer_id="0000000010")
+        outside.pop(VERSION_KEY)
+        late = dict(rows[1], symbol="HHH", hash="late-universe", issuer_id="0000000011")
+        late[ENTRY_KEY] = "2027-01-05"
+        rows.extend([outside, late])
         result = report(rows, CUTOFF, evidence())
         chosen = {row["symbol"]: row for row in result["results"] if row["horizon_sessions"] == 21}
-        self.assertEqual(chosen["EEE"]["independence_status"], "universe_version_missing_diagnostic_only")
-        self.assertEqual(chosen["FFF"]["independence_status"], "outside_verified_cohort_universe_diagnostic_only")
-        self.assertEqual(result["etkin_ornek_sayisi"]["21"]["score_snapshot"]["eligible"], 4)
-        self.assertEqual(sum(row["population"] for row in result["score_quintiles"][0]["quintiles"]), 4)
+        self.assertEqual(chosen["GGG"]["independence_status"], "universe_version_missing_diagnostic_only")
+        self.assertEqual(chosen["HHH"]["independence_status"], "outside_verified_cohort_universe_diagnostic_only")
+        self.assertEqual(result["etkin_ornek_sayisi"]["21"]["score_snapshot"]["eligible"], 5)
+        self.assertEqual(sum(row["population"] for row in result["score_quintiles"][0]["quintiles"]), 5)
         # Unverified members' prices do not affect random comparison.
         prices = evidence()
-        prices["symbols"].pop("EEE")
-        prices["symbols"].pop("FFF")
+        prices["symbols"]["GGG"] = prices["symbols"]["EEE"]
+        prices["symbols"]["HHH"] = prices["symbols"]["FFF"]
         no_invalid_prices = report(rows, CUTOFF, prices)
         scored = lambda r: next(x["excess_vs_random"] for x in r["results"]
                                if x["symbol"] == "AAA" and x["horizon_sessions"] == 21)
