@@ -1,0 +1,88 @@
+{
+  "schema": "us-forward-theme-review-queue-v1",
+  "first_documented_at": "2026-12-06T05:51:45Z",
+  "legacy_classification_commit": "bbd3a83",
+  "scope": "secondary_descriptive_comparison_only",
+  "members": [
+    {
+      "issuer_id": "0001736297",
+      "symbol": "ALAB"
+    },
+    {
+      "issuer_id": "0001807794",
+      "symbol": "CRDO"
+    },
+    {
+      "issuer_id": "0000723125",
+      "symbol": "MU"
+    },
+    {
+      "issuer_id": "0000914475",
+      "symbol": "NBIX"
+    },
+    {
+      "issuer_id": "0001321655",
+      "symbol": "PLTR"
+    },
+    {
+      "issuer_id": "0001713445",
+      "symbol": "RDDT"
+    },
+    {
+      "issuer_id": "0001802665",
+      "symbol": "HRMY"
+    },
+    {
+      "issuer_id": "0001326801",
+      "symbol": "META"
+    },
+    {
+      "issuer_id": "0002023554",
+      "symbol": "SNDK"
+    },
+    {
+      "issuer_id": "0001082554",
+      "symbol": "UTHR"
+    },
+    {
+      "issuer_id": "0001730168",
+      "symbol": "AVGO"
+    },
+    {
+      "issuer_id": "0000106040",
+      "symbol": "WDC"
+    },
+    {
+      "issuer_id": "0000820313",
+      "symbol": "APH"
+    },
+    {
+      "issuer_id": "0001048477",
+      "symbol": "BMRN"
+    },
+    {
+      "issuer_id": "0001559865",
+      "symbol": "EVTC"
+    },
+    {
+      "issuer_id": "0000939767",
+      "symbol": "EXEL"
+    },
+    {
+      "issuer_id": "0000896878",
+      "symbol": "INTU"
+    },
+    {
+      "issuer_id": "0000319201",
+      "symbol": "KLAC"
+    },
+    {
+      "issuer_id": "0001137789",
+      "symbol": "STX"
+    },
+    {
+      "issuer_id": "0000875320",
+      "symbol": "VRTX"
+    }
+  ]
+}
