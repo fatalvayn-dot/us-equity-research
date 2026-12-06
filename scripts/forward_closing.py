@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 
 from scripts import market_radar_pilot as pilot
 from scripts.forward_score_input import load_score_input
+from equity_research.forward_score_policy import load as load_score_policy
 from equity_research.forward_universe import fixture as fixture_universe, load as load_universe
 from equity_research.forward_closing import closing_run, utc, NY
 
@@ -137,7 +138,7 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
             "forecasts": list(forecasts.values()), "pending_symbols": pending}
 
 
-def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None):
+def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None):
     now = utc(now)
     last = {}
     def report(symbols):
@@ -147,7 +148,7 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
         return last
     try:
         result = closing_run(journal, now, report, decisions=decisions, run_id=run_id, scores=scores,
-                             manual_reviews=manual_reviews, dry_run=dry_run, score_metadata=score_metadata, universe=universe)
+                             manual_reviews=manual_reviews, dry_run=dry_run, score_metadata=score_metadata, universe=universe, score_policy=score_policy)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc),
                   "session": now.astimezone(NY).date().isoformat(), "new_shadow_count": 0,
@@ -180,6 +181,8 @@ def main():
     parser.add_argument("--score-input", type=Path, help="Already validated scored US roster; default is checksummed v3 evidence")
     parser.add_argument("--universe-history", type=Path,
                         default=Path("data/analyst/us-forward-universe-history.json"))
+    parser.add_argument("--score-policy", type=Path, help="Verified V1 known-differences sidecar (live only)")
+    parser.add_argument("--score-release", type=Path, help="Verified later V2 freeze and prior acceptance proof (live only)")
     parser.add_argument("--decisions", type=Path, help="Optional current reviewed decision evidence; never synthesized")
     parser.add_argument("--manual-reviews", type=Path, help="Optional actual completed and approved top-20 review records")
     parser.add_argument("--decision-output", type=Path, help="Write reviewed decision file only if validated approved inputs yield records")
@@ -189,7 +192,7 @@ def main():
     dry = bool(args.dry_run_report)
     if dry != bool(args.dry_run_clock) or (dry and not args.score_input):
         parser.error("dry run requires fixture, clock, and explicitly supplied fixture score input")
-    if dry and (args.decisions or args.manual_reviews or args.decision_output or args.journal.exists()
+    if dry and (args.decisions or args.manual_reviews or args.decision_output or args.score_policy or args.score_release or args.journal.exists()
                 or not args.journal.name.startswith("dry-run-") or not args.out.name.startswith("dry-run-")):
         parser.error("dry run requires an isolated new dry-run journal/proof and cannot consume or emit decisions")
     now = utc(args.dry_run_clock) if dry else datetime.now(timezone.utc)
@@ -207,8 +210,10 @@ def main():
         scores = score_input.pop("scores")
         universe = (fixture_universe(scores, at=now) if dry else
                     load_universe(args.universe_history, score_input.get("manifest_sha256"), scores, at=now))
+        policy = (load_score_policy(args.score_policy, args.score_release, manifest_sha=score_input.get("manifest_sha256"),
+                                    roster=scores, now=now) if args.score_policy else None)
         result = execute(args.journal, now, args.run_id, scores=scores, decisions=decisions,
-                         manual_reviews=manual, market=market, dry_run=dry, score_metadata=score_input, universe=universe)
+                         manual_reviews=manual, market=market, dry_run=dry, score_metadata=score_input, universe=universe, score_policy=policy)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc), "session": session, "new_shadow_count": 0,
                   "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],
