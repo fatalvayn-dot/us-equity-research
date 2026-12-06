@@ -42,9 +42,12 @@ class SecCompanyFacts:
         if not isinstance(payload, dict):
             raise ProviderFailure(Status.INVALID_DATA)
         observed_cik = payload.get("cik")
-        # SEC responses may encode this exact identity as a zero-padded string.
-        # Do not coerce irregular strings or modify the original source bytes.
-        if type(observed_cik) is str and re.fullmatch(r"[0-9]{10}", observed_cik):
+        # Official SEC responses use two observed string encodings: exact
+        # ten-digit padding or the exact decimal form without padding.
+        # No coercion of partial padding, spaces, signs or non-ASCII digits.
+        if type(observed_cik) is str and (
+                re.fullmatch(r"[0-9]{10}", observed_cik)
+                or observed_cik == str(int(cik))):
             observed_cik = int(observed_cik)
         if type(observed_cik) is not int:
             raise ProviderFailure(Status.INVALID_DATA)
