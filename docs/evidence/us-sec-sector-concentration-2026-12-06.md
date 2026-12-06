@@ -7,7 +7,7 @@ Yalnız izleme konumundaki çok düşük güvenli şirketler sıralanan dilimler
 
 Sınıflandırma: **666/666** · puan dosyası parmak izi `975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be` · yan dosya parmak izi `0c35aa0c5195d89e92e5722377971487fb91f519c91ffb91901b1a8a44fa6733`.
 
-| Araştırma sektörü | Puan sırası ilk 20 | Puan sırası ilk %30 | Tüm puanlı evren | Mevcut ilk 20 inceleme kuyruğu |
+| Araştırma sektörü | Puan sırası ilk 20 | Puan sırası ilk %30 | Tüm puanlı evren | B: Tema odaklı inceleme kuyruğu |
 |---|---:|---:|---:|---:|
 | communication_services | 1 | 4 | 10 | 2 |
 | consumer_discretionary | 0 | 5 | 56 | 0 |
@@ -26,4 +26,6 @@ Tema incelemesi:
 - Puan sırası ilk 20: teması belgeli 14; incelendi/eşleşme yok 6; doğrulanmayan 0.
 - Puan sırası ilk %30: teması belgeli 98; incelendi/eşleşme yok 67; doğrulanmayan 0.
 - Tüm puanlı evren: teması belgeli 334; incelendi/eşleşme yok 332; doğrulanmayan 0.
-- Mevcut ilk 20 inceleme kuyruğu: teması belgeli 20; incelendi/eşleşme yok 0; doğrulanmayan 0.
+- B: Tema odaklı inceleme kuyruğu: teması belgeli 20; incelendi/eşleşme yok 0; doğrulanmayan 0.
+
+Seçim izi, tarih, seçen ve üyeler: [A/B ayrımı](us-forward-review-selection-2026-12-06.md).

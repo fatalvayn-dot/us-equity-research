@@ -1,0 +1,91 @@
+{
+  "A": {
+    "label": "Puan sırası ilk 20",
+    "selection_rule": "Puan azalan; eşitlikte sembol ters alfabetik (mevcut rapor düzeni); çok düşük güven, sıralama dışı ve kesin eleme hariç; tema/kapsam kotası yok.",
+    "selection_date": "2026-12-06T10:18:44Z",
+    "selected_by": "Çırak",
+    "symbols": [
+      "ZM",
+      "WEC",
+      "RIGL",
+      "REGN",
+      "RDDT",
+      "PLTR",
+      "PEG",
+      "NVDA",
+      "NBIX",
+      "MU",
+      "MPWR",
+      "MLI",
+      "ISRG",
+      "INCY",
+      "FSLR",
+      "ES",
+      "EOG",
+      "DVN",
+      "CRDO",
+      "CF"
+    ],
+    "sector_counts": {
+      "communication_services": 1,
+      "energy": 2,
+      "health_care": 4,
+      "industrials": 2,
+      "information_technology": 6,
+      "materials": 2,
+      "utilities": 3
+    },
+    "documented_theme_count": 14,
+    "population": 20,
+    "documented_theme_ratio": 0.7
+  },
+  "B": {
+    "label": "Tema odaklı inceleme kuyruğu",
+    "selection_rule": "Arşivlenmiş Pass12 araştırma kuyruğu; P70 üstü, kapsam en az %70, orta/yüksek güven ve MPWR/SEZL risk bekletmesi, ardından manuel iş sırası. Geriye dönük olarak tema odaklı ek kıyas; tema, belgelenmiş ilk seçim filtresi değildi.",
+    "selection_date": "2026-12-06T05:51:45Z",
+    "selected_by": "Çırak",
+    "symbols": [
+      "ALAB",
+      "CRDO",
+      "MU",
+      "NBIX",
+      "PLTR",
+      "RDDT",
+      "HRMY",
+      "META",
+      "SNDK",
+      "UTHR",
+      "AVGO",
+      "WDC",
+      "APH",
+      "BMRN",
+      "EVTC",
+      "EXEL",
+      "INTU",
+      "KLAC",
+      "STX",
+      "VRTX"
+    ],
+    "sector_counts": {
+      "communication_services": 2,
+      "financials": 1,
+      "health_care": 6,
+      "information_technology": 11
+    },
+    "documented_theme_count": 20,
+    "population": 20,
+    "documented_theme_ratio": 1.0
+  },
+  "overlap": [
+    "CRDO",
+    "MU",
+    "NBIX",
+    "PLTR",
+    "RDDT"
+  ],
+  "cohort_scope": "Puanlı evren; A ve B üyeliği kohort filtresi değildir.",
+  "decision_review_priority": "A",
+  "B_is_secondary_descriptive_only": true,
+  "score_input_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be",
+  "classification_score_input_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be"
+}
