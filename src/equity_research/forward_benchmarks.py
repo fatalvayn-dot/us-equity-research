@@ -8,6 +8,7 @@ import re
 from . import forward_closing
 
 from .forward_closing import HORIZONS, NY, PENDING_PRICE_RULE, close_for, digest, utc
+from .forward_universe import ENTRY_KEY, VERSION_KEY
 from .shadow_signal_maturity import evaluate_adjusted_shadow
 from .forward_weight_gate import calendar_mature, first_maturity_schedule, weight_report
 
@@ -169,6 +170,15 @@ def validated_identity(row):
             return issuer, "outside_monthly_intake_diagnostic_only"
     except (KeyError, TypeError, ValueError):
         return None, "cohort_or_score_date_missing_or_invalid"
+    version = row.get(VERSION_KEY)
+    if type(version) is not int or version < 1:
+        return issuer, "universe_version_missing_diagnostic_only"
+    try:
+        entry_date = date.fromisoformat(row[ENTRY_KEY])
+        if entry_date.isoformat() != row[ENTRY_KEY] or entry_date > cohort:
+            return issuer, "outside_verified_cohort_universe_diagnostic_only"
+    except (KeyError, TypeError, ValueError):
+        return issuer, "universe_entry_date_missing_diagnostic_only"
     return issuer, None
 
 
@@ -206,7 +216,9 @@ def report(rows, as_of, evidence=None):
     groups, calendars, evaluated = defaultdict(list), {}, {}
     for row, horizon in events:
         day = date.fromisoformat(row["session"])
-        key = (row["session"], row["published_at_utc"], horizon)
+        version = row.get(VERSION_KEY)
+        version = version if type(version) is int and version > 0 else 0
+        key = (row["session"], row["published_at_utc"], horizon, version)
         groups[key].append(row)
         if day not in calendars:
             end = min(as_of.astimezone(NY).date(), day + timedelta(days=225))
@@ -220,7 +232,7 @@ def report(rows, as_of, evidence=None):
             for k in ("score_snapshot", "decision")}
         for h in HORIZONS
     }
-    for (session, published, horizon), group in sorted(groups.items()):
+    for (session, published, horizon, version), group in sorted(groups.items()):
         calendar = calendars[date.fromisoformat(session)]
         frozen_pool = {}
         for r in sorted(group, key=lambda row: (row["symbol"], row["hash"])):
@@ -250,7 +262,8 @@ def report(rows, as_of, evidence=None):
             m = at(row["symbol"])
             event = {"event_hash": row["hash"], "kind": row["kind"], "symbol": row["symbol"],
                      "issuer_id": issuer, "kohort_tarihi": row.get("kohort_tarihi"),
-                     "puan_hesap_tarihi": row.get("puan_hesap_tarihi"),
+                     "puan_hesap_tarihi": row.get("puan_hesap_tarihi"), VERSION_KEY: row.get(VERSION_KEY),
+                     ENTRY_KEY: row.get(ENTRY_KEY),
                      "session": session, "horizon_sessions": horizon, "status": m["status"],
                      "independence_status": category, "admitted_to_independent_statistics": independent}
             if "return_value" in m:
@@ -276,7 +289,7 @@ def report(rows, as_of, evidence=None):
             gross = average([at(r["symbol"])["return_value"] for r in decisions])
             comparisons.append(dict(session=session, kohort_tarihi=decisions[0]["kohort_tarihi"],
                                     horizon_sessions=horizon, decision_size=len(decisions),
-                                    cohort_size=len(pool),
+                                    cohort_size=len(pool), **{VERSION_KEY: version},
                                     **compare(gross, spy["return_value"], draw_benchmark(pool, len(decisions)))))
 
         rankable = [r for r in admitted if r["kind"] == "score_snapshot"]
@@ -295,7 +308,7 @@ def report(rows, as_of, evidence=None):
             spread = (str(Decimal(values[-1]["mean_net_return"]) - Decimal(values[0]["mean_net_return"]))
                       if all(x["mean_net_return"] is not None for x in values) else None)
             quintile_reports.append({"session": session, "kohort_tarihi": rankable[0]["kohort_tarihi"],
-                                     "horizon_sessions": horizon, "quintiles": values,
+                                     "horizon_sessions": horizon, VERSION_KEY: version, "quintiles": values,
                                      "top_minus_bottom_net_return": spread})
 
     priced = sum("net_return" in x for x in results)

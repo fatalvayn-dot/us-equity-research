@@ -265,6 +265,21 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertEqual(self.run_with(universe=test_universe([score()], dry=True))["status"], "BAŞARISIZ")
         self.assertFalse(self.path.exists())
 
+    def test_score_refresh_retains_universe_version_and_membership_date(self):
+        history = {"schema": SCHEMA, "versions": [
+            {"version": 1, "effective_at": "2026-12-05T20:03:10+00:00",
+             "manifest_sha256": "a"*64, "reason": "first", "evidence": "proof",
+             "added": [["AAPL", "0000320193"], ["SPY", None]], "removed": [],
+             "manifest_refreshes": [{"effective_at": "2026-12-06T20:03:10+00:00",
+                 "manifest_sha256": "b"*64, "reason": "new scores", "evidence": "proof"}]}]}
+        result = from_history(history, "b"*64, [score()], at=NOW)
+        self.assertEqual(result["version"], 1)
+        self.assertEqual(result["members"]["AAPL"][ENTRY_KEY], "2026-12-05")
+        with self.assertRaisesRegex(ValueError, "exact score manifest"):
+            from_history(history, "a"*64, [score()], at=NOW)
+        with self.assertRaisesRegex(ValueError, "membership mismatches"):
+            from_history(history, "b"*64, [score(), score(symbol="MSFT", issuer_id="0000789019")], at=NOW)
+
     def test_production_adapter_retries_without_fetching_valid_symbol_again(self):
         attempts = []
         def fetch(symbol, session):
