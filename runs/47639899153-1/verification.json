@@ -1,0 +1,87 @@
+{
+  "status": "BAŞARILI",
+  "session": "2026-12-04",
+  "published_at_utc": "2026-12-04T23:00:05+00:00",
+  "calendar_source": "https://www.nyse.com/trade/hours-calendars",
+  "regular_close_utc": "2026-12-04T21:00:00+00:00",
+  "entry_rule": "first_regular_close_strictly_after_publication",
+  "data_sha256": "e3122d2a811467a38592420edf0013559138ca3be32907da69f61c570a8e5061",
+  "run_id": "47639899153-1",
+  "new_shadow_count": 3,
+  "shadow_hashes": [
+    "80a5961051541001f6caa83b7d1781934f5ac3cdfd7cd8465324ee3635a75951",
+    "dd1c23f97c5b2235fd90daf271edfa25e77c9017bc7f4cd04214d0dbb30c24f7",
+    "b561ba9f6dda1587ca963f883f3ec2c0ee6131ab504a9b9b247a28df3bd8e3be"
+  ],
+  "score_snapshot_count": 2,
+  "snapshot_hashes": [
+    "e903b30c82356ebd13edbc685b5072145a0f98104181408b74dcbc9c8b62b95b",
+    "0ba6553ed1499934a24a3b561f3b49c6b34c5cb05576815894b626550b9ea03b"
+  ],
+  "score_snapshot_hashes": [
+    "e903b30c82356ebd13edbc685b5072145a0f98104181408b74dcbc9c8b62b95b",
+    "0ba6553ed1499934a24a3b561f3b49c6b34c5cb05576815894b626550b9ea03b"
+  ],
+  "shadow_universe_symbols": [
+    "AAPL",
+    "MSFT",
+    "SPY"
+  ],
+  "missing_shadow_symbols": [],
+  "undecided_count": 3,
+  "decision_input_missing": true,
+  "decision_count": 0,
+  "journal_head": "a7abd7a0fbc6a4e73a26f0c3496e261b0d0ffddca112465c674697137b7992e7",
+  "mode": "dry_run",
+  "kohort_tarihi": "2026-12-01",
+  "kohort_uygun": false,
+  "observed_shadow_count": 3,
+  "target_shadow_count": 3,
+  "shadow_coverage_pct": 100.0,
+  "score_input_mode": "explicit_verified_score_input",
+  "score_input_generated_at": "2026-12-04T12:00:00+00:00",
+  "score_input_reference_at": "2026-12-04T12:00:00+00:00",
+  "score_input_model_version": "fixture-v3",
+  "score_input_stale": false,
+  "stale_score_count": 0,
+  "warnings": [],
+  "evren_sürümü": 1,
+  "evren_manifest_sha256": null,
+  "evren_değişikliği": {
+    "version": 1,
+    "effective_at": "2026-12-04T23:00:00+00:00",
+    "reason": "offline fixture",
+    "evidence": "offline fixture",
+    "added": [
+      {
+        "symbol": "AAPL",
+        "issuer_id": "0000320193",
+        "reason": "offline fixture"
+      },
+      {
+        "symbol": "MSFT",
+        "issuer_id": "0000789019",
+        "reason": "offline fixture"
+      },
+      {
+        "symbol": "SPY",
+        "issuer_id": null,
+        "reason": "offline fixture"
+      }
+    ],
+    "removed": []
+  },
+  "decision_feed_status": "no_approved_current_session_decisions",
+  "manual_review_feed_status": "no_approved_current_session_decisions",
+  "proof_sha256": "f251f4f7d5ade9fd9ad4ae34faa8563f366db3a6ed9fdb01f872ecdcee932ad8",
+  "journal_sha256": "80dd31f23febaa03d1e141f4e402d3c7b77e8f87add9a0a035ab8bbe7f2d01b9",
+  "workflow_permission_verified": true,
+  "persistence_verified": true,
+  "hash_chain_verified": true,
+  "live_ref_unchanged": true,
+  "dry_run_commit": "b0e22c0d58ad27ea903ba30a28da9ab3b791f836",
+  "validated_at_utc": "2026-12-06T10:43:12.488814+00:00",
+  "live_ref_before": null,
+  "live_ref_after": null,
+  "verified_events": 6
+}
