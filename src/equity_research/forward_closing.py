@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from equity_research.forward_universe import ENTRY_KEY, EVIDENCE_DATE_KEY, VERSION_KEY, event_metadata
+
 GENESIS = "0" * 64
 NY = ZoneInfo("America/New_York")
 FIRST_CLOSE_RUN = datetime(2026, 12, 7, 23, tzinfo=timezone.utc)
@@ -212,7 +214,9 @@ def _decision_rows(rows, score_map, timestamp, session, cohort):
             raise ValueError("duplicate reviewed decision and horizon")
         seen.add(key)
         prepared.append(dict(normalized, issuer_id=source["issuer_id"], kohort_tarihi=cohort,
-                             kohort_uygun=session == cohort, puan_hesap_tarihi=source["puan_hesap_tarihi"],
+                             kohort_uygun=session == cohort and source[ENTRY_KEY] <= cohort,
+                             puan_hesap_tarihi=source["puan_hesap_tarihi"],
+                             **{key: source[key] for key in (VERSION_KEY, ENTRY_KEY, EVIDENCE_DATE_KEY)},
                              stale_score=source["stale_score"], score_warnings=source["score_warnings"]))
     return prepared
 
@@ -224,7 +228,7 @@ def _empty(status, reason, **extra):
                      target_shadow_count=0, shadow_coverage_pct=0.0), **extra)
 
 
-def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None):
+def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None):
     now = utc(now)
     day = now.astimezone(NY).date()
     if now < FIRST_CLOSE_RUN and not dry_run:
@@ -249,6 +253,14 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     if not roster:
         return _empty("BAŞARISIZ", "dogrulanmis_puan_anlik_kaydi_yok", session=session)
     targets = sorted(set(roster) | {"SPY"})
+    if (not universe or bool(universe["synthetic"]) != bool(dry_run)
+            or utc(universe["effective_at"]) > now or set(universe["members"]) != set(targets)
+            or any(universe["members"][sym]["issuer_id"] != row["issuer_id"] for sym, row in roster.items())):
+        raise ValueError("current exact versioned universe is required for every closing write")
+    universe_proof = {VERSION_KEY: universe["version"], "evren_manifest_sha256": universe["manifest_sha256"],
+                      "evren_değişikliği": None if any(row["kind"] == "closing_run" and
+                         row.get(VERSION_KEY) == universe["version"] for row in prior) else universe["last_change"]}
+    memberships = {symbol: event_metadata(universe, symbol) for symbol in targets}
     report = get_report(tuple(targets))
     published = utc(report["generated_at_utc"])
     if (report.get("mode") != ("dry_run" if dry_run else "live_attempt") or published < now or published <= close
@@ -264,7 +276,8 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     if input_age is not None and input_age < timedelta():
         raise ValueError("score input provenance is after publication")
     input_stale = input_age is not None and input_age > timedelta(days=7)
-    for row in roster.values():
+    for symbol, row in roster.items():
+        row.update(memberships[symbol])
         score_day = iso_day(row["puan_hesap_tarihi"], "score calculation date")
         if score_day > day:
             raise ValueError("score calculation date is after publication")
@@ -277,6 +290,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
         "score_input_generated_at": input_generated, "score_input_reference_at": input_reference,
         "score_input_model_version": input_meta.get("model_version"), "score_input_stale": input_stale,
         "stale_score_count": stale_count, "warnings": [STALE_SCORE_WARNING] if stale_count else [],
+        **universe_proof,
     }
     rows = {}
     for item in report.get("forecasts", []):
@@ -296,6 +310,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
             "abstained": item["direction"] == "kararsiz", "benchmark": symbol == "SPY",
             "method": text(item.get("method")), "observation_close": number(item.get("close"), positive=True),
             "history_sha256": history_digest,
+            **memberships[symbol],
         }
     decision_input_missing = not (decisions or manual_reviews)
     if not rows:
@@ -312,6 +327,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     decisions = _decision_rows([*decisions, *approved], roster, timestamp, session, cohort)
     run_id = text(run_id)
     data_sha = digest({"session": session, "observations": rows, "scores": roster,
+                       "universe": universe_proof,
                        "decisions": [{k: v for k, v in row.items() if k != "published_at_utc"} for row in decisions]})
     event_common = {"run_id": run_id, "data_sha256": data_sha}
     pending_entry = dict(published_at_utc=timestamp, session=session, entry_rule=PENDING_PRICE_RULE,
@@ -320,7 +336,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
                     decision_weight=0, **pending_entry) for _, row in sorted(rows.items())]
     snapshots = [dict(row, kind="score_snapshot", horizons_sessions=list(HORIZONS), decision_label=None,
                       target_price=None, research_hypothesis=True, kohort_tarihi=cohort,
-                      kohort_uygun=session == cohort, **pending_entry)
+                      kohort_uygun=session == cohort and row[ENTRY_KEY] <= cohort, **pending_entry)
                  for _, row in sorted(roster.items())]
     missing = sorted(set(targets) - rows.keys())
     undecided_count = sum(row["abstained"] for row in rows.values())
@@ -359,7 +375,8 @@ def append_correction(path, original_hash, replacement, *, recorded_at, reason):
     if correction_at <= utc(original["published_at_utc"]):
         raise ValueError("correction must be later than original publication")
     normalized = normalize_decision(replacement, original["published_at_utc"], original["session"])
-    for attr in ("issuer_id", "kohort_tarihi", "kohort_uygun", "puan_hesap_tarihi", "stale_score", "score_warnings"):
+    for attr in ("issuer_id", "kohort_tarihi", "kohort_uygun", "puan_hesap_tarihi", "stale_score", "score_warnings",
+                 VERSION_KEY, ENTRY_KEY, EVIDENCE_DATE_KEY):
         if attr in original:
             normalized[attr] = original[attr]
     if normalized["symbol"] != original["symbol"] or normalized["horizon_sessions"] != original["horizon_sessions"]:

@@ -3,6 +3,7 @@ import unittest
 
 from equity_research.forward_benchmarks import compare, draw_benchmark, frozen_calendar, report
 from equity_research.forward_closing import PENDING_PRICE_RULE
+from equity_research.forward_universe import ENTRY_KEY, VERSION_KEY
 from datetime import date
 
 PUBLISHED = "2027-01-04T21:00:00+00:00"
@@ -17,7 +18,8 @@ def snapshots():
                          session="2027-01-04", horizons_sessions=[21, 63, 126],
                          issuer_id=f"{i + 1:010d}", kohort_tarihi="2027-01-04", puan_hesap_tarihi="2027-01-03",
                          confidence="very_low" if symbol == "FFF" else "medium",
-                         published_at_utc=PUBLISHED, entry_rule=PENDING_PRICE_RULE))
+                         published_at_utc=PUBLISHED, entry_rule=PENDING_PRICE_RULE,
+                         **{VERSION_KEY:1, ENTRY_KEY:"2026-12-05"}))
     return rows
 
 
@@ -69,6 +71,28 @@ class ForwardBenchmarkTests(unittest.TestCase):
         self.assertEqual(result["evaluated_count"], 5)
         self.assertEqual(result["fully_compared"], 0)
         self.assertIsNone(result["score_quintiles"][0]["top_minus_bottom_net_return"])
+
+    def test_unverified_membership_is_excluded_from_quintile_and_random_pool(self):
+        rows = snapshots()
+        outside = dict(rows[0], symbol="GGG", hash="outside", issuer_id="0000000010")
+        outside.pop(VERSION_KEY)
+        late = dict(rows[1], symbol="HHH", hash="late-universe", issuer_id="0000000011")
+        late[ENTRY_KEY] = "2027-01-05"
+        rows.extend([outside, late])
+        result = report(rows, CUTOFF, evidence())
+        chosen = {row["symbol"]: row for row in result["results"] if row["horizon_sessions"] == 21}
+        self.assertEqual(chosen["GGG"]["independence_status"], "universe_version_missing_diagnostic_only")
+        self.assertEqual(chosen["HHH"]["independence_status"], "outside_verified_cohort_universe_diagnostic_only")
+        self.assertEqual(result["etkin_ornek_sayisi"]["21"]["score_snapshot"]["eligible"], 5)
+        self.assertEqual(sum(row["population"] for row in result["score_quintiles"][0]["quintiles"]), 5)
+        # Unverified members' prices do not affect random comparison.
+        prices = evidence()
+        prices["symbols"]["GGG"] = prices["symbols"]["EEE"]
+        prices["symbols"]["HHH"] = prices["symbols"]["FFF"]
+        no_invalid_prices = report(rows, CUTOFF, prices)
+        scored = lambda r: next(x["excess_vs_random"] for x in r["results"]
+                               if x["symbol"] == "AAA" and x["horizon_sessions"] == 21)
+        self.assertEqual(scored(result), scored(no_invalid_prices))
 
     def test_late_and_legacy_rows_are_diagnostics(self):
         original = snapshots()

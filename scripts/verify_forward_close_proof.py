@@ -4,7 +4,8 @@ import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from equity_research.forward_closing import read
+from equity_research.forward_closing import iso_day, read
+from equity_research.forward_universe import ENTRY_KEY, VERSION_KEY
 
 
 def verify(journal, proof, *, append_prefix=b"", dry_run=False):
@@ -42,6 +43,19 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False):
     if (not pct.is_finite() or abs(pct - expected) > Decimal("0.01") or
             proof["status"] != ("KISMİ" if len(seen) * 10 < len(targets) * 9 else "BAŞARILI")):
         raise ValueError("coverage percentage or threshold status disagrees with durable records")
+    markers = [row for row in matches if row["kind"] == "closing_run"]
+    if VERSION_KEY in proof or any(VERSION_KEY in row for row in matches):
+        version = proof.get(VERSION_KEY)
+        if (type(version) is not int or version < 1 or len(markers) != 1 or
+                markers[0].get(VERSION_KEY) != version or
+                markers[0].get("evren_manifest_sha256") != proof.get("evren_manifest_sha256")):
+            raise ValueError("closing universe version disagrees with durable marker")
+        snapshots = [row for row in matches if row["kind"] == "score_snapshot"]
+        session = iso_day(proof["session"], "closing session")
+        if (len(snapshots) != len(targets)-1 or {row.get("symbol") for row in snapshots} != set(targets)-{"SPY"} or
+                any(row.get(VERSION_KEY) != version or iso_day(row.get(ENTRY_KEY), "universe entry") > session
+                    for row in snapshots + shadows)):
+            raise ValueError("version-date membership is missing or inconsistent")
     if any(type(row.get("decision_weight")) is not int or row["decision_weight"] != 0 for row in shadows):
         raise ValueError("shadow weight must remain zero")
     if sum(row.get("direction") == "kararsiz" for row in shadows) != proof.get("undecided_count"):

@@ -84,7 +84,8 @@ def _project(root=ROOT):
 def load_score_input(path=None, *, root=ROOT):
     if path is None:
         return _project(root)
-    payload = json.loads(Path(path).read_bytes())
+    raw = Path(path).read_bytes()
+    payload = json.loads(raw)
     if payload["schema"] != SCORE_INPUT_SCHEMA or not isinstance(payload["scores"], list):
         raise ValueError("unrecognized verified score file")
     generated = utc(text(payload.get("generated_at")))
@@ -99,7 +100,7 @@ def load_score_input(path=None, *, root=ROOT):
         verified.append(row)
     return {"schema": SCORE_INPUT_SCHEMA, "mode": "explicit_verified_score_input",
             "generated_at": generated.isoformat(), "reference_at": generated.isoformat(),
-            "model_version": model, "scores": verified}
+            "model_version": model, "manifest_sha256": sha256(raw).hexdigest(), "scores": verified}
 
 
 def load_scores(path=None, *, root=ROOT):
