@@ -14,6 +14,7 @@ from .prices import PriceFailure, parse_price, price_url, PRICE_TTL
 from .providers import ProviderFailure, Status
 from .sec import DIRECTORY_URL
 from .submissions import parse_submissions, submissions_url
+from . import reviewed_multiclass as multiclass
 
 POLICY_VERSION = 'disclosed-share-indication-v1'
 SHARE_CONCEPT = 'dei:EntityCommonStockSharesOutstanding'
@@ -270,7 +271,7 @@ def verify_share_class(shares, metadata, filing, *, symbol, as_of):
 
 
 def indicative_valuation(*, price_response, identity, companyfacts, metadata, filing,
-                         financial_company, as_of, diagnostics=None, market_ttl=PRICE_TTL):
+                         financial_company, as_of, diagnostics=None, market_ttl=PRICE_TTL, reviewed_classes=False):
     """Price times *dated* disclosed shares. No corporate-action adjustment guessed.
 
     The resulting indication cannot feed scores until capital changes and the
@@ -294,10 +295,19 @@ def indicative_valuation(*, price_response, identity, companyfacts, metadata, fi
     price=parse_price(price_response,identity,cik=cik,symbol=symbol,as_of=as_of,price_ttl=market_ttl)
     if price is None:raise ProviderFailure(Status.MISSING)
     stage('disclosed_shares')
-    shares=disclosed_shares(companyfacts,cik=cik,as_of=as_of)
-    if shares is None:raise ProviderFailure(Status.MISSING)
-    stage('share_class')
-    proof=verify_share_class(shares,metadata,filing,symbol=symbol,as_of=as_of)
+    if reviewed_classes and multiclass.reviewed_multiclass(cik,symbol):
+        stage('reviewed_multiclass_original')
+        proof=multiclass.review(metadata,filing,as_of=as_of,ttl=SNAPSHOT_TTL)
+        shares={'end':proof['disclosed_on'],'available_at':proof['available_at'],'value':proof['value']}
+        proof['companyfacts']=dict(source_url=companyfacts.url,raw_sha256=companyfacts.sha256,
+            retrieved_at=companyfacts.retrieved_at, used_as_share_source=False)
+        if not timedelta(0)<=as_of-companyfacts.retrieved_at<=SNAPSHOT_TTL:
+            raise ShareFailure(ShareIssue.STALE_COMPANYFACTS)
+    else:
+        shares=disclosed_shares(companyfacts,cik=cik,as_of=as_of)
+        if shares is None:raise ProviderFailure(Status.MISSING)
+        stage('share_class')
+        proof=verify_share_class(shares,metadata,filing,symbol=symbol,as_of=as_of)
     stage('share_price_chronology')
     if price.market_at.date()<shares['end'] or shares['available_at']>price.retrieved_at:
         raise ProviderFailure(Status.INVALID_DATA)
@@ -345,7 +355,8 @@ def indicative_valuation(*, price_response, identity, companyfacts, metadata, fi
             inputs=cash['inputs'] if cash else []))
     return dict(policy_version=POLICY_VERSION,issuer_id=cik,symbol=symbol,as_of=as_of,
         status='indicative_arithmetic_only',indicated_capitalization=capitalization,currency='USD',
-        formula='Yahoo regular-session USD price x original-filing-verified dated DEI common shares',
+        formula=('Class A USD price x exact A+B+F shares (B/F use A price proxy)' if 'assumption' in proof else
+                 'Yahoo regular-session USD price x original-filing-verified dated DEI common shares'),
         price=asdict(price),disclosed_shares=proof,metrics=metrics,fair_value=None,
         financial_review=financial_company['financial_assessment'],
         independent_financial_confirmations=confirmation,
@@ -361,7 +372,7 @@ def indicative_valuation(*, price_response, identity, companyfacts, metadata, fi
                      'ocf_less_ppe_payments_not_complete_owner_earnings'])
 
 
-def build_valuation_report(batch, responses, *, as_of, market_ttl=PRICE_TTL):
+def build_valuation_report(batch, responses, *, as_of, market_ttl=PRICE_TTL, reviewed_classes=False):
     from .reporting import build_report
     if not aware(as_of):raise ValueError('aware cutoff required')
     financial=build_report(batch)
@@ -387,18 +398,21 @@ def build_valuation_report(batch, responses, *, as_of, market_ttl=PRICE_TTL):
             row['source_observations']=[dict(url=url,raw_sha256=latest[url].sha256,retrieved_at=latest[url].retrieved_at.isoformat()) for url in required if url in latest]
             if row['missing_source_urls']:companies.append(row);continue
             diagnostics['validation_stage']='disclosed_shares'
-            shares=disclosed_shares(cf,cik=cik,as_of=as_of)
-            if shares is None:
-                row['missing_evidence']=['disclosed_shares'];companies.append(row);continue
+            if reviewed_classes and multiclass.reviewed_multiclass(cik,symbol):
+                candidates=[latest[multiclass.FILING]] if multiclass.FILING in latest else []
+            else:
+                shares=disclosed_shares(cf,cik=cik,as_of=as_of)
+                if shares is None:
+                    row['missing_evidence']=['disclosed_shares'];companies.append(row);continue
+                candidates=[r for url,r in latest.items() if url.startswith(f'https://www.sec.gov/Archives/edgar/data/{int(cik)}/{shares["accession"].replace("-", "")}/')]
             diagnostics['validation_stage']='original_share_filing'
-            candidates=[r for url,r in latest.items() if url.startswith(f'https://www.sec.gov/Archives/edgar/data/{int(cik)}/{shares["accession"].replace("-", "")}/')]
             if len(candidates)!=1:
                 if not candidates:row['missing_source_urls'].append('exact_original_share_filing')
                 else:row.update(status='source_contract_rejected',provider_status='invalid_data',failure_detail='ambiguous_original_share_filing')
                 row['failed_validation_stage']=diagnostics['validation_stage'];companies.append(row);continue
             row['source_observations'].append(dict(url=candidates[0].url,raw_sha256=candidates[0].sha256,retrieved_at=candidates[0].retrieved_at.isoformat()))
             row['valuation']=indicative_valuation(price_response=latest[price_url(symbol)],identity=latest[DIRECTORY_URL],
-                companyfacts=cf,metadata=meta,filing=candidates[0],financial_company=company,as_of=as_of,diagnostics=diagnostics,market_ttl=market_ttl)
+                companyfacts=cf,metadata=meta,filing=candidates[0],financial_company=company,as_of=as_of,diagnostics=diagnostics,market_ttl=market_ttl,reviewed_classes=reviewed_classes)
             row['status']='indicative_arithmetic_only'
         except ProviderFailure as exc:
             row.update(status='source_contract_rejected',provider_status=exc.status.value,failed_validation_stage=diagnostics['validation_stage'])

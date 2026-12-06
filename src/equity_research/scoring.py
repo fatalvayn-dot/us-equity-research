@@ -5,6 +5,7 @@ from datetime import date,datetime,timedelta
 from decimal import Decimal,localcontext
 
 from .cache import encode
+from . import cyclical_risk
 from .companyfacts import SecCompanyFacts,companyfacts_url
 from .comparative import build_comparative_report
 from .fields import SPECS
@@ -111,7 +112,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
         comparative = {c['issuer_id']: c for c in comparison['companies']}
     provenance=score_input_provenance(batch,current_comparison,prior_comparison,as_of=as_of)
     market_ttl=BATCH_MARKET_TTL if model_version in BATCH_MODELS else PRICE_TTL
-    valuations=build_valuation_report(batch,sources.values(),as_of=as_of,market_ttl=market_ttl)
+    valuations=build_valuation_report(batch,sources.values(),as_of=as_of,market_ttl=market_ttl,
+        reviewed_classes=model_version==V3_MODEL_VERSION)
     by_valuation={c['issuer_id']:c for c in valuations['companies']}
     companies=[]
     for company in financial['companies']:
@@ -296,6 +298,20 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     risk_flags=['participation_screen_pending','alcohol_activity_screen_pending'])
                 if model_version == PRELIMINARY_MODEL_VERSION:
                     row.update(ranking_eligible=True, decision_eligible=True)
+            if model_version==V3_MODEL_VERSION and cyclical_risk.applicable(snapshot.sic_label):
+                # This optional risk note never changes an accepted total.
+                try:
+                    cycle=cyclical_risk.historical_cyclical_risk(payload, annual=annual,
+                        capex=facts[src('capital_expenditure')], revenue=facts[rev], operating_income=facts['operating_income'])
+                except (ValueError,KeyError,TypeError,ArithmeticError):
+                    cycle={'status':'unavailable_historical_comparables','risk_only':True}
+                row['cyclicality_review']=cycle
+                if cycle.get('flagged'):
+                    row.setdefault('risk_flags',[]).append(cyclical_risk.FLAG)
+            assumption=shares.get('assumption')
+            if assumption:
+                row.setdefault('risk_flags',[]).append(assumption['label'])
+                row['limitations'].append('unlisted_share_classes_use_listed_class_price_proxy')
         except (ProviderFailure,ValueError,KeyError,TypeError,ArithmeticError) as exc:
             row.update(status='evidence_rejected',failed_validation_stage=validation_stage,blockers=['source_period_definition_class_or_market_contract_failed'],
                 provider_status=exc.status.value if isinstance(exc,ProviderFailure) else Status.INVALID_DATA.value,
@@ -405,6 +421,12 @@ def render_score_markdown(report):
             'Finansal uygunluk, değerleme puanı ve gözlenen piyasa riski ayrı değerlendirilir. Nitel risk, yönetim ve sermaye değişiklikleri onaylanmamıştır; yatırım onayı verilmemiştir.',''])
         for field,value in c['metrics'].items():lines.append(cell(field)+': '+cell(format(Decimal(str(value)),'.6f'))+'.')
         market=c['market_risk'];valuation=c['valuation']['indication']
+        assumption=valuation['disclosed_shares'].get('assumption')
+        if assumption:
+            lines.append('Risk bayrağı: '+cell(assumption['label'])+
+                '. B ve F için A fiyatı yalnızca değerleme vekilidir; oy ve likidite eşit kabul edilmez. [Ana sözleşme]('+assumption['rights_source']+').')
+        if c.get('cyclicality_review',{}).get('flagged'):
+            lines.append('Risk bayrağı: '+cell(cyclical_risk.FLAG)+'. Bu uyarı puanı değiştirmez.')
         lines.extend(['',cell(market['source_url'])+' · SHA-256 '+cell(market['raw_sha256'])+'.',
             cell(c['sector_evidence']['source_url'])+' · SHA-256 '+cell(c['sector_evidence']['raw_sha256'])+'.',
             cell(valuation['disclosed_shares']['original_filing']['url'])+' · SHA-256 '+cell(valuation['disclosed_shares']['original_filing']['raw_sha256'])+'.',

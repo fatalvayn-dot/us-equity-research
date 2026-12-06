@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .batch import BatchStore
+from . import reviewed_multiclass as multiclass
 from .companyfacts import companyfacts_url
 from .evidence_bundle import write_bundle, read_bundle
 from .market_history import history_url, parse_history
@@ -197,25 +198,32 @@ class ValuationSourceCollector:
             shares = None
             try:
                 cf = self.get(companyfacts_url(cik), SNAPSHOT_TTL, result['attempts'], 'companyfacts')
-                shares = disclosed_shares(cf, cik=cik, as_of=self.clock())
-                if shares is None:
-                    result['share_check'] = dict(status='missing_disclosed_shares')
-                else:
+                if multiclass.reviewed_multiclass(cik,symbol):
                     meta = self.get(submissions_url(cik), SNAPSHOT_TTL, result['attempts'], 'submissions')
-                    snapshot = parse_submissions(meta, cik)
-                    if symbol not in snapshot.tickers:
-                        raise ProviderFailure(Status.SYMBOL_MISMATCH)
-                    recent = strict_json(meta.body)['filings']['recent']
-                    indices = [i for i, value in enumerate(recent['accessionNumber']) if value == shares['accession']]
-                    if len(indices) != 1:
-                        raise ValueError('share filing absent or ambiguous')
-                    document = recent['primaryDocument'][indices[0]]
-                    if not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]*', document) or '..' in document:
-                        raise ValueError('unsafe filing path')
-                    url = f'https://www.sec.gov/Archives/edgar/data/{int(cik)}/{shares["accession"].replace("-", "")}/{document}'
-                    filing = self.get(url, SNAPSHOT_TTL, result['attempts'], 'original_share_filing')
-                    verified = verify_share_class(shares, meta, filing, symbol=symbol, as_of=self.clock())
+                    filing = self.get(multiclass.FILING, SNAPSHOT_TTL, result['attempts'], 'original_share_filing')
+                    verified = multiclass.review(meta, filing, as_of=self.clock(), ttl=SNAPSHOT_TTL)
+                    shares = {'end': verified['disclosed_on']}
                     result['share_check'] = dict(status='verified_dated_share_class', evidence=verified)
+                else:
+                    shares = disclosed_shares(cf, cik=cik, as_of=self.clock())
+                    if shares is None:
+                        result['share_check'] = dict(status='missing_disclosed_shares')
+                    else:
+                        meta = self.get(submissions_url(cik), SNAPSHOT_TTL, result['attempts'], 'submissions')
+                        snapshot = parse_submissions(meta, cik)
+                        if symbol not in snapshot.tickers:
+                            raise ProviderFailure(Status.SYMBOL_MISMATCH)
+                        recent = strict_json(meta.body)['filings']['recent']
+                        indices = [i for i, value in enumerate(recent['accessionNumber']) if value == shares['accession']]
+                        if len(indices) != 1:
+                            raise ValueError('share filing absent or ambiguous')
+                        document = recent['primaryDocument'][indices[0]]
+                        if not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]*', document) or '..' in document:
+                            raise ValueError('unsafe filing path')
+                        url = f'https://www.sec.gov/Archives/edgar/data/{int(cik)}/{shares["accession"].replace("-", "")}/{document}'
+                        filing = self.get(url, SNAPSHOT_TTL, result['attempts'], 'original_share_filing')
+                        verified = verify_share_class(shares, meta, filing, symbol=symbol, as_of=self.clock())
+                        result['share_check'] = dict(status='verified_dated_share_class', evidence=verified)
             except CollectionPending:
                 result['share_check'] = dict(status='pending_source_collection')
             except (ProviderFailure, ValueError, KeyError, TypeError) as exc:

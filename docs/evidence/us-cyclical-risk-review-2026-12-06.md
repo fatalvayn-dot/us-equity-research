@@ -1,0 +1,5 @@
+# Döngüsel sektör risk uyarısı, 6 Aralık 2026
+
+**Kural, puanı değiştirmez.** Döngüsel sektör SIC eşlemesinde aynı resmi yıllık dosyada, aynı para birimi ve muhasebe kavramıyla açıklanmış ardışık tam yıllar kullanılır. Yatırım harcaması yıllık mutlak değişimi %50'yi aşarsa veya son faaliyet marjı iki önceki mali yıl ortalamasından en az 10 yüzde puan yüksekse **döngü zirvesi olabilir** uyarısı eklenir. Karşılaştırılabilir geçmiş veya pozitif harcama tabanı yoksa ilgili ölçü eksik kalır. 10 yüzde puan açıklanmış araştırma eşiğidir; ampirik başarı iddiası değildir.
+
+**Gerçek kaynakla doğrulanan örnek: Micron (MU)**. [FY2026 10-K](https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm) ve [SEC CompanyFacts](https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json) aynı dosya/erişim numarasına bağlandı. 3 Eylül 2026 biten yılda PP&E nakit ödemesi bir önceki yıla göre **%93,68 arttı**. Faaliyet marjı **%74,59**, önceki iki mali yıl ortalaması **%15,67** (2024 ve 2025). İki ölçüt de tetiklendi. Uyarı, daha önce doğrulanan 87 tam araştırma puanını değiştirmez. Hiçbir canlı girdi, defter veya karar ağırlığı bu doğrulamada değişmedi.
