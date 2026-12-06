@@ -12,7 +12,7 @@ from types import SimpleNamespace
 from equity_research.companyfacts import SecCompanyFacts, companyfacts_url
 from equity_research.cyclical_risk import applicable, historical_cyclical_risk
 from equity_research.fields import SPECS
-from equity_research.forward_sec_risk import ANNUAL, CHECKS, PERIODIC, Filing, checked, classify, filed_record, filed_signals, quote
+from equity_research.forward_sec_risk import ANNUAL, CHECKS, PERIODIC, Filing, checked, classify, dated_events, filed_record, filed_signals, quote
 from equity_research.forward_valuation import annual_cells
 from equity_research.providers import ProviderFailure
 from equity_research.submissions import parse_submissions, submissions_url
@@ -75,13 +75,16 @@ def check_company(row, json_client, html_client):
     for rec in acquisitions:
         try:
             doc = Filing(html_client.get(rec["source"]).body)
-            completed = re.search(r"\b(?:complet\w*|closed|consummat\w*)\b.{0,110}\b(?:acquisition|merger)\b"
-                                  r"|\b(?:acquisition|merger)\b.{0,100}\b(?:complet\w*|closed|consummat\w*)\b",doc.plain,re.I)
-            if completed:
-                checks["material_acquisition"]["evidence"].append(dict(rec,items=["2.01"],context=quote(completed)))
-                if "merger" in completed.group(0).lower():
-                    checks["merger_or_halt"]["evidence"].append(dict(rec,items=["2.01"],context=quote(completed)))
-            elif not re.search(r"\b(?:sale|disposition|disposed|divestiture)\b",doc.plain,re.I):
+            completions = [(m,day) for m,day in dated_events(doc.plain,RISK_AS_OF)
+                           if abs((date.fromisoformat(rec["filed_on"])-day).days)<=15]
+            for match, day in completions[:1]:
+                proof=dict(rec,items=["2.01"],event_on=str(day),context=quote(match))
+                checks["material_acquisition"]["evidence"].append(proof)
+                if "merger" in match.group(0).lower():
+                    checks["merger_or_halt"]["evidence"].append(proof)
+            if not completions:
+                # A disposition label or boilerplate heading is not positive
+                # acquisition evidence or complete scope clearance.
                 event_coverage = False
         except (ProviderFailure,ValueError):
             missing_docs.append(rec["source"])

@@ -1,5 +1,6 @@
 import unittest
-from equity_research.forward_sec_risk import CHECKS, Filing, checked, classify, filed_signals
+from datetime import date
+from equity_research.forward_sec_risk import CHECKS, Filing, checked, classify, filed_signals, dated_events
 
 def synthetic(content):
     return Filing(f"""<html xmlns:us-gaap="https://fasb.org/us-gaap/2025">
@@ -46,3 +47,14 @@ class SecurityRiskTests(unittest.TestCase):
         doc=synthetic(f("NetIncomeLoss",100)+f("AssetImpairmentCharges",12)+f("AssetImpairmentCharges",12))
         signals,_=filed_signals("0000000123",{"period_end":"2026-09-30"},doc)
         self.assertEqual([r["abs_item_to_abs_net_income_pct"] for r in signals["nonrecurring_items"]],["12.00"])
+
+
+    def test_merger_dates_and_continuations(self):
+        end=date(2026,12,6)
+        self.assertFalse(list(dated_events("On August 1, 2025, we completed our acquisition.",end)))
+        self.assertFalse(list(dated_events("Item 2.01 Completion of Acquisition or Disposition of Assets.",end)))
+        company=synthetic('<ix:nonNumeric name="us-gaap:BusinessCombinationDisclosureTextBlock" '
+            'contextRef="parent" continuedAt="more">Combination</ix:nonNumeric>'
+            '<ix:continuation id="more">On May 18, 2026, we completed our acquisition.</ix:continuation>')
+        proof=filed_signals("0000000123",{"period_end":"2026-09-30"},company,end)[0]["material_acquisition"][0]
+        self.assertEqual(proof["event_on"],"2026-05-18")

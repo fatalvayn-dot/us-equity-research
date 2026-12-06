@@ -1,5 +1,5 @@
 """SEC evidence-only risk checks for the isolated forward v2 lane."""
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 import re
 
@@ -14,7 +14,8 @@ RATIO_LIMIT = Decimal(".10")   # Provisional reporting threshold, not a new inve
 ANNUAL = frozenset(("10-K","10-K/A"))
 PERIODIC = ANNUAL | {"10-Q","10-Q/A"}
 MONEY = {
-    "gainlossonlitigationsettlement", "litigationsettlementgainloss",
+    "gainlossonlitigationsettlement", "litigationsettlementgainloss", "gainlossrelatedtolitigationsettlement",
+    "gainonbusinessinterruptioninsurancerecovery", "insurancerecoveries",
     "gainlossondispositionofbusiness", "gainlossonsaleofbusiness",
     "restructuringandrelatedcostincurredcost", "assetimpairmentcharges",
     "goodwillimpairmentloss", "insuranceproceedsrelatedtoassetdamage",
@@ -31,8 +32,27 @@ CONTROL_CLEAR = re.compile(
     r"internal control over financial reporting (?:was|were|is) effective",re.I)
 GOING = re.compile(r"rais(?:e|es|ed|ing) substantial doubt about (?:the |our |its )?[^.]{0,90}"
                    r"ability to continue as a going concern",re.I)
-MERGER = re.compile(r"\b(?:completed|closed|consummated) (?:the |our |its |an? )?[^.]{0,65}\bmerger\b"
-                    r"|\b(?:trading (?:in|of) (?:its |our |the )?[^.]{0,75})(?:halted|suspended)\b",re.I)
+EVENT = re.compile(
+    r"\b(?:completed|closed|consummated)\s+(?:(?:the|this|our|its|an?|its previously announced|the previously announced)\s+)?"
+    r"(?:all[- ](?:stock|cash)\s+)?(?:acquisition|merger|transaction|business combination)\b"
+    r"|\b(?:acquisition|merger)\b.{1,85}\b(?:was|were) (?:completed|consummated)\b"
+    r"|\b(?:acquired all|acquired substantially all|merged with)\b",re.I)
+HALT = re.compile(r"\btrading (?:in|of) [^.]{2,75}(?:was|has been) (?:halted|suspended)\b",re.I)
+DATE = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+                  r"\s+\d{1,2},\s+20\d{2}\b",re.I)
+
+
+def dated_events(text, as_of):
+    start = as_of.replace(year=as_of.year-1)
+    for m in EVENT.finditer(text):
+        window=text[max(0,m.start()-72):m.end()+42]
+        try:
+            dates=[datetime.strptime(d.group(0).title(),"%B %d, %Y").date() for d in DATE.finditer(window)]
+        except ValueError:
+            continue
+        if len(set(dates))==1 and start <= dates[0] < as_of:
+            yield m, dates[0]
+
 
 
 def checked(state, evidence=(), reason=None):
@@ -52,7 +72,8 @@ def filed_record(cik, rec):
 class Filing(Inventory):
     def __init__(self, body):
         super().__init__()
-        self.visible, self.hidden, self.other_tags = [], 0, []
+        self.visible, self.hidden, self.other_tags, self.text_stack = [], 0, [], []
+        self.continuations = {}
         self.feed(body.decode("utf-8"))
         self.close()
         if self.conflict or self.stack or self.context is not None or self.unit is not None:
@@ -63,20 +84,51 @@ class Filing(Inventory):
         super().handle_starttag(tag, attrs)
         if self.context is not None and tag.rsplit(":",1)[-1] in ("explicitmember","typedmember"):
             self.context.setdefault("dimensions",[]).append(dict(attrs).get("dimension",""))
+            self.context.setdefault("members",[]).append("")
         if tag in ("script","style","ix:header","ix:hidden"):
             self.hidden += 1
-        if tag == "ix:nonnumeric":
-            self.other_tags.append(dict(attrs))
+        if tag in ("ix:nonnumeric","ix:continuation"):
+            a=dict(attrs)
+            item=dict(attrs=a,text=[],element=tag)
+            if tag=="ix:nonnumeric":
+                self.other_tags.append(item)
+            elif a.get("id"):
+                i=a["id"]
+                self.continuations[i]=item if i not in self.continuations else None
+            self.text_stack.append(item)
 
     def handle_endtag(self, tag):
         super().handle_endtag(tag)
+        if self.text_stack and self.text_stack[-1]["element"]==tag:
+            self.text_stack.pop()
         if tag in ("script","style","ix:header","ix:hidden"):
             self.hidden = max(0,self.hidden-1)
 
     def handle_data(self, data):
         super().handle_data(data)
+        if self.context is not None and self.context.get("members") and not self.capture:
+            # Dimension values appear as visible literals within a context.
+            if ":" in data.strip() and re.fullmatch(r"[A-Za-z0-9_:.-]+",data.strip()):
+                self.context["members"][-1] += data.strip()
+        for item in self.text_stack:
+            if data.strip():
+                item["text"].append(data.strip())
         if not self.hidden and data.strip():
             self.visible.append(data)
+
+
+    def text_block(self,item):
+        blocks=[]; seen=set()
+        for _ in range(30):
+            blocks.extend(item["text"])
+            nxt=item["attrs"].get("continuedat")
+            if not nxt:
+                return " ".join(" ".join(blocks).split())
+            item=self.continuations.get(nxt)
+            if item is None or nxt in seen:
+                break
+            seen.add(nxt)
+        return ""
 
 
 def key(tag):
@@ -125,7 +177,7 @@ def quote(match):
     return " ".join(match.group(0).split()[:15])
 
 
-def filed_signals(cik, rec, filing):
+def filed_signals(cik, rec, filing, as_of=date(2026,12,6)):
     end = rec["period_end"]
     out = {name:[] for name in ("going_concern","internal_controls","customer_concentration",
                                  "material_acquisition","nonrecurring_items","merger_or_halt","share_classes")}
@@ -146,9 +198,9 @@ def filed_signals(cik, rec, filing):
     if going and not re.search(r"\b(?:no|not|would|could)\s+(?:\w+\s+){0,2}$",
                                filing.plain[max(0,going.start()-28):going.start()],re.I):
         out["going_concern"].append(dict(rec,locator="Going concern / filing text",context=quote(going)))
-    m = MERGER.search(filing.plain)
+    m = HALT.search(filing.plain)
     if m:
-        out["merger_or_halt"].append(dict(rec,locator="Merger or halt / filing text",context=quote(m)))
+        out["merger_or_halt"].append(dict(rec,locator="Trading halt / filing text",context=quote(m)))
     recent_context_facts = []
     # CompanyFacts intentionally omits dimensional facts. Use rendered inline
     # XBRL with exact issuer, period, namespace and unit instead.
@@ -166,27 +218,34 @@ def filed_signals(cik, rec, filing):
                 # Generic concentration tags may refer to suppliers or plants.
                 # Require issuer-specific customer tag or a customer dimension.
                 axes = " ".join(c.get("dimensions", []))
-                if not ("customer" in tag and ("sales" in tag or "revenue" in tag)
-                        or re.search(r"customer|majorcustomer",axes,re.I)
+                if not (re.search(r"customer|majorcustomer",axes,re.I)
                         or "customer" in tag and "concentration" in tag):
                     continue
                 if pct > RATIO_LIMIT:
                     out["customer_concentration"].append(dict(rec,tag=name,
-                        context_id=a.get("contextref"),percent=str(pct*100)))
+                        context_id=a.get("contextref"),percent=str(pct*100),
+                        period_start=c.get("startdate","").strip() or None,
+                        context_members=c.get("members",[])))
         if tag == "entitycommonstocksharesoutstanding" and c["dimensional"]:
             dims = c.get("dimensions",[])
             if any("classofstock" in d.lower() for d in dims):
                 supported.add("class_dimension_seen")
     # Text tags are event evidence; a generic accounting policy usage is not.
-    for a in filing.other_tags:
-        name = a.get("name",""); tag = key(name)
+    for item in filing.other_tags:
+        a=item["attrs"]
+        name=a.get("name","");tag=key(name)
         if not context(filing,a,cik,end) or not filing.namespaces.get(name.split(":")[0]):
             continue
+        block=filing.text_block(item)
         if "goingconcern" in tag and ("substantialdoubt" in tag or "disclosure" in tag):
-            out["going_concern"].append(dict(rec,tag=name,context_id=a.get("contextref")))
-        if tag in ("businesscombinationdisclosuretextblock","businesscombinationtextblock") and re.search(
-                r"\b(?:completed|closed|consummated) (?:the |our |its |an? )?[^.]{0,45}\b(?:acquisition|merger)\b",filing.plain,re.I):
-            out["material_acquisition"].append(dict(rec,tag=name,context_id=a.get("contextref")))
+            if GOING.search(block) and not re.search(r"\bno substantial doubt|does not raise substantial doubt",block,re.I):
+                out["going_concern"].append(dict(rec,tag=name,context_id=a.get("contextref")))
+        if tag in ("businesscombinationdisclosuretextblock","businesscombinationtextblock"):
+            for event, day in dated_events(block,as_of):
+                evidence=dict(rec,tag=name,context_id=a.get("contextref"),event_on=str(day),context=quote(event))
+                out["material_acquisition"].append(evidence)
+                if "merger" in event.group(0).lower():
+                    out["merger_or_halt"].append(evidence)
     if re.search(r"\bno (?:single |individual )?customer (?:accounted for|represented) "
                  r"(?:more than |at least )?10\s*% (?:or more )?of (?:our |the |total )?"
                  r"(?:revenue|sales|net sales)",filing.plain,re.I):
@@ -201,13 +260,14 @@ def filed_signals(cik, rec, filing):
         # Same non-dimensional annual/quarter/YTD contexts, no duplicates.
         if c["dimensional"] or "startdate" not in c:
             continue
-        if tag not in MONEY | {"netincomeloss","profitloss"}:
+        if tag not in MONEY | {"netincomeloss","netincomelossavailabletocommonstockholdersbasic"}:
             continue
         v = checked_number(filing,f,"iso4217:usd")
         if v is not None:
             values.setdefault(c["startdate"].strip(),{}).setdefault(tag,set()).add(v)
     for period, entries in sorted(values.items()):
-        base = entries.get("netincomeloss")
+        denominator = "netincomeloss" if "netincomeloss" in entries else "netincomelossavailabletocommonstockholdersbasic"
+        base = entries.get(denominator)
         item_rows = {tag:next(iter(vals)) for tag,vals in entries.items()
                      if tag in MONEY and len(vals)==1 and next(iter(vals)) != 0}
         if not item_rows or not base or len(base)!=1 or not next(iter(base)):
@@ -217,7 +277,7 @@ def filed_signals(cik, rec, filing):
         for tag, value in item_rows.items():
             pct = abs(value)/denom*100
             if pct > RATIO_LIMIT*100:
-                out["nonrecurring_items"].append(dict(rec,tag=tag,period_start=period,
+                out["nonrecurring_items"].append(dict(rec,tag=tag,period_start=period,denominator_tag=denominator,
                     abs_item_to_abs_net_income_pct=str(pct.quantize(Decimal(".01")))))
     return out, supported
 
