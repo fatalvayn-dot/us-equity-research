@@ -1,0 +1,687 @@
+{
+  "schema": "us-annual-exhibit-audit-v1",
+  "research_only": true,
+  "live_manifest_mutated": false,
+  "recovered": [
+    {
+      "symbol": "CLX",
+      "issuer_id": "0000021076",
+      "before_score": null,
+      "before_component_count": 0,
+      "after_score": "17.85714285714285714285714286",
+      "after_component_count": 4,
+      "score_type": "preliminary",
+      "confidence": "medium",
+      "current_fields": {
+        "revenue": {
+          "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "6720000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-1",
+              "unit_id": "usd",
+              "value": "6720000000"
+            },
+            {
+              "context_id": "c-1",
+              "unit_id": "usd",
+              "value": "6720000000"
+            },
+            {
+              "context_id": "c-1",
+              "unit_id": "usd",
+              "value": "6720000000"
+            }
+          ],
+          "present_facts": 45,
+          "other_period_facts": 30,
+          "dimensional_facts": 12,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": "2025-07-01",
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+        },
+        "operating_income": {
+          "concept": "us-gaap:OperatingIncomeLoss",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "concept_not_disclosed",
+          "value": null,
+          "currency": "USD",
+          "matches": [],
+          "present_facts": 0,
+          "other_period_facts": 0,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": "2025-07-01",
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:OperatingIncomeLoss"
+        },
+        "net_income": {
+          "concept": "us-gaap:NetIncomeLoss",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "587000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-1",
+              "unit_id": "usd",
+              "value": "587000000"
+            }
+          ],
+          "present_facts": 3,
+          "other_period_facts": 2,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": "2025-07-01",
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:NetIncomeLoss"
+        },
+        "gross_profit": {
+          "concept": "us-gaap:GrossProfit",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "2844000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-1",
+              "unit_id": "usd",
+              "value": "2844000000"
+            }
+          ],
+          "present_facts": 3,
+          "other_period_facts": 2,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": "2025-07-01",
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:GrossProfit"
+        },
+        "operating_cash_flow": {
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "612000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-1",
+              "unit_id": "usd",
+              "value": "612000000"
+            }
+          ],
+          "present_facts": 3,
+          "other_period_facts": 2,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": "2025-07-01",
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capital_expenditure": {
+          "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "207000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-1",
+              "unit_id": "usd",
+              "value": "207000000"
+            }
+          ],
+          "present_facts": 3,
+          "other_period_facts": 2,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": "2025-07-01",
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+        },
+        "assets": {
+          "concept": "us-gaap:Assets",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "7794000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-7",
+              "unit_id": "usd",
+              "value": "7794000000"
+            },
+            {
+              "context_id": "c-7",
+              "unit_id": "usd",
+              "value": "7794000000"
+            }
+          ],
+          "present_facts": 16,
+          "other_period_facts": 8,
+          "dimensional_facts": 6,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": null,
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:Assets"
+        },
+        "liabilities": {
+          "concept": "us-gaap:Liabilities",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "7542000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-7",
+              "unit_id": "usd",
+              "value": "7542000000"
+            }
+          ],
+          "present_facts": 2,
+          "other_period_facts": 1,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": null,
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:Liabilities"
+        },
+        "current_assets": {
+          "concept": "us-gaap:AssetsCurrent",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "1824000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-7",
+              "unit_id": "usd",
+              "value": "1824000000"
+            }
+          ],
+          "present_facts": 2,
+          "other_period_facts": 1,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": null,
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:AssetsCurrent"
+        },
+        "current_liabilities": {
+          "concept": "us-gaap:LiabilitiesCurrent",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "2773000000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "c-7",
+              "unit_id": "usd",
+              "value": "2773000000"
+            }
+          ],
+          "present_facts": 2,
+          "other_period_facts": 1,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000021076",
+          "period_start": null,
+          "period_end": "2026-06-30",
+          "filing_accession": "0000021076-26-000034",
+          "filed_on": "2026-08-07",
+          "accounting_definition": "us-gaap:LiabilitiesCurrent"
+        }
+      },
+      "prior_revenue": {
+        "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+        "status": "exact_original_value",
+        "value": "7104000000",
+        "currency": "USD",
+        "matches": [
+          {
+            "context_id": "c-5",
+            "unit_id": "usd",
+            "value": "7104000000"
+          },
+          {
+            "context_id": "c-5",
+            "unit_id": "usd",
+            "value": "7104000000"
+          },
+          {
+            "context_id": "c-5",
+            "unit_id": "usd",
+            "value": "7104000000"
+          }
+        ],
+        "present_facts": 45,
+        "other_period_facts": 30,
+        "dimensional_facts": 12,
+        "unsupported_facts": 0,
+        "issuer_id": "0000021076",
+        "period_start": "2024-07-01",
+        "period_end": "2025-06-30",
+        "filing_accession": "0000021076-26-000034",
+        "filed_on": "2026-08-07",
+        "accounting_definition": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax"
+      },
+      "source_documents": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/21076/000002107626000034/clx-20260630.htm",
+          "sha256": "e82172776af5cdeeac882cd6093abe4f7f7361faac5aff80b39bd61c2a2e22ea"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/21076/000002107626000034/clx-20260630_d2.htm",
+          "sha256": "f8470eac7638039bf2de98ace821ca38879e963abb67812e1a6275edd134e2e9"
+        }
+      ],
+      "source_classification": "companyfacts_missing_current_annual_exhibit_facts_recovered",
+      "research_only": true,
+      "approved_for_live": false,
+      "investment_approved": false
+    },
+    {
+      "symbol": "SENEA",
+      "issuer_id": "0000088948",
+      "before_score": null,
+      "before_component_count": 0,
+      "after_score": "60.71428571428571428571428571",
+      "after_component_count": 4,
+      "score_type": "preliminary",
+      "confidence": "medium",
+      "current_fields": {
+        "revenue": {
+          "concept": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "1659675000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "1659675000"
+            },
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "1659675000"
+            },
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "1659675000"
+            },
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "1659675000"
+            }
+          ],
+          "present_facts": 48,
+          "other_period_facts": 32,
+          "dimensional_facts": 12,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "issuer_reported_net_sales_tag_including_assessed_tax"
+        },
+        "operating_income": {
+          "concept": "us-gaap:OperatingIncomeLoss",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "148392000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "148392000"
+            }
+          ],
+          "present_facts": 3,
+          "other_period_facts": 2,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:OperatingIncomeLoss"
+        },
+        "net_income": {
+          "concept": "us-gaap:NetIncomeLoss",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "114674000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "114674000"
+            },
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "114674000"
+            },
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "114674000"
+            },
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "114674000"
+            },
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "114674000"
+            }
+          ],
+          "present_facts": 33,
+          "other_period_facts": 22,
+          "dimensional_facts": 6,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:NetIncomeLoss"
+        },
+        "gross_profit": {
+          "concept": "us-gaap:GrossProfit",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "concept_not_disclosed",
+          "value": null,
+          "currency": "USD",
+          "matches": [],
+          "present_facts": 0,
+          "other_period_facts": 0,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:GrossProfit"
+        },
+        "operating_cash_flow": {
+          "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "224506000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "224506000"
+            }
+          ],
+          "present_facts": 3,
+          "other_period_facts": 2,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+        },
+        "capital_expenditure": {
+          "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "44323000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "d_2025-04-01_2026-03-31",
+              "unit_id": "USD",
+              "value": "44323000"
+            }
+          ],
+          "present_facts": 4,
+          "other_period_facts": 3,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment"
+        },
+        "assets": {
+          "concept": "us-gaap:Assets",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "1247758000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "i_2026-03-31",
+              "unit_id": "USD",
+              "value": "1247758000"
+            },
+            {
+              "context_id": "i_2026-03-31",
+              "unit_id": "USD",
+              "value": "1247758000"
+            }
+          ],
+          "present_facts": 20,
+          "other_period_facts": 13,
+          "dimensional_facts": 5,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:Assets"
+        },
+        "liabilities": {
+          "concept": "us-gaap:Liabilities",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "491528000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "i_2026-03-31",
+              "unit_id": "USD",
+              "value": "491528000"
+            }
+          ],
+          "present_facts": 2,
+          "other_period_facts": 1,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:Liabilities"
+        },
+        "current_assets": {
+          "concept": "us-gaap:AssetsCurrent",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "779127000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "i_2026-03-31",
+              "unit_id": "USD",
+              "value": "779127000"
+            }
+          ],
+          "present_facts": 2,
+          "other_period_facts": 1,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:AssetsCurrent"
+        },
+        "current_liabilities": {
+          "concept": "us-gaap:LiabilitiesCurrent",
+          "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+          "status": "exact_original_value",
+          "value": "153927000",
+          "currency": "USD",
+          "matches": [
+            {
+              "context_id": "i_2026-03-31",
+              "unit_id": "USD",
+              "value": "153927000"
+            }
+          ],
+          "present_facts": 2,
+          "other_period_facts": 1,
+          "dimensional_facts": 0,
+          "unsupported_facts": 0,
+          "issuer_id": "0000088948",
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "filing_accession": "0001437749-26-020290",
+          "filed_on": "2026-06-11",
+          "accounting_definition": "us-gaap:LiabilitiesCurrent"
+        }
+      },
+      "prior_revenue": {
+        "concept": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+        "taxonomy_namespace": "http://fasb.org/us-gaap/2026",
+        "status": "exact_original_value",
+        "value": "1578887000",
+        "currency": "USD",
+        "matches": [
+          {
+            "context_id": "d_2024-04-01_2025-03-31",
+            "unit_id": "USD",
+            "value": "1578887000"
+          },
+          {
+            "context_id": "d_2024-04-01_2025-03-31",
+            "unit_id": "USD",
+            "value": "1578887000"
+          },
+          {
+            "context_id": "d_2024-04-01_2025-03-31",
+            "unit_id": "USD",
+            "value": "1578887000"
+          },
+          {
+            "context_id": "d_2024-04-01_2025-03-31",
+            "unit_id": "USD",
+            "value": "1578887000"
+          }
+        ],
+        "present_facts": 48,
+        "other_period_facts": 32,
+        "dimensional_facts": 12,
+        "unsupported_facts": 0,
+        "issuer_id": "0000088948",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "filing_accession": "0001437749-26-020290",
+        "filed_on": "2026-06-11",
+        "accounting_definition": "issuer_reported_net_sales_tag_including_assessed_tax"
+      },
+      "source_documents": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/88948/000143774926020290/ex_965137.htm",
+          "sha256": "4c92c3b3b36d31d81b2fae1bfae3c4aaf9c6a8039b5a6e70af687ea5017c8a4e"
+        }
+      ],
+      "source_classification": "companyfacts_missing_current_annual_exhibit_facts_recovered",
+      "research_only": true,
+      "approved_for_live": false,
+      "investment_approved": false
+    }
+  ],
+  "blocked": [
+    {
+      "symbol": "EIKN",
+      "issuer_id": "0001861123",
+      "sec_submissions_url": "https://data.sec.gov/submissions/CIK0001861123.json",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/1861123/000119312526130395/eikn_form_10-k_2025.htm",
+      "annual_sha256": "1a4a68f36dcd28312684eb076f724349c486b45c0d7781c6d9a540772947f2eb",
+      "filed_on": "2026-03-30",
+      "annual_period_end": "2025-12-31",
+      "is_xbrl": false,
+      "is_inline_xbrl": false,
+      "before_score": null,
+      "before_component_count": 0,
+      "after_score": null,
+      "after_component_count": 0,
+      "approved_for_live": false,
+      "status": "audited_annual_exists_but_not_sec_xbrl; separate structured verification required"
+    },
+    {
+      "symbol": "OFRM",
+      "issuer_id": "0001696556",
+      "sec_submissions_url": "https://data.sec.gov/submissions/CIK0001696556.json",
+      "annual_url": "https://www.sec.gov/Archives/edgar/data/1696556/000169655626000004/ofrm_10-k_2025.htm",
+      "annual_sha256": "4c52c15bc12d1eb6ec73d3ddf9f367f4bf490d93c533f5363baed0796f3724b7",
+      "filed_on": "2026-03-16",
+      "annual_period_end": "2025-12-31",
+      "is_xbrl": false,
+      "is_inline_xbrl": false,
+      "before_score": null,
+      "before_component_count": 0,
+      "after_score": null,
+      "after_component_count": 0,
+      "approved_for_live": false,
+      "status": "audited_annual_exists_but_not_sec_xbrl; separate structured verification required"
+    }
+  ]
+}
