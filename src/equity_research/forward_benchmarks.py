@@ -155,11 +155,18 @@ def cohort_date(session):
     return first
 
 
+from .forward_score_policy import KNOWN_FLAG, VERSION as SCORE_VERSION
+
+
 def validated_identity(row):
     """Return canonical CIK only for a corroborated monthly intake session."""
     issuer = row.get("issuer_id")
     if not isinstance(issuer, str) or not CIK.fullmatch(issuer) or int(issuer) < 1:
         return None, "issuer_identity_missing"
+    if row.get(KNOWN_FLAG) is True:
+        return issuer, KNOWN_FLAG
+    if row.get("kohort_geçiş_kaydı") is True or row.get(SCORE_VERSION) == "v1":
+        return issuer, "score_release_transition_diagnostic_only"
     try:
         session = date.fromisoformat(row["session"])
         observed = utc(row["published_at_utc"]).astimezone(NY).date()

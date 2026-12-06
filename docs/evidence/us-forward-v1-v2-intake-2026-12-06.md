@@ -1,0 +1,7 @@
+# V1 yan dosyası ve V2 aylık kohort kapısı
+
+Dondurulmuş 666 hisse ve SPY girişleri dosya içeriği bakımından değiştirilmedi. 714 şirketlik aynı-kaynak denetiminde etkilenmiş 139 şirket kayıt altında tutulur. 97'si V1 anlık görüntü evreninde; diğer 42 için hayalî kayıt üretilmez. İki tarihi yıllık ek çözümü, çeyrek kanıtı ve kimlik/etiket sorunları neden koduyla ayrıdır. 39 eski eşleme puan farkından 31'i mevcut V1 üyelerindedir. Yıllık etiket denetimi daha fazla gerçek fark ortaya çıkarırsa yan dosyaya yeni bir revizyon ile eklenir.
+
+Canlı defter ilk koşudan itibaren V1 puan sürümünü, yan dosya özetini ve ilgili şirketlerde `v1_bilinen_eşleme_farkı` alanını saklar. Bu satırlar ayrı raporlanabilir ama bağımsız sonuçlara ve rassal kıyas havuzuna girmez. V1 veya 4 Ocak öncesi V2 geçiş kayıtları da performans kohortu değildir. Bu kural sinyalleri, gölge evrenini, kayıt sayılarını, ağırlıkları ve emir izinlerini değiştirmez.
+
+V2 8 Aralık gerçek kabulünden sonra hazırlanır. Kilit belgesi `data/analyst/us-forward-score-release-v2.json`; gerekli alanlar: schema `us-forward-score-release-v2`, puan_girişi_sürümü=v2, score_input_sha256, frozen_at (en geç 28 Aralık Türkiye), v1_first_close_accepted_at, acceptance_receipt_sha256, first_cohort=2027-01-04, version_note. V2 çalışması sadece ilgili manifest özeti eşleşince açılabilir; eksik veya geç kilit V2 kabulü sayılmaz. 4 Ocak seansı heyetin ilk bağımsız aylık araştırma kohortudur; önceki gölge kayıtları tanısaldır. [NYSE takvimi](https://www.nyse.com/trade/hours-calendars).

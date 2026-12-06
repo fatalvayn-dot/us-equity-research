@@ -5,6 +5,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from equity_research.forward_closing import iso_day, read
+from equity_research.forward_score_policy import KNOWN_FLAG, VERSION as SCORE_VERSION
 from equity_research.forward_universe import ENTRY_KEY, VERSION_KEY
 
 
@@ -56,6 +57,18 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False):
                 any(row.get(VERSION_KEY) != version or iso_day(row.get(ENTRY_KEY), "universe entry") > session
                     for row in snapshots + shadows)):
             raise ValueError("version-date membership is missing or inconsistent")
+    if SCORE_VERSION in proof:
+        snapshots = [r for r in matches if r["kind"] == "score_snapshot"]
+        affected = sorted(r["symbol"] for r in snapshots if r.get(KNOWN_FLAG) is True)
+        if (len(markers) != 1 or any(proof.get(k) != markers[0].get(k) for k in
+                (SCORE_VERSION, "puan_girişi_kanıt_sha256", "v1_bilinen_eşleme_farkı_semboller"))
+                or affected != proof.get("v1_bilinen_eşleme_farkı_semboller")
+                or len(affected) != proof.get("v1_bilinen_eşleme_farkı_sayı")
+                or any(r.get(SCORE_VERSION) != proof[SCORE_VERSION] or type(r.get(KNOWN_FLAG)) is not bool
+                       or r.get("puan_girişi_kanıt_sha256") != proof["puan_girişi_kanıt_sha256"]
+                       or ((r[KNOWN_FLAG] or r.get("kohort_geçiş_kaydı")) and r.get("kohort_uygun") is not False)
+                       for r in snapshots)):
+            raise ValueError("score input version, audited exclusions, or transition cohort gate disagree")
     if any(type(row.get("decision_weight")) is not int or row["decision_weight"] != 0 for row in shadows):
         raise ValueError("shadow weight must remain zero")
     if sum(row.get("direction") == "kararsiz" for row in shadows) != proof.get("undecided_count"):

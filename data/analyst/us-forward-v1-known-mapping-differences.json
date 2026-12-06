@@ -1,0 +1,1260 @@
+{
+  "schema": "us-forward-v1-known-mapping-differences-v1",
+  "revision": 1,
+  "flag": "v1_bilinen_eşleme_farkı",
+  "score_input_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be",
+  "replay_sha256": "a27f3233f1572111105ed73919d17a03881b3300b1ada819071e86aba40f44a7",
+  "first_v2_cohort": "2027-01-04",
+  "v2_freeze_deadline": "2026-12-28",
+  "records": [
+    {
+      "issuer_id": "0002118195",
+      "symbol": "AADX",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0000824142",
+      "symbol": "AAON",
+      "v1_member": false,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001774857",
+      "symbol": "AARD",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki",
+        "alternatif_kavram_kullanildi"
+      ]
+    },
+    {
+      "issuer_id": "0001672688",
+      "symbol": "ABSI",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002141406",
+      "symbol": "ACCV",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz"
+      ]
+    },
+    {
+      "issuer_id": "0001781174",
+      "symbol": "ACRV",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001652935",
+      "symbol": "ACTU",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002084227",
+      "symbol": "ADBT",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002006986",
+      "symbol": "ADGM",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001802369",
+      "symbol": "ADRX",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0001086222",
+      "symbol": "AKAM",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001736297",
+      "symbol": "ALAB",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001847367",
+      "symbol": "ALMS",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001937891",
+      "symbol": "AMCI",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001658551",
+      "symbol": "AMLX",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001899287",
+      "symbol": "AMPX",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001880438",
+      "symbol": "ANTX",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001144879",
+      "symbol": "APLD",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001780312",
+      "symbol": "ASTS",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002058707",
+      "symbol": "ATTO",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002096300",
+      "symbol": "AVEX",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0001674632",
+      "symbol": "BBNX",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001869105",
+      "symbol": "BBOT",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001701541",
+      "symbol": "BDTX",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002070849",
+      "symbol": "BLLN",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002090646",
+      "symbol": "BRUN",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002131524",
+      "symbol": "BRVE",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0001865782",
+      "symbol": "BTSG",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001871638",
+      "symbol": "BZAI",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001639438",
+      "symbol": "CAVA",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002021728",
+      "symbol": "CBRS",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002079999",
+      "symbol": "CDNL",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki",
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001896212",
+      "symbol": "CDT",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001868275",
+      "symbol": "CEG",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001991792",
+      "symbol": "CGON",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki",
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001434524",
+      "symbol": "CLIR",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000021076",
+      "symbol": "CLX",
+      "v1_member": false,
+      "reasons": [
+        "yillik_ek_veya_yapisal_dosyalama"
+      ]
+    },
+    {
+      "issuer_id": "0001738021",
+      "symbol": "CMPX",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi"
+      ]
+    },
+    {
+      "issuer_id": "0000021535",
+      "symbol": "COHU",
+      "v1_member": false,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001807794",
+      "symbol": "CRDO",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001535527",
+      "symbol": "CRWD",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001769628",
+      "symbol": "CRWV",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002105398",
+      "symbol": "CSQR",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002143850",
+      "symbol": "CTY",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0001813814",
+      "symbol": "DFTX",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001883685",
+      "symbol": "DKNG",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002107018",
+      "symbol": "DPC",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0001326160",
+      "symbol": "DUK",
+      "v1_member": false,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001861123",
+      "symbol": "EIKN",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yillik_ek_veya_yapisal_dosyalama"
+      ]
+    },
+    {
+      "issuer_id": "0002044725",
+      "symbol": "EVMN",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002082247",
+      "symbol": "FDXF",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002011641",
+      "symbol": "FERG",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu"
+      ]
+    },
+    {
+      "issuer_id": "0001864943",
+      "symbol": "FGI",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001868941",
+      "symbol": "FLNC",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001635327",
+      "symbol": "FLUT",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002080126",
+      "symbol": "FPS",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002017526",
+      "symbol": "FRNM",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001853868",
+      "symbol": "FRVO",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0000039368",
+      "symbol": "FUL",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001932393",
+      "symbol": "GEHC",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001996810",
+      "symbol": "GEV",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001231457",
+      "symbol": "GNLX",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001699031",
+      "symbol": "GRAL",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000042682",
+      "symbol": "GRC",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000045012",
+      "symbol": "HAL",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000048465",
+      "symbol": "HRL",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000818033",
+      "symbol": "HRTX",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001997038",
+      "symbol": "IAM",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002007919",
+      "symbol": "INBX",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002007825",
+      "symbol": "INFQ",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002109150",
+      "symbol": "INIO",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0001642896",
+      "symbol": "IOT",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000822663",
+      "symbol": "IPAR",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002110117",
+      "symbol": "ITG",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0000728535",
+      "symbol": "JBHT",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002127043",
+      "symbol": "JMKE",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0001637459",
+      "symbol": "KHC",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002096997",
+      "symbol": "KLRA",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002040127",
+      "symbol": "KRMN",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001850351",
+      "symbol": "LFTO",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002052568",
+      "symbol": "LGN",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001699963",
+      "symbol": "LIME",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002078416",
+      "symbol": "LLYVA",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001898795",
+      "symbol": "LVWR",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001907108",
+      "symbol": "LXEO",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002132582",
+      "symbol": "LYNX",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_dolgusuz",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002098430",
+      "symbol": "MAIR",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002046386",
+      "symbol": "MDLN",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002030763",
+      "symbol": "MEDS",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001933414",
+      "symbol": "MLYS",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002062583",
+      "symbol": "MMED",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001892292",
+      "symbol": "MSS",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu"
+      ]
+    },
+    {
+      "issuer_id": "0001639723",
+      "symbol": "NAVN",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001513761",
+      "symbol": "NCLH",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000753308",
+      "symbol": "NEE",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002063196",
+      "symbol": "NTSK",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001875558",
+      "symbol": "NVCT",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000878927",
+      "symbol": "ODFL",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001696556",
+      "symbol": "OFRM",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yillik_ek_veya_yapisal_dosyalama"
+      ]
+    },
+    {
+      "issuer_id": "0001299130",
+      "symbol": "PACB",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001657677",
+      "symbol": "PBLS",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0000921738",
+      "symbol": "PENN",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001835597",
+      "symbol": "PEPG",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001894562",
+      "symbol": "PRME",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001377121",
+      "symbol": "PTGX",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002058873",
+      "symbol": "Q",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001907982",
+      "symbol": "QBTS",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002110105",
+      "symbol": "QNT",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002012593",
+      "symbol": "RAPP",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001943896",
+      "symbol": "RBRK",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001713445",
+      "symbol": "RDDT",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001787117",
+      "symbol": "REF",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0000730272",
+      "symbol": "RGEN",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001838359",
+      "symbol": "RGTI",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002030781",
+      "symbol": "SAIL",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001981535",
+      "symbol": "SBET",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000088948",
+      "symbol": "SENEA",
+      "v1_member": false,
+      "reasons": [
+        "yillik_ek_veya_yapisal_dosyalama"
+      ]
+    },
+    {
+      "issuer_id": "0001638833",
+      "symbol": "SGRY",
+      "v1_member": false,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000091419",
+      "symbol": "SJM",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002023554",
+      "symbol": "SNDK",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001840856",
+      "symbol": "SOUN",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002011208",
+      "symbol": "SPAI",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001181412",
+      "symbol": "SPCX",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0002086716",
+      "symbol": "STDN",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0000909494",
+      "symbol": "TCX",
+      "v1_member": false,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001717115",
+      "symbol": "TEM",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000109198",
+      "symbol": "TJX",
+      "v1_member": false,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001638826",
+      "symbol": "TTAN",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001581280",
+      "symbol": "TWST",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002000775",
+      "symbol": "VESI",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001035002",
+      "symbol": "VLO",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001967680",
+      "symbol": "VLTO",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001361113",
+      "symbol": "VRNS",
+      "v1_member": false,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001411685",
+      "symbol": "VTGN",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002038439",
+      "symbol": "VWAV",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001174922",
+      "symbol": "WYNN",
+      "v1_member": true,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002088896",
+      "symbol": "XE",
+      "v1_member": false,
+      "reasons": [
+        "sec_kimlik_sifir_dolgusu",
+        "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0000072903",
+      "symbol": "XEL",
+      "v1_member": false,
+      "reasons": [
+        "alternatif_kavram_kullanildi",
+        "esleme_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0002115436",
+      "symbol": "XOM",
+      "v1_member": true,
+      "reasons": [
+        "sec_kimlik_dolgusuz"
+      ]
+    }
+  ]
+}

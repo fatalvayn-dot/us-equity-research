@@ -19,6 +19,9 @@ on:
       - 'src/equity_research/forward_closing.py'
       - 'scripts/forward_closing.py'
       - 'scripts/forward_score_input.py'
+      - 'src/equity_research/forward_score_policy.py'
+      - 'data/analyst/us-forward-v1-known-mapping-differences.json'
+      - 'data/analyst/us-forward-score-release-v2.json'
       - 'src/equity_research/forward_universe.py'
       - 'data/analyst/us-forward-universe-history.json'
       - 'data/analyst/us-forward-scored-input.json'
@@ -31,6 +34,7 @@ on:
       - 'tests/test_forward_close_proof.py'
       - 'tests/fixtures/forward_close/**'
       - 'tests/test_forward_closing.py'
+      - 'tests/test_forward_score_policy.py'
 
 permissions:
   contents: read
@@ -55,6 +59,7 @@ jobs:
           python -m unittest discover -s tests -p test_forward_close_proof.py -v
           python -m unittest discover -s tests -p test_forward_dryrun_receipt.py -v
           python -m unittest discover -s tests -p test_forward_sector_attribution.py -v
+          python -m unittest discover -s tests -p test_forward_score_policy.py -v
       - name: Offline CLI preflight, never writes a branch
         env:
           PYTHONPATH: .:src
@@ -103,7 +108,9 @@ jobs:
           args=()
           if [ -f data/analyst/us-forward-scored-input.json ]; then
             args+=(--score-input data/analyst/us-forward-scored-input.json
-                   --universe-history data/analyst/us-forward-universe-history.json)
+                   --universe-history data/analyst/us-forward-universe-history.json
+                   --score-policy data/analyst/us-forward-v1-known-mapping-differences.json
+                   --score-release data/analyst/us-forward-score-release-v2.json)
           fi
           if [ -f data/analyst/us-forward-reviewed-top20.json ]; then
             mkdir -p "$RUNNER_TEMP/review-output/data/analyst"

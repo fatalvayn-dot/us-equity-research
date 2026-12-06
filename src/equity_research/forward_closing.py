@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from equity_research.forward_score_policy import KNOWN_FLAG, VERSION as SCORE_VERSION, metadata as policy_metadata
+
 from equity_research.forward_universe import ENTRY_KEY, EVIDENCE_DATE_KEY, VERSION_KEY, event_metadata
 
 GENESIS = "0" * 64
@@ -214,10 +216,13 @@ def _decision_rows(rows, score_map, timestamp, session, cohort):
             raise ValueError("duplicate reviewed decision and horizon")
         seen.add(key)
         prepared.append(dict(normalized, issuer_id=source["issuer_id"], kohort_tarihi=cohort,
-                             kohort_uygun=session == cohort and source[ENTRY_KEY] <= cohort,
+                             kohort_uygun=session == cohort and source[ENTRY_KEY] <= cohort
+                             and not (source.get(KNOWN_FLAG) or source.get("kohort_geçiş_kaydı")),
                              puan_hesap_tarihi=source["puan_hesap_tarihi"],
                              **{key: source[key] for key in (VERSION_KEY, ENTRY_KEY, EVIDENCE_DATE_KEY)},
-                             stale_score=source["stale_score"], score_warnings=source["score_warnings"]))
+                             stale_score=source["stale_score"], score_warnings=source["score_warnings"],
+                             **{k: source[k] for k in (SCORE_VERSION, KNOWN_FLAG, "kohort_geçiş_kaydı",
+                                    "puan_girişi_kanıt_sha256") if k in source}))
     return prepared
 
 
@@ -228,7 +233,7 @@ def _empty(status, reason, **extra):
                      target_shadow_count=0, shadow_coverage_pct=0.0), **extra)
 
 
-def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None):
+def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None):
     now = utc(now)
     day = now.astimezone(NY).date()
     if now < FIRST_CLOSE_RUN and not dry_run:
@@ -278,6 +283,7 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
     input_stale = input_age is not None and input_age > timedelta(days=7)
     for symbol, row in roster.items():
         row.update(memberships[symbol])
+        row.update(policy_metadata(score_policy, row["issuer_id"], day))
         score_day = iso_day(row["puan_hesap_tarihi"], "score calculation date")
         if score_day > day:
             raise ValueError("score calculation date is after publication")
@@ -292,6 +298,15 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
         "stale_score_count": stale_count, "warnings": [STALE_SCORE_WARNING] if stale_count else [],
         **universe_proof,
     }
+    if score_policy:
+        affected = sorted(symbol for symbol, row in roster.items() if row.get(KNOWN_FLAG))
+        proof_metadata.update({SCORE_VERSION: score_policy[SCORE_VERSION],
+                               "puan_girişi_kanıt_sha256": score_policy["sha256"],
+                               "puan_girişi_yan_dosya_rev": score_policy["revision"],
+                               "v1_bilinen_eşleme_farkı_sayı": len(affected),
+                               "v1_bilinen_eşleme_farkı_semboller": affected,
+                               "kohort_geçiş_kaydı": score_policy[SCORE_VERSION] == "v1" or day < date(2027, 1, 4)})
+        proof_metadata["kohort_uygun"] &= not proof_metadata["kohort_geçiş_kaydı"]
     rows = {}
     for item in report.get("forecasts", []):
         symbol = text(item.get("symbol")).upper()
@@ -336,7 +351,8 @@ def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manua
                     decision_weight=0, **pending_entry) for _, row in sorted(rows.items())]
     snapshots = [dict(row, kind="score_snapshot", horizons_sessions=list(HORIZONS), decision_label=None,
                       target_price=None, research_hypothesis=True, kohort_tarihi=cohort,
-                      kohort_uygun=session == cohort and row[ENTRY_KEY] <= cohort, **pending_entry)
+                      kohort_uygun=session == cohort and row[ENTRY_KEY] <= cohort
+                      and not (row.get(KNOWN_FLAG) or row.get("kohort_geçiş_kaydı")), **pending_entry)
                  for _, row in sorted(roster.items())]
     missing = sorted(set(targets) - rows.keys())
     undecided_count = sum(row["abstained"] for row in rows.values())
