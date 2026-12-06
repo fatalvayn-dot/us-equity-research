@@ -9,6 +9,7 @@ from unittest.mock import patch
 from equity_research.forward_closing import (close_for, month_cohort_date, read, append_correction,
                                              PENDING_PRICE_RULE, STALE_SCORE_WARNING)
 from scripts.forward_closing import collect, execute, fetch_market_observation
+from equity_research.forward_universe import ENTRY_KEY, VERSION_KEY, SCHEMA, fixture, from_history
 from scripts.forward_score_input import load_scores, load_score_input
 
 NOW = datetime.fromisoformat("2026-12-07T23:00:00+00:00")
@@ -31,6 +32,16 @@ def score(**changes):
     return dict(row, **changes)
 
 
+def test_universe(rows, *, effective=NOW, dry=False):
+    if dry:
+        return fixture(rows, at=effective)
+    return from_history({"schema": SCHEMA, "versions": [
+        {"version": 1, "effective_at": effective.isoformat(), "manifest_sha256": "b"*64,
+         "reason": "unit verification", "evidence": "offline test",
+         "added": [[row["symbol"], row["issuer_id"]] for row in rows] + [["SPY", None]], "removed": []}]},
+        "b"*64, rows, at=effective)
+
+
 def decision(**changes):
     row = {"decision_eligible": True, "confidence": "high", "score_type": "full", "horizon_sessions": 21,
            "symbol": "AAPL", "decision_label": "BEKLE", "decision_category": "wait", "score": 90,
@@ -48,6 +59,8 @@ class ForwardClosingTests(unittest.TestCase):
 
     def run_with(self, report=None, **kwargs):
         kwargs.setdefault("scores", [score()])
+        if kwargs["scores"]:
+            kwargs.setdefault("universe", test_universe(kwargs["scores"]))
         return execute(self.path, NOW, "acceptance", market=lambda _: report or sample(), **kwargs)
 
     def test_first_close_writes_shadow_decision_and_run_proof(self):
@@ -159,7 +172,7 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertEqual(live["status"], "ATLANDI")
         self.assertFalse(self.path.exists())
         dry = execute(self.path, earlier, "isolated-dry", scores=[score()],
-                      market=lambda _: fixture, dry_run=True)
+                      market=lambda _: fixture, dry_run=True, universe=test_universe([score()], effective=earlier, dry=True))
         self.assertEqual(dry["mode"], "dry_run")
         self.assertEqual(dry["status"], "KISMİ")
         self.assertEqual(dry["score_snapshot_count"], 1)
@@ -189,7 +202,8 @@ class ForwardClosingTests(unittest.TestCase):
         when = datetime.fromisoformat("2027-01-04T23:00:00+00:00")
         report = dict(sample(session="2027-01-04"), generated_at_utc="2027-01-04T23:00:05+00:00")
         proof = execute(self.path, when, "january", market=lambda _: report,
-                        scores=[score(puan_hesap_tarihi="2027-01-04")])
+                        scores=[score(puan_hesap_tarihi="2027-01-04")],
+                        universe=test_universe([score(puan_hesap_tarihi="2027-01-04")]))
         snapshot = next(r for r in read(self.path)[0] if r["kind"] == "score_snapshot")
         self.assertEqual(proof["kohort_tarihi"], "2027-01-04")
         self.assertTrue(snapshot["kohort_uygun"])
@@ -233,6 +247,23 @@ class ForwardClosingTests(unittest.TestCase):
         self.assertEqual(accepted["generated_at"], base["generated_at"])
         self.assertEqual(accepted["model_version"], "test")
         self.assertEqual(accepted["scores"][0]["puan_hesap_tarihi"], "2026-12-03")
+
+    def test_universe_metadata_and_unknown_past(self):
+        result = self.run_with()
+        self.assertEqual(result[VERSION_KEY], 1)
+        self.assertEqual(len(result["evren_değişikliği"]["added"]), 2)
+        for row in read(self.path)[0]:
+            if row["kind"] in ("shadow_prediction", "score_snapshot"):
+                self.assertEqual(row[VERSION_KEY], 1)
+                self.assertEqual(row[ENTRY_KEY], "2026-12-07")
+                self.assertEqual(row["evren_giriş_kanıtı"], "önceki_geçmiş_bilinmiyor")
+        snapshot = next(r for r in read(self.path)[0] if r["kind"] == "score_snapshot")
+        self.assertFalse(snapshot["kohort_uygun"])
+
+    def test_absent_or_fixture_universe_cannot_enter_live(self):
+        self.assertEqual(self.run_with(universe=None)["status"], "BAŞARISIZ")
+        self.assertEqual(self.run_with(universe=test_universe([score()], dry=True))["status"], "BAŞARISIZ")
+        self.assertFalse(self.path.exists())
 
     def test_production_adapter_retries_without_fetching_valid_symbol_again(self):
         attempts = []

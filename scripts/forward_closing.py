@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 
 from scripts import market_radar_pilot as pilot
 from scripts.forward_score_input import load_score_input
+from equity_research.forward_universe import fixture as fixture_universe, load as load_universe
 from equity_research.forward_closing import closing_run, utc, NY
 
 
@@ -136,7 +137,7 @@ def collect(now, symbols, *, retry_delays=(60, 300, 900), sleep_fn=sleep, clock=
             "forecasts": list(forecasts.values()), "pending_symbols": pending}
 
 
-def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False, score_metadata=None):
+def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None):
     now = utc(now)
     last = {}
     def report(symbols):
@@ -146,7 +147,7 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
         return last
     try:
         result = closing_run(journal, now, report, decisions=decisions, run_id=run_id, scores=scores,
-                             manual_reviews=manual_reviews, dry_run=dry_run, score_metadata=score_metadata)
+                             manual_reviews=manual_reviews, dry_run=dry_run, score_metadata=score_metadata, universe=universe)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc),
                   "session": now.astimezone(NY).date().isoformat(), "new_shadow_count": 0,
@@ -177,6 +178,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--score-input", type=Path, help="Already validated scored US roster; default is checksummed v3 evidence")
+    parser.add_argument("--universe-history", type=Path,
+                        default=Path("data/analyst/us-forward-universe-history.json"))
     parser.add_argument("--decisions", type=Path, help="Optional current reviewed decision evidence; never synthesized")
     parser.add_argument("--manual-reviews", type=Path, help="Optional actual completed and approved top-20 review records")
     parser.add_argument("--decision-output", type=Path, help="Write reviewed decision file only if validated approved inputs yield records")
@@ -202,8 +205,10 @@ def main():
     try:
         score_input = load_score_input(args.score_input)
         scores = score_input.pop("scores")
+        universe = (fixture_universe(scores, at=now) if dry else
+                    load_universe(args.universe_history, score_input.get("manifest_sha256"), scores, at=now))
         result = execute(args.journal, now, args.run_id, scores=scores, decisions=decisions,
-                         manual_reviews=manual, market=market, dry_run=dry, score_metadata=score_input)
+                         manual_reviews=manual, market=market, dry_run=dry, score_metadata=score_input, universe=universe)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc), "session": session, "new_shadow_count": 0,
                   "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],

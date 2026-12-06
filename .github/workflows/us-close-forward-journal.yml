@@ -18,6 +18,10 @@ on:
       - '.github/workflows/us-close-forward-journal.yml'
       - 'src/equity_research/forward_closing.py'
       - 'scripts/forward_closing.py'
+      - 'scripts/forward_score_input.py'
+      - 'src/equity_research/forward_universe.py'
+      - 'data/analyst/us-forward-universe-history.json'
+      - 'data/analyst/us-forward-scored-input.json'
       - 'scripts/market_radar_pilot.py'
       - 'scripts/verify_forward_close_proof.py'
       - 'scripts/forward_dryrun_receipt.py'
@@ -96,7 +100,8 @@ jobs:
           set -euo pipefail
           args=()
           if [ -f data/analyst/us-forward-scored-input.json ]; then
-            args+=(--score-input data/analyst/us-forward-scored-input.json)
+            args+=(--score-input data/analyst/us-forward-scored-input.json
+                   --universe-history data/analyst/us-forward-universe-history.json)
           fi
           if [ -f data/analyst/us-forward-reviewed-top20.json ]; then
             mkdir -p "$RUNNER_TEMP/review-output/data/analyst"
