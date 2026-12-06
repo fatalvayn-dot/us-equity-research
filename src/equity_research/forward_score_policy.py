@@ -25,7 +25,8 @@ def load(sidecar_path, release_path, *, manifest_sha, roster, now):
                 or type(x["revision"]) is not int or x["revision"] < 1
                 or x["first_v2_cohort"] != FIRST_COHORT.isoformat()
                 or x["v2_freeze_deadline"] != FREEZE_DEADLINE.isoformat()
-                or not SHA.fullmatch(x["replay_sha256"])):
+                or not SHA.fullmatch(x["replay_sha256"])
+                or (x["revision"] >= 2 and not SHA.fullmatch(x.get("annual_replay_sha256") or ""))):
             raise ValueError("invalid frozen V1 research sidecar")
         selected, seen = {}, set()
         for r in x["records"]:

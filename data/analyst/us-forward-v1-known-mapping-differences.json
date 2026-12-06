@@ -1,9 +1,10 @@
 {
   "schema": "us-forward-v1-known-mapping-differences-v1",
-  "revision": 1,
+  "revision": 2,
   "flag": "v1_bilinen_eşleme_farkı",
   "score_input_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be",
   "replay_sha256": "a27f3233f1572111105ed73919d17a03881b3300b1ada819071e86aba40f44a7",
+  "annual_replay_sha256": "fc70ea09d111ab052770481d9da440c99bc0f6fbe02d1d022257fe1ab8ecf29b",
   "first_v2_cohort": "2027-01-04",
   "v2_freeze_deadline": "2026-12-28",
   "records": [
@@ -22,7 +23,8 @@
       "v1_member": false,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -41,7 +43,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -50,6 +53,14 @@
       "v1_member": false,
       "reasons": [
         "sec_kimlik_dolgusuz"
+      ]
+    },
+    {
+      "issuer_id": "0001467373",
+      "symbol": "ACN",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -98,12 +109,21 @@
       ]
     },
     {
+      "issuer_id": "0001002910",
+      "symbol": "AEE",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0001086222",
       "symbol": "AKAM",
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -175,7 +195,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -194,6 +215,14 @@
       "reasons": [
         "sec_kimlik_sifir_dolgusu",
         "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0001056903",
+      "symbol": "AWR",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -294,7 +323,8 @@
         "sec_kimlik_sifir_dolgusu",
         "okuyucu_puan_veya_bilesen_farki",
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -323,7 +353,16 @@
         "sec_kimlik_sifir_dolgusu",
         "okuyucu_puan_veya_bilesen_farki",
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001091667",
+      "symbol": "CHTR",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -332,7 +371,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -357,7 +397,8 @@
       "v1_member": false,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -375,7 +416,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -406,6 +448,14 @@
       ]
     },
     {
+      "issuer_id": "0000315189",
+      "symbol": "DE",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0001813814",
       "symbol": "DFTX",
       "v1_member": true,
@@ -415,12 +465,36 @@
       ]
     },
     {
+      "issuer_id": "0000882184",
+      "symbol": "DHI",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001744489",
+      "symbol": "DIS",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0001883685",
       "symbol": "DKNG",
       "v1_member": true,
       "reasons": [
         "sec_kimlik_sifir_dolgusu",
         "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001751788",
+      "symbol": "DOW",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -438,7 +512,8 @@
       "v1_member": false,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -448,6 +523,22 @@
       "reasons": [
         "sec_kimlik_sifir_dolgusu",
         "yillik_ek_veya_yapisal_dosyalama"
+      ]
+    },
+    {
+      "issuer_id": "0001061219",
+      "symbol": "EPD",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000065984",
+      "symbol": "ETR",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -500,7 +591,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -536,7 +628,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -555,6 +648,14 @@
       "reasons": [
         "sec_kimlik_sifir_dolgusu",
         "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000042888",
+      "symbol": "GGG",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -581,7 +682,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -594,12 +696,21 @@
       ]
     },
     {
+      "issuer_id": "0001645590",
+      "symbol": "HPE",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0000048465",
       "symbol": "HRL",
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -608,7 +719,16 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
+      "issuer_id": "0001657853",
+      "symbol": "HTZ",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -662,7 +782,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -680,7 +801,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -698,7 +820,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -711,12 +834,28 @@
       ]
     },
     {
+      "issuer_id": "0000055785",
+      "symbol": "KMB",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0002040127",
       "symbol": "KRMN",
       "v1_member": true,
       "reasons": [
         "sec_kimlik_sifir_dolgusu",
         "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000920760",
+      "symbol": "LEN",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -744,6 +883,14 @@
       "reasons": [
         "sec_kimlik_sifir_dolgusu",
         "yalniz_ceyrek_yeni_gozlem"
+      ]
+    },
+    {
+      "issuer_id": "0000059478",
+      "symbol": "LLY",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -815,7 +962,8 @@
       "v1_member": true,
       "reasons": [
         "sec_kimlik_sifir_dolgusu",
-        "okuyucu_puan_veya_bilesen_farki"
+        "okuyucu_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -825,6 +973,22 @@
       "reasons": [
         "sec_kimlik_sifir_dolgusu",
         "okuyucu_puan_veya_bilesen_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000310158",
+      "symbol": "MRK",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000066004",
+      "symbol": "MSEX",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -850,7 +1014,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -859,7 +1024,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -881,12 +1047,21 @@
       ]
     },
     {
+      "issuer_id": "0000906163",
+      "symbol": "NVR",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0000878927",
       "symbol": "ODFL",
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -904,7 +1079,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -922,7 +1098,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -949,7 +1126,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1021,7 +1199,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1030,7 +1209,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1052,6 +1232,14 @@
       ]
     },
     {
+      "issuer_id": "0001419612",
+      "symbol": "SEDG",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0000088948",
       "symbol": "SENEA",
       "v1_member": false,
@@ -1065,7 +1253,8 @@
       "v1_member": false,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1074,7 +1263,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1092,7 +1282,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1123,12 +1314,21 @@
       ]
     },
     {
+      "issuer_id": "0000093556",
+      "symbol": "SWK",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0000909494",
       "symbol": "TCX",
       "v1_member": false,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1146,7 +1346,8 @@
       "v1_member": false,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1164,7 +1365,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1182,7 +1384,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1200,7 +1403,8 @@
       "v1_member": false,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1209,7 +1413,8 @@
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1222,12 +1427,29 @@
       ]
     },
     {
+      "issuer_id": "0000732712",
+      "symbol": "VZ",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
+      "issuer_id": "0000078128",
+      "symbol": "WTRG",
+      "v1_member": true,
+      "reasons": [
+        "yillik_etiket_dogrulamasi_farki"
+      ]
+    },
+    {
       "issuer_id": "0001174922",
       "symbol": "WYNN",
       "v1_member": true,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
@@ -1245,7 +1467,8 @@
       "v1_member": false,
       "reasons": [
         "alternatif_kavram_kullanildi",
-        "esleme_puan_veya_bilesen_farki"
+        "esleme_puan_veya_bilesen_farki",
+        "yillik_etiket_dogrulamasi_farki"
       ]
     },
     {
