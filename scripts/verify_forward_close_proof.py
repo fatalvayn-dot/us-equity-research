@@ -57,8 +57,10 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
                 sources != {r["symbol"]: r.get("source") for r in shadows}):
             raise ValueError("market provider source map disagrees with sealed predictions")
         if (not isinstance(counts, dict) or not counts or not set(counts) <= MARKET_SOURCES
-                or any(not isinstance(x, dict) or set(x) != {"429", "403"} or
-                       any(type(v) is not int or v < 0 for v in x.values()) for x in counts.values())
+                or any(not isinstance(x, dict) or not {"429", "403"} <= set(x)
+                       or any(not isinstance(k,str) or len(k)!=3 or not k.isascii() or not k.isdecimal()
+                              or not 100 <= int(k) <= 599 or type(v) is not int or v < 0
+                              for k,v in x.items()) for x in counts.values())
                 or any(r.get("source") not in counts for r in new_shadows)):
             raise ValueError("market provider HTTP telemetry malformed")
     try:
@@ -73,6 +75,8 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
             proof.get(key) != markers[0].get(key) for key in
             ("market_source_by_symbol", "market_provider_http_counts", "market_yahoo_retry_not_before_utc", "market_price_basis_by_symbol"))):
         raise ValueError("market provider telemetry was not sealed by the closing marker")
+    if any(r.get("source")=="alpaca_sip_daily" and "observation_close" in r for r in new_shadows):
+        raise ValueError("Alpaca raw market data must not be published in the journal")
     if require_market_telemetry:
         bases = proof.get("market_price_basis_by_symbol")
         if (not isinstance(bases, dict)

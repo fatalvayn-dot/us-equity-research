@@ -23,6 +23,8 @@ on:
       - '.github/workflows/us-close-forward-journal.yml'
       - 'src/equity_research/forward_closing.py'
       - 'scripts/forward_closing.py'
+      - 'scripts/forward_alpaca.py'
+      - 'tests/test_forward_alpaca.py'
       - 'scripts/stooq_forward_prices.py'
       - 'scripts/forward_yahoo_cooldown.py'
       - 'tests/test_forward_market_sources.py'
@@ -78,6 +80,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_forward_review_selection.py -v
           python -m unittest discover -s tests -p test_forward_closing.py -v
+          python -m unittest discover -s tests -p test_forward_alpaca.py -v
           python -m unittest discover -s tests -p test_forward_schedule_recovery.py -v
           python -m unittest discover -s tests -p test_forward_market_sources.py -v
           python -m unittest discover -s tests -p test_forward_yahoo_cooldown.py -v
@@ -131,6 +134,7 @@ jobs:
             touch "$RUNNER_TEMP/prior.jsonl"
           fi
       - name: Carry a prior Yahoo Retry-After into this slot
+        if: vars.US_FORWARD_ENABLE_YAHOO_FALLBACK == 'true' && vars.US_FORWARD_VOLUME_AUTHORIZED == 'true'
         env:
           PYTHONPATH: .:src
           GH_TOKEN: ${{ github.token }}
@@ -150,6 +154,10 @@ jobs:
         id: close_run
         env:
           PYTHONPATH: .:src
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          US_FORWARD_ENABLE_YAHOO_FALLBACK: ${{ vars.US_FORWARD_ENABLE_YAHOO_FALLBACK }}
+          US_FORWARD_VOLUME_AUTHORIZED: ${{ vars.US_FORWARD_VOLUME_AUTHORIZED }}
         run: |
           set -euo pipefail
           args=()

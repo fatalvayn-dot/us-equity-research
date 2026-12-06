@@ -220,6 +220,32 @@ def collect(now, symbols, *, retry_delays=LIVE_RETRY_DELAYS, sleep_fn=sleep, clo
             "market_yahoo_retry_not_before_utc": yahoo_not_before.isoformat() if yahoo_not_before else None}
 
 
+def collect_primary(now, symbols, *, total_budget=LIVE_TOTAL_BUDGET_SECONDS,
+                    primary=None, secondary=collect, timer=monotonic):
+    """Alpaca-first production lane; never silently substitute Yahoo."""
+    from scripts.forward_alpaca import collect as collect_alpaca, SOURCE
+    started = timer()
+    result = (primary or collect_alpaca)(now, symbols, total_budget=min(180, total_budget))
+    flag = os.getenv("US_FORWARD_ENABLE_YAHOO_FALLBACK") == "true"
+    # Provider permission is distinct from an operator's configuration toggle.
+    permission = os.getenv("US_FORWARD_VOLUME_AUTHORIZED") == "true"
+    result["market_source_chain"] = {
+        "primary": SOURCE, "enabled": [SOURCE] + ([YAHOO_SOURCE] if flag and permission else []),
+        "yahoo_fallback_flag": flag, "yahoo_permission_label": "izin doğrulanmadı" if flag else "kapalı",
+        "yahoo_fallback_blocked": bool(flag and not permission),
+        "disabled": {"stooq_daily":"provider_access_challenge","yfinance_daily":"not_independent_of_yahoo"}}
+    remaining = total_budget - (timer() - started)
+    if flag and permission and result["pending_symbols"] and remaining > 1:
+        original = result["pending_symbols"]
+        fallback = secondary(now, sorted(original), total_budget=remaining)
+        result["forecasts"].extend(fallback["forecasts"])
+        result["pending_symbols"] = {s: original[s]+messages for s,messages in fallback["pending_symbols"].items()}
+        result["market_provider_http_counts"][YAHOO_SOURCE] = fallback["market_provider_http_counts"][YAHOO_SOURCE]
+        result["market_yahoo_retry_not_before_utc"] = fallback.get("market_yahoo_retry_not_before_utc")
+        result["generated_at_utc"] = fallback["generated_at_utc"]
+    return result
+
+
 def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None, cycle_overlay=None):
     now = utc(now)
     last = {}
@@ -230,7 +256,7 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
             remaining = (closing_deadline(now.astimezone(NY).date()) - now).total_seconds()
             # Leave room for a bounded in-flight GET and proof publication. A
             # backup started near the deadline may not keep scanning past it.
-            last.update(collect(now, symbols, total_budget=max(0, min(LIVE_TOTAL_BUDGET_SECONDS, remaining - 15))))
+            last.update(collect_primary(now, symbols, total_budget=max(0, min(LIVE_TOTAL_BUDGET_SECONDS, remaining - 15))))
         else:
             last.update(market(now))
         return last
