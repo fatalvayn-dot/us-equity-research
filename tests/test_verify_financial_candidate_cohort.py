@@ -23,7 +23,7 @@ class FinancialCandidateCohortTests(unittest.TestCase):
         candidates = rows([("0000000003", "CCC"), ("0000000004", "DDD")])
         with self.assertRaisesRegex(
             ValueError,
-            r"finansal=2, aday=2, finansalda_fazla=2, adayda_eksik=2",
+            r"finansal=2, aday=2, eşleşen=0, finansalda_fazla=2, adayda_eksik=2",
         ) as raised:
             verify(financial, candidates)
         self.assertIn("AAA,BBB", str(raised.exception))
