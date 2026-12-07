@@ -5,10 +5,13 @@ id="$1"; run="$2"; name="$3"; expected="$4"; out="$5"
 tmp="$(mktemp)"
 trap 'rm -f "$tmp"' EXIT
 meta="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id")"
-jq -e --argjson id "$id" --argjson run "$run" --arg name "$name" --arg digest "sha256:$expected" '
+if ! jq -e --argjson id "$id" --argjson run "$run" --arg name "$name" --arg digest "sha256:$expected" '
   .id==$id and .workflow_run.id==$run and .workflow_run.head_branch=="main" and
   .name==$name and .digest==$digest and .expired==false
-' <<< "$meta" >/dev/null
+' <<< "$meta" >/dev/null; then
+  echo "::error::GitHub kanıt paketi kimliği veya SHA-256 uyuşmuyor (artifact $id, run $run)."
+  exit 1
+fi
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$tmp"
 printf '%s  %s\n' "$expected" "$tmp" | sha256sum -c
 python - "$tmp" "$out" <<'PY'

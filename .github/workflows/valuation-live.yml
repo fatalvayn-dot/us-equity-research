@@ -66,7 +66,7 @@ jobs:
           set -euo pipefail
           fetch=scripts/fetch_valuation_cohort_artifact.sh
           args=(--candidates docs/evidence/common100/candidates.json)
-          bash "$fetch" 14532419708 44526775886 live-acceptance-state a6e1cdbace02e6f8ecc4870517b3d6b92aed730dc7080f1a84a03 "$RUNNER_TEMP/old-fin"
+          bash "$fetch" 14532419708 44526775886 live-acceptance-state a6e1cdbace02e6f8ecc4870517b3d6b83ba4e66d5b92aed730dc7080f1a84a03 "$RUNNER_TEMP/old-fin"
           bash "$fetch" 15472056294 46611758147 live-acceptance-state 0df81aa92cc4af99342099e693437fe0591b02b54d969f743bfcea9725c823db "$RUNNER_TEMP/fresh-fin"
           bash "$fetch" 15471737256 46611758147 valuation-source-state c4a0a1c104d62eda471c9dd3a4e0b8d8a961057d5dc30a91e6034d29aac53b2b "$RUNNER_TEMP/archive-val"
           mkdir -p data/valuation-proof
