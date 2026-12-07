@@ -1,0 +1,262 @@
+{
+  "source_kind": "gerçek veri; özgün SEC iXBRL yanıtları",
+  "RIGL": {
+    "operating_cash_flow": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm#f-303",
+      "accession": "0001034842-26-000015",
+      "xbrl_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "context_ref": "c-1",
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "value": "75655000",
+      "unit": "USD",
+      "scale": "3",
+      "format": "ixt:num-dot-decimal",
+      "row_context": "Net cash provided by (used in) operating activities75,655 31,471 (5,743)",
+      "response_sha256": "fe796c3952a81db2c48715cd8c87beffc07d4a9b564db47a26f336e877f2eab2"
+    },
+    "liabilities": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm#f-100",
+      "accession": "0001034842-26-000015",
+      "xbrl_tag": "us-gaap:Liabilities",
+      "context_ref": "c-4",
+      "period": [
+        "2025-12-31"
+      ],
+      "value": "122114000",
+      "unit": "USD",
+      "scale": "3",
+      "format": "ixt:num-dot-decimal",
+      "row_context": "Total liabilities122,114 160,688",
+      "response_sha256": "fe796c3952a81db2c48715cd8c87beffc07d4a9b564db47a26f336e877f2eab2"
+    },
+    "capex": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm#f-312",
+      "accession": "0001034842-26-000015",
+      "xbrl_tag": "rigl:PaymentsToAcquireCapitalExpenditures",
+      "context_ref": "c-1",
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "value": "0",
+      "unit": "USD",
+      "scale": "3",
+      "format": "ixt:fixed-zero",
+      "row_context": "Capital expenditures— (36)—",
+      "response_sha256": "fe796c3952a81db2c48715cd8c87beffc07d4a9b564db47a26f336e877f2eab2"
+    },
+    "revenue": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm#f-143",
+      "accession": "0001034842-26-000015",
+      "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "context_ref": "c-1",
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "value": "294282000",
+      "unit": "USD",
+      "scale": "3",
+      "format": "ixt:num-dot-decimal",
+      "row_context": "Total revenues294,282 179,278 116,882",
+      "response_sha256": "fe796c3952a81db2c48715cd8c87beffc07d4a9b564db47a26f336e877f2eab2"
+    },
+    "shares": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000061/rigl-20260930.htm#f-23",
+      "accession": "0001034842-26-000061",
+      "xbrl_tag": "dei:EntityCommonStockSharesOutstanding",
+      "context_ref": "c-2",
+      "period": [
+        "2026-11-02"
+      ],
+      "value": "18829972",
+      "unit": "SHARES",
+      "scale": "0",
+      "format": "ixt:num-dot-decimal",
+      "row_context": "At November 2, 2026, there were 18,829,972 shares of the registrant’s Common Stock outstanding",
+      "response_sha256": "2aa8cccfdd5dd2f3aa6170c450c71af003e8c6123e3f901d2b17591f542397f4"
+    }
+  },
+  "EOG": {
+    "operating_cash_flow": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-371",
+      "accession": "0000821189-26-000054",
+      "xbrl_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "context_ref": "c-1",
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "value": "10044000000",
+      "unit": "USD",
+      "scale": "6",
+      "format": "ixt:num-dot-decimal",
+      "row_context": "Net Cash Provided by Operating Activities10,044 12,143 11,340",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    },
+    "liabilities": {
+      "status": "GİRDİ EKSİK",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-240",
+      "accession": "0000821189-26-000054",
+      "xbrl_tag": null,
+      "expected_xbrl_tag": "us-gaap:Liabilities",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25",
+      "row_context": "Konsolide bilançoda toplam yükümlülükler tek satır olarak raporlanmıyor; f-240 özkaynakları da içerir. Türetme yapılmadı."
+    },
+    "capex_oil_gas": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-377",
+      "accession": "0000821189-26-000054",
+      "xbrl_tag": "us-gaap:PaymentsToAcquireOilAndGasPropertyAndEquipment",
+      "context_ref": "c-1",
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "value": "6115000000",
+      "unit": "USD",
+      "scale": "6",
+      "format": "ixt:num-dot-decimal",
+      "row_context": "Additions to Oil and Gas Properties(6,115)(5,353)(5,385)",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    },
+    "capex_other_ppe": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-380",
+      "accession": "0000821189-26-000054",
+      "xbrl_tag": "us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment",
+      "context_ref": "c-1",
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "value": "479000000",
+      "unit": "USD",
+      "scale": "6",
+      "format": null,
+      "row_context": "Additions to Other Property, Plant and Equipment(479)(1,019)(800)",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    },
+    "encino": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-374",
+      "accession": "0000821189-26-000054",
+      "xbrl_tag": "us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired",
+      "context_ref": "c-1",
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "value": "4451000000",
+      "unit": "USD",
+      "scale": "6",
+      "format": "ixt:num-dot-decimal",
+      "row_context": "Acquisition of Encino Acquisition Partners, LLC, Net of Cash Acquired(4,451)— —",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    },
+    "cover_crosscheck": {
+      "basis": "SEC satırından okundu",
+      "sec_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-31",
+      "accession": "0000821189-26-000054",
+      "xbrl_tag": "dei:EntityCommonStockSharesOutstanding",
+      "context_ref": "c-3",
+      "period": [
+        "2026-02-13"
+      ],
+      "value": "536491493",
+      "unit": "SHARES",
+      "scale": "0",
+      "format": "ixt:num-dot-decimal",
+      "row_context": "Indicate the number of shares outstanding of each of the registrant's classes of common stock, as of the latest practicable date. Class: Common Stock, par value $0.01 per share, 536,491,493 shares outstanding as of February 13, 2026.",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    }
+  },
+  "model_kavramı_veya_varsayım": {
+    "EOG": {
+      "organic_capex_usd": "6594000000",
+      "fcf_usd": "3450000000",
+      "interpretation": "Organik CAPEX, Encino satın almasını içermez. 2025 petrol fiyatı düşüşünden etkilendiği için tek yıllık FCF getirisi tek başına karar girdisi değildir."
+    },
+    "RIGL": {
+      "fcf_usd": "75655000"
+    }
+  },
+  "market_and_gate": {
+    "kind": "gerçek Alpaca verisi; yalnız 4 Aralık seansı ve iki sembol; fiyat yayımlanmadı",
+    "run": "47828212577",
+    "commit": "b15a3b670bbdfff6ea1eff67877706a4c43a151d",
+    "verified_inputs": 5,
+    "missing_inputs": 1,
+    "rows": {
+      "RIGL": {
+        "status": "GEÇTİ",
+        "valuation_executed": true,
+        "checks": {
+          "fcf_yield_available": true,
+          "sales_multiple_available": true,
+          "sales_multiple_matches_archive": true,
+          "liabilities_nonnegative": true,
+          "missing_capex_withholds_fcf_yield": true,
+          "zero_capex_no_subtraction": true
+        },
+        "price_receipt": {
+          "source": "alpaca_sip_daily",
+          "session": "2026-12-04",
+          "adjustment": "raw",
+          "field": "bars.RIGL[0].c",
+          "url": "https://data.alpaca.markets/v2/stocks/bars?symbols=RIGL%2CEOG&start=2026-12-04T05%3A00%3A00Z&end=2026-12-05T04%3A59%3A59Z&timeframe=1Day&adjustment=raw&feed=sip&limit=10",
+          "http_status": 200,
+          "bar_timestamp": "2026-12-04T05:00:00Z",
+          "response_sha256": "2fb57771267e391a0754dd8d0589c59e4299b8ec2c0ec1954c6446d491a4ea0f",
+          "verified_in_memory": true,
+          "value_published": false,
+          "issue": null
+        }
+      },
+      "EOG": {
+        "status": "GİRDİ EKSİK",
+        "valuation_executed": false,
+        "checks": {},
+        "price_receipt": {
+          "source": "alpaca_sip_daily",
+          "session": "2026-12-04",
+          "adjustment": "raw",
+          "field": "bars.EOG[0].c",
+          "url": "https://data.alpaca.markets/v2/stocks/bars?symbols=RIGL%2CEOG&start=2026-12-04T05%3A00%3A00Z&end=2026-12-05T04%3A59%3A59Z&timeframe=1Day&adjustment=raw&feed=sip&limit=10",
+          "http_status": 200,
+          "bar_timestamp": "2026-12-04T05:00:00Z",
+          "response_sha256": "2fb57771267e391a0754dd8d0589c59e4299b8ec2c0ec1954c6446d491a4ea0f",
+          "verified_in_memory": true,
+          "value_published": false,
+          "issue": null
+        }
+      }
+    }
+  },
+  "proof": {
+    "artifact_id": 16063940750,
+    "zip_sha256": "d7cf60b0ce60b2bb71195f9e5473b4914ae2a037f510ef2bcc7dc7baf8edeb89",
+    "job_id": 146659930631,
+    "sec_crosscheck": "3/3",
+    "tests": [
+      "tests/test_forward_valuation.py: 6 yerel test; GitHub adımı başarılı",
+      "Sentetik sınır kontrolleri: 4 yerel kontrol (yanlış seans, sayfalama, kapsam dışı sembol, sıfır/eksik CAPEX)",
+      "RIGL gerçek veride canonical ratios() ve arşiv F/S eşleşmesi; yeni tam puan yok"
+    ],
+    "prior_split_and_history_run": 47681315328,
+    "scope": "Sayısal değerleme kapısı; tam puan veya yatırım kararı değildir. EOG toplam yükümlülükleri türetilmedi. Kapanış fiyatı ve tersine çevrilebilir yeni çarpanlar yayımlanmadı.",
+    "protected_sha256": {
+      "667": "84cb7a7078655db6c35282c9d87655597a40fc91849ffd8eec78e3c46451a978",
+      "V1": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be"
+    }
+  }
+}
