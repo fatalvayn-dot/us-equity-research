@@ -1,0 +1,151 @@
+{
+  "symbol": "EOG",
+  "result": "GİRDİ EKSİK",
+  "scope": "Yalnız FY2025 bilanço girdisi ve EOG değerleme kapısı. Yeni Alpaca isteği, oran, puan veya karar yok.",
+  "source_kind": "Gerçek SEC FY2025 konsolide bilanço (F-8)",
+  "inputs": [
+    {
+      "basis": "SEC satırından okundu",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-194",
+      "accession": "000082118926000054",
+      "xbrl_tag": "us-gaap:Assets",
+      "context_ref": "c-25",
+      "period_end": "2025-12-31",
+      "row_label": "Total Assets",
+      "value_usd": "51799000000",
+      "scale": "6",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    },
+    {
+      "basis": "SEC satırından okundu",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-238",
+      "accession": "000082118926000054",
+      "xbrl_tag": "us-gaap:StockholdersEquity",
+      "context_ref": "c-25",
+      "period_end": "2025-12-31",
+      "row_label": "Total Stockholders' Equity",
+      "value_usd": "29833000000",
+      "scale": "6",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    }
+  ],
+  "balance_total_check": {
+    "basis": "SEC satırından okundu",
+    "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-240",
+    "accession": "000082118926000054",
+    "xbrl_tag": "us-gaap:LiabilitiesAndStockholdersEquity",
+    "context_ref": "c-25",
+    "period_end": "2025-12-31",
+    "row_label": "Total Liabilities and Stockholders' Equity",
+    "value_usd": "51799000000",
+    "scale": "6",
+    "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+  },
+  "separate_equity_check": {
+    "found": false,
+    "context": "Borçlar bölümünde taahhütler satırını doğrudan özkaynak başlığı izler; özkaynak toplamını doğrudan yükümlülükler ve özkaynak toplamı izler.",
+    "reviewed_row_labels": [
+      "LIABILITIES AND STOCKHOLDERS' EQUITY",
+      "Current Liabilities",
+      "Accounts Payable",
+      "Accrued Taxes Payable",
+      "Dividends Payable",
+      "Liabilities from Price Risk Management Activities",
+      "Current Portion of Long-Term Debt",
+      "Current Portion of Operating Lease Liabilities",
+      "Other",
+      "Total",
+      "Long-Term Debt",
+      "Other Liabilities",
+      "Deferred Income Taxes",
+      "Commitments and Contingencies (Note 8)",
+      "Stockholders' Equity",
+      "Common Stock, $0.01 Par, 1,280,000,000 Shares Authorized and 589,044,385 Shares and 588,939,584 Shares Issued at December 31, 2025 and 2024, respectively",
+      "Additional Paid in Capital",
+      "Accumulated Other Comprehensive Loss",
+      "Retained Earnings",
+      "Common Stock Held in Treasury, 51,374,169 Shares and 31,731,107 Shares at December 31, 2025 and 2024, respectively",
+      "Total Stockholders' Equity",
+      "Total Liabilities and Stockholders' Equity"
+    ]
+  },
+  "model_value": {
+    "label": "SEC iki satırından türetildi (model kavramı)",
+    "formula": "us-gaap:Assets minus us-gaap:StockholdersEquity",
+    "value_usd": "21966000000",
+    "xbrl_tag": null,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+    "accession": "000082118926000054",
+    "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25",
+    "rounded_to_source_precision_usd": 1000000
+  },
+  "independent_balance_subtotal_check": [
+    {
+      "basis": "SEC satırından okundu",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-210",
+      "accession": "000082118926000054",
+      "xbrl_tag": "us-gaap:LiabilitiesCurrent",
+      "context_ref": "c-25",
+      "period_end": "2025-12-31",
+      "row_label": "Total",
+      "value_usd": "4691000000",
+      "scale": "6",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    },
+    {
+      "basis": "SEC satırından okundu",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-212",
+      "accession": "000082118926000054",
+      "xbrl_tag": "us-gaap:LongTermDebtNoncurrent",
+      "context_ref": "c-25",
+      "period_end": "2025-12-31",
+      "row_label": "Long-Term Debt",
+      "value_usd": "7909000000",
+      "scale": "6",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    },
+    {
+      "basis": "SEC satırından okundu",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-214",
+      "accession": "000082118926000054",
+      "xbrl_tag": "us-gaap:OtherLiabilitiesNoncurrent",
+      "context_ref": "c-25",
+      "period_end": "2025-12-31",
+      "row_label": "Other Liabilities",
+      "value_usd": "2512000000",
+      "scale": "6",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    },
+    {
+      "basis": "SEC satırından okundu",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm#f-216",
+      "accession": "000082118926000054",
+      "xbrl_tag": "us-gaap:DeferredIncomeTaxLiabilitiesNet",
+      "context_ref": "c-25",
+      "period_end": "2025-12-31",
+      "row_label": "Deferred Income Taxes",
+      "value_usd": "6854000000",
+      "scale": "6",
+      "response_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25"
+    }
+  ],
+  "retained_previous_eog": {
+    "organic_capex_usd": "6594000000",
+    "fcf_usd": "3450000000",
+    "interpretation": "Organik CAPEX, Encino satın almasını içermez. 2025 petrol fiyatı düşüşünden etkilendiği için tek yıllık FCF getirisi tek başına karar girdisi değildir."
+  },
+  "missing_operand": {
+    "name": "4 Aralık ham Alpaca kapanışı",
+    "prior_run": "47828212577",
+    "receipt_sha256": "2fb57771267e391a0754dd8d0589c59e4299b8ec2c0ec1954c6446d491a4ea0f",
+    "reason": "Önceki koşuda fiyat yalnız bellekte doğrulandı. Makbuzdaki SHA-256 doğrulama kanıtıdır, sayısal fiyat girdisi değildir. Yeni istek, tahmin ve yuvarlanmış çarpandan geri hesap yapılmadı."
+  },
+  "test": {
+    "gate_called": true,
+    "valuation_arithmetic_executed": false,
+    "boundary": "exact_archived_raw_close_unavailable",
+    "regression": "tests/test_forward_valuation.py",
+    "local_regression_passed": 6
+  },
+  "prior_evidence": "us-forward-rigl-eog-valuation-recheck-2026-12-07.json"
+}
