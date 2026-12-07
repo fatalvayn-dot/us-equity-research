@@ -1,7 +1,9 @@
 name: US close forward watchdog
 on:
   schedule:
-    - cron: '0 3 * * 2-6' # 06:00 Europe/Istanbul after the prior US weekday.
+    - cron: '0 3 * * 2-6'  # 06:00 Istanbul
+    - cron: '25 3 * * 2-6' # 06:25 Istanbul
+    - cron: '5 4 * * 2-6'  # 07:05 Istanbul
   workflow_dispatch:
   pull_request:
     paths:

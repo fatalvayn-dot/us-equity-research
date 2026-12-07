@@ -8,8 +8,9 @@ on:
     - cron: '30 0 * * 2-6'
     - cron: '30 1 * * 2-6'
     - cron: '30 2 * * 2-6'
-    # 12:20 Istanbul on 6 Dec; 12:20 and 16:20 Istanbul on 7 Dec, receipt-gated, 2026 only.
+    # 12:20 and 13:20 Istanbul on 6 Dec; 12:20 and 16:20 Istanbul on 7 Dec, receipt-gated, 2026 only.
     - cron: '20 9 6 12 *'
+    - cron: '20 10 6 12 *'
     - cron: '20 9 7 12 *'
     - cron: '20 13 7 12 *'
   workflow_dispatch:
@@ -347,7 +348,7 @@ jobs:
 
   dry-run:
     needs: verify
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.dry_run) || (github.event_name == 'schedule' && (github.event.schedule == '20 9 6 12 *' || github.event.schedule == '20 9 7 12 *' || github.event.schedule == '20 13 7 12 *')))
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.dry_run) || (github.event_name == 'schedule' && (github.event.schedule == '20 9 6 12 *' || github.event.schedule == '20 10 6 12 *' || github.event.schedule == '20 9 7 12 *' || github.event.schedule == '20 13 7 12 *')))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -377,12 +378,12 @@ jobs:
             git worktree add --detach "$state" HEAD
             git -C "$state" switch --orphan us-forward-ledger-dryrun
           fi
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$window_day" = '2026-12-07' ]; then
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
             if prior="$(python -m scripts.forward_dryrun_receipt find --state "$state")"; then
               printf '%s\n' "Geçerli 6–7 Aralık prova kanıtı zaten var: $(jq -r .run_id <<< "$prior")." >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
-            echo 'Önceki deneme doğrulanmadı; 7 Aralık provası çalışıyor.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Önceki deneme doğrulanmadı; planlı prova çalışıyor.' >> "$GITHUB_STEP_SUMMARY"
           fi
           run_id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           run_dir="$state/runs/$run_id"

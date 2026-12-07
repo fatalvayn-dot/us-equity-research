@@ -23,7 +23,7 @@ class CloseScheduleTest(unittest.TestCase):
         schedules = re.findall(r"- cron: '([^']+)'", self.workflow)
         self.assertEqual(schedules[:5], self.crons)
         dry = self.workflow.split("  dry-run:", 1)[1]
-        self.assertEqual(schedules[5:], ["20 9 6 12 *", "20 9 7 12 *", "20 13 7 12 *"])
+        self.assertEqual(schedules[5:], ["20 9 6 12 *", "20 10 6 12 *", "20 9 7 12 *", "20 13 7 12 *"])
         self.assertTrue(all(f"== '{expr}'" in dry for expr in schedules[5:]))
         self.assertTrue(all(f"== '{expr}'" not in dry for expr in self.crons))
         self.assertIn("workflow_dispatch' && !inputs.dry_run", self.workflow)
