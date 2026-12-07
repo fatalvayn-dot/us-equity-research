@@ -1,0 +1,30 @@
+name: RIGL EOG targeted 2026-12-04 verification
+on:
+  push:
+    branches: [radar/rigl-eog-oneoff-20261207]
+    paths: ['.github/workflows/us-forward-rigl-eog-oneoff.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Valuation boundary tests
+        run: python -m unittest discover -s tests -p test_forward_valuation.py
+      - name: Read only RIGL and EOG daily bars, preserve hashes and status only
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: python scripts/us_forward_rigl_eog_oneoff.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targeted-rigl-eog-redacted-receipt
+          path: targeted-receipt.json
+          if-no-files-found: error
