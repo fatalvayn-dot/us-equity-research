@@ -1,0 +1,32 @@
+name: Isolated 100 US research and learning prototype
+on:
+  push:
+    branches: [radar/learning-prototype-oneoff]
+    paths: ['.github/workflows/us-learning-prototype-oneoff.yml']
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Learn loop and evidence boundary tests
+        run: python -m unittest discover -s tests -p test_radar_learning_prototype.py
+      - name: One historical scan with sealed snapshot output
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: python -m scripts.radar_learning_prototype --cert docs/evidence/us-learning-transfer-public.pem --session 2026-12-04
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isolated-us-learning-prototype
+          path: |
+            public-receipt.json
+            private-snapshot.cms
+          if-no-files-found: error
