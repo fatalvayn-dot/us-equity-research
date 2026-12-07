@@ -6,10 +6,13 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '10 6 7 12 *'
+    - cron: '10 11 7 12 *'
+    - cron: '40 14 7 12 *'
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: us-close-forward-journal
+  group: us-forward-alpaca-research
   cancel-in-progress: false
 jobs:
   probe:
@@ -24,13 +27,20 @@ jobs:
         id: volume
         env:
           PYTHONPATH: .:src
+          GH_TOKEN: ${{ github.token }}
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
         run: |
           set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(TZ=Europe/Istanbul date +%F)" != 2026-12-07 ]; then
-            echo 'Planlı Alpaca sondası yalnız 7 Aralık 2026.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            if [[ "$(date -u +%F)" != 2026-12-07 || "$(date -u +%H)" > 17 ]]; then
+              echo 'Planlı hacim sondası penceresi dışında.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if prior="$(bash scripts/forward_probe_schedule_gate.sh us-forward-alpaca-research.yml alpaca-probe-coverage alpaca-volume.json volume 2026-12-07T06:10:00Z 667)"; then
+              echo "Aynı hacim sondasının geçerli kanıtı var: #$prior. Sağlayıcı tekrar çağrılmadı." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
           fi
           python -m scripts.us_forward_alpaca_probe volume --out alpaca-volume.json | tee -a "$GITHUB_STEP_SUMMARY"
           echo "passed=true" >> "$GITHUB_OUTPUT"
