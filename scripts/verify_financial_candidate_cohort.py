@@ -15,6 +15,7 @@ def verify(financial, candidates, *, financial_bytes=b"", candidate_bytes=b""):
         candidates_only = sorted(candidate_ids - financial_ids)
         detail = (
             f"finansal={len(financial_ids)}, aday={len(candidate_ids)}, "
+            f"eşleşen={len(financial_ids & candidate_ids)}, "
             f"finansalda_fazla={len(financial_only)}, adayda_eksik={len(candidates_only)}, "
             f"finansal_fazla_semboller={','.join(x[1] for x in financial_only[:20])}, "
             f"adayda_eksik_semboller={','.join(x[1] for x in candidates_only[:20])}"

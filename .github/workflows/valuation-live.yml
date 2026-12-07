@@ -9,14 +9,20 @@ on:
   # saymadan piyasa kaynaklarını kontrollü şekilde yenile.
   schedule:
     - cron: '17 9 * * *'
+    - cron: '52 9 * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/valuation-live.yml'
+      - 'scripts/*valuation_cohort*'
+      - 'tests/test_valuation*'
   workflow_run:
     workflows: ['Canlı 100 şirket kabulü']
     types: [completed]
   workflow_dispatch:
     inputs:
       source_run_id:
-        description: Veri üretmiş 100 şirket kabul çalışmasının sayısal run ID değeri
-        required: true
+        description: Sabit Fresh100 finansal kaynak run ID (boş veya 46611758147)
+        required: false
         type: string
       valuation_resume_run_id:
         description: Son değerleme çalışmasının run ID değeri (boşsa otomatik bulunur)
@@ -34,13 +40,64 @@ permissions:
   actions: read
 
 concurrency:
-  group: valuation-source-collection
+  group: ${{ github.event_name == 'pull_request' && format('valuation-cohort-proof-{0}', github.event.pull_request.number) || 'valuation-source-collection' }}
   cancel-in-progress: false
 
 jobs:
+  cohort-proof:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: .:src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Kohort kapısının sınır testleri
+        run: python -m unittest discover -s tests -p test_valuation_cohort*.py -v
+      - name: Aynı gerçek uyuşmazlığı tekrar et ve gerçek durum paketini yeniden üret
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fetch=scripts/fetch_valuation_cohort_artifact.sh
+          args=(--candidates docs/evidence/common100/candidates.json)
+          bash "$fetch" 14532419708 44526775886 live-acceptance-state a6e1cdbace02e6f8ecc4870517b3d6b92aed730dc7080f1a84a03 "$RUNNER_TEMP/old-fin"
+          bash "$fetch" 15472056294 46611758147 live-acceptance-state 0df81aa92cc4af99342099e693437fe0591b02b54d969f743bfcea9725c823db "$RUNNER_TEMP/fresh-fin"
+          bash "$fetch" 15471737256 46611758147 valuation-source-state c4a0a1c104d62eda471c9dd3a4e0b8d8a961057d5dc30a91e6034d29aac53b2b "$RUNNER_TEMP/archive-val"
+          mkdir -p data/valuation-proof
+          if python -m scripts.valuation_cohort_checkpoint bootstrap "${args[@]}" \
+            --finance "$RUNNER_TEMP/old-fin/batch.json" --archive "$RUNNER_TEMP/archive-val" \
+            --state "$RUNNER_TEMP/rejected" > data/valuation-proof/mismatch.log; then
+            echo '::error::Eski uyuşmazlık beklenmedik biçimde kabul edildi.'
+            exit 1
+          fi
+          sed 's/^/Beklenen ret: /' data/valuation-proof/mismatch.log
+          grep -F '"hepsi_eslesen": 0' data/valuation-proof/mismatch.log
+          test ! -e "$RUNNER_TEMP/rejected"
+          python -m scripts.valuation_cohort_checkpoint bootstrap "${args[@]}" \
+            --finance "$RUNNER_TEMP/fresh-fin/batch.json" --archive "$RUNNER_TEMP/archive-val" \
+            --state data/valuation-proof/checkpoint | tee data/valuation-proof/rebuild.json
+          python -m scripts.valuation_cohort_checkpoint verify "${args[@]}" \
+            --finance "$RUNNER_TEMP/fresh-fin/batch.json" --state data/valuation-proof/checkpoint \
+            | tee data/valuation-proof/verified.json
+          cmp data/valuation-proof/rebuild.json data/valuation-proof/verified.json
+          printf '%s\n' 'Arşiv kanıtı: gerçek kayıtlar, özgün tarih. Yeni sağlayıcı isteği ve emir yok.' >> "$GITHUB_STEP_SUMMARY"
+          cat data/valuation-proof/verified.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valuation-cohort-rebuild-proof
+          path: data/valuation-proof
+          if-no-files-found: error
+          retention-days: 90
+
   collect:
     if: >-
-      (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')
+      (github.event_name != 'workflow_run' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
       || (github.event_name == 'workflow_run'
           && github.event.workflow_run.head_branch == 'main'
           && github.event.workflow_run.conclusion == 'success'
@@ -53,22 +110,55 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Kanıt üreten kaynak çalışmayı ve devam durumunu seç
+      - name: Finansal kaynağı ve son geçerli durumun kimliğini seç
         id: select
         env:
           GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: .:src
           SOURCE_RUN_INPUT: ${{ inputs.source_run_id }}
           RESUME_RUN_INPUT: ${{ inputs.valuation_resume_run_id }}
         run: |
           set -euo pipefail
-          SOURCE_RUN=$(python -m scripts.select_valuation_financial_source)
-          RESUME_RUN=$(python -m scripts.select_valuation_resume)
-          echo "collect=true" >> "$GITHUB_OUTPUT"
-          echo "source_run=$SOURCE_RUN" >> "$GITHUB_OUTPUT"
-          echo "resume_run=$RESUME_RUN" >> "$GITHUB_OUTPUT"
+          SOURCE_RUN=46611758147
+          if [[ -n "$SOURCE_RUN_INPUT" && "$SOURCE_RUN_INPUT" != "$SOURCE_RUN" ]]; then
+            echo '::error::Finansal kaynak Fresh100 kohortuna sabitlenmemiş; eski duruma dönülmedi.'
+            exit 1
+          fi
+          python -m scripts.select_valuation_cohort_checkpoint --requested "$RESUME_RUN_INPUT" > "$RUNNER_TEMP/resume.json"
+          printf 'source_run=%s\n' "$SOURCE_RUN" >> "$GITHUB_OUTPUT"
+          printf 'resume_run=%s\n' "$(jq -r '.run_id // empty' "$RUNNER_TEMP/resume.json")" >> "$GITHUB_OUTPUT"
+
+      - name: Finansal kaynağı ve devam paketini hiçbir yazımdan önce doğrula
+        id: verify_resume
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: .:src
+        run: |
+          set -euo pipefail
+          fetch=scripts/fetch_valuation_cohort_artifact.sh
+          bash "$fetch" 15472056294 46611758147 live-acceptance-state 0df81aa92cc4af99342099e693437fe0591b02b54d969f743bfcea9725c823db data/valuation-financial
+          python -m scripts.verify_financial_candidate_cohort \
+            --financial data/valuation-financial/batch.json \
+            --candidates docs/evidence/common100/candidates.json
+          args=(--candidates docs/evidence/common100/candidates.json --finance data/valuation-financial/batch.json --state data/valuation-current)
+          if jq -e '.run_id' "$RUNNER_TEMP/resume.json" >/dev/null; then
+            read -r id run digest <<< "$(jq -r '[.artifact_id,.run_id,.digest]|@tsv' "$RUNNER_TEMP/resume.json")"
+            bash "$fetch" "$id" "$run" valuation-source-state "$digest" data/valuation-current
+          else
+            bash "$fetch" 15471737256 46611758147 valuation-source-state c4a0a1c104d62eda471c9dd3a4e0b8d8a961057d5dc30a91e6034d29aac53b2b "$RUNNER_TEMP/bootstrap"
+            python -m scripts.valuation_cohort_checkpoint bootstrap "${args[@]}" --archive "$RUNNER_TEMP/bootstrap"
+          fi
+          python -m scripts.valuation_cohort_checkpoint verify "${args[@]}" \
+            --observations "$RUNNER_TEMP/valuation-observations.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] && jq -e --arg today "$(date -u +%F)" \
+              '.published_day == $today' "$RUNNER_TEMP/resume.json" >/dev/null; then
+            echo 'Aynı güne ait doğrulanmış paket var. Yedek slot yeniden veri çekmedi.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo 'collect=true' >> "$GITHUB_OUTPUT"
 
       - name: SEC iletişim kimliğini doğrula
-        if: steps.select.outputs.collect == 'true'
+        if: steps.verify_resume.outputs.collect == 'true'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
@@ -77,64 +167,16 @@ jobs:
             exit 2
           fi
 
-      - name: Önceki değerleme çalışma durumunu yükle
-        if: steps.select.outputs.collect == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: valuation-source-state
-          path: data/valuation-current
-          github-token: ${{ github.token }}
-          run-id: ${{ steps.select.outputs.resume_run }}
-
-      - name: İndirilen değerleme durumunu salt okunur doğrula
-        id: verify_resume
-        if: steps.select.outputs.collect == 'true'
-        env:
-          PYTHONPATH: src
-        run: |
-          python -m scripts.verify_valuation_state data/valuation-current \
-            --write-observations "$RUNNER_TEMP/valuation-observations.json"
-
-      - name: Değerleme paketinin finansal kaynak run ID bilgisini kaydet
-        if: steps.select.outputs.collect == 'true'
-        env:
-          SOURCE_RUN: ${{ steps.select.outputs.source_run }}
-        run: |
-          mkdir -p data/valuation-current
-          python - <<'PY'
-          import json,os
-          from pathlib import Path
-          Path('data/valuation-current/financial-source-run.json').write_text(
-              json.dumps(dict(run_id=int(os.environ['SOURCE_RUN'])))+'\n')
-          PY
-
-      - name: Finansal kaynak kohortunu doğrula (dış kaynaktan önce)
-        if: steps.select.outputs.collect == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: live-acceptance-state
-          path: data/valuation-financial
-          github-token: ${{ github.token }}
-          run-id: ${{ steps.select.outputs.source_run }}
-
-      - name: Finansal batch ile 100 adayın aynı kohort olduğunu doğrula
-        if: steps.select.outputs.collect == 'true'
-        run: |
-          python -m scripts.verify_financial_candidate_cohort \
-            --financial data/valuation-financial/batch.json \
-            --candidates docs/evidence/common100/candidates.json
-
       - name: Doğrulanmış finansal kaynak paketini indir
-        if: steps.select.outputs.collect == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: live-acceptance-evidence
-          path: data/valuation-import
-          github-token: ${{ github.token }}
-          run-id: ${{ steps.select.outputs.source_run }}
+        if: steps.verify_resume.outputs.collect == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          bash scripts/fetch_valuation_cohort_artifact.sh 15471877852 46611758147 live-acceptance-evidence
+          50b5832ad1833cfeb985d0bf037871c3a144d7f1cb5de7982fd62438ede8412e data/valuation-import
 
       - name: Kaynak paketinin bulunduğunu doğrula
-        if: steps.select.outputs.collect == 'true'
+        if: steps.verify_resume.outputs.collect == 'true'
         run: |
           test -f data/valuation-import/live-sources/manifest.json || {
             echo "::error::Kaynak paketi bulunamadı"
@@ -142,7 +184,7 @@ jobs:
           }
 
       - name: Güncel fiyat ve hisse sınıfı kanıtlarını kontrollü topla
-        if: steps.select.outputs.collect == 'true'
+        if: steps.verify_resume.outputs.collect == 'true'
         env:
           PYTHONPATH: src
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -177,15 +219,18 @@ jobs:
           fi
 
       - name: Yeni değerleme durumunu ve kaynak devamlılığını doğrula
-        if: steps.select.outputs.collect == 'true' && success()
+        if: steps.verify_resume.outputs.collect == 'true' && success()
         env:
           PYTHONPATH: src
         run: |
-          python -m scripts.verify_valuation_state data/valuation-current \
-            --require-observations "$RUNNER_TEMP/valuation-observations.json"
+          set -euo pipefail
+          python -m scripts.valuation_cohort_checkpoint seal \
+            --candidates docs/evidence/common100/candidates.json \
+            --finance data/valuation-financial/batch.json --state data/valuation-current \
+            --observations "$RUNNER_TEMP/valuation-observations.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Kaynak toplama özetini göster
-        if: steps.select.outputs.collect == 'true' && success()
+        if: steps.verify_resume.outputs.collect == 'true' && success()
         env:
           SOURCE_RUN: ${{ steps.select.outputs.source_run }}
           RESUME_RUN: ${{ steps.select.outputs.resume_run }}
@@ -212,9 +257,7 @@ jobs:
           PY
 
       - name: Değerleme kanıtını ve devam durumunu koru
-        if: >-
-          always() && steps.select.outputs.collect == 'true'
-          && steps.verify_resume.outcome == 'success'
+        if: success() && steps.verify_resume.outputs.collect == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: valuation-source-state
@@ -223,3 +266,9 @@ jobs:
             !data/valuation-current/blocker-audit.json
           if-no-files-found: error
           retention-days: 90
+
+      - name: Başarısızlık uyarısı
+        if: failure()
+        run: |
+          echo "::error::Değerleme doğrulanamadı; eski paket otomatik seçilmedi. Ayrıntı: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          echo 'BAŞARISIZ: Doğrulanmamış değerleme paketi yayımlanmadı.' >> "$GITHUB_STEP_SUMMARY"

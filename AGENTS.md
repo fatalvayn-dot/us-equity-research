@@ -1,5 +1,7 @@
 # Development contract
 
+Apply the user’s permanent project rules in [docs/PROJECT_WORKING_RULES.md](docs/PROJECT_WORKING_RULES.md).
+
 Read docs/RESEARCH_OPERATING_POLICY.md, docs/PROJECT_BRIEF.md and
 docs/DEVELOPMENT_STATUS.md before changes. The operating policy supersedes
 historical scope and cadence statements. Choose at most one main task and an
