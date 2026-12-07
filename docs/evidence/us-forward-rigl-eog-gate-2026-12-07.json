@@ -1,0 +1,132 @@
+{
+  "type": "offline_existing_real_evidence__not_live_reprice",
+  "target_session": "2026-12-04",
+  "inputs": [
+    {
+      "run": 47681315328,
+      "artifact": 16001470456,
+      "sha256": "a33b8a7d7986b385b5e5c139b5191124f3a105fd45b36c6120ea9504c888295d"
+    },
+    {
+      "run": 47717314217,
+      "artifact": 16015432642,
+      "sha256": "b1b932a65ae08c702ebee6b8c16aaf1c6051ed54a8f5c5b0326a39915ed2ed49"
+    }
+  ],
+  "capex_receipt_sha256": "9c64275605a6bd1e50b0a24601c580123ae8b0374641b1c5d2139241aead671a",
+  "population": 2,
+  "capex_matched": 2,
+  "valuation_gate_passed": 0,
+  "new_sec_requests": 0,
+  "new_alpaca_requests": 0,
+  "new_full_scores": 0,
+  "protected_sha256": {
+    "us-forward-scored-input.json": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be",
+    "us-forward-universe-history.json": "84cb7a7078655db6c35282c9d87655597a40fc91849ffd8eec78e3c46451a978"
+  },
+  "rows": [
+    {
+      "symbol": "RIGL",
+      "issuer_id": "0001034842",
+      "capex_usd": "0",
+      "capex_definition": "reviewed_fixed_zero",
+      "capex_source": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm",
+      "capex_source_sha256": "fe796c3952a81db2c48715cd8c87beffc07d4a9b564db47a26f336e877f2eab2",
+      "archive_gate_blockers": [
+        "capital_expenditure",
+        "valuation_or_history_not_verified",
+        "six_verified_components_missing"
+      ],
+      "preserved_market_provenance": {
+        "source": "alpaca_sip_daily",
+        "session": "2026-12-04",
+        "share_source": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000061/rigl-20260930.htm",
+        "share_split_test": "raw_vs_split_since_dated_cover",
+        "history_sessions": 250
+      },
+      "archived_indicators": {
+        "fcf_yield_pct": null,
+        "price_to_earnings": "2.15",
+        "price_to_sales": "2.68",
+        "enterprise_value_to_sales": null,
+        "enterprise_value_to_fcf": null
+      },
+      "valuation_gate": {
+        "status": "blocked",
+        "blockers": [
+          "exact_original_alpaca_operands_not_in_archived_receipt",
+          "same_period_ocf_operand_not_in_archived_receipt",
+          "valuation_or_history_not_verified",
+          "six_verified_components_missing"
+        ],
+        "flagged": [
+          "customer_concentration"
+        ],
+        "unresolved_risk_checks": [
+          "cycle_peak",
+          "merger_or_suspension",
+          "nonrecurring_items"
+        ],
+        "score": null,
+        "price_source": null
+      },
+      "info_flags": [
+        "customer_concentration"
+      ],
+      "new_fcf_yield_pct": null,
+      "new_full_score": null,
+      "former_secondary_crosscheck_used": false
+    },
+    {
+      "symbol": "EOG",
+      "issuer_id": "0000821189",
+      "capex_usd": "6594000000",
+      "capex_definition": "reviewed_two_direct_cash_outflows",
+      "capex_source": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+      "capex_source_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25",
+      "archive_gate_blockers": [
+        "liabilities",
+        "capital_expenditure",
+        "valuation_or_history_not_verified",
+        "six_verified_components_missing"
+      ],
+      "preserved_market_provenance": {
+        "source": "alpaca_sip_daily",
+        "session": "2026-12-04",
+        "share_source": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000227/eog-20260930.htm",
+        "share_split_test": "raw_vs_split_since_dated_cover",
+        "history_sessions": 250
+      },
+      "archived_indicators": {
+        "fcf_yield_pct": null,
+        "price_to_earnings": "15.61",
+        "price_to_sales": "3.43",
+        "enterprise_value_to_sales": "3.63",
+        "enterprise_value_to_fcf": null
+      },
+      "valuation_gate": {
+        "status": "blocked",
+        "blockers": [
+          "liabilities",
+          "exact_original_alpaca_operands_not_in_archived_receipt",
+          "same_period_ocf_operand_not_in_archived_receipt",
+          "valuation_or_history_not_verified",
+          "six_verified_components_missing"
+        ],
+        "flagged": [],
+        "unresolved_risk_checks": [
+          "customer_concentration",
+          "cycle_peak",
+          "merger_or_suspension",
+          "nonrecurring_items"
+        ],
+        "score": null,
+        "price_source": null
+      },
+      "info_flags": [],
+      "new_fcf_yield_pct": null,
+      "new_full_score": null,
+      "former_secondary_crosscheck_used": false
+    }
+  ]
+}
