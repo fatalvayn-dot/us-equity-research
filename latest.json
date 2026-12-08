@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-08T04:21:01.133732+00:00",
+    "generated_at_utc": "2026-12-08T18:15:04.183173+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -13,8 +13,8 @@
       "raporlama": "tamamlandi"
     },
     "current_forecasts": 9,
-    "new_predictions": 7,
-    "total_predictions": 99,
+    "new_predictions": 2,
+    "total_predictions": 101,
     "new_evaluations": 0,
     "total_evaluations": 47,
     "direction_hit_rate": 0.2,
@@ -38,7 +38,7 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-12-08T04:21:01.133732+00:00",
+    "generated_at_utc": "2026-12-08T18:15:04.183173+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
     "evaluation_mode": "shadow_adjusted_evidence_only",
@@ -169,11 +169,11 @@
         "stooq_symbol": "uso.us"
       },
       {
-        "as_of": "2026-12-04",
-        "close": 335.75,
-        "momentum_5": 0.011295,
-        "momentum_20": 0.012057,
-        "direction": "yukari",
+        "as_of": "2026-12-07",
+        "close": 333.75,
+        "momentum_5": 0.009834,
+        "momentum_20": -0.011843,
+        "direction": "kararsiz",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
         "confidence": null,
@@ -186,10 +186,10 @@
         "stooq_symbol": null
       },
       {
-        "as_of": "2026-12-04",
-        "close": 191.05999755859375,
-        "momentum_5": -0.02341,
-        "momentum_20": -0.093428,
+        "as_of": "2026-12-07",
+        "close": 189.22000122070312,
+        "momentum_5": -0.016324,
+        "momentum_20": -0.105977,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -471,6 +471,48 @@
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-04",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-12-07",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-12-07",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-12-07",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-12-07",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-12-07",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-12-07",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-12-07",
         "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       }
