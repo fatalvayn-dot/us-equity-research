@@ -1,8 +1,13 @@
 name: US close forward journal
+run-name: >-
+  ${{ ((github.event_name == 'schedule' &&
+  contains(fromJSON('["7 23 * * 1-5","30 23 * * 1-5","30 0 * * 2-6","30 1 * * 2-6","30 2 * * 2-6"]'), github.event.schedule)) ||
+  (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+  && 'US-forward · canlı kapanış' || 'US-forward · prova / CI (canlı kayıt değil)' }}
 on:
   schedule:
-    # 02:00 Istanbul next day. The script gates launch, weekends, holidays and early closes.
-    - cron: '0 23 * * 1-5'
+    # 02:07 Istanbul next day. The script gates launch, weekends, holidays and early closes.
+    - cron: '7 23 * * 1-5'
     - cron: '30 23 * * 1-5'
     # New York is still on the previous regular-session date after UTC midnight.
     - cron: '30 0 * * 2-6'
@@ -55,6 +60,9 @@ on:
       - 'tests/test_forward_close_proof.py'
       - 'tests/fixtures/forward_close/**'
       - 'tests/test_forward_closing.py'
+      - 'scripts/forward_closing_watchdog.py'
+      - 'scripts/forward_closing_issue.sh'
+      - 'tests/test_forward_closing_watchdog.py'
       - 'tests/test_forward_schedule_recovery.py'
       - 'tests/test_forward_score_policy.py'
       - 'tests/test_forward_cycle_overlay.py'
@@ -83,6 +91,7 @@ jobs:
           python -m unittest discover -s tests -p test_forward_closing.py -v
           python -m unittest discover -s tests -p test_forward_alpaca.py -v
           python -m unittest discover -s tests -p test_forward_schedule_recovery.py -v
+          python -m unittest discover -s tests -p test_forward_closing_watchdog.py -v
           python -m unittest discover -s tests -p test_forward_market_sources.py -v
           python -m unittest discover -s tests -p test_forward_yahoo_cooldown.py -v
           python -m unittest discover -s tests -p test_forward_close_proof.py -v
@@ -108,13 +117,15 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       ((github.event_name == 'schedule' &&
-      contains(fromJSON('["0 23 * * 1-5","30 23 * * 1-5","30 0 * * 2-6","30 1 * * 2-6","30 2 * * 2-6"]'), github.event.schedule))
+      contains(fromJSON('["7 23 * * 1-5","30 23 * * 1-5","30 0 * * 2-6","30 1 * * 2-6","30 2 * * 2-6"]'), github.event.schedule))
       || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
     runs-on: ubuntu-latest
     timeout-minutes: 48
+    outputs:
+      issue_session: ${{ steps.summary.outputs.issue_session }}
+      issue_status: ${{ steps.summary.outputs.issue_status }}
     permissions:
       contents: write
-      issues: write
       actions: read
     steps:
       - uses: actions/checkout@v4
@@ -212,7 +223,12 @@ jobs:
         run: |
           set -euo pipefail
           if ! jq -e '.status=="BAŞARILI" or .status=="KISMİ"' close-proof.json >/dev/null; then
-            jq -e '.status=="ATLANDI" or .status=="DEGISIKLIK_YOK"' close-proof.json
+            python -m scripts.forward_closing_watchdog --journal "$RUNNER_TEMP/prior.jsonl" \
+              --live-no-write-proof close-proof.json
+            if jq -e '.status=="DEGISIKLIK_YOK"' close-proof.json >/dev/null; then
+              jq '.persistence_verified=true' close-proof.json > close-proof.tmp
+              mv close-proof.tmp close-proof.json
+            fi
             exit 0
           fi
           state="$RUNNER_TEMP/us-forward-ledger"
@@ -250,49 +266,17 @@ jobs:
           git -C "$state" push origin HEAD:refs/heads/us-forward-ledger
           test "$(git ls-remote --heads origin refs/heads/us-forward-ledger | cut -f1)" = "$(git -C "$state" rev-parse HEAD)"
           cp "$state/runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json" close-proof.json
-      - name: Report partial coverage after durable write
-        id: partial_issue
-        if: success()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          jq -e '.status=="KISMİ" and .persistence_verified==true' close-proof.json >/dev/null || exit 0
-          session="$(jq -r .session close-proof.json)"
-          coverage="$(jq -r '"\(.observed_shadow_count)/\(.target_shadow_count) (%\(.shadow_coverage_pct))"' close-proof.json)"
-          title="ABD kapanış KISMİ: $session"
-          body="Doğrulanmış kayıtlar kalıcı deftere yazıldı. Gözlem/hedef: $coverage. Koşu: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "in:title \"$title\"" --json title \
-            | jq -e --arg t "$title" 'any(.[]; .title==$t)' >/dev/null; then
-            exit 0
-          fi
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
-      - name: Record closing failure (one issue per session)
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          session="$(TZ=America/New_York date +%F)"
-          title="ABD kapanış BAŞARISIZ: $session"
-          body="Doğrulanmış kapanış/gölge kayıt kanıtı üretilemedi veya kalıcı deftere yazılamadı. Koşu: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          if gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "in:title \"$title\"" --json title \
-            | jq -e --arg t "$title" 'any(.[]; .title==$t)' > /dev/null; then
-            exit 0
-          fi
-          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
       - name: Report observed result
+        id: summary
         if: always()
         shell: bash
         env:
           FINAL_JOB_STATUS: ${{ job.status }}
-          PARTIAL_ISSUE_OUTCOME: ${{ steps.partial_issue.outcome }}
         run: |
           if [ "$FINAL_JOB_STATUS" != success ]; then
             echo 'BAŞARISIZ: kapanış kanıtı kalıcı olarak doğrulanmadı.' >> "$GITHUB_STEP_SUMMARY"
             if [ -f close-proof.json ]; then
-              jq '.status="BAŞARISIZ" | .persistence_verified=false | .new_shadow_count=0 | .score_snapshot_count=0' close-proof.json > close-proof.tmp
+              jq '.original_status=.status | .status="BAŞARISIZ" | .persistence_verified=false | .new_shadow_count=0 | .score_snapshot_count=0' close-proof.json > close-proof.tmp
               mv close-proof.tmp close-proof.json
             else
               printf '%s\n' '{"status":"BAŞARISIZ","reason":"kapanis_kaniti_dogrulanmadi","new_shadow_count":0,"score_snapshot_count":0}' > close-proof.json
@@ -319,8 +303,14 @@ jobs:
             if [ -s forward-benchmarks-report.json ]; then
               jq -c '.etkin_ornek_sayisi // null' forward-benchmarks-report.json | sed 's/^/Etkin örnek sayısı: /' >> "$GITHUB_STEP_SUMMARY"
             fi
-            if [ "$PARTIAL_ISSUE_OUTCOME" = failure ]; then
-              echo 'KISMİ: kayıtlar kalıcı, issue açma doğrulanamadı.' >> "$GITHUB_STEP_SUMMARY"
+            state="$(jq -r .status close-proof.json)"
+            session="$(jq -r '.session // empty' close-proof.json)"
+            if [ "$state" = 'BAŞARISIZ' ]; then
+              issue_status=failed
+              session="${session:-$(TZ=America/New_York date +%F)}"
+              printf '%s\n' "issue_session=$session" "issue_status=$issue_status" >> "$GITHUB_OUTPUT"
+            elif jq -e '.status=="KISMİ" and .persistence_verified==true' close-proof.json >/dev/null; then
+              printf '%s\n' "issue_session=$session" "issue_status=partial" >> "$GITHUB_OUTPUT"
             fi
             echo '' >> "$GITHUB_STEP_SUMMARY"
             sed 's/^/    /' close-proof.json >> "$GITHUB_STEP_SUMMARY"
@@ -345,6 +335,30 @@ jobs:
           name: us-close-forward-benchmarks
           path: forward-benchmarks-report.json
           if-no-files-found: ignore
+
+
+  session-issue:
+    name: US-forward · one issue per session
+    needs: live
+    if: always() && needs.live.outputs.issue_session != ''
+    concurrency:
+      group: us-forward-issue-${{ needs.live.outputs.issue_session }}
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record or reuse the session issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_SESSION: ${{ needs.live.outputs.issue_session }}
+          ISSUE_STATUS: ${{ needs.live.outputs.issue_status }}
+        run: bash scripts/forward_closing_issue.sh
 
   dry-run:
     needs: verify
