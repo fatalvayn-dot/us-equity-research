@@ -1,0 +1,30 @@
+name: US forward A-v2 SEC risk audit
+on:
+  push:
+    branches: [radar/valuation-v2-round15]
+    paths: ['.github/workflows/us-forward-sec-risk.yml', 'src/equity_research/forward_sec_risk.py', 'scripts/us_forward_sec_risk.py', 'tests/test_forward_sec_risk.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  risk:
+    if: github.ref == 'refs/heads/radar/valuation-v2-round15'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: .:src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -p 'test_forward_sec_risk.py'
+      - name: Audit SEC filings without rerunning prices
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m scripts.us_forward_sec_risk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sec-risk-v2-receipt
+          path: sec-risk-v2-receipt.json
+          if-no-files-found: ignore

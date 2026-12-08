@@ -1,0 +1,32 @@
+name: US forward SEC weekly independent measurement
+on:
+  push:
+    branches: [radar/valuation-v2-round15]
+    paths: ['docs/evidence/us-forward-sec-weekly/requests/*.json']
+permissions:
+  contents: read
+concurrency:
+  group: v2-sec-weekly-measurement
+  cancel-in-progress: false
+jobs:
+  weekly:
+    if: github.ref == 'refs/heads/radar/valuation-v2-round15'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: .:src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python -m unittest discover -s tests -p 'test_forward_sec_weekly*.py'
+      - name: Verify sealed manual cohort and measure
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m scripts.us_forward_sec_weekly_runner --head "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sec-risk-weekly-receipt
+          path: sec-risk-weekly-out/
+          if-no-files-found: error

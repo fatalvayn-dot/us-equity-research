@@ -1,0 +1,187 @@
+{
+  "source_run": 47681315328,
+  "source_zip_sha256": "a33b8a7d7986b385b5e5c139b5191124f3a105fd45b36c6120ea9504c888295d",
+  "target_session": "2026-12-04",
+  "rows": [
+    {
+      "symbol": "ALAB",
+      "issuer_id": "0001736297",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "77",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000045/alab-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "CRDO",
+      "issuer_id": "0001807794",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "77",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "MPWR",
+      "issuer_id": "0001280452",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "77",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1280452/000162828026069440/mpwr-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "MU",
+      "issuer_id": "0000723125",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "87",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "NBIX",
+      "issuer_id": "0000914475",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "79",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/914475/000091447526000054/nbix-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "PLTR",
+      "issuer_id": "0001321655",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "77",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
+      "multi_class": true
+    },
+    {
+      "symbol": "RDDT",
+      "issuer_id": "0001713445",
+      "numeric_pass": false,
+      "model_blocked": true,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000116/rddt-20260930.htm",
+      "multi_class": true
+    },
+    {
+      "symbol": "ZM",
+      "issuer_id": "0001585521",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "68",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000173/zm-20261031.htm",
+      "multi_class": true
+    },
+    {
+      "symbol": "AUPH",
+      "issuer_id": "0001600620",
+      "numeric_pass": false,
+      "model_blocked": false,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1600620/000160062026000075/auph-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "ISRG",
+      "issuer_id": "0001035267",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "79",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "RIGL",
+      "issuer_id": "0001034842",
+      "numeric_pass": false,
+      "model_blocked": false,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000061/rigl-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "ADI",
+      "issuer_id": "0000006281",
+      "numeric_pass": false,
+      "model_blocked": false,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/adi-20261031.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "INCY",
+      "issuer_id": "0000879169",
+      "numeric_pass": false,
+      "model_blocked": true,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/879169/000087916926000066/incy-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "MLI",
+      "issuer_id": "0000089439",
+      "numeric_pass": false,
+      "model_blocked": true,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/89439/000008943926000041/mli-20260926.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "REGN",
+      "issuer_id": "0000872589",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "64",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/regn-20260930.htm",
+      "multi_class": true
+    },
+    {
+      "symbol": "CF",
+      "issuer_id": "0001324404",
+      "numeric_pass": false,
+      "model_blocked": true,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000025/cf-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "FSLR",
+      "issuer_id": "0001274494",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "88",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000212/fslr-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "NVDA",
+      "issuer_id": "0001045810",
+      "numeric_pass": true,
+      "model_blocked": false,
+      "numeric_research_score": "83",
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "DVN",
+      "issuer_id": "0001090012",
+      "numeric_pass": false,
+      "model_blocked": false,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526451216/dvn-20260930.htm",
+      "multi_class": false
+    },
+    {
+      "symbol": "EOG",
+      "issuer_id": "0000821189",
+      "numeric_pass": false,
+      "model_blocked": false,
+      "numeric_research_score": null,
+      "shares_source": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000227/eog-20260930.htm",
+      "multi_class": false
+    }
+  ]
+}

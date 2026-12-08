@@ -1,0 +1,112 @@
+{
+  "type": "real_sec_original_filing_review",
+  "created_at_utc": "2026-12-07T12:36:08.793607+00:00",
+  "provider_requests": "SEC original FY25 filings only; Alpaca not called",
+  "rows": [
+    {
+      "symbol": "RIGL",
+      "issuer_id": "0001034842",
+      "accession": "0001034842-26-000015",
+      "source": "https://www.sec.gov/Archives/edgar/data/1034842/000103484226000015/rigl-20251231.htm",
+      "source_sha256": "fe796c3952a81db2c48715cd8c87beffc07d4a9b564db47a26f336e877f2eab2",
+      "definition": "reviewed_fixed_zero",
+      "components": [
+        {
+          "anchor": "f-312",
+          "concept": "rigl:PaymentsToAcquireCapitalExpenditures",
+          "context": "c-1",
+          "scale": 3,
+          "format": "ixt:fixed-zero",
+          "usd": "0"
+        }
+      ],
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "usd": "0",
+      "eligible_as_exact_capex": true,
+      "source_filed_on": "2026-03-03",
+      "submissions_source": "https://data.sec.gov/submissions/CIK0001034842.json",
+      "submissions_sha256": "0ec72768c9f022ce6a46f1ac2de83492159d923d279a804747e3be14baa4df5b"
+    },
+    {
+      "symbol": "EOG",
+      "issuer_id": "0000821189",
+      "accession": "0000821189-26-000054",
+      "source": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+      "source_sha256": "09b1075f7ea1113291c48b77ec26f9a7a87c8cff2774a74e20e70c8c59468f25",
+      "definition": "reviewed_two_direct_cash_outflows",
+      "components": [
+        {
+          "anchor": "f-377",
+          "concept": "us-gaap:PaymentsToAcquireOilAndGasPropertyAndEquipment",
+          "context": "c-1",
+          "scale": 6,
+          "format": "ixt:num-dot-decimal",
+          "usd": "6115000000"
+        },
+        {
+          "anchor": "f-380",
+          "concept": "us-gaap:PaymentsToAcquireOtherPropertyPlantAndEquipment",
+          "context": "c-1",
+          "scale": 6,
+          "format": null,
+          "usd": "479000000"
+        }
+      ],
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "usd": "6594000000",
+      "eligible_as_exact_capex": true,
+      "source_filed_on": "2026-02-24",
+      "submissions_source": "https://data.sec.gov/submissions/CIK0000821189.json",
+      "submissions_sha256": "b4a3e7eb45075b9de0363220c4ac3e7b7000e08729cc90e818b1d546e9b7d022"
+    },
+    {
+      "symbol": "AUPH",
+      "issuer_id": "0001600620",
+      "accession": "0001600620-26-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1600620/000160062026000017/auph-20251231.htm",
+      "source_sha256": "5f41e707a8ac213854551d429de7e62faca34036b9c9f323537998ce8d386ae8",
+      "definition": "combined_ppe_and_intangibles_no_exact_ppe",
+      "components": [
+        {
+          "anchor": "f-332",
+          "concept": "us-gaap:PaymentsToAcquireOtherProductiveAssets",
+          "context": "c-1",
+          "scale": 3,
+          "format": null,
+          "usd": "252000"
+        }
+      ],
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "usd": "252000",
+      "eligible_as_exact_capex": false
+    },
+    {
+      "symbol": "INCY",
+      "issuer_id": "0000879169",
+      "accession": "0000879169-26-000010",
+      "source": "https://www.sec.gov/Archives/edgar/data/879169/000087916926000010/incy-20251231.htm",
+      "source_sha256": "35e57a6893cff3bb9cdc263420a6cef238a2893b0c05dcccb5b417c9aa2c5434",
+      "definition": "other_productive_assets_not_ppe_scope",
+      "components": [
+        {
+          "anchor": "f-346",
+          "concept": "us-gaap:PaymentsToAcquireOtherProductiveAssets",
+          "context": "c-1",
+          "scale": 3,
+          "format": "ixt:num-dot-decimal",
+          "usd": "58867000"
+        }
+      ],
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "usd": "58867000",
+      "eligible_as_exact_capex": false
+    }
+  ],
+  "new_full_scores": null,
+  "decision_weight": 0,
+  "orders": 0
+}

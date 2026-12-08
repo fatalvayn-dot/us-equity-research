@@ -11,11 +11,14 @@ from equity_research.transport import Response,strict_json
 from equity_research.providers import ProviderFailure
 from equity_research.preliminary import PRELIMINARY_MODEL_VERSION, preliminary_score
 from equity_research.fields import SPECS
+from equity_research.forward_wide_risk import annotate, safe_receipt
 arg=argparse.ArgumentParser(description="Bulk SEC financial-only preliminary scoring of already verified research candidates.")
 arg.add_argument("--data",type=Path,required=True,help="Directory with official companyfacts.zip; outputs written here")
 arg.add_argument("--extra-frontier",type=Path,action="append",default=[],help="Further already validated frontier evidence, in order")
 arg.add_argument("--milestone-file",type=Path,default=Path("docs/evidence/us-500-research-milestone-2026-12-05.json"))
 arg.add_argument("--source-last-modified",required=True)
+arg.add_argument("--risk-info",action="store_true",help="Attach informational SEC risk only; unavailable checks stay unknown.")
+arg.add_argument("--risk-receipt",type=Path,help="Optional verified v2 SEC risk receipt; implies --risk-info.")
 args=arg.parse_args()
 D=args.data
 now=datetime.now(timezone.utc)
@@ -110,12 +113,28 @@ if (D/'results.jsonl').exists() and (D/'summary.json').exists():
   cache={r['issuer_id']:r for line in (D/'results.jsonl').read_text().splitlines() if (r:=json.loads(line)).get('model_version')==PRELIMINARY_MODEL_VERSION}
 with ZipFile(D/'companyfacts.zip') as z:
  rows=[old if (old:=cache.get(c['issuer_id'])) and old.get('model_version')==PRELIMINARY_MODEL_VERSION and old.get('reason')!='sec_payload_or_identity_invalid' else score(c,z) for c in queue]
+if args.risk_info or args.risk_receipt:
+ try:
+  risk_raw=args.risk_receipt.read_bytes() if args.risk_receipt else None
+  risk_idx,risk_status=safe_receipt(risk_raw,now.date())
+ except OSError:
+  risk_raw=None
+  risk_idx,risk_status={},"receipt_unreadable"
+ # A cache may contain a previous sidecar: replace only that projection, never fields or score.
+ rows=[annotate({k:v for k,v in row.items() if k!="sec_risk_info"},risk_idx,now.date()) for row in rows]
+else:
+ rows=[{k:v for k,v in row.items() if k!="sec_risk_info"} for row in rows]
 dump=lambda x:json.dumps(x,ensure_ascii=True,default=str,separators=(',',':'))
 counts=Counter(r['score_type'] for r in rows)
 unscored=Counter(r.get('reason','no_observable_core_component') for r in rows if r['score_type']=='unscored')
 report={'as_of':now,'cohort':len(queue)+101,'prior_scored_unchanged':101,'attempted':len(rows),'new_scored':counts['preliminary'],'all_version_scored_for_tracking_only':101+counts['preliminary'],'single_component_very_low':sum(r.get('confidence')=='very_low' for r in rows),'still_unscored':counts['unscored'],'score_counts':counts,'unscored_reasons':unscored,
  'model_version':PRELIMINARY_MODEL_VERSION,'source_url':'https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip','source_last_modified_utc':args.source_last_modified,'source_zip_sha256':hashobj.hexdigest(),'milestone_input_sha256':sha256(mfile.read_bytes()).hexdigest(),
  'scope':'financial preliminary; no market price valuation or full risk review', 'research_only':True,'investment_approved':False}
+if args.risk_info or args.risk_receipt:
+ report["sec_risk_info"]={"mode":"informational_only","affects_score_or_gate":False,
+     "rows_with_any_check":sum(r["sec_risk_info"]["coverage"]>0 for r in rows),
+     "receipt_status":risk_status,
+     "receipt_sha256":sha256(risk_raw).hexdigest() if risk_raw else None}
 (D/'results.jsonl').write_text(''.join(dump(r)+'\n' for r in rows))
 (D/'summary.json').write_text(json.dumps(report,default=str,ensure_ascii=True,indent=2)+'\n')
 print(json.dumps(report,default=str,indent=2))

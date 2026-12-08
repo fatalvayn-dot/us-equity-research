@@ -1,0 +1,656 @@
+{
+  "schema": "neutral-core-paper-v1",
+  "run": "47833872707",
+  "frame": 664,
+  "sample_size": 100,
+  "assessed": 100,
+  "excluded": 0,
+  "decision_records": 100,
+  "planned_checks": 100,
+  "due": "2027-01-07",
+  "completed_checks": 0,
+  "symbol_with_price_count": 102,
+  "market_issue": null,
+  "targets": {
+    "RIGL": {
+      "score": "90",
+      "coverage": [
+        12,
+        13
+      ],
+      "confidence": "Yüksek",
+      "observed_components": 5,
+      "neutral_components": [
+        "risk"
+      ],
+      "used_inputs": [
+        "assets",
+        "capital_expenditure",
+        "current_assets",
+        "current_liabilities",
+        "liabilities",
+        "operating_cash_flow",
+        "operating_income",
+        "price",
+        "prior_revenue",
+        "revenue",
+        "shares",
+        "sic"
+      ],
+      "ranking_eligible": true,
+      "preliminary_only": true,
+      "gaps": [
+        {
+          "input": "financial_review",
+          "reason": "critical_review_deferred_to_level_2"
+        }
+      ]
+    },
+    "EOG": {
+      "score": "55.0",
+      "coverage": [
+        11,
+        13
+      ],
+      "confidence": "Orta",
+      "observed_components": 4,
+      "neutral_components": [
+        "risk",
+        "value"
+      ],
+      "used_inputs": [
+        "assets",
+        "capital_expenditure",
+        "current_assets",
+        "current_liabilities",
+        "liabilities",
+        "operating_cash_flow",
+        "operating_income",
+        "price",
+        "prior_revenue",
+        "revenue",
+        "sic"
+      ],
+      "ranking_eligible": true,
+      "preliminary_only": true,
+      "gaps": [
+        {
+          "input": "financial_review",
+          "reason": "critical_review_deferred_to_level_2"
+        }
+      ]
+    }
+  },
+  "known_gaps": [
+    {
+      "input": "assets",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 6
+    },
+    {
+      "input": "capital_expenditure",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 31
+    },
+    {
+      "input": "current_assets",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 6
+    },
+    {
+      "input": "current_liabilities",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 6
+    },
+    {
+      "input": "financial_review",
+      "reason": "critical_review_deferred_to_level_2",
+      "count": 102
+    },
+    {
+      "input": "liabilities",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 21
+    },
+    {
+      "input": "operating_cash_flow",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 7
+    },
+    {
+      "input": "operating_income",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 11
+    },
+    {
+      "input": "prior_revenue",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 19
+    },
+    {
+      "input": "revenue",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 19
+    },
+    {
+      "input": "shares",
+      "reason": "annual_concept_missing_or_conflicting",
+      "count": 13
+    }
+  ],
+  "verified_exclusions": {},
+  "audit_symbols": [
+    "PYPL",
+    "ZM",
+    "UNCY",
+    "RSG",
+    "ABOS"
+  ],
+  "snapshot_ciphertext_sha256": "d7032ffa666e43854d3d36ef9905aaf45e9aae5d5ec09b4f5b963c2a52088f3f",
+  "al_decisions": 0,
+  "full_scores": 0,
+  "orders": 0,
+  "audit": {
+    "symbols": [
+      "PYPL",
+      "ZM",
+      "UNCY",
+      "RSG",
+      "ABOS"
+    ],
+    "compared": 43,
+    "mismatches": 0,
+    "unverified": 0,
+    "mismatch_rate": 0,
+    "threshold": 0.05,
+    "scope": "SEC yıllık finansal girdileri ve varsa kapak pay adedi; Alpaca fiyatlarına bağımsız fiyat denetimi uygulanmadı.",
+    "rows": [
+      {
+        "symbol": "PYPL",
+        "field": "assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:Assets",
+        "anchor": "f-111",
+        "row_context": "Total assets",
+        "companyfacts": "80173000000",
+        "original": "80173000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "capital_expenditure",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "anchor": "f-409",
+        "row_context": "Purchases of property and equipment",
+        "companyfacts": "852000000",
+        "original": "852000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "current_assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:AssetsCurrent",
+        "anchor": "f-99",
+        "row_context": "Total current assets",
+        "companyfacts": "59759000000",
+        "original": "59759000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "current_liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:LiabilitiesCurrent",
+        "anchor": "f-119",
+        "row_context": "Total current liabilities",
+        "companyfacts": "46443000000",
+        "original": "46443000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:Liabilities",
+        "anchor": "f-125",
+        "row_context": "Total liabilities",
+        "companyfacts": "59917000000",
+        "original": "59917000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "operating_cash_flow",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "anchor": "f-400",
+        "row_context": "Net cash provided by operating activities",
+        "companyfacts": "6416000000",
+        "original": "6416000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "operating_income",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:OperatingIncomeLoss",
+        "anchor": "f-184",
+        "row_context": "Operating income",
+        "companyfacts": "6065000000",
+        "original": "6065000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "prior_revenue",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:Revenues",
+        "anchor": "f-158",
+        "row_context": "Net revenues",
+        "companyfacts": "31797000000",
+        "original": "31797000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "revenue",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+        "mapping": "us-gaap:Revenues",
+        "anchor": "f-157",
+        "row_context": "Net revenues",
+        "companyfacts": "33172000000",
+        "original": "33172000000"
+      },
+      {
+        "symbol": "PYPL",
+        "field": "shares",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+        "mapping": "dei:EntityCommonStockSharesOutstanding",
+        "anchor": "f-24",
+        "row_context": "As of October 21, 2026, there were 830,658,298 shares of the registrant’s common stock, $0.0001 par ",
+        "companyfacts": "830658298",
+        "original": "830658298"
+      },
+      {
+        "symbol": "ZM",
+        "field": "assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:Assets",
+        "anchor": "f-84",
+        "row_context": "Total assets",
+        "companyfacts": "11960416000",
+        "original": "11960416000"
+      },
+      {
+        "symbol": "ZM",
+        "field": "capital_expenditure",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "anchor": "f-354",
+        "row_context": "Purchases of property and equipment",
+        "companyfacts": "64961000",
+        "original": "64961000"
+      },
+      {
+        "symbol": "ZM",
+        "field": "current_assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:AssetsCurrent",
+        "anchor": "f-68",
+        "row_context": "Total current assets",
+        "companyfacts": "8657959000",
+        "original": "8657959000"
+      },
+      {
+        "symbol": "ZM",
+        "field": "current_liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:LiabilitiesCurrent",
+        "anchor": "f-92",
+        "row_context": "Total current liabilities",
+        "companyfacts": "1999190000",
+        "original": "1999190000"
+      },
+      {
+        "symbol": "ZM",
+        "field": "liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:Liabilities",
+        "anchor": "f-100",
+        "row_context": "Total liabilities",
+        "companyfacts": "2152158000",
+        "original": "2152158000"
+      },
+      {
+        "symbol": "ZM",
+        "field": "operating_cash_flow",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "anchor": "f-342",
+        "row_context": "Net cash provided by operating activities",
+        "companyfacts": "1989048000",
+        "original": "1989048000"
+      },
+      {
+        "symbol": "ZM",
+        "field": "operating_income",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:OperatingIncomeLoss",
+        "anchor": "f-151",
+        "row_context": "Income from operations",
+        "companyfacts": "1123633000",
+        "original": "1123633000"
+      },
+      {
+        "symbol": "ZM",
+        "field": "prior_revenue",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "anchor": "f-131",
+        "row_context": "Revenue",
+        "companyfacts": "4665433000",
+        "original": "4665433000"
+      },
+      {
+        "symbol": "ZM",
+        "field": "revenue",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm",
+        "mapping": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "anchor": "f-130",
+        "row_context": "Revenue",
+        "companyfacts": "4868769000",
+        "original": "4868769000"
+      },
+      {
+        "symbol": "UNCY",
+        "field": "assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026035903/ea0281982-10k_unicycive.htm",
+        "mapping": "us-gaap:Assets",
+        "anchor": "ixv-16141",
+        "row_context": "Total assets",
+        "companyfacts": "49135000",
+        "original": "49135000"
+      },
+      {
+        "symbol": "UNCY",
+        "field": "capital_expenditure",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026035903/ea0281982-10k_unicycive.htm",
+        "mapping": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "anchor": "ixv-16329",
+        "row_context": "Purchases of property and equipment",
+        "companyfacts": "24000",
+        "original": "24000"
+      },
+      {
+        "symbol": "UNCY",
+        "field": "current_assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026035903/ea0281982-10k_unicycive.htm",
+        "mapping": "us-gaap:AssetsCurrent",
+        "anchor": "ixv-16135",
+        "row_context": "Total current assets",
+        "companyfacts": "48961000",
+        "original": "48961000"
+      },
+      {
+        "symbol": "UNCY",
+        "field": "current_liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026035903/ea0281982-10k_unicycive.htm",
+        "mapping": "us-gaap:LiabilitiesCurrent",
+        "anchor": "ixv-16151",
+        "row_context": "Total current liabilities",
+        "companyfacts": "18938000",
+        "original": "18938000"
+      },
+      {
+        "symbol": "UNCY",
+        "field": "liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026035903/ea0281982-10k_unicycive.htm",
+        "mapping": "us-gaap:Liabilities",
+        "anchor": "ixv-16154",
+        "row_context": "Total liabilities",
+        "companyfacts": "18938000",
+        "original": "18938000"
+      },
+      {
+        "symbol": "UNCY",
+        "field": "operating_cash_flow",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026035903/ea0281982-10k_unicycive.htm",
+        "mapping": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "anchor": "ixv-16326",
+        "row_context": "Net cash used in operating activities",
+        "companyfacts": "-31317000",
+        "original": "-31317000"
+      },
+      {
+        "symbol": "UNCY",
+        "field": "operating_income",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026035903/ea0281982-10k_unicycive.htm",
+        "mapping": "us-gaap:OperatingIncomeLoss",
+        "anchor": "ixv-16205",
+        "row_context": "Loss from operations",
+        "companyfacts": "-29517000",
+        "original": "-29517000"
+      },
+      {
+        "symbol": "UNCY",
+        "field": "shares",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026120081/ea0311531-10q_unicycive.htm",
+        "mapping": "dei:EntityCommonStockSharesOutstanding",
+        "anchor": "ixv-12019",
+        "row_context": "As of November 16, 2026, there were 29,184,509 shares of the Company’s common stock, par value $0.00",
+        "companyfacts": "29184509",
+        "original": "29184509"
+      },
+      {
+        "symbol": "RSG",
+        "field": "assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+        "mapping": "us-gaap:Assets",
+        "anchor": "f-77",
+        "row_context": "Total assets",
+        "companyfacts": "34366000000",
+        "original": "34366000000"
+      },
+      {
+        "symbol": "RSG",
+        "field": "capital_expenditure",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+        "mapping": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "anchor": "f-355",
+        "row_context": "Purchases of property and equipment",
+        "companyfacts": "1887000000",
+        "original": "1887000000"
+      },
+      {
+        "symbol": "RSG",
+        "field": "current_assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+        "mapping": "us-gaap:AssetsCurrent",
+        "anchor": "f-65",
+        "row_context": "Total current assets",
+        "companyfacts": "2523000000",
+        "original": "2523000000"
+      },
+      {
+        "symbol": "RSG",
+        "field": "current_liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+        "mapping": "us-gaap:LiabilitiesCurrent",
+        "anchor": "f-91",
+        "row_context": "Total current liabilities",
+        "companyfacts": "3928000000",
+        "original": "3928000000"
+      },
+      {
+        "symbol": "RSG",
+        "field": "operating_cash_flow",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+        "mapping": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "anchor": "f-352",
+        "row_context": "Cash provided by operating activities",
+        "companyfacts": "4296000000",
+        "original": "4296000000"
+      },
+      {
+        "symbol": "RSG",
+        "field": "operating_income",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+        "mapping": "us-gaap:OperatingIncomeLoss",
+        "anchor": "f-163",
+        "row_context": "Operating income",
+        "companyfacts": "3302000000",
+        "original": "3302000000"
+      },
+      {
+        "symbol": "RSG",
+        "field": "prior_revenue",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+        "mapping": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "anchor": "f-140",
+        "row_context": "Revenue",
+        "companyfacts": "16032000000",
+        "original": "16032000000"
+      },
+      {
+        "symbol": "RSG",
+        "field": "revenue",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+        "mapping": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "anchor": "f-139",
+        "row_context": "Revenue",
+        "companyfacts": "16591000000",
+        "original": "16591000000"
+      },
+      {
+        "symbol": "RSG",
+        "field": "shares",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000327/rsg-20260930.htm",
+        "mapping": "dei:EntityCommonStockSharesOutstanding",
+        "anchor": "f-24",
+        "row_context": "As of October 22, 2026, the registrant had outstanding 304,639,653 shares of Common Stock, par value",
+        "companyfacts": "304639653",
+        "original": "304639653"
+      },
+      {
+        "symbol": "ABOS",
+        "field": "assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026021413/abos-20251231.htm",
+        "mapping": "us-gaap:Assets",
+        "anchor": "f-70",
+        "row_context": "Total assets",
+        "companyfacts": "122833000",
+        "original": "122833000"
+      },
+      {
+        "symbol": "ABOS",
+        "field": "current_assets",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026021413/abos-20251231.htm",
+        "mapping": "us-gaap:AssetsCurrent",
+        "anchor": "f-62",
+        "row_context": "Total current assets",
+        "companyfacts": "122252000",
+        "original": "122252000"
+      },
+      {
+        "symbol": "ABOS",
+        "field": "current_liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026021413/abos-20251231.htm",
+        "mapping": "us-gaap:LiabilitiesCurrent",
+        "anchor": "f-80",
+        "row_context": "Total current liabilities",
+        "companyfacts": "30007000",
+        "original": "30007000"
+      },
+      {
+        "symbol": "ABOS",
+        "field": "liabilities",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026021413/abos-20251231.htm",
+        "mapping": "us-gaap:Liabilities",
+        "anchor": "f-86",
+        "row_context": "Total liabilities",
+        "companyfacts": "52403000",
+        "original": "52403000"
+      },
+      {
+        "symbol": "ABOS",
+        "field": "operating_cash_flow",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026021413/abos-20251231.htm",
+        "mapping": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "anchor": "f-225",
+        "row_context": "Net cash used in operating activities",
+        "companyfacts": "-115538000",
+        "original": "-115538000"
+      },
+      {
+        "symbol": "ABOS",
+        "field": "operating_income",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026021413/abos-20251231.htm",
+        "mapping": "us-gaap:OperatingIncomeLoss",
+        "anchor": "f-126",
+        "row_context": "Loss from operations",
+        "companyfacts": "-123832000",
+        "original": "-123832000"
+      },
+      {
+        "symbol": "ABOS",
+        "field": "shares",
+        "status": "matched",
+        "source": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026067276/abos-20260930.htm",
+        "mapping": "dei:EntityCommonStockSharesOutstanding",
+        "anchor": "f-26",
+        "row_context": "As of October 21, 2026, the registrant had 72,327,320 shares of common stock, par value $0.0001 per ",
+        "companyfacts": "72327320",
+        "original": "72327320"
+      }
+    ]
+  },
+  "proof": {
+    "run_head": "3dc7fa042944e47b837f2c28bc1e0443d7881e2b",
+    "artifact": 16066308455,
+    "artifact_sha256": "a37ea51d96e52d790c8aafaf11d805553c4e640d29b36677e4721deecbf26d15",
+    "protected_snapshot_sha256": "005fa44540b7d6622116fc28d19b097f5eb3f0f9b329b4273345b19ab4cb9e1b",
+    "local_tests": 7,
+    "runner_tests": "başarılı",
+    "protected_snapshot_verified": true,
+    "raw_price_published": false,
+    "first_close_after_publication": "2026-12-07",
+    "protected_v1_sha256": "975a19a2b0c2ed955e0eddec3f386dd06ed2244dca5b8ac1e3bd386fda2b64be",
+    "protected_667_sha256": "84cb7a7078655db6c35282c9d87655597a40fc91849ffd8eec78e3c46451a978"
+  }
+}

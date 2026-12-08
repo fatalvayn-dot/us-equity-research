@@ -39,8 +39,11 @@ def fetch(query, headers, timeout):
 
 
 def collect_bars(symbols, session, *, days=HISTORY_DAYS, total_budget=180, request=fetch,
-                 clock=None, timer=monotonic, pause=sleep, credentials=None):
+                 clock=None, timer=monotonic, pause=sleep, credentials=None,
+                 adjustment="all", include_volume=False):
     """Return in-memory series and safe telemetry; enforce one request lane."""
+    if adjustment not in {"all", "raw", "split"}:
+        raise ValueError("invalid Alpaca adjustment")
     from scripts.forward_closing import provider_retry_after
     clock = clock or (lambda: datetime.now(timezone.utc))
     target = date.fromisoformat(session)
@@ -67,7 +70,7 @@ def collect_bars(symbols, session, *, days=HISTORY_DAYS, total_budget=180, reque
         if global_error:
             errors.update(dict.fromkeys(batch, global_error))
             continue
-        query = {"symbols":",".join(batch), "timeframe":"1Day", "feed":"sip", "adjustment":"all",
+        query = {"symbols":",".join(batch), "timeframe":"1Day", "feed":"sip", "adjustment":adjustment,
                  "start":begin.isoformat(), "end":capped.isoformat(), "limit":10_000,
                  "sort":"asc", "asof":session, "currency":"USD"}
         seen = set()
@@ -94,6 +97,11 @@ def collect_bars(symbols, session, *, days=HISTORY_DAYS, total_budget=180, reque
                                 or day in bars[symbol] or type(price) not in (float,int)
                                 or not math.isfinite(price) or price <= 0):
                             raise ValueError("invalid Alpaca daily bar")
+                        if include_volume:
+                            volume = bar["v"]
+                            if type(volume) is not int or volume < 0:
+                                raise ValueError("invalid Alpaca daily volume")
+                            price = (price, volume)
                         page[symbol][day.isoformat()] = price
                 token = payload.get("next_page_token")
                 if token is not None and (not isinstance(token, str) or not token or len(token) > 4096 or token in seen):
