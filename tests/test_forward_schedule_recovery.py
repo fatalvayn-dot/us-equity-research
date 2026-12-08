@@ -14,11 +14,11 @@ NY = ZoneInfo("America/New_York")
 class CloseScheduleTest(unittest.TestCase):
     def setUp(self):
         self.workflow = (ROOT / "us-close-forward-journal.yml").read_text()
-        cron_match = re.search(r"contains\(fromJSON\('([^']+)'\), github\.event\.schedule\)", self.workflow)
+        cron_match = re.search(r"contains\(fromJSON\('([^']+)'\), github\.event\.schedule\)", self.workflow.split("  live:", 1)[1])
         self.crons = json.loads(cron_match.group(1))
 
     def test_live_slots_match_only_the_live_event_guard(self):
-        self.assertEqual(self.crons, ["0 23 * * 1-5", "30 23 * * 1-5", "30 0 * * 2-6",
+        self.assertEqual(self.crons, ["7 23 * * 1-5", "30 23 * * 1-5", "30 0 * * 2-6",
                                      "30 1 * * 2-6", "30 2 * * 2-6"])
         schedules = re.findall(r"- cron: '([^']+)'", self.workflow)
         self.assertEqual(schedules[:5], self.crons)
@@ -46,8 +46,17 @@ class CloseScheduleTest(unittest.TestCase):
 
     def test_watchdog_issue_body_has_requested_manual_deadline(self):
         watchdog = (ROOT / "us-close-forward-watchdog.yml").read_text()
-        self.assertIn("Elle tetikleme son tarihi: seansın ertesi günü 08:00 TSİ", watchdog)
-        self.assertIn('--body "$body"', watchdog)
+        issue=(ROOT.parents[1] / "scripts" / "forward_closing_issue.sh").read_text()
+        self.assertIn("Elle tetikleme son tarihi: seansın ertesi günü 08:00 TSİ", issue)
+        self.assertIn('--body "$body"', issue)
+        self.assertEqual(re.findall(r"- cron: '([^']+)'",watchdog),
+                         ["7 3 * * 2-6","25 3 * * 2-6","5 4 * * 2-6"])
+        self.assertIn('missing_expected_run|invalid_ledger)',watchdog)
+        self.assertIn('exit 1 ;;',watchdog)
+        self.assertIn('group: us-forward-issue-',watchdog)
+        self.assertIn('group: us-forward-issue-',self.workflow)
+        self.assertIn('--live-no-write-proof close-proof.json',self.workflow)
+        self.assertIn('prova / CI (canlı kayıt değil)',self.workflow)
 
 
 if __name__ == "__main__":
