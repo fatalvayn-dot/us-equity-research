@@ -113,7 +113,7 @@ class AlpacaRecoveryTests(unittest.TestCase):
         self.assertEqual(calls[0], symbols)
         self.assertLessEqual(len(calls), a.MAX_REQUESTS)
         self.assertEqual(counts["200"], sum(r["validated"] for r in receipts))
-        self.assertGreater(counts["invalid_response"], 0)
+        self.assertGreater(sum(r["validation_failed"] for r in receipts), 0)
         self.assertEqual(receipts[0]["batch_index"], 1)
         self.assertEqual(receipts[0]["symbols"], symbols)
         self.assertEqual(receipts[0]["http_status"], 200)
@@ -128,11 +128,11 @@ class AlpacaRecoveryTests(unittest.TestCase):
             p = self.payload(query)
             p["next_page_token"] = "next" if "page_token" not in query else None
             return p
-        bars, errors, counts, _ = self.read(request, ("AAPL",))
+        bars, errors, counts, receipts = self.read(request, ("AAPL",))
         self.assertEqual(errors, {"AAPL":"ALPACA_TEKRAR_VERI"})
         self.assertEqual(bars["AAPL"], {})
         self.assertEqual(counts["200"], 1)
-        self.assertEqual(counts["invalid_response"], 1)
+        self.assertEqual(sum(r["validation_failed"] for r in receipts), 1)
 
     def test_bad_pagination(self):
         _, errors, _, _ = self.read(lambda *_: {"bars": {}, "next_page_token": []}, ("AAPL",))
@@ -152,7 +152,7 @@ class AlpacaRecoveryTests(unittest.TestCase):
         import json
         def request(*_):
             raise json.JSONDecodeError("bad JSON", "bad", 0)
-        _, errors, counts, _ = self.read(request, ("AAPL",))
+        _, errors, counts, receipts = self.read(request, ("AAPL",))
         self.assertEqual(errors["AAPL"], "ALPACA_JSON")
         self.assertEqual(counts["invalid_response"], 1)
 
@@ -209,3 +209,47 @@ class AlpacaRecoveryTests(unittest.TestCase):
                     market=lambda _: {"alpaca_batch_receipts":[{"batch_index":1}]})
             self.assertEqual(proof["alpaca_batch_receipts"], [{"batch_index":1}])
             self.assertFalse((Path(d)/"journal").exists())
+
+
+    def test_escaped_and_unknown_header_values_fail_closed(self):
+        import io, json
+        for body in (b'{"message":"\u0073ecret-key-123"}',
+                     b'{"message":"X-Custom-Header: hidden-value"}',
+                     b'{"message":"unknownopaque"}',
+                     b'{"message":"invalid symbol", "bars":{"AAPL":[{"c":123.45}]}}'):
+            def request(*_):
+                raise HTTPError(a.URL, 400, "Bad Request", None, io.BytesIO(body))
+            _, _, _, receipts = self.read(request, ("AAPL",))
+            self.assertEqual(receipts[0]["body_prefix"], "[redacted]")
+            for secret in ("secret-key-123", "hidden-value", "unknownopaque", "123.45"):
+                self.assertNotIn(secret, json.dumps(receipts))
+
+    def test_real_fetch_oversize_and_json_are_offline_and_safe(self):
+        from unittest.mock import MagicMock
+        for raw, code in ((b"x"*4_000_001, "ALPACA_BOYUT_ASIMI"),
+                          (b"invalid response", "ALPACA_JSON")):
+            opener = MagicMock()
+            response = opener.open.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = raw
+            with patch.object(a, "build_opener", return_value=opener):
+                _, errors, counts, receipts = self.read(a.fetch, ("AAPL",))
+            self.assertEqual(errors["AAPL"], code)
+            self.assertEqual(counts["200"], 0)
+            self.assertTrue(receipts[0]["validation_failed"])
+            self.assertNotIn("secret-key-123", str(receipts))
+
+    def test_collect_exports_receipts_and_separate_invalid_counter(self):
+        from unittest.mock import MagicMock
+        opener = MagicMock()
+        response = opener.open.return_value.__enter__.return_value
+        response.status = 200
+        response.read.return_value = b'{"bars":{"AAPL":[{"t":"2026-12-04T05:00:00Z","c":-1}]}}'
+        with patch.object(a, "build_opener", return_value=opener), patch.dict(os.environ,
+                {"ALPACA_API_KEY_ID":"fixture-key", "ALPACA_API_SECRET_KEY":"fixture-secret"}):
+            proof = a.collect(NOW, ["AAPL"], session=SESSION)
+        self.assertEqual(proof["alpaca_invalid_response_count"], 1)
+        self.assertEqual(proof["market_provider_http_counts"][a.SOURCE]["200"], 0)
+        self.assertTrue(all(k.isdecimal() for k in proof["market_provider_http_counts"][a.SOURCE]))
+        self.assertEqual(proof["alpaca_batch_receipts"][0]["body_prefix"], None)
+        self.assertEqual(proof["forecasts"], [])
