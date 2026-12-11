@@ -251,7 +251,7 @@ class AlpacaRecoveryTests(unittest.TestCase):
         self.assertEqual(proof["alpaca_invalid_response_count"], 1)
         self.assertEqual(proof["market_provider_http_counts"][a.SOURCE]["200"], 0)
         self.assertTrue(all(k.isdecimal() for k in proof["market_provider_http_counts"][a.SOURCE]))
-        self.assertEqual(proof["alpaca_batch_receipts"][0]["body_prefix"], None)
+        self.assertEqual(proof["alpaca_batch_receipts"][0]["body_prefix"], "[redacted: market data]")
         self.assertEqual(proof["forecasts"], [])
 
 
@@ -260,3 +260,69 @@ class AlpacaRecoveryTests(unittest.TestCase):
         self.assertEqual(errors["AAPL"], "ALPACA_JSON")
         self.assertEqual(counts["200"], 0)
         self.assertTrue(receipts[0]["validation_failed"])
+
+
+    def test_recovered_49_are_sealed_once_and_later_recovery_only_adds_one(self):
+        from datetime import timedelta, time
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from equity_research.forward_closing import read
+        from equity_research.forward_universe import SCHEMA, from_history
+
+        now = datetime.fromisoformat("2026-12-07T23:00:00+00:00")
+        target = now.astimezone(a.NY).date()
+        companies = [f"T{i:02}" for i in range(49)]
+        targets = sorted(companies + ["SPY"])
+        scores = [
+            {"symbol":s, "issuer_id":f"{i+1:010d}", "model_version":"test",
+             "score_type":"full", "score":90, "coverage_pct":100, "confidence":"high",
+             "risk_flags":[], "score_source":"fixture:score", "puan_hesap_tarihi":"2026-12-03",
+             "ranking_eligible":True, "decision_eligible":True}
+            for i,s in enumerate(companies)]
+        universe = from_history({"schema":SCHEMA, "versions":[
+            {"version":1, "effective_at":now.isoformat(), "manifest_sha256":"b"*64,
+             "reason":"offline verification", "evidence":"offline test",
+             "added":[[row["symbol"],row["issuer_id"]] for row in scores]+[["SPY",None]],
+             "removed":[]}]}, "b"*64, scores, at=now)
+        days = sorted(target-timedelta(days=i) for i in range(45)
+                      if (target-timedelta(days=i)).weekday() < 5)[-25:]
+
+        def market(symbols, observed_at, bad):
+            def request(query, *_):
+                return {"bars":{s:[
+                    {"t":datetime.combine(d,time.min,a.NY).isoformat(),
+                     "c":-1 if s==bad and d==target else 100+i}
+                    for i,d in enumerate(days)]
+                    for s in query["symbols"].split(",")}}
+            def reader(symbols, session, **kw):
+                return a.collect_bars(symbols, session, clock=lambda:observed_at,
+                    credentials=("fixture-key","fixture-secret"), request=request,
+                    pause=lambda _:None, **kw)
+            result = a.collect(observed_at, symbols, session=target.isoformat(), bar_reader=reader)
+            result["generated_at_utc"] = (observed_at+timedelta(seconds=2)).isoformat()
+            return result
+
+        with TemporaryDirectory() as d:
+            journal = Path(d)/"journal.jsonl"
+            first = cli.execute(journal, now, "first", scores=scores, universe=universe,
+                                market=lambda _:market(targets,now,"T24"))
+            self.assertEqual(first["status"],"BAŞARILI",first)
+            self.assertEqual(first["new_shadow_count"],49)
+            self.assertEqual(first["missing_shadow_symbols"],["T24"])
+            self.assertEqual(first["pending_symbols"],{"T24":["ALPACA_GECERSIZ_FIYAT"]})
+            raw = journal.read_bytes()
+            retry = now+timedelta(minutes=1)
+            second = cli.execute(journal,retry,"second",scores=scores,universe=universe,
+                                 market=lambda _:market(["T24"],retry,"T24"))
+            self.assertEqual(second["status"],"ATLANDI",second)
+            self.assertEqual(journal.read_bytes(),raw)
+            later = now+timedelta(minutes=2)
+            third = cli.execute(journal,later,"third",scores=scores,universe=universe,
+                                market=lambda _:market(["T24"],later,None))
+            self.assertEqual(third["new_shadow_count"],1,third)
+            self.assertTrue(third["session_complete"])
+            rows,_ = read(journal)
+            shadows = [x for x in rows if x["kind"]=="shadow_prediction"]
+            self.assertEqual(len(shadows),50)
+            self.assertEqual({x["symbol"] for x in shadows},set(targets))
+            self.assertTrue(all(x["decision_weight"]==0 and "observation_close" not in x for x in shadows))

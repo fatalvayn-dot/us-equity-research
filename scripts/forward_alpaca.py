@@ -247,7 +247,7 @@ def collect_bars(symbols, session, *, days=HISTORY_DAYS, total_budget=180, reque
                     raise InvalidResponse("ALPACA_BUTCE_BITTI", "Alpaca time budget exhausted")
                 page, token = validate_page(payload, batch, staged, seen, begin.astimezone(NY).date(), target)
                 statuses["200"] += 1
-                receipt(batch, index, depth, page_index, 200, validated=True)
+                receipt(batch, index, depth, page_index, 200, body="[redacted: market data]", validated=True)
                 for symbol, valid in page.items():
                     staged[symbol].update(valid)
                 wait(PACE)
@@ -277,9 +277,10 @@ def collect_bars(symbols, session, *, days=HISTORY_DAYS, total_budget=180, reque
                     global_error = code
             except InvalidResponse as exc:
                 error, code, status = exc, exc.code, exc.http_status
+                body = "[redacted: market data]"
             except (json.JSONDecodeError, UnicodeError) as exc:
                 error, code, status = exc, "ALPACA_JSON", 200
-                body = getattr(exc, "body_prefix", None)
+                body = getattr(exc, "body_prefix", "[redacted]")
             except (OSError, HTTPException, URLError) as exc:
                 error, code = exc, "ALPACA_AG"
                 status = getattr(exc, "http_status", None)
