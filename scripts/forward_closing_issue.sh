@@ -20,11 +20,11 @@ if jq -e --arg title "$title" --arg m "$old_missing" --arg f "$old_failure" --ar
   exit 0
 fi
 case "$status" in
-  missing_expected_run) message='07:00 TSİ kesiminden sonra beklenen seansın doğrulanmış kalıcı kapanış kaydı yok.' ;;
-  invalid_ledger) message='07:00 TSİ kesiminden sonra seansın kalıcı defteri doğrulanamadı.' ;;
+  missing_expected_run) message='Kayıt penceresi sona eren seansın doğrulanmış kalıcı kapanış kaydı yok.' ;;
+  invalid_ledger) message='Kayıt penceresi sona eren seansın kalıcı defteri doğrulanamadı.' ;;
   failed) message='Canlı kapanış koşusu doğrulanmış kalıcı kanıt üretemedi.' ;;
   partial) message='Doğrulanmış kapanış kaydı kalıcı yazıldı; sağlayıcı gözlem kapsamı KISMİ.' ;;
 esac
 printf -v body '%s\n\n%s\n\nDenetim: https://github.com/%s/actions/runs/%s\n\nCanlı koşu: https://github.com/%s/actions/workflows/us-close-forward-journal.yml (main, dry_run kapalı).' \
-  "$message" 'Elle tetikleme son tarihi: seansın ertesi günü 08:00 TSİ' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY"
+  "$message" 'Kayıt penceresi: bir sonraki işlem günü 08:30 New York öncesi; kapandıktan sonra geriye dönük canlı kayıt yok.' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY"
 gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"

@@ -121,9 +121,6 @@ jobs:
       || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
     runs-on: ubuntu-latest
     timeout-minutes: 48
-    outputs:
-      issue_session: ${{ steps.summary.outputs.issue_session }}
-      issue_status: ${{ steps.summary.outputs.issue_status }}
     permissions:
       contents: write
       actions: read
@@ -152,7 +149,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          session="$(TZ=America/New_York date +%F)"
+          session="$(python -c 'import sys; from pathlib import Path; from datetime import datetime, timezone; from equity_research.forward_closing import read, select_closing_session; d=select_closing_session(datetime.now(timezone.utc), read(Path(sys.argv[1]))[0]); print(d.isoformat() if d else "")' "$RUNNER_TEMP/prior.jsonl")"
+          if [ -z "$session" ]; then exit 0; fi
           if jq -se --arg session "$session" 'any(.[]; (.kind=="closing_run" or .kind=="closing_completion") and .session==$session and (.target_shadow_count // 0)>0 and .observed_shadow_count==.target_shadow_count)' \
             "$RUNNER_TEMP/prior.jsonl" >/dev/null; then
             exit 0
@@ -162,7 +160,7 @@ jobs:
             echo 'Yahoo önceki bekleme kanıtı okunamadı; bu slotta yalnız bağımsız yedek denenebilir.' >> "$GITHUB_STEP_SUMMARY"
           fi
           printf '%s\n' "US_CLOSE_YAHOO_NOT_BEFORE_UTC=$(jq -r '.not_before_utc // empty' <<< "$report")" >> "$GITHUB_ENV"
-      - name: Produce current-session research only
+      - name: Produce selected-session research only
         id: close_run
         env:
           PYTHONPATH: .:src
@@ -303,15 +301,6 @@ jobs:
             if [ -s forward-benchmarks-report.json ]; then
               jq -c '.etkin_ornek_sayisi // null' forward-benchmarks-report.json | sed 's/^/Etkin örnek sayısı: /' >> "$GITHUB_STEP_SUMMARY"
             fi
-            state="$(jq -r .status close-proof.json)"
-            session="$(jq -r '.session // empty' close-proof.json)"
-            if [ "$state" = 'BAŞARISIZ' ]; then
-              issue_status=failed
-              session="${session:-$(TZ=America/New_York date +%F)}"
-              printf '%s\n' "issue_session=$session" "issue_status=$issue_status" >> "$GITHUB_OUTPUT"
-            elif jq -e '.status=="KISMİ" and .persistence_verified==true' close-proof.json >/dev/null; then
-              printf '%s\n' "issue_session=$session" "issue_status=partial" >> "$GITHUB_OUTPUT"
-            fi
             echo '' >> "$GITHUB_STEP_SUMMARY"
             sed 's/^/    /' close-proof.json >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -336,29 +325,6 @@ jobs:
           path: forward-benchmarks-report.json
           if-no-files-found: ignore
 
-
-  session-issue:
-    name: US-forward · one issue per session
-    needs: live
-    if: always() && needs.live.outputs.issue_session != ''
-    concurrency:
-      group: us-forward-issue-${{ needs.live.outputs.issue_session }}
-      cancel-in-progress: false
-      queue: max
-    permissions:
-      contents: read
-      issues: write
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Record or reuse the session issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_SESSION: ${{ needs.live.outputs.issue_session }}
-          ISSUE_STATUS: ${{ needs.live.outputs.issue_status }}
-        run: bash scripts/forward_closing_issue.sh
 
   dry-run:
     needs: verify

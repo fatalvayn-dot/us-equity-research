@@ -21,7 +21,8 @@ from equity_research.forward_review_selection import restrict_review_intake, sel
 from equity_research.forward_cycle_overlay import load as load_cycle_overlay
 from equity_research.forward_score_policy import load as load_score_policy
 from equity_research.forward_universe import fixture as fixture_universe, load as load_universe
-from equity_research.forward_closing import close_for, closing_deadline, closing_run, utc, NY
+from equity_research.forward_closing import (close_for, closing_deadline, closing_run, utc, NY, read,
+                                              select_closing_session, session_has_complete_record)
 
 
 YAHOO_SOURCE = "yahoo_chart_daily"
@@ -221,11 +222,11 @@ def collect(now, symbols, *, retry_delays=LIVE_RETRY_DELAYS, sleep_fn=sleep, clo
 
 
 def collect_primary(now, symbols, *, total_budget=LIVE_TOTAL_BUDGET_SECONDS,
-                    primary=None, secondary=collect, timer=monotonic):
+                    primary=None, secondary=collect, timer=monotonic, session=None):
     """Alpaca-first production lane; never silently substitute Yahoo."""
     from scripts.forward_alpaca import collect as collect_alpaca, SOURCE
     started = timer()
-    result = (primary or collect_alpaca)(now, symbols, total_budget=min(180, total_budget))
+    result = (primary or collect_alpaca)(now, symbols, total_budget=min(180, total_budget), session=session)
     flag = os.getenv("US_FORWARD_ENABLE_YAHOO_FALLBACK") == "true"
     # Provider permission is distinct from an operator's configuration toggle.
     permission = os.getenv("US_FORWARD_VOLUME_AUTHORIZED") == "true"
@@ -237,7 +238,7 @@ def collect_primary(now, symbols, *, total_budget=LIVE_TOTAL_BUDGET_SECONDS,
     remaining = total_budget - (timer() - started)
     if flag and permission and result["pending_symbols"] and remaining > 1:
         original = result["pending_symbols"]
-        fallback = secondary(now, sorted(original), total_budget=remaining)
+        fallback = secondary(now, sorted(original), total_budget=remaining, session=session)
         result["forecasts"].extend(fallback["forecasts"])
         result["pending_symbols"] = {s: original[s]+messages for s,messages in fallback["pending_symbols"].items()}
         result["market_provider_http_counts"][YAHOO_SOURCE] = fallback["market_provider_http_counts"][YAHOO_SOURCE]
@@ -249,26 +250,32 @@ def collect_primary(now, symbols, *, total_budget=LIVE_TOTAL_BUDGET_SECONDS,
 def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None, cycle_overlay=None):
     now = utc(now)
     last = {}
+    day = None
     def report(symbols):
         if dry_run and market is None:
             raise ValueError("offline dry run requires an explicit synthetic market source")
         if market is None:
-            remaining = (closing_deadline(now.astimezone(NY).date()) - now).total_seconds()
+            if day is None:
+                raise ValueError("live market collection requires a selected session")
+            remaining = (closing_deadline(day) - now).total_seconds()
             # Leave room for a bounded in-flight GET and proof publication. A
             # backup started near the deadline may not keep scanning past it.
-            last.update(collect_primary(now, symbols, total_budget=max(0, min(LIVE_TOTAL_BUDGET_SECONDS, remaining - 15))))
+            last.update(collect_primary(now, symbols, session=day.isoformat(),
+                                        total_budget=max(0, min(LIVE_TOTAL_BUDGET_SECONDS, remaining - 15))))
         else:
             last.update(market(now))
         return last
     try:
+        day = now.astimezone(NY).date() if dry_run else select_closing_session(now, read(journal)[0])
         result = closing_run(journal, now, report, decisions=decisions, run_id=run_id, scores=scores,
                              manual_reviews=manual_reviews, dry_run=dry_run, score_metadata=score_metadata, universe=universe, score_policy=score_policy, cycle_overlay=cycle_overlay)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc),
-                  "session": now.astimezone(NY).date().isoformat(), "new_shadow_count": 0,
+                  "session": day.isoformat() if day is not None else None, "new_shadow_count": 0,
                   "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],
                   "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0,
                   "observed_shadow_count": 0, "target_shadow_count": 0, "shadow_coverage_pct": 0.0}
+    result["evaluated_at_utc"] = now.isoformat()
     if last.get("pending_symbols"):
         result["pending_symbols"] = last["pending_symbols"]
     if "market_source_chain" in last:
@@ -325,9 +332,9 @@ def main():
                 or not args.journal.name.startswith("dry-run-") or not args.out.name.startswith("dry-run-")):
         parser.error("dry run requires an isolated new dry-run journal/proof and cannot consume or emit decisions")
     now = utc(args.dry_run_clock) if dry else datetime.now(timezone.utc)
-    session = now.astimezone(NY).date().isoformat()
-    decisions, feed = available_reviewed_document(args.decisions, session, "us-forward-reviewed-decisions-v1", "decisions")
-    manual, review_feed = available_reviewed_document(args.manual_reviews, session, "us-forward-reviewed-top20-v1", "reviews")
+    session = None
+    decisions, manual = [], []
+    feed = review_feed = "no_pending_session"
     market = None
     rejected_by_a = 0
     review_version_status = "A-v2"
@@ -337,30 +344,41 @@ def main():
             parser.error("not a synthetic closing fixture")
         market = lambda _: dict(fixture, mode="dry_run")
     try:
-        score_input = load_score_input(args.score_input)
-        scores = score_input.pop("scores")
-        if args.exclusion_registry:
-            exclusions = json.loads(args.exclusion_registry.read_bytes())["exclusions"]
-            try:
-                ranked = selection_a(scores, exclusions, component_counts=review_component_counts(args.score_input, scores))
-                decisions, manual, rejected_by_a = restrict_review_intake(decisions, manual, ranked)
-            except (ValueError, KeyError, TypeError, OSError, ArithmeticError):
-                # No unaudited decision ordering; price observations and all-universe
-                # snapshots must still be collected even without ranking evidence.
-                rejected_by_a = len(decisions) + len(manual)
-                decisions, manual, review_version_status = [], [], "A-v2_component_evidence_unavailable"
-        universe = (fixture_universe(scores, at=now) if dry else
-                    load_universe(args.universe_history, score_input.get("manifest_sha256"), scores, at=now))
-        policy = (load_score_policy(args.score_policy, args.score_release, manifest_sha=score_input.get("manifest_sha256"),
-                                    roster=scores, now=now) if args.score_policy else None)
-        cycle = load_cycle_overlay(args.cycle_overlay,manifest_sha=score_input.get("manifest_sha256"),
-                                   roster=scores,now=now) if args.cycle_overlay else {}
-        result = execute(args.journal, now, args.run_id, scores=scores, decisions=decisions,
-                         manual_reviews=manual, market=market, dry_run=dry, score_metadata=score_input, universe=universe, score_policy=policy, cycle_overlay=cycle)
+        prior = [] if dry else read(args.journal)[0]
+        day = now.astimezone(NY).date() if dry else select_closing_session(now, prior)
+        session = day.isoformat() if day is not None else None
+        if not dry and (day is None or session_has_complete_record(prior, day)
+                        or now >= closing_deadline(day)):
+            # A no-op must not depend on score/review/provider inputs.
+            result = execute(args.journal, now, args.run_id)
+        else:
+            decisions, feed = available_reviewed_document(args.decisions, session, "us-forward-reviewed-decisions-v1", "decisions")
+            manual, review_feed = available_reviewed_document(args.manual_reviews, session, "us-forward-reviewed-top20-v1", "reviews")
+            score_input = load_score_input(args.score_input)
+            scores = score_input.pop("scores")
+            if args.exclusion_registry:
+                exclusions = json.loads(args.exclusion_registry.read_bytes())["exclusions"]
+                try:
+                    ranked = selection_a(scores, exclusions, component_counts=review_component_counts(args.score_input, scores))
+                    decisions, manual, rejected_by_a = restrict_review_intake(decisions, manual, ranked)
+                except (ValueError, KeyError, TypeError, OSError, ArithmeticError):
+                    # No unaudited decision ordering; price observations and all-universe
+                    # snapshots must still be collected even without ranking evidence.
+                    rejected_by_a = len(decisions) + len(manual)
+                    decisions, manual, review_version_status = [], [], "A-v2_component_evidence_unavailable"
+            universe = (fixture_universe(scores, at=now) if dry else
+                        load_universe(args.universe_history, score_input.get("manifest_sha256"), scores, at=now))
+            policy = (load_score_policy(args.score_policy, args.score_release, manifest_sha=score_input.get("manifest_sha256"),
+                                        roster=scores, now=now) if args.score_policy else None)
+            cycle = load_cycle_overlay(args.cycle_overlay,manifest_sha=score_input.get("manifest_sha256"),
+                                       roster=scores,now=now) if args.cycle_overlay else {}
+            result = execute(args.journal, now, args.run_id, scores=scores, decisions=decisions,
+                             manual_reviews=manual, market=market, dry_run=dry, score_metadata=score_input, universe=universe, score_policy=policy, cycle_overlay=cycle)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         result = {"status": "BAŞARISIZ", "reason": str(exc), "session": session, "new_shadow_count": 0,
                   "score_snapshot_count": 0, "shadow_hashes": [], "snapshot_hashes": [],
-                  "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0}
+                  "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0,
+                  "observed_shadow_count": 0, "target_shadow_count": 0, "shadow_coverage_pct": 0.0}
     if args.exclusion_registry:
         result["decision_review_list"] = "A"
         result["decision_review_selection_status"] = review_version_status

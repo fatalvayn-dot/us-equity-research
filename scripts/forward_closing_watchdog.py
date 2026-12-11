@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from equity_research.forward_closing import NY, close_for, closing_session_state, read, utc
+from equity_research.forward_closing import (NY, close_for, closing_deadline, closing_session_state,
+                                              latest_completed_normal_session, select_closing_session, read, utc)
 
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 FIRST_DAY = date(2026, 12, 8)
@@ -29,32 +30,55 @@ def durable_record(journal, session):
 
 
 def inspect(journal, observed_at):
-    local = utc(observed_at).astimezone(ISTANBUL)
+    now = utc(observed_at)
+    local = now.astimezone(ISTANBUL)
     if local.date() < FIRST_DAY or local.time() < DEADLINE:
         return {"status": "not_due", "session": None}
-    session = local.date() - timedelta(days=1)
+    latest = latest_completed_normal_session(now)
+    if latest is None:
+        return {"status": "no_us_session", "session": None}
+    # The 07:00 check is an observation, not the market-window cutoff.
+    # If the latest normal session is still open, inspect its preceding expired
+    # normal session instead. This lets unchanged morning crons detect misses.
+    expired = latest if now >= closing_deadline(latest) else latest_completed_normal_session(close_for(latest))
+    session = expired or latest
     session_key = session.isoformat()
     try:
-        if exempt_session(session):
-            return {"status": "no_us_session", "session": session_key}
         if durable_record(journal, session):
             return {"status": "recorded", "session": session_key}
     except (OSError, ValueError, TypeError, KeyError):
-        return {"status": "invalid_ledger", "session": session_key}
+        if expired is not None:
+            return {"status": "invalid_ledger", "session": session_key}
+    if expired is None:
+        return {"status": "window_open", "session": session_key}
     return {"status": "missing_expected_run", "session": session_key}
 
 
 def check_live_no_write(proof, prior, observed_at):
-    """Only allow a live no-write if exempt or the same session is already durable."""
+    """Permit a verified no-op, not an unrecorded in-window skip."""
     status = proof.get("status")
-    local_day = utc(observed_at).astimezone(NY).date()
-    session = date.fromisoformat(proof["session"]) if proof.get("session") else local_day
-    if session != local_day:
+    observed = utc(observed_at)
+    evaluated = utc(proof.get("evaluated_at_utc", observed))
+    if evaluated > observed:
         return False
-    if status == "ATLANDI":
-        return exempt_session(session)
-    return (status == "DEGISIKLIK_YOK" and bool(proof.get("session"))
-            and durable_record(prior, session))
+    try:
+        rows, _ = read(prior)
+        day = select_closing_session(evaluated, rows)
+        if status == "DEGISIKLIK_YOK":
+            return (day is not None and proof.get("session") == day.isoformat()
+                    and durable_record(prior, day))
+        if status != "ATLANDI":
+            return False
+        if day is None:
+            return not proof.get("session")
+        # Existing partial coverage may be retried; no new observation or an
+        # expired completion window must not turn an already durable record red.
+        return (proof.get("session") == day.isoformat()
+                and proof.get("reason") in {"eksik_semboller_icin_yeni_gozlem_yok",
+                                            "seans_tamamlama_penceresi_disinda"}
+                and durable_record(prior, day))
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
 
 
 def main():

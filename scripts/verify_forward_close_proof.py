@@ -130,6 +130,11 @@ def verify(journal, proof, *, append_prefix=b"", dry_run=False, require_market_t
     if sum(row["kind"] == "decision" for row in matches) != proof.get("decision_count"):
         raise ValueError("decision count disagrees with durable records")
     if not dry_run and proof.get("event_type") == "closing_run":
+        day = iso_day(proof["session"], "closing session")
+        publish = utc(proof["published_at_utc"])
+        close = close_for(day)
+        if close is None or not close < publish < closing_deadline(day):
+            raise ValueError("initial publication outside the selected-session window")
         missing = sorted(set(targets) - set(seen))
         if (len(markers) != 1 or fresh[-1] != markers[0]
                 or any(r["kind"] not in {"shadow_prediction", "score_snapshot", "decision"} for r in fresh[:-1])
