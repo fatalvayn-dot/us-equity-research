@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-10T09:31:55.006386+00:00",
+    "generated_at_utc": "2026-12-11T05:50:09.235247+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -13,8 +13,8 @@
       "raporlama": "tamamlandi"
     },
     "current_forecasts": 9,
-    "new_predictions": 9,
-    "total_predictions": 119,
+    "new_predictions": 7,
+    "total_predictions": 126,
     "new_evaluations": 0,
     "total_evaluations": 47,
     "direction_hit_rate": 0.2,
@@ -38,7 +38,7 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-12-10T09:31:55.006386+00:00",
+    "generated_at_utc": "2026-12-11T05:50:09.235247+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
     "evaluation_mode": "shadow_adjusted_evidence_only",
@@ -50,11 +50,11 @@
     },
     "forecasts": [
       {
-        "as_of": "2026-12-09",
-        "close": 352.2699890136719,
-        "momentum_5": 0.003761,
-        "momentum_20": 0.010789,
-        "direction": "yukari",
+        "as_of": "2026-12-10",
+        "close": 341.42999267578125,
+        "momentum_5": -0.015626,
+        "momentum_20": -0.039929,
+        "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
         "confidence": null,
@@ -67,10 +67,10 @@
         "stooq_symbol": "aapl.us"
       },
       {
-        "as_of": "2026-12-09",
-        "close": 457.8900146484375,
-        "momentum_5": -0.039136,
-        "momentum_20": -0.141177,
+        "as_of": "2026-12-10",
+        "close": 441.6000061035156,
+        "momentum_5": -0.054612,
+        "momentum_20": -0.152611,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -84,10 +84,10 @@
         "stooq_symbol": "msft.us"
       },
       {
-        "as_of": "2026-12-09",
-        "close": 724.75,
-        "momentum_5": -0.019097,
-        "momentum_20": -0.033564,
+        "as_of": "2026-12-10",
+        "close": 703.5,
+        "momentum_5": -0.04827,
+        "momentum_20": -0.074111,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -101,10 +101,10 @@
         "stooq_symbol": "spy.us"
       },
       {
-        "as_of": "2026-12-09",
-        "close": 653.6900024414062,
-        "momentum_5": -0.018867,
-        "momentum_20": -0.031226,
+        "as_of": "2026-12-10",
+        "close": 632.5999755859375,
+        "momentum_5": -0.058855,
+        "momentum_20": -0.083693,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -118,11 +118,11 @@
         "stooq_symbol": "qqq.us"
       },
       {
-        "as_of": "2026-12-09",
-        "close": 352.7099914550781,
-        "momentum_5": 0.051579,
-        "momentum_20": -0.045078,
-        "direction": "kararsiz",
+        "as_of": "2026-12-10",
+        "close": 338.1400146484375,
+        "momentum_5": -0.013651,
+        "momentum_20": -0.07402,
+        "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
         "confidence": null,
@@ -135,11 +135,11 @@
         "stooq_symbol": "gld.us"
       },
       {
-        "as_of": "2026-12-09",
-        "close": 42.5099983215332,
-        "momentum_5": 0.056149,
-        "momentum_20": -0.085413,
-        "direction": "kararsiz",
+        "as_of": "2026-12-10",
+        "close": 39.27000045776367,
+        "momentum_5": -0.054418,
+        "momentum_20": -0.158199,
+        "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
         "confidence": null,
@@ -152,10 +152,10 @@
         "stooq_symbol": "slv.us"
       },
       {
-        "as_of": "2026-12-09",
-        "close": 137.22000122070312,
-        "momentum_5": -0.056648,
-        "momentum_20": -0.029905,
+        "as_of": "2026-12-10",
+        "close": 136.3300018310547,
+        "momentum_5": -0.027465,
+        "momentum_20": -0.036333,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -579,6 +579,60 @@
       {
         "symbol": "SAP.DE",
         "as_of": "2026-12-08",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "AAPL",
+        "as_of": "2026-12-09",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "MSFT",
+        "as_of": "2026-12-09",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "SPY",
+        "as_of": "2026-12-09",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "QQQ",
+        "as_of": "2026-12-09",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "GLD",
+        "as_of": "2026-12-09",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "SLV",
+        "as_of": "2026-12-09",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "USO",
+        "as_of": "2026-12-09",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-12-09",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "SAP.DE",
+        "as_of": "2026-12-09",
         "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
       }
