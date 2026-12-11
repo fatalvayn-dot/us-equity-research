@@ -254,6 +254,34 @@ class ForwardClosingTests(unittest.TestCase):
             self.assertEqual((out["status"], out["session"]), ("DEGISIKLIK_YOK", "2026-12-08"))
             self.assertEqual(self.path.read_bytes(), before)
 
+    def test_delayed_cli_targets_same_session_in_review_and_market_and_noop_needs_no_inputs(self):
+        from scripts import forward_closing as cli
+        now = datetime.fromisoformat("2026-12-09T07:35:45+00:00")
+        scores = [score()]
+        report = self.delayed_report("2026-12-08", now + timedelta(seconds=2))
+        out = self.path.with_suffix(".json")
+        argv = ["forward_closing", "--journal", str(self.path), "--out", str(out), "--run-id", "late-cli"]
+        with patch("sys.argv", argv), patch.object(cli, "datetime", wraps=datetime) as clock, \
+                patch.object(cli, "load_score_input", return_value={"scores": scores}), \
+                patch.object(cli, "load_universe", return_value=test_universe(scores)), \
+                patch.object(cli, "collect_primary", return_value=report) as market, \
+                patch.object(cli, "available_reviewed_document", return_value=([], "empty")) as reviews:
+            clock.now.return_value = now
+            self.assertEqual(cli.main(), 0)
+            self.assertEqual(market.call_args.kwargs["session"], "2026-12-08")
+            self.assertEqual([call.args[1] for call in reviews.call_args_list], ["2026-12-08"] * 2)
+        proof = json.loads(out.read_text())
+        self.assertEqual((proof["status"], proof["session"]), ("BAŞARILI", "2026-12-08"))
+        before = self.path.read_bytes()
+        with patch("sys.argv", argv), patch.object(cli, "datetime", wraps=datetime) as clock, \
+                patch.object(cli, "load_score_input", side_effect=AssertionError("unnecessary score read")), \
+                patch.object(cli, "collect_primary", side_effect=AssertionError("unnecessary market call")):
+            clock.now.return_value = datetime.fromisoformat("2026-12-09T14:00:00+00:00")
+            self.assertEqual(cli.main(), 0)
+        proof = json.loads(out.read_text())
+        self.assertEqual((proof["status"], proof["session"]), ("DEGISIKLIK_YOK", "2026-12-08"))
+        self.assertEqual(self.path.read_bytes(), before)
+
     def test_after_ny_midnight_and_weekend_target_previous_regular_session(self):
         scores = [score()]
         for i, (stamp, session) in enumerate((
