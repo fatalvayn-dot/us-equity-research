@@ -220,7 +220,7 @@ class ForwardClosingTests(unittest.TestCase):
         u = test_universe(rows)
         self.run_with(self.market_for("AAPL"), scores=rows, universe=u)
         day = NOW.date()
-        self.assertEqual(closing_deadline(day).isoformat(), "2026-12-08T05:00:00+00:00")
+        self.assertEqual(closing_deadline(day).isoformat(), "2026-12-08T13:30:00+00:00")
         before = self.path.read_bytes()
         stop = closing_deadline(day)
         out = closing_run(self.path, stop, lambda _: self.fail("outside window queried prices"),
@@ -232,6 +232,112 @@ class ForwardClosingTests(unittest.TestCase):
             closing_run(self.path, when, lambda _: self.market_for("SPY", when=when),
                         run_id="published_late", scores=rows, universe=u)
         self.assertEqual(self.path.read_bytes(), before)
+
+    def delayed_report(self, session, published):
+        report = sample(session=session)
+        report["generated_at_utc"] = published.isoformat()
+        report["forecasts"].append(dict(report["forecasts"][0], symbol="SPY", asset_group="benchmark"))
+        return report
+
+    def test_delayed_december_ninth_records_eighth_and_never_duplicates(self):
+        now = datetime.fromisoformat("2026-12-09T07:35:45+00:00")
+        scores = [score()]
+        report = self.delayed_report("2026-12-08", now + timedelta(seconds=2))
+        result = execute(self.path, now, "delayed", market=lambda _: report,
+                         scores=scores, universe=test_universe(scores))
+        self.assertEqual((result["status"], result["session"]), ("BAŞARILI", "2026-12-08"))
+        self.assertEqual(result["published_at_utc"], report["generated_at_utc"])
+        self.assertEqual(verify(self.path, result), 4)
+        before = self.path.read_bytes()
+        for stamp in ("2026-12-09T07:48:29+00:00", "2026-12-09T14:00:00+00:00"):
+            out = execute(self.path, stamp, "duplicate", market=lambda _: self.fail("duplicate market call"))
+            self.assertEqual((out["status"], out["session"]), ("DEGISIKLIK_YOK", "2026-12-08"))
+            self.assertEqual(self.path.read_bytes(), before)
+
+    def test_delayed_cli_targets_same_session_in_review_and_market_and_noop_needs_no_inputs(self):
+        from scripts import forward_closing as cli
+        now = datetime.fromisoformat("2026-12-09T07:35:45+00:00")
+        scores = [score()]
+        report = self.delayed_report("2026-12-08", now + timedelta(seconds=2))
+        out = self.path.with_suffix(".json")
+        argv = ["forward_closing", "--journal", str(self.path), "--out", str(out), "--run-id", "late-cli"]
+        with patch("sys.argv", argv), patch.object(cli, "datetime", wraps=datetime) as clock, \
+                patch.object(cli, "load_score_input", return_value={"scores": scores}), \
+                patch.object(cli, "load_universe", return_value=test_universe(scores)), \
+                patch.object(cli, "collect_primary", return_value=report) as market, \
+                patch.object(cli, "available_reviewed_document", return_value=([], "empty")) as reviews:
+            clock.now.return_value = now
+            self.assertEqual(cli.main(), 0)
+            self.assertEqual(market.call_args.kwargs["session"], "2026-12-08")
+            self.assertEqual([call.args[1] for call in reviews.call_args_list], ["2026-12-08"] * 2)
+        proof = json.loads(out.read_text())
+        self.assertEqual((proof["status"], proof["session"]), ("BAŞARILI", "2026-12-08"))
+        before = self.path.read_bytes()
+        with patch("sys.argv", argv), patch.object(cli, "datetime", wraps=datetime) as clock, \
+                patch.object(cli, "load_score_input", side_effect=AssertionError("unnecessary score read")), \
+                patch.object(cli, "collect_primary", side_effect=AssertionError("unnecessary market call")):
+            clock.now.return_value = datetime.fromisoformat("2026-12-09T14:00:00+00:00")
+            self.assertEqual(cli.main(), 0)
+        proof = json.loads(out.read_text())
+        self.assertEqual((proof["status"], proof["session"]), ("DEGISIKLIK_YOK", "2026-12-08"))
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_after_ny_midnight_and_weekend_target_previous_regular_session(self):
+        scores = [score()]
+        for i, (stamp, session) in enumerate((
+                ("2026-12-08T05:01:00+00:00", "2026-12-07"),
+                ("2026-12-12T17:00:00+00:00", "2026-12-11"),
+                ("2026-12-13T20:00:00+00:00", "2026-12-11"))):
+            with self.subTest(stamp=stamp):
+                ledger = self.path.with_name("case-" + str(i))
+                now = datetime.fromisoformat(stamp)
+                report = self.delayed_report(session, now + timedelta(seconds=1))
+                result = execute(ledger, now, "late", market=lambda _: report,
+                                 scores=scores, universe=test_universe(scores))
+                self.assertEqual((result["status"], result["session"]), ("BAŞARILI", session))
+                self.assertEqual(verify(ledger, result), 4)
+
+    def test_friday_last_publication_before_monday_open_cutoff_and_after(self):
+        day = date(2026, 12, 11)
+        stop = closing_deadline(day)
+        self.assertEqual(stop.isoformat(), "2026-12-14T13:30:00+00:00")
+        scores = [score()]
+        now = stop - timedelta(seconds=2)
+        report = self.delayed_report(day.isoformat(), stop - timedelta(seconds=1))
+        result = execute(self.path, now, "last", market=lambda _: report,
+                         scores=scores, universe=test_universe(scores))
+        self.assertEqual(result["status"], "BAŞARILI")
+        self.assertEqual(result["session"], day.isoformat())
+        missing = self.path.with_name("missing")
+        for stamp in (stop, stop + timedelta(seconds=1)):
+            out = execute(missing, stamp, "expired", market=lambda _: self.fail("expired market call"))
+            self.assertEqual(out["status"], "ATLANDI")
+            self.assertFalse(missing.exists())
+        late = self.delayed_report(day.isoformat(), stop)
+        result = execute(missing, now, "late-publication", market=lambda _: late,
+                         scores=scores, universe=test_universe(scores))
+        self.assertEqual(result["status"], "BAŞARISIZ")
+        self.assertFalse(missing.exists())
+
+    def test_dst_and_holiday_deadlines(self):
+        for session, cutoff in (("2027-03-12", "2027-03-15T12:30:00+00:00"),
+                                ("2027-11-05", "2027-11-08T13:30:00+00:00"),
+                                ("2027-01-15", "2027-01-19T13:30:00+00:00"),
+                                ("2026-12-23", "2026-12-24T13:30:00+00:00")):
+            self.assertEqual(closing_deadline(date.fromisoformat(session)).isoformat(), cutoff)
+        for stamp in ("2026-12-24T23:00:00+00:00", "2026-12-25T23:00:00+00:00"):
+            out = execute(self.path, stamp, "exempt", market=lambda _: self.fail("exempt market call"))
+            self.assertEqual(out["status"], "ATLANDI")
+        self.assertFalse(self.path.exists())
+
+    def test_late_publication_retains_45_minute_limit(self):
+        now = datetime.fromisoformat("2026-12-09T07:35:45+00:00")
+        scores = [score()]
+        report = self.delayed_report("2026-12-08", now + timedelta(minutes=45, seconds=1))
+        out = execute(self.path, now, "too-late", market=lambda _: report,
+                      scores=scores, universe=test_universe(scores))
+        self.assertEqual(out["status"], "BAŞARISIZ")
+        self.assertFalse(self.path.exists())
 
     def test_completion_rejects_changed_frozen_manifest_before_fetching(self):
         rows = [score()]

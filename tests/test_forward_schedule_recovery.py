@@ -47,14 +47,16 @@ class CloseScheduleTest(unittest.TestCase):
     def test_watchdog_issue_body_has_requested_manual_deadline(self):
         watchdog = (ROOT / "us-close-forward-watchdog.yml").read_text()
         issue=(ROOT.parents[1] / "scripts" / "forward_closing_issue.sh").read_text()
-        self.assertIn("Elle tetikleme son tarihi: seansın ertesi günü 08:00 TSİ", issue)
+        self.assertIn("bir sonraki işlem günü 08:30 New York", issue)
         self.assertIn('--body "$body"', issue)
         self.assertEqual(re.findall(r"- cron: '([^']+)'",watchdog),
                          ["7 3 * * 2-6","25 3 * * 2-6","5 4 * * 2-6"])
         self.assertIn('missing_expected_run|invalid_ledger)',watchdog)
         self.assertIn('exit 1 ;;',watchdog)
         self.assertIn('group: us-forward-issue-',watchdog)
-        self.assertIn('group: us-forward-issue-',self.workflow)
+        self.assertNotIn('group: us-forward-issue-',self.workflow)
+        self.assertNotIn('issues: write', self.workflow)
+        self.assertIn('window_open', watchdog)
         self.assertIn('--live-no-write-proof close-proof.json',self.workflow)
         self.assertIn('prova / CI (canlı kayıt değil)',self.workflow)
 

@@ -57,6 +57,22 @@ class AlpacaTests(unittest.TestCase):
                 self.assertEqual(out["market_source_chain"]["enabled"],[a.SOURCE])
                 self.assertEqual(out["market_source_chain"]["yahoo_fallback_blocked"],bool(env))
 
+    def test_selected_session_is_forwarded_to_both_providers(self):
+        calls = []
+        def primary(now, symbols, *, session, total_budget):
+            calls.append(("alpaca", session))
+            return {"forecasts": [], "pending_symbols": {"SPY": ["missing"]}, "market_provider_http_counts": {}}
+        def secondary(now, symbols, *, session, total_budget):
+            calls.append(("yahoo", session))
+            return {"forecasts": [], "pending_symbols": {"SPY": ["missing"]},
+                    "market_provider_http_counts": {cli.YAHOO_SOURCE: {"429": 0, "403": 0}},
+                    "generated_at_utc": now.isoformat()}
+        with patch.dict(os.environ, {"US_FORWARD_ENABLE_YAHOO_FALLBACK": "true",
+                                    "US_FORWARD_VOLUME_AUTHORIZED": "true"}, clear=True):
+            cli.collect_primary(datetime(2026, 12, 9, 7, 35, tzinfo=timezone.utc), ["SPY"],
+                                session="2026-12-08", primary=primary, secondary=secondary)
+        self.assertEqual(calls, [("alpaca", "2026-12-08"), ("yahoo", "2026-12-08")])
+
     def test_public_ledger_excludes_alpaca_close(self):
         row={"symbol":"SPY","source":a.SOURCE,"asset_group":"benchmark","close":123.4,
              "history_sha256":"a"*64,"direction":"kararsiz","as_of":SESSION,

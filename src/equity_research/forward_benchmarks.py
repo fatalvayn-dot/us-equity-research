@@ -7,7 +7,7 @@ import re
 
 from . import forward_closing
 
-from .forward_closing import HORIZONS, NY, PENDING_PRICE_RULE, close_for, digest, utc
+from .forward_closing import HORIZONS, NY, PENDING_PRICE_RULE, close_for, closing_deadline, digest, utc
 from .forward_universe import ENTRY_KEY, VERSION_KEY
 from .shadow_signal_maturity import evaluate_adjusted_shadow
 from .forward_weight_gate import calendar_mature, first_maturity_schedule, weight_report
@@ -170,11 +170,16 @@ def validated_identity(row):
         return issuer, "score_release_transition_diagnostic_only"
     try:
         session = date.fromisoformat(row["session"])
-        observed = utc(row["published_at_utc"]).astimezone(NY).date()
+        published = utc(row["published_at_utc"])
+        observed = published.astimezone(NY).date()
         cohort = date.fromisoformat(row["kohort_tarihi"])
         updated = date.fromisoformat(row["puan_hesap_tarihi"])
-        if (observed != session or cohort != cohort_date(session) or cohort > observed
-                or updated > observed or close_for(session) is None):
+        close = close_for(session)
+        # Preserve legacy same-day report acceptance. Cross-date records must
+        # satisfy the actual delayed publication window; never change entry time.
+        if (close is None
+                or (observed != session and not close < published < closing_deadline(session))
+                or cohort != cohort_date(session) or cohort > session or updated > session):
             return None, "cohort_or_score_date_invalid"
         if session != cohort:
             return issuer, "outside_monthly_intake_diagnostic_only"

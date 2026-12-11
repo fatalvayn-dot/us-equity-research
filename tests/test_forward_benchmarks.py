@@ -1,7 +1,7 @@
 from decimal import Decimal
 import unittest
 
-from equity_research.forward_benchmarks import compare, draw_benchmark, frozen_calendar, report
+from equity_research.forward_benchmarks import compare, draw_benchmark, frozen_calendar, report, validated_identity
 from equity_research.forward_closing import PENDING_PRICE_RULE
 from equity_research.forward_universe import ENTRY_KEY, VERSION_KEY
 from datetime import date
@@ -51,6 +51,20 @@ class ForwardBenchmarkTests(unittest.TestCase):
         q = result["score_quintiles"][0]
         self.assertEqual(Decimal(q["top_minus_bottom_net_return"]), Decimal(".08"))
         self.assertEqual(sum(x["population"] for x in q["quintiles"]), 5)
+
+    def test_delayed_publication_accepts_cohort_and_keeps_actual_next_close_entry(self):
+        rows = [dict(row, published_at_utc="2027-01-05T07:35:45+00:00") for row in snapshots()]
+        valid = rows[0]
+        self.assertEqual(validated_identity(valid), (valid["issuer_id"], None))
+        for bad in (dict(valid, published_at_utc="2027-01-05T13:30:00+00:00"),
+                    dict(valid, puan_hesap_tarihi="2027-01-05"),
+                    dict(valid, published_at_utc="2027-01-03T23:00:00+00:00")):
+            self.assertEqual(validated_identity(bad)[1], "cohort_or_score_date_invalid")
+        result = report(rows, CUTOFF, evidence())
+        self.assertEqual(result["fully_compared"], 5)
+        x = next(x for x in result["results"] if x["symbol"] == "CCC" and x["horizon_sessions"] == 21)
+        self.assertTrue(x["entry_close_at"].startswith("2027-01-05"))
+        self.assertEqual(Decimal(x["gross_return"]), Decimal(".04"))
 
     def test_no_adjusted_fixture_cannot_be_mature_proof(self):
         r1 = report(snapshots(), "2027-01-05T23:00:00+00:00")

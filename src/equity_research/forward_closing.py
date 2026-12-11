@@ -248,16 +248,59 @@ def _empty(status, reason, **extra):
 
 
 def closing_deadline(day):
-    """Stop at NY midnight, or 08:00 Istanbul on the following day if earlier."""
+    """Stop one hour before the next NYSE trading-day open, including shortened days."""
     next_day = day + timedelta(days=1)
-    return min(utc(datetime.combine(next_day, time(), NY)),
-               utc(datetime.combine(next_day, time(8), ISTANBUL)))
+    while close_for(next_day) is None:
+        next_day += timedelta(days=1)
+    return utc(datetime.combine(next_day, time(9, 30), NY)) - timedelta(hours=1)
+
+
+def latest_completed_normal_session(now):
+    """Resolve the most recent completed, non-exempt session without calendar guessing."""
+    now = utc(now)
+    day = now.astimezone(NY).date()
+    first = FIRST_CLOSE_RUN.astimezone(NY).date()
+    while day >= first:
+        close = close_for(day)
+        if close is not None and close.astimezone(NY).time() == time(16) and close < now:
+            return day
+        day -= timedelta(days=1)
+    return None
+
+
+def select_closing_session(now, rows=()):
+    """Select the sole open normal-session window, or a recorded session for a no-op.
+
+    Windows cannot overlap: each ends before the next trading day's open.
+    Expired missing sessions are never selected or backfilled.
+    """
+    now = utc(now)
+    if now < FIRST_CLOSE_RUN:
+        return None
+    day = latest_completed_normal_session(now)
+    if day is None:
+        return None
+    if now < closing_deadline(day):
+        return day
+    # An expired, already recorded session may be acknowledged but never written.
+    if any(row.get("kind") == "closing_run" and row.get("session") == day.isoformat()
+           for row in rows):
+        return day
+    return None
+
+
+def session_has_complete_record(rows, day):
+    if day is None:
+        return False
+    state = closing_session_state(rows, day.isoformat())
+    return bool(state and len(state[2]) == len(state[4]))
 
 
 def _report_publication(report, now, close, day, *, dry_run=False):
     published = utc(report["generated_at_utc"])
     if (report.get("mode") != ("dry_run" if dry_run else "live_attempt") or published < now or published <= close
-            or published.astimezone(NY).date() != day or published - now > timedelta(minutes=45)
+            or (dry_run and published.astimezone(NY).date() != day)
+            or published - now > timedelta(minutes=45)
             or (not dry_run and published >= closing_deadline(day))
             or type(report.get("decision_weight")) is not int or report.get("decision_weight") != 0):
         raise ValueError("current-session live, shadow-only report required")
@@ -400,14 +443,16 @@ def _finish_closing_session(path, prior, raw_bytes, state, now, day, close, get_
 
 def closing_run(path, now, get_report, *, decisions=(), run_id, scores=(), manual_reviews=(), dry_run=False, score_metadata=None, universe=None, score_policy=None, cycle_overlay=None):
     now = utc(now)
-    day = now.astimezone(NY).date()
     if now < FIRST_CLOSE_RUN and not dry_run:
         return _empty("ATLANDI", "ilk_canli_calisma_zamani_gelmedi")
+    prior, raw_bytes = read(path)
+    day = now.astimezone(NY).date() if dry_run else select_closing_session(now, prior)
+    if day is None:
+        return _empty("ATLANDI", "bekleyen_seans_yok")
     close = close_for(day)
     if close is None or now <= close:
         return _empty("ATLANDI", "normal_seans_kapanisi_yok")
     session = day.isoformat()
-    prior, raw_bytes = read(path)
     previous_run = next((row for row in reversed(prior) if row["kind"] == "closing_run" and row["session"] == session), None)
     if previous_run is not None:
         if dry_run:
