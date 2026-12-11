@@ -138,7 +138,7 @@ def error_body(error, credentials):
 
 
 def validate_page(payload, batch, staged, seen, first_day, target):
-    if not isinstance(payload, dict):
+    if not isinstance(payload, dict) or "bars" not in payload or "error" in payload:
         raise InvalidResponse("ALPACA_JSON", "invalid Alpaca payload object")
     obtained = payload.get("bars")
     if obtained is None:
@@ -161,6 +161,7 @@ def validate_page(payload, batch, staged, seen, first_day, target):
                 raise InvalidResponse("ALPACA_TEKRAR_VERI", "duplicate Alpaca daily bar")
             if (stamp.time() != time.min or day < first_day or day > target
                     or day.weekday() > 4 or type(price) not in (float, int)
+                    or (type(price) is int and price.bit_length() > 1023)
                     or not math.isfinite(price) or price <= 0):
                 raise InvalidResponse("ALPACA_GECERSIZ_FIYAT", "invalid Alpaca daily bar")
             # The in-page keys and staged keys are both ISO dates.

@@ -154,7 +154,7 @@ class AlpacaRecoveryTests(unittest.TestCase):
             raise json.JSONDecodeError("bad JSON", "bad", 0)
         _, errors, counts, receipts = self.read(request, ("AAPL",))
         self.assertEqual(errors["AAPL"], "ALPACA_JSON")
-        self.assertEqual(counts["invalid_response"], 1)
+        self.assertEqual(sum(r["validation_failed"] for r in receipts), 1)
 
     def test_budget_exhaustion_does_not_label_remaining_invalid(self):
         tick = [0.]
@@ -253,3 +253,10 @@ class AlpacaRecoveryTests(unittest.TestCase):
         self.assertTrue(all(k.isdecimal() for k in proof["market_provider_http_counts"][a.SOURCE]))
         self.assertEqual(proof["alpaca_batch_receipts"][0]["body_prefix"], None)
         self.assertEqual(proof["forecasts"], [])
+
+
+    def test_missing_bars_envelope_is_not_http_200_validated(self):
+        _, errors, counts, receipts = self.read(lambda *_: {"message":"invalid symbol"}, ("AAPL",))
+        self.assertEqual(errors["AAPL"], "ALPACA_JSON")
+        self.assertEqual(counts["200"], 0)
+        self.assertTrue(receipts[0]["validation_failed"])
