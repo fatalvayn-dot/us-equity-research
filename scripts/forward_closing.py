@@ -284,7 +284,6 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
         result["market_provider_http_counts"] = last["market_provider_http_counts"]
         result["market_yahoo_retry_not_before_utc"] = last.get("market_yahoo_retry_not_before_utc")
         # Use only hash-sealed observed shadows, never provider rows rejected by the ledger.
-        from equity_research.forward_closing import read
         included = set(result.get("shadow_hashes", []))
         shadows = [r for r in read(journal)[0] if r["hash"] in included] if included else []
         result.setdefault("market_source_by_symbol", {r["symbol"]: r["source"] for r in shadows})

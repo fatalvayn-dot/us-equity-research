@@ -83,6 +83,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Audit all NY current-date references
+        run: git grep -n -F 'astimezone(NY).date()' -- '*.py' || test "$?" = 1
       - name: Closing contract acceptance without market calls
         env:
           PYTHONPATH: .:src
