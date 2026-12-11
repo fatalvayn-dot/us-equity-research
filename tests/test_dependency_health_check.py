@@ -201,3 +201,75 @@ class DependencyHealthTests(unittest.TestCase):
         self.assertNotIn("OPENROUTER",text)
         self.assertIn("overwrite: true",text)
         self.assertIn("refs/heads/main",text)
+
+
+    def test_gate_requires_main_and_merged_pr304(self):
+        env={"GITHUB_REF":"refs/heads/main","GITHUB_REPOSITORY":health.REPO}
+        def git(*args):
+            self.assertEqual(args,("merge-base","--is-ancestor",health.PR304,"HEAD"))
+            return 0,b""
+        self.assertTrue(health.gate_check(env,git=git))
+        self.assertFalse(health.gate_check(dict(env,GITHUB_REF="refs/heads/other"),
+                                         git=lambda *a:self.fail("git")))
+        self.assertFalse(health.gate_check(env,git=lambda *a:(1,b"fixture-secret")))
+        with patch.object(health,"compatible",return_value=False):
+            self.assertFalse(health.gate_check(env,git=lambda *a:self.fail("git")))
+
+    def test_cross_job_result_never_replays_arbitrary_fields(self):
+        candidate={"component":"İzole prova defteri","status":"ÇALIŞIYOR",
+                   "test":"fixture-secret","impact":"private@example.invalid",
+                   "evidence":{"commit":"a"*40,"marker_path":"health-checks/1-1.json",
+                               "readback_verified":True,"extra":"fixture-token"}}
+        parsed=health.parse_dryrun_result(json.dumps(candidate))
+        self.assertEqual(parsed["status"],"ÇALIŞIYOR")
+        for secret in ("fixture-secret","private@example.invalid","fixture-token"):
+            self.assertNotIn(secret,json.dumps(parsed))
+        candidate["evidence"]["commit"]="fixture-secret"
+        self.assertIsNone(health.parse_dryrun_result(json.dumps(candidate)))
+
+    def test_actual_local_git_dryrun_one_commit_preserves_live_and_existing_files(self):
+        import os, subprocess
+        with TemporaryDirectory() as d:
+            remote=Path(d)/"remote.git"; work=Path(d)/"work"
+            def run(*args, cwd=None, data=None, extra=None):
+                return subprocess.run(["git",*args],cwd=cwd,input=data,
+                    stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                    env=dict(os.environ,**(extra or {})),timeout=20,check=True).stdout
+            run("init","--bare",str(remote))
+            run("init",str(work))
+            run("config","user.name","Fixture",cwd=work)
+            run("config","user.email","fixture@example.invalid",cwd=work)
+            (work/"journal.jsonl").write_text("{}\n")
+            (work/"existing.txt").write_text("preserve me")
+            run("add",".",cwd=work)
+            run("commit","-m","fixture",cwd=work)
+            base=run("rev-parse","HEAD",cwd=work).decode().strip()
+            run("remote","add","origin",str(remote),cwd=work)
+            run("push","origin",base+":"+health.DRY,base+":"+health.LIVE,cwd=work)
+            def git(*args,data=None,env=None):
+                result=subprocess.run(["git",*args],cwd=work,input=data,
+                    stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                    env=dict(os.environ,**(env or {})),timeout=20,check=False)
+                return result.returncode,result.stdout
+            r=health.dryrun_check("123","1",git=git)
+            self.assertEqual(r["status"],"ÇALIŞIYOR",r)
+            head=r["evidence"]["commit"]
+            self.assertEqual(run("rev-parse",health.LIVE,cwd=remote).decode().strip(),base)
+            self.assertEqual(run("rev-parse",health.DRY+"^",cwd=remote).decode().strip(),base)
+            self.assertEqual(run("diff-tree","--no-commit-id","--name-only","-r",head,cwd=remote).decode().strip(),
+                             "health-checks/123-1.json")
+            self.assertEqual(health.live_ledger_check(git=git)["evidence"]["line_count"],1)
+            self.assertEqual(health.dryrun_check("123","1",git=git)["status"],"YAPILAMADI")
+            self.assertEqual(run("rev-parse",health.DRY,cwd=remote).decode().strip(),head)
+
+    def test_yahoo_success_runs_all_five_without_exposing_prices(self):
+        calls=[]; pauses=[]
+        def get(symbol,session,**kw):
+            calls.append(symbol)
+            return {"symbol":symbol,"as_of":session,"source":"yahoo_chart_daily","close":987654.32}
+        r=health.yahoo_check(NOW,{"US_FORWARD_ENABLE_YAHOO_FALLBACK":"true",
+                                  "US_FORWARD_VOLUME_AUTHORIZED":"true"},get=get,wait=pauses.append)
+        self.assertEqual(r["status"],"ÇALIŞIYOR")
+        self.assertEqual(calls,list(health.YAHOO))
+        self.assertTrue(all(p>=1 for p in pauses))
+        self.assertNotIn("987654.32",json.dumps(r))

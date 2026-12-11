@@ -1,5 +1,6 @@
 """Manual-only dependency diagnostics. No orders, live ledger writes or raw provider data."""
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
@@ -84,6 +85,15 @@ def compatible():
     return alpaca.BATCH == 50 and "receipts" in inspect.signature(alpaca.collect_bars).parameters
 
 
+def gate_check(env,*,git=None):
+    if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_REPOSITORY")!=REPO or not compatible():
+        return False
+    try:
+        return (git or git_call)("merge-base","--is-ancestor",PR304,"HEAD")[0]==0
+    except Exception:
+        return False
+
+
 def safe_receipt(receipt, allowed):
     # No free-form strings from a provider, even if a downstream sanitizer
     # considers them harmless. Numeric and enumerated receipt evidence only.
@@ -101,8 +111,10 @@ def safe_receipt(receipt, allowed):
 def alpaca_check(now, env, *, roster_loader=frozen_roster, collector=None):
     component, test, impact = "Alpaca SIP", "667 sembol / 50'lik batch", "Seans kaydı"
     creds = tuple(env.get(k) for k in SECRET_NAMES[:2])
-    if not compatible() or not all(creds):
-        return row(component,test,SKIP,{"reason":"PR304_OR_CREDENTIALS_MISSING"},impact)
+    if not compatible():
+        return row(component,test,SKIP,{"reason":"PR304_MISSING"},impact)
+    if not all(creds):
+        return row(component,test,SKIP,{"reason":"ALPACA_CREDENTIALS_MISSING"},impact)
     try:
         roster = roster_loader(now)
         if len(roster) != 667 or roster != sorted(set(roster)) or "SPY" not in roster:
@@ -262,6 +274,9 @@ def git_call(*args,data=None,env=None):
     settings=dict(os.environ,GIT_TERMINAL_PROMPT="0",GIT_TRACE="0",GIT_TRACE_CURL="0",
                   GIT_CURL_VERBOSE="0",GIT_TRACE_PACKET="0",GIT_TRACE2="0",GIT_TRACE2_EVENT="0",
                   GIT_TRACE2_PERF="0")
+    # Git only needs checkout\'s scoped credential configuration, not provider keys.
+    for name in SECRET_NAMES:
+        settings.pop(name,None)
     settings.update(env or {})
     result=subprocess.run(["git",*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
                           env=settings,timeout=45,check=False)
@@ -395,6 +410,38 @@ def blocked_components():
         ("Kimlik bilgileri","Ad ve varlık","Bağlantı yetkisi"))]
 
 
+def parse_dryrun_result(raw):
+    """Reconstruct only the fixed fields permitted across the job boundary."""
+    try:
+        value=json.loads(raw or "null")
+        if not isinstance(value,dict) or value.get("component")!="İzole prova defteri":
+            return None
+        status=value.get("status")
+        if status not in (OK,FAIL,SKIP):
+            return None
+        e=value.get("evidence")
+        if not isinstance(e,dict):
+            return None
+        commit=e.get("commit")
+        commit=commit if isinstance(commit,str) and re.fullmatch(r"[0-9a-f]{40}",commit) else None
+        marker=e.get("marker_path")
+        marker=marker if isinstance(marker,str) and re.fullmatch(r"health-checks/[0-9]{1,20}-[0-9]{1,20}\.json",marker) else None
+        if status==OK:
+            if not commit or not marker or e.get("readback_verified") is not True:
+                return None
+            evidence={"commit":commit,"marker_path":marker,"readback_verified":True}
+        elif status==FAIL:
+            kind=e.get("error_type")
+            evidence={"error_type":kind if isinstance(kind,str) and kind in EXCEPTION_NAMES | {"GitFailure"} else "OtherError",
+                      "commit":commit,"readback_verified":False}
+        else:
+            reason=e.get("reason")
+            evidence={"reason":reason if reason in ("INVALID_RUN_ID","DRYRUN_BRANCH_MISSING","MARKER_ALREADY_EXISTS") else "DRYRUN_JOB_NO_RESULT"}
+        return row("İzole prova defteri","Tek commit / geri okuma",status,evidence,"Kayıt yazma yetkisi")
+    except (ValueError,TypeError):
+        return None
+
+
 def build_report(now,env,*,gate_ok,dryrun):
     if not gate_ok:
         components=blocked_components()
@@ -413,8 +460,11 @@ def evidence_summary(e):
         value=f'{e.get("successful_count",0)}/{e["requested_count"]}'
         if "http_counts" in e:
             value+="; HTTP "+json.dumps(e["http_counts"],sort_keys=True)
+        if "pending_symbols" in e:
+            value+="; eksik hata dağılımı="+json.dumps(dict(Counter(e["pending_symbols"].values())),sort_keys=True)
+            value+="; hatalı batch="+json.dumps(e["failed_batch_indices"])+", eksik batch="+json.dumps(e["unresolved_batch_indices"])
         if "rows" in e:
-            value+="; "+", ".join(f'{r["symbol"]}:{r.get("http_status") or r.get("error_type") or r["status"]}' for r in e["rows"])
+            value+="; "+", ".join(f'{r["symbol"]}:{r.get("http_status") or "-"} / {r.get("error_type") or r.get("reason") or r["status"]}' for r in e["rows"])
         return value
     if "line_count" in e:
         return f'{e["line_count"]} satır; {e["commit"]}'
@@ -437,25 +487,22 @@ def main():
     args=parser.parse_args()
     env=os.environ
     if args.mode=="gate":
-        if (env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_REPOSITORY")!=REPO
-                or not compatible() or git_call("merge-base","--is-ancestor",PR304,"HEAD")[0]):
+        if not gate_check(env):
             print("PR304_OR_MAIN_GATE_FAILED")
             return 1
         return 0
     if args.mode=="dryrun":
+        # The workflow gate already checks the ancestry. Reject a direct CLI
+        # invocation in a different repository or on a different ref as well.
+        if env.get("GITHUB_REF")!="refs/heads/main" or env.get("GITHUB_REPOSITORY")!=REPO:
+            return 1
         result=dryrun_check(env.get("GITHUB_RUN_ID"),env.get("GITHUB_RUN_ATTEMPT"))
         with Path(env["GITHUB_OUTPUT"]).open("a",encoding="utf-8") as out:
             out.write("result="+json.dumps(result,ensure_ascii=True,separators=(",",":"))+"\n")
         return 0
     if args.mode=="report":
         gate=env.get("HEALTH_GATE")=="success"
-        dryrun=None
-        try:
-            candidate=json.loads(env.get("DRYRUN_RESULT","") or "null")
-            if isinstance(candidate,dict) and candidate.get("component")=="İzole prova defteri":
-                dryrun=candidate
-        except ValueError:
-            pass
+        dryrun=parse_dryrun_result(env.get("DRYRUN_RESULT"))
         write_json(args.out,build_report(datetime.now(timezone.utc),env,gate_ok=gate,dryrun=dryrun))
         return 0
     if args.mode=="finalize":
