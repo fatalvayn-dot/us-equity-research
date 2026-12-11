@@ -276,6 +276,10 @@ def execute(journal, now, run_id, *, decisions=(), market=None, scores=(), manua
                   "score_snapshot_hashes": [], "decision_count": 0, "undecided_count": 0,
                   "observed_shadow_count": 0, "target_shadow_count": 0, "shadow_coverage_pct": 0.0}
     result["evaluated_at_utc"] = now.isoformat()
+    # Diagnostic metadata belongs to the proof, not the sealed journal events.
+    for key in ("alpaca_batch_receipts", "alpaca_invalid_response_count"):
+        if key in last:
+            result[key] = last[key]
     if last.get("pending_symbols"):
         result["pending_symbols"] = last["pending_symbols"]
     if "market_source_chain" in last:
