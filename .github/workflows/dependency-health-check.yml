@@ -1,0 +1,104 @@
+name: Dependency health check (manual, isolated)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dependency-health-check
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/main' && github.repository == 'fatalvayn-dot/us-equity-research'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify merged PR304 and frozen collector
+        env:
+          PYTHONPATH: src:.
+        run: python -m scripts.dependency_health_check gate
+  dryrun:
+    needs: gate
+    if: needs.gate.result == 'success' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    outputs:
+      result: ${{ steps.probe.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: One isolated dryrun branch commit and readback
+        id: probe
+        env:
+          PYTHONPATH: src:.
+        run: python -m scripts.dependency_health_check dryrun
+  report:
+    needs: [gate, dryrun]
+    if: always() && github.ref == 'refs/heads/main' && github.repository == 'fatalvayn-dot/us-equity-research'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read-only provider and journal diagnostics
+        env:
+          PYTHONPATH: src:.
+          HEALTH_GATE: ${{ needs.gate.result }}
+          DRYRUN_RESULT: ${{ needs.dryrun.outputs.result }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          GH_TOKEN: ${{ github.token }}
+          US_FORWARD_ENABLE_YAHOO_FALLBACK: ${{ vars.US_FORWARD_ENABLE_YAHOO_FALLBACK }}
+          US_FORWARD_VOLUME_AUTHORIZED: ${{ vars.US_FORWARD_VOLUME_AUTHORIZED }}
+        run: python -m scripts.dependency_health_check report
+      - name: Upload preliminary health report for round-trip verification
+        if: needs.gate.result == 'success'
+        id: upload
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-report
+          path: health-report.json
+          if-no-files-found: error
+      - name: Download preliminary report
+        if: needs.gate.result == 'success' && steps.upload.outcome == 'success'
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: health-report
+          path: ${{ runner.temp }}/health-download
+      - name: Add round-trip evidence and summary
+        env:
+          PYTHONPATH: src:.
+          UPLOAD_RESULT: ${{ steps.upload.outcome }}
+          DOWNLOAD_RESULT: ${{ steps.download.outcome }}
+        run: python -m scripts.dependency_health_check finalize --download "$RUNNER_TEMP/health-download/health-report.json"
+      - name: Publish final single health-report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-report
+          path: health-report.json
+          overwrite: true
+          if-no-files-found: error
+      - name: Mark observed health failures after publication
+        env:
+          PYTHONPATH: src:.
+        run: python -m scripts.dependency_health_check status
