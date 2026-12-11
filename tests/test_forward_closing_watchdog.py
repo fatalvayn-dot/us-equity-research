@@ -8,7 +8,8 @@ from datetime import datetime
 from pathlib import Path
 
 from equity_research.forward_closing import write_events
-from scripts.forward_closing_watchdog import check_live_no_write, inspect
+from scripts.forward_closing_watchdog import check_live_no_write, exempt_session, inspect
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 SESSION = "2026-12-07"
@@ -34,11 +35,21 @@ class ClosingWatchdogTests(unittest.TestCase):
 
     def test_normal_session_fails_at_deadline(self):
         self.assertEqual(inspect(Path("absent"), datetime.fromisoformat("2026-12-08T07:00:00+03:00")),
+                         {"status": "window_open", "session": SESSION})
+        self.assertEqual(inspect(Path("absent"), datetime.fromisoformat("2026-12-08T13:29:59+00:00")),
+                         {"status": "window_open", "session": SESSION})
+        self.assertEqual(inspect(Path("absent"), datetime.fromisoformat("2026-12-08T13:30:00+00:00")),
                          {"status": "missing_expected_run", "session": SESSION})
 
     def test_holiday_weekend_and_early_close_are_exempt(self):
-        for t in ("2026-12-26T07:00:00+03:00","2026-12-27T07:00:00+03:00","2026-12-25T07:00:00+03:00"):
-            self.assertEqual(self.status(Path("absent"),t),"no_us_session")
+        for d in ("2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"):
+            self.assertTrue(exempt_session(date.fromisoformat(d)))
+        with tempfile.TemporaryDirectory() as work:
+            ledger = Path(work) / "journal.jsonl"
+            self.seed(ledger, actual="2026-12-23")
+            for t in ("2026-12-26T07:00:00+03:00","2026-12-27T07:00:00+03:00","2026-12-25T07:00:00+03:00"):
+                result = inspect(ledger, datetime.fromisoformat(t))
+                self.assertEqual(result, {"status": "recorded", "session": "2026-12-23"})
 
     def test_hash_valid_record_and_partial_are_durable(self):
         for state in ("BAŞARILI","KISMİ"):
@@ -47,22 +58,22 @@ class ClosingWatchdogTests(unittest.TestCase):
                 self.seed(ledger,status=state)
                 self.assertEqual(self.status(ledger,"2026-12-08T07:00:00+03:00"),"recorded")
                 ledger.write_text(ledger.read_text().replace("fixture", "tampered"))
-                self.assertEqual(self.status(ledger,"2026-12-08T07:00:00+03:00"),"invalid_ledger")
+                self.assertEqual(self.status(ledger,"2026-12-08T13:30:00+00:00"),"invalid_ledger")
 
     def test_bare_marker_or_wrong_session_not_durable(self):
         with tempfile.TemporaryDirectory() as work:
             ledger = Path(work) / "journal.jsonl"
             self.seed(ledger,missing_children=True)
-            self.assertEqual(self.status(ledger,"2026-12-08T07:00:00+03:00"),"invalid_ledger")
+            self.assertEqual(self.status(ledger,"2026-12-08T13:30:00+00:00"),"invalid_ledger")
             other = Path(work) / "other.jsonl"
             self.seed(other,actual="2026-12-04")
-            self.assertEqual(self.status(other,"2026-12-08T07:00:00+03:00"),"missing_expected_run")
+            self.assertEqual(self.status(other,"2026-12-08T13:30:00+00:00"),"missing_expected_run")
 
     def test_synthetic_shape_cannot_validate_live(self):
         with tempfile.TemporaryDirectory() as work:
             ledger = Path(work) / "journal.jsonl"
             self.seed(ledger,mode="dry_run")
-            self.assertEqual(self.status(ledger,"2026-12-08T07:00:00+03:00"),"missing_expected_run")
+            self.assertEqual(self.status(ledger,"2026-12-08T13:30:00+00:00"),"missing_expected_run")
 
     def test_skip_is_not_green_on_regular_session(self):
         proof={"status":"ATLANDI","reason":"normal_seans_kapanisi_yok"}
@@ -80,6 +91,22 @@ class ClosingWatchdogTests(unittest.TestCase):
             self.assertTrue(check_live_no_write(proof,ledger,now))
             self.assertFalse(check_live_no_write({"status":"DEGISIKLIK_YOK"},ledger,now))
             self.assertFalse(check_live_no_write({**proof,"session":"2026-12-04"},ledger,now))
+
+    def test_watchdog_checks_previous_expired_session_even_if_newer_window_open(self):
+        now = datetime.fromisoformat("2026-12-09T07:35:45+00:00")
+        self.assertEqual(inspect(Path("absent"), now),
+                         {"status": "missing_expected_run", "session": SESSION})
+
+    def test_late_no_write_checks_selected_sealed_session_not_current_ny_date(self):
+        now = datetime.fromisoformat("2026-12-09T14:00:00+00:00")
+        with tempfile.TemporaryDirectory() as work:
+            ledger = Path(work) / "journal.jsonl"
+            self.seed(ledger, actual="2026-12-08")
+            proof = {"status": "DEGISIKLIK_YOK", "session": "2026-12-08"}
+            self.assertTrue(check_live_no_write(proof, ledger, now))
+            self.assertTrue(check_live_no_write({"status": "ATLANDI", "reason": "bekleyen_seans_yok"}, Path("absent"), now))
+            self.assertFalse(check_live_no_write({"status": "ATLANDI", "reason": "bekleyen_seans_yok"},
+                                                Path("absent"), datetime.fromisoformat("2026-12-09T07:35:45+00:00")))
 
     @unittest.skipUnless(shutil.which("jq"), "requires jq as on GitHub Actions")
     def test_issue_creation_once_and_legacy_issue_reuse(self):
