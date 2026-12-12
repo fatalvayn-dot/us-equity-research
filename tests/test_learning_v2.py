@@ -6,12 +6,12 @@ from scripts import learning_v2 as m
 
 class LearningTests(unittest.TestCase):
     def fixture(self):
-        published=datetime(2026,12,7,22,tzinfo=timezone.utc)
+        published=datetime(2026,12,7,13,46,tzinfo=timezone.utc)
         rows=[("ABC","İZLE",True),("DEF","BEKLE",True)]
         return m.build_manifest(rows,published,"2026-12-04",expected=2)
     def test_original_entry_and_maturity(self):
         manifest=self.fixture()
-        self.assertEqual(manifest["entry_session"],"2026-12-08")
+        self.assertEqual(manifest["entry_session"],"2026-12-07")
         self.assertEqual(manifest["due"],"2027-01-07")
         m.validate_manifest(manifest,expected=2)
     def test_chain_tampering_and_order(self):
@@ -30,7 +30,7 @@ class LearningTests(unittest.TestCase):
     def test_maturity_simulation_no_raw(self):
         manifest=self.fixture();r=manifest["rows"][0]
         now=datetime(2027,1,8,4,tzinfo=timezone.utc)
-        values={"2026-12-04":Decimal("83.12"),"2026-12-08":Decimal("100"),"2027-01-07":Decimal("107")}
+        values={"2026-12-04":Decimal("83.12"),"2026-12-07":Decimal("100"),"2027-01-07":Decimal("107")}
         row=m.evaluate_result(r,values,values,now,Decimal("2"))
         self.assertEqual(row["result"],"DOĞRU")
         self.assertEqual(row["return_pct"],7.0)
@@ -43,6 +43,28 @@ class LearningTests(unittest.TestCase):
         result=m.evaluate_result(r,{}, {},now,None)
         self.assertEqual(result["result"],"BEKLEME")
         self.assertIsNone(result["return_pct"])
+    def test_manifest_forbids_raw_fields_and_wrong_direction(self):
+        x=self.fixture()
+        for patch in ({"price":83.12},{"volume":999},{"market_cap":100},{"provider_response":{}},{"decision":"AL"}):
+            obj=copy.deepcopy(x)
+            obj["rows"][0].update(patch)
+            with self.assertRaises(ValueError):m.validate_manifest(obj,expected=2)
+    def test_write_once_refuses_existing_record(self):
+        from unittest.mock import Mock
+        ledger=m.Ledger("synthetic-test-token")
+        ledger.read=Mock(return_value={"already":True})
+        ledger.api=Mock()
+        with self.assertRaises(ValueError):ledger.write_once("results",{})
+        ledger.api.assert_not_called()
+    def test_workflow_scope_and_cron_match(self):
+        from pathlib import Path
+        y=Path(".github/workflows/learning-v2.yml").read_text()
+        self.assertIn("cron: '23 4 * * *'",y)
+        self.assertIn("github.event.schedule == '23 4 * * *'",y)
+        self.assertIn("workflow_dispatch:",y)
+        self.assertNotIn("upload-artifact",y)
+        self.assertNotIn("GITHUB_STEP_SUMMARY",y)
+        self.assertIn("persist-credentials: false",y)
     def test_no_double_result(self):
         self.assertFalse(m.can_finalize(True,True,True))
         self.assertFalse(m.can_finalize(False,False,False))
