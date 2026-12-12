@@ -1,0 +1,46 @@
+name: Independent 100 issuer learning v2
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Start a new experiment once, or check its maturity
+        type: choice
+        required: true
+        default: check
+        options:
+          - start
+          - check
+  schedule:
+    - cron: '23 4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: us-learning-v2-independent
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '23 4 * * *'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline evidence and publication tests
+        env:
+          PYTHONPATH: src:.
+        run: python -m unittest discover -s tests -p test_learning_v2.py
+      - name: Run isolated experiment operation
+        env:
+          PYTHONPATH: src:.
+          GH_TOKEN: ${{ github.token }}
+          LEARNING_OPERATION: ${{ github.event_name == 'schedule' && 'check' || inputs.operation }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: python -m scripts.learning_v2
