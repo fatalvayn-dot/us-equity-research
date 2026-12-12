@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   evidence:
+    if: vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,13 +38,6 @@ jobs:
         run: python scripts/adaptive_investment_assistant.py
       - name: Analist için veri ve araştırma devir paketi
         run: python scripts/build_analyst_handoff.py
-      - name: Kısa özet
+      - name: Publish only a status receipt
         run: |
-          cat data/analyst-output/analyst-handoff.md >> "$GITHUB_STEP_SUMMARY"
-          echo '' >> "$GITHUB_STEP_SUMMARY"
-          cat data/analyst-output/analyst-work-order.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: adaptive-analyst-daily-evidence
-          path: data/analyst-output/
-          retention-days: 14
+          printf '%s\n' 'Research completed locally; raw market reports intentionally not published.' >> "$GITHUB_STEP_SUMMARY"

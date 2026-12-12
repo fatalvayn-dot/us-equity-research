@@ -97,11 +97,12 @@ jobs:
 
   collect:
     if: >-
+      vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && (
       (github.event_name != 'workflow_run' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
       || (github.event_name == 'workflow_run'
           && github.event.workflow_run.head_branch == 'main'
           && github.event.workflow_run.conclusion == 'success'
-          && github.event.workflow_run.head_repository.full_name == github.repository)
+          && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -256,16 +257,19 @@ jobs:
               out.write('\n'.join(lines)+'\n')
           PY
 
-      - name: Değerleme kanıtını ve devam durumunu koru
+      # Raw checkpoint is deliberately not published. The old cross-run score
+      # handoff will pause until a separately authorized private/in-memory design.
+      - name: Generate derived public valuation status only
+        if: success() && steps.verify_resume.outputs.collect == 'true'
+        run: python -m scripts.public_research_projection valuation --input data/valuation-current/report.json --out public-research.json
+      - name: Publish only derived valuation status
         if: success() && steps.verify_resume.outputs.collect == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: valuation-source-state
-          path: |
-            data/valuation-current
-            !data/valuation-current/blocker-audit.json
+          name: valuation-derived-research
+          path: public-research.json
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
 
       - name: Başarısızlık uyarısı
         if: failure()

@@ -35,6 +35,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   single-issuer:
+    if: vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && vars.STOOQ_AUTOMATED_ACCESS_AUTHORIZED == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -216,32 +217,6 @@ jobs:
           python scripts/aapl_official_source_archive.py \
             --destination data/unified-aapl-official-sources \
             --user-agent "$SEC_USER_AGENT"
-      - name: Archive timestamped proof without secrets
+      - name: Report publication hold
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: unified-aapl-proof
-          path: |
-            unified-single-issuer.json
-            unified-single-issuer.md
-            unified-single-issuer-with-financials.json
-            unified-single-issuer-with-financials.md
-            unified-aapl-sec-report.json
-            unified-aapl-valuation-summary.json
-            unified-aapl-valuation-summary.score-plan.json
-            unified-aapl-with-valuation-gates.json
-            unified-aapl-with-valuation-gates.md
-            unified-aapl-score-summary.json
-            unified-aapl-full-pipeline.json
-            unified-aapl-full-pipeline.md
-            data/unified-aapl-score/scoring/report.md
-            unified-aapl-llm-readiness.json
-            unified-aapl-acceptance.json
-            unified-aapl-acceptance.md
-            unified-aapl-participation-gaps.json
-            unified-aapl-participation-gaps.md
-            data/unified-aapl-official-sources/source-manifest.json
-            data/unified-aapl-official-sources/sec_submissions.json
-            data/unified-aapl-official-sources/sp_shariah_methodology.pdf
-          if-no-files-found: ignore
-          retention-days: 7
+        run: echo 'Raw evidence retained only on the ephemeral runner; no public artifact.' >> "$GITHUB_STEP_SUMMARY"

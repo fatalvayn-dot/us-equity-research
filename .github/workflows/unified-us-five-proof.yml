@@ -42,6 +42,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   us-five:
+    if: vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && vars.STOOQ_AUTOMATED_ACCESS_AUTHORIZED == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -205,35 +206,6 @@ jobs:
             --verdict us-five-final-verdict.json \
             --recovery us-five-sec-recovery-observations.json \
             --out us-five-stage-audit.json
-      - name: Archive bounded, non-sensitive research outputs
+      - name: Report publication hold
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: us-five-evidence
-          path: |
-            us-five-research.json
-            us-five-research.md
-            us-five-with-scores.json
-            us-five-with-scores.md
-            us-five-daily-report.md
-            us-five-source-gaps.json
-            us-five-source-gaps.md
-            us-five-original-scope-audit.json
-            us-five-original-scope-audit.md
-            us-five-final-verdict.json
-            us-five-final-verdict.md
-            us-five-stage-audit.json
-            us-five-missing-data-tasks.json
-            us-five-missing-data-tasks.md
-            us-five-generic-recovery-plan.json
-            us-five-generic-recovery-plan.md
-            us-five-sec-recovery-observations.json
-            data/us-five-recovery-checkpoint.sqlite
-            data/unified-us-five-scoring/score-plan.json
-            data/unified-us-five-scoring/valuation-report.json
-            data/unified-us-five-scoring/scoring/report.md
-            data/unified-us-five-sec/report.json
-            data/unified-us-five-sec/metadata.json
-            data/unified-us-five-sec/plan.json
-          if-no-files-found: ignore
-          retention-days: 7
+        run: echo 'Raw evidence retained only on the ephemeral runner; no public artifact.' >> "$GITHUB_STEP_SUMMARY"

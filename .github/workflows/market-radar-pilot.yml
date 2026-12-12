@@ -5,6 +5,7 @@ permissions:
   contents: read
 jobs:
   radar-pilot:
+    if: vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && vars.STOOQ_AUTOMATED_ACCESS_AUTHORIZED == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -22,9 +23,6 @@ jobs:
         env:
           PYTHONPATH: .:src
         run: python scripts/market_radar_pilot.py --out radar-pilot-report.json
-      - name: Save evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: market-radar-pilot
-          path: radar-pilot-report.json
-          retention-days: 7
+      - name: Report publication hold
+        if: always()
+        run: echo 'Raw evidence retained only on the ephemeral runner; no public artifact.' >> "$GITHUB_STEP_SUMMARY"

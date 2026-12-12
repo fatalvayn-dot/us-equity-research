@@ -24,11 +24,12 @@ concurrency:
 jobs:
   score:
     if: >-
+      vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && (
       (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')
       || (github.event_name == 'workflow_run'
           && github.event.workflow_run.head_branch == 'main'
           && github.event.workflow_run.conclusion == 'success'
-          && github.event.workflow_run.head_repository.full_name == github.repository)
+          && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -321,14 +322,17 @@ jobs:
               out.write('\n'.join(lines)+'\n')
           PY
 
-      - name: Skor, kaynak ve eksik veri kanıtlarını sakla
-        if: always() && steps.select.outputs.ready == 'true'
+      - name: Generate allowlisted derived scores only
+        if: steps.score.outcome == 'success'
+        run: python -m scripts.public_research_projection score --input data/first-score-work/output/report.json.gz --out public-research.json
+      - name: Publish derived score research only
+        if: steps.score.outcome == 'success' && success()
         uses: actions/upload-artifact@v4
         with:
-          name: first-live-score-evidence
-          path: data/first-score-work
-          if-no-files-found: warn
-          retention-days: 90
+          name: first-live-score-derived-research
+          path: public-research.json
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Skor raporu üretilemediyse işi başarısız say
         if: steps.plan.outputs.ready == 'true' && steps.score.outcome != 'success'

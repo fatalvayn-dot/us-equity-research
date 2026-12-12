@@ -102,42 +102,12 @@ jobs:
             --recovered data/recovery/score-handoff \
             --output data/recovery/archived-score
 
-      - name: Tarihli arşiv doğrulamasını yayımla
+      - name: Generate derived archive score only
+        run: python -m scripts.public_research_projection score --input data/recovery/archived-score/report.json.gz --out public-research.json
+      - name: Publish derived archive score only
         uses: actions/upload-artifact@v4
         with:
-          name: fresh100-archived-score-replay
-          path: data/recovery/archived-score
+          name: fresh100-archive-derived-research
+          path: public-research.json
           if-no-files-found: error
-          retention-days: 90
-
-      - name: Kurtarılan finansal skor durumunu yayımla
-        uses: actions/upload-artifact@v4
-        with:
-          name: live-acceptance-state
-          path: data/recovery/score-handoff/financial
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Kurtarılan finansal kaynak kanıtını yayımla
-        uses: actions/upload-artifact@v4
-        with:
-          name: live-acceptance-evidence
-          path: data/recovery/score-handoff/financial-evidence
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Kurtarılan değerleme durumunu yayımla
-        uses: actions/upload-artifact@v4
-        with:
-          name: valuation-source-state
-          path: data/recovery/score-handoff/valuation
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Recovery makbuzunu sakla
-        uses: actions/upload-artifact@v4
-        with:
-          name: fresh100-handoff-recovery-receipt
-          path: data/recovery/score-handoff/valuation/cohort-handoff.json
-          if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
