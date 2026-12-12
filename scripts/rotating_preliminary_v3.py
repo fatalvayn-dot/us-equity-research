@@ -240,7 +240,7 @@ def market_pages(symbols,session,adjustment,credentials,deadline):
     if not key or not secret:
         return {},{s:"market_missing_credentials" for s in symbols}
     headers={"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret,"Accept":"application/json"}
-    start=session-timedelta(days=370)
+    start=session-timedelta(days=365)
     output,errors={},{}
     for i in range(0,len(symbols),25):
         batch=symbols[i:i+25]
@@ -381,6 +381,40 @@ def run(now,deadline):
         raise ValueError("row census")
     return rows,state,sec.count,session.isoformat(),ref_valid
 
+REPORT_KEYS=frozenset({"schema","model","session","universe_symbols","equity_issuers",
+    "attempted","scored","coverage_pct","sec_get_count","runtime_seconds",
+    "benchmark_session_verified","unscored_with_reason","rows"})
+
+def make_report(rows,count,session,reference_ok,elapsed):
+    scored=sum(r["score"] is not None for r in rows)
+    return {"schema":"rotating-preliminary-v3-derived","model":PRELIMINARY_MODEL_VERSION,
+            "session":session,"universe_symbols":667,"equity_issuers":666,"attempted":len(rows),
+            "scored":scored,"coverage_pct":round(100*scored/len(rows),2),
+            "sec_get_count":count,"runtime_seconds":elapsed,"benchmark_session_verified":reference_ok,
+            "unscored_with_reason":sum(r["score"] is None and bool(r["reasons"]) for r in rows),
+            "rows":rows}
+
+def validate_report(report,symbols):
+    if not isinstance(report,dict) or set(report)!=REPORT_KEYS:
+        raise ValueError("report schema")
+    rows=report["rows"]
+    if (report["schema"]!="rotating-preliminary-v3-derived" or report["model"]!=PRELIMINARY_MODEL_VERSION
+            or report["universe_symbols"]!=667 or report["equity_issuers"]!=666
+            or not isinstance(rows,list) or not 1<=len(rows)<=BATCH_SIZE
+            or not isinstance(report["session"],str) or day(report["session"]).weekday()>4
+            or type(report["sec_get_count"]) is not int or not 0<=report["sec_get_count"]<=MAX_SEC_GET
+            or type(report["runtime_seconds"]) not in (int,float)
+            or not math.isfinite(report["runtime_seconds"]) or not 0<=report["runtime_seconds"]<=RUNTIME_SECONDS
+            or type(report["benchmark_session_verified"]) is not bool):
+        raise ValueError("report types")
+    for row in rows:
+        validate_row(row,symbols)
+    if len(rows)!=len(symbols) or {r["symbol"] for r in rows}!=symbols:
+        raise ValueError("report census")
+    if report!=make_report(rows,report["sec_get_count"],report["session"],
+                          report["benchmark_session_verified"],report["runtime_seconds"]):
+        raise ValueError("report derived fields")
+
 def main():
     started=monotonic()
     if os.getenv("GITHUB_REPOSITORY")!=REPO or os.getenv("GITHUB_REF")!="refs/heads/main":
@@ -389,21 +423,19 @@ def main():
         now=datetime.now(timezone.utc)
         rows,state,count,session,reference_ok=run(now,started+RUNTIME_SECONDS)
         elapsed=round(monotonic()-started,3)
-        scored=sum(r["score"] is not None for r in rows)
-        if count>MAX_SEC_GET or elapsed>RUNTIME_SECONDS or type(reference_ok) is not bool:
-            raise ValueError("budget")
-        report={"schema":"rotating-preliminary-v3-derived","model":PRELIMINARY_MODEL_VERSION,
-                "session":session,"universe_symbols":667,"equity_issuers":666,"attempted":len(rows),
-                "scored":scored,"coverage_pct":round(100*scored/len(rows),2),
-                "sec_get_count":count,"runtime_seconds":elapsed,"benchmark_session_verified":reference_ok,
-                "unscored_with_reason":sum(r["score"] is None and bool(r["reasons"]) for r in rows),
-                "rows":rows}
+        report=make_report(rows,count,session,reference_ok,elapsed)
+        symbols={r["symbol"] for r in rows}
+        validate_report(report,symbols)
+        if len(symbols)!=BATCH_SIZE:
+            raise ValueError("production batch census")
         # Exact safe projection is the only artifact content. State has dates/CIKs only.
         root=Path(os.environ["RUNNER_TEMP"])/"rotating-v3"
         root.mkdir(exist_ok=False)
         for filename,value in (("results.json",report),("state.json",state)):
             with (root/filename).open("x",encoding="utf-8") as out:
                 json.dump(value,out,ensure_ascii=False,allow_nan=False,sort_keys=True)
+        validate_report(json.loads((root/"results.json").read_bytes()),symbols)
+        validate_state(json.loads((root/"state.json").read_bytes()),frozen_members(now),now.date())
         print(json.dumps({k:report[k] for k in ("attempted","scored","coverage_pct","sec_get_count",
               "runtime_seconds","unscored_with_reason","benchmark_session_verified")},allow_nan=False))
         return 0
