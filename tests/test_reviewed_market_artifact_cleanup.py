@@ -11,8 +11,8 @@ class CleanupTests(unittest.TestCase):
         rows=[a(1,"first-live-score-evidence"),a(2,"us-close-forward-proof"),
               a(3,"us-close-forward-benchmarks"),a(4,"journal"),a(5,"watchdog"),
               a(6,"valuation-source-state-extra"),a(7,"market-radar-123"),
-              a(8,"valuation-source-state")]
-        self.assertEqual([x["id"] for x in c.inventory(rows)],[1,8])
+              a(8,"valuation-source-state"),a(9,"valuation-cohort-rebuild-proof")]
+        self.assertEqual([x["id"] for x in c.inventory(rows)],[1,8,9])
 
     def test_default_is_list_only(self):
         calls=[]

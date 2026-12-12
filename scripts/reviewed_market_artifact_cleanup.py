@@ -9,7 +9,7 @@ from pathlib import Path
 
 REPO="fatalvayn-dot/us-equity-research"
 ALLOWED=frozenset({
-    "valuation-source-state", "first-live-score-evidence",
+    "valuation-source-state", "first-live-score-evidence", "valuation-cohort-rebuild-proof",
     "fresh100-first-live-financial-valuation-evidence",
     "fresh100-archived-score-replay", "adaptive-analyst-daily-evidence",
     "market-radar-pilot", "unified-aapl-proof", "us-five-evidence",
