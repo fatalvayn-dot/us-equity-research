@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at_utc": "2026-12-11T23:22:41.581796+00:00",
+    "generated_at_utc": "2026-12-12T14:44:50.309160+00:00",
     "status": "ok",
     "mode": "live_attempt",
     "agents": {
@@ -13,8 +13,8 @@
       "raporlama": "tamamlandi"
     },
     "current_forecasts": 9,
-    "new_predictions": 2,
-    "total_predictions": 128,
+    "new_predictions": 9,
+    "total_predictions": 137,
     "new_evaluations": 0,
     "total_evaluations": 47,
     "direction_hit_rate": 0.2,
@@ -38,7 +38,7 @@
     }
   },
   "research": {
-    "generated_at_utc": "2026-12-11T23:22:41.581796+00:00",
+    "generated_at_utc": "2026-12-12T14:44:50.309160+00:00",
     "mode": "live_attempt",
     "forecast_status": "uncalibrated_research_only",
     "evaluation_mode": "shadow_adjusted_evidence_only",
@@ -50,10 +50,10 @@
     },
     "forecasts": [
       {
-        "as_of": "2026-12-10",
-        "close": 341.42999267578125,
-        "momentum_5": -0.015626,
-        "momentum_20": -0.039929,
+        "as_of": "2026-12-11",
+        "close": 338.6499938964844,
+        "momentum_5": -0.020875,
+        "momentum_20": -0.045734,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -67,10 +67,10 @@
         "stooq_symbol": "aapl.us"
       },
       {
-        "as_of": "2026-12-10",
-        "close": 441.6000061035156,
-        "momentum_5": -0.054612,
-        "momentum_20": -0.152611,
+        "as_of": "2026-12-11",
+        "close": 439.9100036621094,
+        "momentum_5": -0.022422,
+        "momentum_20": -0.158872,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -84,10 +84,10 @@
         "stooq_symbol": "msft.us"
       },
       {
-        "as_of": "2026-12-10",
-        "close": 703.5,
-        "momentum_5": -0.04827,
-        "momentum_20": -0.074111,
+        "as_of": "2026-12-11",
+        "close": 705.2899780273438,
+        "momentum_5": -0.031302,
+        "momentum_20": -0.068457,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -101,10 +101,10 @@
         "stooq_symbol": "spy.us"
       },
       {
-        "as_of": "2026-12-10",
-        "close": 632.5999755859375,
-        "momentum_5": -0.058855,
-        "momentum_20": -0.083693,
+        "as_of": "2026-12-11",
+        "close": 640.5700073242188,
+        "momentum_5": -0.021149,
+        "momentum_20": -0.069169,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -118,10 +118,10 @@
         "stooq_symbol": "qqq.us"
       },
       {
-        "as_of": "2026-12-10",
-        "close": 338.1400146484375,
-        "momentum_5": -0.013651,
-        "momentum_20": -0.07402,
+        "as_of": "2026-12-11",
+        "close": 340.7900085449219,
+        "momentum_5": -0.017641,
+        "momentum_20": -0.039731,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -135,10 +135,10 @@
         "stooq_symbol": "gld.us"
       },
       {
-        "as_of": "2026-12-10",
-        "close": 39.27000045776367,
-        "momentum_5": -0.054418,
-        "momentum_20": -0.158199,
+        "as_of": "2026-12-11",
+        "close": 39.31999969482422,
+        "momentum_5": -0.057526,
+        "momentum_20": -0.128546,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -152,10 +152,10 @@
         "stooq_symbol": "slv.us"
       },
       {
-        "as_of": "2026-12-10",
-        "close": 136.3300018310547,
-        "momentum_5": -0.027465,
-        "momentum_20": -0.036333,
+        "as_of": "2026-12-11",
+        "close": 128.8699951171875,
+        "momentum_5": -0.070068,
+        "momentum_20": -0.117752,
         "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -169,10 +169,10 @@
         "stooq_symbol": "uso.us"
       },
       {
-        "as_of": "2026-12-10",
-        "close": 350.0,
-        "momentum_5": 0.063022,
-        "momentum_20": 0.015228,
+        "as_of": "2026-12-11",
+        "close": 349.0,
+        "momentum_5": 0.039464,
+        "momentum_20": 0.01013,
         "direction": "yukari",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
@@ -186,11 +186,11 @@
         "stooq_symbol": null
       },
       {
-        "as_of": "2026-12-10",
-        "close": 186.60000610351562,
-        "momentum_5": 0.003118,
-        "momentum_20": -0.122089,
-        "direction": "kararsiz",
+        "as_of": "2026-12-11",
+        "close": 183.1199951171875,
+        "momentum_5": -0.041558,
+        "momentum_20": -0.142094,
+        "direction": "asagi",
         "horizon_sessions": 5,
         "method": "5d_20d_momentum_baseline",
         "confidence": null,
@@ -674,6 +674,18 @@
       },
       {
         "symbol": "USO",
+        "as_of": "2026-12-10",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "ASELS.IS",
+        "as_of": "2026-12-10",
+        "decision_weight": 0,
+        "status": "pending_adjusted_execution_evidence"
+      },
+      {
+        "symbol": "SAP.DE",
         "as_of": "2026-12-10",
         "decision_weight": 0,
         "status": "pending_adjusted_execution_evidence"
