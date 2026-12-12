@@ -84,7 +84,9 @@ class ReportTests(unittest.TestCase):
         from pathlib import Path
         y=Path(".github/workflows/rotating-preliminary-v3.yml").read_text()
         self.assertIn("workflow_dispatch:",y)
-        self.assertNotIn("schedule:",y)
+        self.assertIn("schedule:",y)
+        self.assertIn("cron: '17 3 * * 1-5'",y)
+        self.assertIn("github.event.schedule == '17 3 * * 1-5'",y)
         self.assertIn("timeout-minutes: 60",y)
         self.assertEqual(y.count("retention-days: 7"),2)
         self.assertIn("path: ${{ runner.temp }}/rotating-v3/results.json",y)
