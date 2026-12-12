@@ -1,0 +1,55 @@
+name: Reviewed market artifact cleanup (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: Delete explicitly selected reviewed artifacts (default list only)
+        type: boolean
+        default: false
+      artifact_ids:
+        description: Exact comma-separated artifact IDs from the inventory; required for deletion
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: reviewed-market-artifact-cleanup
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: List exact allowlisted artifact metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.reviewed_market_artifact_cleanup
+  delete:
+    needs: inventory
+    if: inputs.delete == true && github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Delete explicitly reviewed nonprotected artifact IDs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DELETE_APPROVED: ${{ inputs.delete }}
+          ARTIFACT_IDS: ${{ inputs.artifact_ids }}
+        run: python -m scripts.reviewed_market_artifact_cleanup --delete
