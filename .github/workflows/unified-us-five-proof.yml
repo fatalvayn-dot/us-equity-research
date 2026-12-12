@@ -42,7 +42,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   us-five:
-    if: vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && vars.STOOQ_AUTOMATED_ACCESS_AUTHORIZED == 'true' && github.event_name != 'pull_request'
+    if: github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && vars.STOOQ_AUTOMATED_ACCESS_AUTHORIZED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -57,7 +57,7 @@ jobs:
           PYTHONPATH: .:src
         run: python -m unittest -v tests.test_unified_us_five tests.test_unified_us_five_scoring tests.test_unified_us_five_source_gaps tests.test_us_five_original_scope_audit tests.test_us_five_final_verdict tests.test_us_five_missing_data_agent tests.test_plan_missing_financial_data tests.test_run_sec_gap_recovery tests.test_audit_us_five_live_run tests.test_unified_single_issuer
       - name: Five-issuer live read-only evidence collector (main or manual only)
-        if: github.event_name != 'pull_request'
+        if: (github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -74,7 +74,7 @@ jobs:
             --out us-five-research.json \
             --markdown us-five-research.md
       - name: Reuse existing five-company original valuation and comparison score engines
-        if: success() && github.event_name != 'pull_request'
+        if: (success() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -93,7 +93,7 @@ jobs:
             --out us-five-with-scores.json \
             --markdown us-five-with-scores.md
       - name: Diagnose exact missing GAAP fields and share-class blockers from existing source evidence
-        if: always() && github.event_name != 'pull_request'
+        if: (always() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         shell: bash
@@ -121,7 +121,7 @@ jobs:
             python scripts/five_daily_report.py --scored us-five-with-scores.json --out us-five-daily-report.md
           fi
       - name: Reverify archived original NVDA AMZN GOOGL annual 10-K and GAAP scopes
-        if: always() && github.event_name != 'pull_request'
+        if: (always() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         run: |
@@ -130,7 +130,7 @@ jobs:
             --out us-five-original-scope-audit.json \
             --markdown us-five-original-scope-audit.md
       - name: Missing-data research worker creates bounded evidence-only task queue
-        if: always() && github.event_name != 'pull_request'
+        if: (always() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         shell: bash
@@ -145,7 +145,7 @@ jobs:
             --out us-five-missing-data-tasks.json \
             --markdown us-five-missing-data-tasks.md
       - name: Create generic bounded gap-recovery plan from verified five issuer source audit
-        if: always() && github.event_name != 'pull_request'
+        if: (always() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         shell: bash
@@ -160,7 +160,7 @@ jobs:
             --out us-five-generic-recovery-plan.json \
             --markdown us-five-generic-recovery-plan.md
       - name: Bounded SEC missing-field worker, verified candidate evidence only
-        if: always() && github.event_name != 'pull_request'
+        if: (always() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -177,7 +177,7 @@ jobs:
             --max-issuers 5 \
             --out us-five-sec-recovery-observations.json
       - name: Synthesize one fail-closed five-company expert acceptance verdict
-        if: always() && github.event_name != 'pull_request'
+        if: (always() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         shell: bash
@@ -195,7 +195,7 @@ jobs:
             --out us-five-final-verdict.json \
             --markdown us-five-final-verdict.md
       - name: Assert real five-company evidence artifacts and record critical stage failures
-        if: always() && github.event_name != 'pull_request'
+        if: (always() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         run: |
@@ -207,5 +207,5 @@ jobs:
             --recovery us-five-sec-recovery-observations.json \
             --out us-five-stage-audit.json
       - name: Report publication hold
-        if: always()
+        if: (always()) && github.event_name != 'pull_request'
         run: echo 'Raw evidence retained only on the ephemeral runner; no public artifact.' >> "$GITHUB_STEP_SUMMARY"

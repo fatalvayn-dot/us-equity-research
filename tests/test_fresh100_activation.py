@@ -41,12 +41,15 @@ class Fresh100ActivationTests(unittest.TestCase):
         self.assertEqual(request["request_id"], "fresh100-score-handoff-20261203-1")
 
 
-    def test_fresh100_publishes_minimal_same_run_score_handoff(self):
+    def test_fresh100_retains_local_handoff_but_publishes_derived_only(self):
         workflow = (ROOT / ".github/workflows/fresh100-isolated-live.yml").read_text()
         self.assertIn("prepare_fresh100_score_handoff.py", workflow)
-        self.assertIn("name: live-acceptance-state", workflow)
-        self.assertIn("name: live-acceptance-evidence", workflow)
-        self.assertIn("name: valuation-source-state", workflow)
+        self.assertNotIn("name: live-acceptance-state", workflow)
+        self.assertNotIn("name: live-acceptance-evidence", workflow)
+        self.assertNotIn("name: valuation-source-state", workflow)
+        self.assertIn("name: fresh100-derived-research", workflow)
+        self.assertIn("path: public-research.json", workflow)
+        self.assertIn("retention-days: 7", workflow)
         self.assertIn("--run-id \"$GITHUB_RUN_ID\"", workflow)
         self.assertNotIn("MAX_REVIEWED_SEQUENCE", workflow)
 

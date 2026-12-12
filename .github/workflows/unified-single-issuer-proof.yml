@@ -35,7 +35,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   single-issuer:
-    if: vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && vars.STOOQ_AUTOMATED_ACCESS_AUTHORIZED == 'true' && github.event_name != 'pull_request'
+    if: github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && vars.STOOQ_AUTOMATED_ACCESS_AUTHORIZED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -50,10 +50,12 @@ jobs:
           PYTHONPATH: .:src
         run: python -m unittest -v tests.test_unified_single_issuer tests.test_unified_aapl_valuation tests.test_unified_aapl_backtest tests.test_unified_aapl_llm tests.test_unified_aapl_acceptance tests.test_market_radar_pilot tests.test_aapl_participation_gap_audit tests.test_aapl_official_source_archive
       - name: Live read-only AAPL one-source attempt
+        if: github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         run: python scripts/unified_single_issuer.py --symbol AAPL --out unified-single-issuer.json --markdown unified-single-issuer.md
       - name: Reuse real SEC collector for AAPL if official contact is configured
+        if: github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -75,7 +77,7 @@ jobs:
             --out unified-single-issuer-with-financials.json \
             --markdown unified-single-issuer-with-financials.md
       - name: Reuse SEC documents for dated AAPL share and valuation source gates
-        if: success()
+        if: (success()) && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -105,7 +107,7 @@ jobs:
             --out unified-aapl-with-valuation-gates.json \
             --markdown unified-aapl-with-valuation-gates.md
       - name: Run existing AAPL comparison and source-backed scoring on verified plan
-        if: success()
+        if: (success()) && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -155,7 +157,7 @@ jobs:
             --out unified-aapl-full-pipeline.json \
             --markdown unified-aapl-full-pipeline.md
       - name: Run free-only agent chain or record explicit missing configuration
-        if: success() && github.event_name != 'pull_request'
+        if: (success() && github.event_name != 'pull_request') && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -173,7 +175,7 @@ jobs:
             --input "$EVIDENCE" \
             --out unified-aapl-llm-readiness.json
       - name: Synthesize final AAPL acceptance from same research and real agent outputs
-        if: always()
+        if: (always()) && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         shell: bash
@@ -195,7 +197,7 @@ jobs:
             --out unified-aapl-acceptance.json \
             --markdown unified-aapl-acceptance.md
       - name: Derive exact AAPL compliance evidence tasks without external data guesses
-        if: always()
+        if: (always()) && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
         run: |
@@ -204,7 +206,7 @@ jobs:
             --out unified-aapl-participation-gaps.json \
             --markdown unified-aapl-participation-gaps.md
       - name: Retrieve and hash official AAPL SEC identity and Sharia methodology source
-        if: always()
+        if: (always()) && github.event_name != 'pull_request'
         env:
           PYTHONPATH: .:src
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -218,5 +220,5 @@ jobs:
             --destination data/unified-aapl-official-sources \
             --user-agent "$SEC_USER_AGENT"
       - name: Report publication hold
-        if: always()
+        if: (always()) && github.event_name != 'pull_request'
         run: echo 'Raw evidence retained only on the ephemeral runner; no public artifact.' >> "$GITHUB_STEP_SUMMARY"

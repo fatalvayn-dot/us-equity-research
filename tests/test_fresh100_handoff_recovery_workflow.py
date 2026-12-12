@@ -40,11 +40,13 @@ class Fresh100HandoffRecoveryWorkflowTests(unittest.TestCase):
     def test_recovery_publishes_archived_replay_without_live_score_trigger(self):
         for name in ("live-acceptance-state", "live-acceptance-evidence",
                      "valuation-source-state"):
-            self.assertIn(f"name: {name}", self.text)
+            self.assertNotIn(f"name: {name}", self.text)
         triggers = self.score.split('    workflows:', 1)[1].split('\n', 1)[0]
         self.assertNotIn('Fresh100 aynı-kohort artifact kurtarma', triggers)
         self.assertIn('python -m scripts.replay_fresh100_archive', self.text)
-        self.assertIn('name: fresh100-archived-score-replay', self.text)
+        self.assertIn('name: fresh100-archive-derived-research', self.text)
+        self.assertIn('path: public-research.json', self.text)
+        self.assertIn('retention-days: 7', self.text)
         self.assertIn('"Fresh100 aynı-kohort artifact kurtarma"', self.score)
         self.assertIn('if [ "$TRIGGER_ATTEMPT" != "1" ]; then', self.score)
 

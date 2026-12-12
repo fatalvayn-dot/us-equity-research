@@ -103,7 +103,7 @@ jobs:
             --output data/recovery/archived-score
 
       - name: Generate derived archive score only
-        run: python -m scripts.public_research_projection score --input data/recovery/archived-score/report.json.gz --out public-research.json
+        run: python -m scripts.public_research_projection score --input data/recovery/archived-score/report/report.json.gz --out public-research.json
       - name: Publish derived archive score only
         uses: actions/upload-artifact@v4
         with:

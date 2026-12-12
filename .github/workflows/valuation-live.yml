@@ -91,9 +91,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: valuation-cohort-rebuild-proof
-          path: data/valuation-proof
+          path: |
+            data/valuation-proof/verified.json
+            data/valuation-proof/rebuild.json
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
 
   collect:
     if: >-
