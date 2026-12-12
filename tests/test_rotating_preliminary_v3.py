@@ -69,5 +69,41 @@ class ModelTests(unittest.TestCase):
         self.assertGreaterEqual(m.SEC_INTERVAL,0.1)
         self.assertLessEqual(m.RUNTIME_SECONDS,3600)
 
+class ReportTests(unittest.TestCase):
+    def test_report_guard_rejects_extra_top_level_and_derived_count_mismatch(self):
+        r=m.public_row("ABC",None,["sec_unavailable"])
+        obj=m.make_report([r],1,"2026-12-11",False,10)
+        m.validate_report(obj,{"ABC"})
+        for extra in ({"provider_response":{}},{"volume":123456},
+                      {"coverage_pct":99},{"scored":1},{"runtime_seconds":4000},
+                      {"benchmark_session_verified":"123.45"}):
+            with self.assertRaises(ValueError):
+                m.validate_report({**obj,**extra},{"ABC"})
+
+    def test_publication_paths_are_exact(self):
+        from pathlib import Path
+        y=Path(".github/workflows/rotating-preliminary-v3.yml").read_text()
+        self.assertIn("workflow_dispatch:",y)
+        self.assertNotIn("schedule:",y)
+        self.assertIn("timeout-minutes: 60",y)
+        self.assertEqual(y.count("retention-days: 7"),2)
+        self.assertIn("path: ${{ runner.temp }}/rotating-v3/results.json",y)
+        self.assertIn("path: ${{ runner.temp }}/rotating-v3/state.json",y)
+        self.assertNotIn("contents: write",y)
+        self.assertNotIn("GITHUB_STEP_SUMMARY",y)
+
+    def test_sec_budget_never_attempts_after_limit(self):
+        from time import monotonic
+        from unittest.mock import Mock
+        sec=m.SecBudget(None,monotonic()+100)
+        sec.stop=None
+        sec.count=m.MAX_SEC_GET
+        request=Mock()
+        sec.transports={"application/json":request}
+        result,reason=sec.get("https://data.sec.gov/example")
+        self.assertIsNone(result)
+        self.assertEqual(reason,"sec_budget")
+        request.get.assert_not_called()
+
 if __name__=="__main__":
     unittest.main()
