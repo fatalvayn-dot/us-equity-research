@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   live_cohort:
-    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -219,45 +219,14 @@ jobs:
             --output data/fresh100/score-handoff \
             --run-id "$GITHUB_RUN_ID"
 
-      - name: Ayni kohort finansal skor durumunu yayinla
-        if: steps.financial.outcome == 'success' && steps.valuation.outcome == 'success'
+      - name: Generate derived public score only
+        if: steps.score.outcome == 'success'
+        run: python -m scripts.public_research_projection score --input data/fresh100/scoring/report.json.gz --out public-research.json
+      - name: Publish derived score only
+        if: steps.score.outcome == 'success' && success()
         uses: actions/upload-artifact@v4
         with:
-          name: live-acceptance-state
-          path: data/fresh100/score-handoff/financial
+          name: fresh100-derived-research
+          path: public-research.json
           if-no-files-found: error
-          retention-days: 90
-
-      - name: Ayni kohort finansal kaynak kanitini yayinla
-        if: steps.financial.outcome == 'success' && steps.valuation.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: live-acceptance-evidence
-          path: data/fresh100/score-handoff/financial-evidence
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Ayni kohort degerleme skor durumunu yayinla
-        if: steps.financial.outcome == 'success' && steps.valuation.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: valuation-source-state
-          path: data/fresh100/score-handoff/valuation
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Finansal SEC fiyat ve puanlama kanitlarini sakla
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: fresh100-first-live-financial-valuation-evidence
-          path: |
-            data/fresh100/financial-evidence
-            data/fresh100/financial-sources
-            data/fresh100/valuation/report.json
-            data/fresh100/valuation/source-bundle
-            data/fresh100/score-plans
-            data/fresh100/scoring
-            data/fresh100/scoring/companies.csv
-          retention-days: 90
-          if-no-files-found: warn
+          retention-days: 7

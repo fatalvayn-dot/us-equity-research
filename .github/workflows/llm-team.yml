@@ -22,7 +22,7 @@ jobs:
           PYTHONPATH: .:src
         run: python -m unittest tests.test_llm_team -v
   llm-execution:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    if: vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true' && vars.STOOQ_AUTOMATED_ACCESS_AUTHORIZED == 'true' && github.event_name != 'pull_request' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     needs: agent-contract
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -46,11 +46,6 @@ jobs:
           RADAR_FREE_LLM_ENABLED: ${{ vars.RADAR_FREE_LLM_ENABLED }}
         run: |
           python scripts/unified_aapl_llm.py --input radar-input/aapl.json --out llm-team-report.json
-      - name: Upload non-sensitive manager report
+      - name: Report publication hold
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: llm-manager-report
-          path: llm-team-report.json
-          if-no-files-found: ignore
-          retention-days: 7
+        run: echo 'Raw evidence retained only on the ephemeral runner; no public artifact.' >> "$GITHUB_STEP_SUMMARY"

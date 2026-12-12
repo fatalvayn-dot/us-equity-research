@@ -41,7 +41,7 @@ jobs:
   collect:
     # Archived original cohort only. Disallow production/manual/scheduled
     # resume until a new zero-state checkpoint migration is reviewed.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.YAHOO_AUTOMATED_ACCESS_AUTHORIZED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

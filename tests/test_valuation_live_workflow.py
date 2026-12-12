@@ -126,7 +126,8 @@ class ValuationLiveWorkflowTests(unittest.TestCase):
 
     def test_derived_blocker_audit_cannot_block_production_handoff(self):
         self.assertNotIn("audit_valuation_blockers.py", self.text)
-        self.assertIn("!data/valuation-current/blocker-audit.json", self.text)
+        self.assertNotIn("path: data/valuation-current", self.text)
+        self.assertIn("path: public-research.json", self.text)
         self.assertIn("if: success() && steps.verify_resume.outputs.collect == 'true'", self.text)
 
     def test_provenance_secrecy_and_no_score_bypass(self):
@@ -135,7 +136,8 @@ class ValuationLiveWorkflowTests(unittest.TestCase):
         self.assertIn("contents: read", self.text)
         self.assertIn("actions: read", self.text)
         self.assertIn("--state-dir data/valuation-current", self.text)
-        self.assertIn("retention-days: 90", self.text)
+        self.assertIn("retention-days: 7", self.text)
+        self.assertNotIn("retention-days: 90", self.text)
         self.assertNotIn("score-report", self.text)
         self.assertNotIn("git push", self.text)
         self.assertNotIn("mvp_accepted: true", self.text)
