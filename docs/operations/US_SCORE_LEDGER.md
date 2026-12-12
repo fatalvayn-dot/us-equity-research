@@ -1,0 +1,9 @@
+# Kalıcı ön puan defteri (Faz R)
+
+`us-score-ledger` bağımsız, boş kökten oluşturulan dal. Başarılı `rotating-preliminary-v3` koşuları 12.12.2026'dan itibaren GitHub Actions run ID ile taranır. Kaynak workflow, main dalı, başarı durumu, ZIP artifact kimliği ve SHA-256 doğrulanır. Ham sağlayıcı verisi alınmaz. 134 satırın sembol/CIK eşleşmesi sabit evrene karşı doğrulanır. Kaynak koşu başarısızsa puan çıktısı uydurulmaz.
+
+Her başarılı koşu ayrı, yalnız eklenen dosyada saklanır. Her şirket satırı koşu başlangıç UTC zamanı, seans, CIK/sembol, ön puan (yoksa null), güven, kapsam, bileşen sayısı, bekleme nedenleri, model, önceki hash ve kendi hash'ini içerir. Hash kanonik JSON üzerinden koşu metadata ve sıra numarasına da bağlanır. Aynı run ID yeniden çalıştırılsa bile ikinci kez yazılmaz. İlk kabul edilen başarılı deneme korunur. Dosya sırası, tekrar, tüm zincir ve sabit şema her yazmadan önce ve sonra doğrulanır. Tek normal git push; force push yok; uzak ref değişirse durulur. Ham fiyat, hedef fiyat, hacim, piyasa değeri, sağlayıcı cevabı ve serbest hata metni yayımlanmaz.
+
+Workflow tamamlanmasıyla otomatik tetiklenir; ayrıca 07:43 TSİ günlük uzlaştırma ve manuel tetikleyici vardır. Eski mevcut başarılı koşular da artifact süresi dolmadan aktarılır. Bir artifact eksik/süresi dolmuşsa ilgili run ID raporlanır, diğer doğrulanmış koşular korunur, koşu başarısız işaretlenir. İlk canlı yazma ve tekrar no-op kabulü ayrıca doğrulanmalıdır. Bu defter puan geçmişidir, yatırım onayı değildir. Kaynak rotation state saklama süresi değişmez.
+
+Yazıcı yalnız kendi workflow kimliği, main ref ve bağımsız dal için çalışır. Bu uygulama sınırıdır; depo yöneticisi veya diğer geniş contents:write yetkili aktörleri GitHub ACL düzeyinde engellemez. Hash zinciri geçmiş değişikliğini tespit eder; son kuyruğun silinmesi GitHub kaynak koşu sayımıyla denetlenir, bütün geçmişin yetkili biri tarafından yeniden hash'lenmesine karşı bağımsız imza değildir.
