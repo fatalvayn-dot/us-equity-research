@@ -118,9 +118,9 @@ def active_weakness(html,form):
         if re.search(r"(?<!not )(?<!not yet )\b(?:has|have|were|was)\s+(?:been\s+)?fully\s+remediated\b",section):
             continue
         for sentence in re.split(r"(?<=[.!?])\s+",section):
-            if not re.search(r"\bmaterial weaknesses?\b",sentence):continue
-            if re.search(r"\b(?:no|any|potential|possible|future)\s+material weaknesses?\b|\b(?:may|might|could)\s+identify\b",sentence):continue
-            weak=r"\bmaterial weaknesses?\b"
+            if not re.search(r"\bmaterial weakness(?:es)?\b",sentence):continue
+            if re.search(r"\b(?:no|any|potential|possible|future)\s+material weakness(?:es)?\b|\b(?:may|might|could)\s+identify\b",sentence):continue
+            weak=r"\bmaterial weakness(?:es)?\b"
             ineffective=r"\b(?:not effective|ineffective)\b"
             if (re.search(ineffective+r".{0,1000}\b(?:due to|as a result of|because of)\b.{0,180}"+weak,sentence)
                 or re.search(r"\b(?:due to|as a result of|because of)\b.{0,120}"+weak+r".{0,1000}"+ineffective,sentence)
