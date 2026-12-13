@@ -29,6 +29,7 @@ class ReportTests(unittest.TestCase):
     def test_actual_item_not_toc_or_risk_factor(self):
         html="<p>Item 4. Controls and Procedures</p><p>Part II. Other Information</p><p>Item 4. Controls and Procedures</p><p>Our disclosure controls were not effective due to the material weaknesses in our internal control over financial reporting.</p><p>Part II. Other Information</p>"
         self.assertTrue(m.active_weakness(html,"10-Q"))
+        self.assertTrue(m.active_weakness("<p>Item 4. Controls and Procedures</p><p>Our controls were ineffective due to a material weakness.</p><p>Part II. Other Information</p>","10-Q"))
         self.assertFalse(m.active_weakness("<p>Item 4. Controls and Procedures</p><p>No material weaknesses were identified.</p><p>Part II. Other Information</p><p>We might identify material weaknesses and controls may be ineffective.</p>","10-Q"))
         self.assertFalse(m.active_weakness("<p>Item 9A. Controls and Procedures</p><p>Previously identified material weaknesses have been fully remediated. Controls were not effective last year.</p><p>Item 9B. Other Information</p>","10-K"))
         self.assertFalse(m.active_weakness("<p>Item 4. Controls and Procedures</p><p>We may identify material weaknesses in future.</p><p>Part II. Other Information</p>","10-Q"))
