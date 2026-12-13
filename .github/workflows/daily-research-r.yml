@@ -1,0 +1,43 @@
+name: Phase R daily derived research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '50 4 * * 1-5'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phase-r-daily-report
+  cancel-in-progress: false
+jobs:
+  report:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '50 4 * * 1-5'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: us-score-ledger
+          path: _score_ledger
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline selection and publication guard
+        env:
+          PYTHONPATH: src:.
+        run: python -m unittest discover -s tests -p test_daily_research_r.py
+      - name: Render derived Turkish research report
+        env:
+          PYTHONPATH: src:.
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m scripts.daily_research_r
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-r-daily-research
+          path: ${{ runner.temp }}/daily-research-r.md
+          retention-days: 7
+          if-no-files-found: error
