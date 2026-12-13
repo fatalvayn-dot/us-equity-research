@@ -1,0 +1,45 @@
+name: Phase R SEC participation measurement
+on:
+  workflow_dispatch:
+  push:
+    branches: [radar/phase-r-participation-measure]
+    paths:
+      - '.github/workflows/phase-r-participation-measure.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phase-r-participation-measure
+  cancel-in-progress: false
+jobs:
+  measure:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/radar/phase-r-participation-measure'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: us-score-ledger
+          path: _score_ledger
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline evidence tests
+        env:
+          PYTHONPATH: src:.
+        run: python -m unittest discover -s tests -p test_participation_measure_r.py
+      - name: SEC-only bounded measurement
+        env:
+          PYTHONPATH: src:.
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m scripts.participation_measure_r
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-r-participation-measure
+          path: ${{ runner.temp }}/participation-r.json
+          retention-days: 7
+          if-no-files-found: error
