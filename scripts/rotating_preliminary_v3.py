@@ -27,7 +27,7 @@ from equity_research.forward_universe import load as load_universe
 from scripts.forward_score_input import load_score_input
 from scripts.us_forward_volume_probe import SCORES, UNIVERSE, V1_SCORE_SHA, V1_UNIVERSE_SHA
 from scripts.us_market_data_probe import completed_session
-from scripts.forward_alpaca import fetch as alpaca_fetch, validate_page, SYMBOL
+from scripts.forward_alpaca import fetch as alpaca_fetch, validate_page, SYMBOL, InvalidResponse
 
 REPO = "fatalvayn-dot/us-equity-research"
 WORKFLOW = "rotating-preliminary-v3.yml"
@@ -60,8 +60,10 @@ def validate_state(state,members,today):
     if not isinstance(state,dict) or not set(state)<=set(members):
         raise ValueError("invalid state identities")
     for cik,row in state.items():
-        if not re.fullmatch(r"[0-9]{10}",cik) or not isinstance(row,dict) or set(row)!={"attempt_date","score_date"}:
+        if not re.fullmatch(r"[0-9]{10}",cik) or not isinstance(row,dict) or set(row) not in ({"attempt_date","score_date"},{"attempt_date","score_date","market_retry"}):
             raise ValueError("invalid state schema")
+        if "market_retry" in row and type(row["market_retry"]) is not bool:
+            raise ValueError("retry flag type")
         a=day(row["attempt_date"])
         if a>today or (row["score_date"] is not None and day(row["score_date"])>a):
             raise ValueError("invalid state chronology")
@@ -70,7 +72,10 @@ def validate_state(state,members,today):
 def select(members,state,limit=BATCH_SIZE):
     # Never attempted first, then oldest attempt. A failed score is retried on
     # the next rotation, rather than permanently starving untouched issuers.
-    return sorted(members,key=lambda cik:(state.get(cik,{}).get("attempt_date",""),cik))[:limit]
+    ordered=sorted(members,key=lambda cik:(state.get(cik,{}).get("attempt_date",""),cik))
+    priority=[c for c in ordered if state.get(c,{}).get("market_retry")][:min(34,limit//4+1)]
+    seen=set(priority)
+    return (priority+[c for c in ordered if c not in seen])[:limit]
 
 def percent(value):
     return type(value) in (int,float) and math.isfinite(value) and 0<=value<=100
@@ -143,7 +148,25 @@ def restore_state(members,today):
         path=Path(temp)/"state.json"
         if not path.is_file() or path.stat().st_size>150000:
             raise ValueError("prior state missing")
-        return validate_state(json.loads(path.read_bytes()),members,today)
+        state=validate_state(json.loads(path.read_bytes()),members,today)
+        if state and not any("market_retry" in row for row in state.values()):
+            subprocess.run(["gh","run","download",str(run),"--repo",REPO,
+                            "--name","rotating-preliminary-v3-derived","--dir",temp],
+                           stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=60)
+            report_path=Path(temp)/"results.json"
+            if not report_path.is_file() or report_path.stat().st_size>2_000_000:
+                raise ValueError("legacy report missing")
+            report=json.loads(report_path.read_bytes())
+            by_symbol={s:c for c,s in members.items()}
+            symbols={r["symbol"] for r in report["rows"]}
+            if not symbols<=set(by_symbol) or len(symbols)!=BATCH_SIZE:
+                raise ValueError("legacy report identities")
+            validate_report(report,symbols)
+            for row in report["rows"]:
+                cik=by_symbol[row["symbol"]]
+                if cik not in state:raise ValueError("legacy state binding")
+                state[cik]["market_retry"]=bool(set(row["reasons"])&MARKET_RETRY_REASONS)
+        return validate_state(state,members,today)
 
 class SecBudget:
     def __init__(self,ua,deadline):
@@ -276,6 +299,94 @@ def market_pages(symbols,session,adjustment,credentials,deadline):
                     break
     return output,errors
 
+# Rotation-only recovery. Keep market_pages unchanged for learning-v2.
+MARKET_RETRY_REASONS=frozenset({"market_unavailable","market_short_history","market_reference_missing","market_missing_credentials"})
+RECEIPT_CODES=frozenset({"ok","invalid_bar","invalid_volume","invalid_page","page_limit","transport",
+                          "budget","http_error","auth_or_rate_limit","missing_credentials"})
+RECEIPT_FIELDS={"adjustment","batch_index","symbols","split_depth","page_index","http_status","error_code"}
+
+def validate_market_receipts(receipts):
+    if not isinstance(receipts,list) or len(receipts)>180:
+        raise ValueError("receipt count")
+    for r in receipts:
+        if (not isinstance(r,dict) or set(r)!=RECEIPT_FIELDS or r["adjustment"] not in ("raw","all","split")
+                or type(r["batch_index"]) is not int or not 1<=r["batch_index"]<=6
+                or type(r["split_depth"]) is not int or not 0<=r["split_depth"]<=5
+                or type(r["page_index"]) is not int or not 1<=r["page_index"]<=4
+                or (r["http_status"] is not None and (type(r["http_status"]) is not int or not 100<=r["http_status"]<=599))
+                or r["error_code"] not in RECEIPT_CODES
+                or not isinstance(r["symbols"],list) or not 1<=len(r["symbols"])<=25
+                or len(set(r["symbols"]))!=len(r["symbols"])
+                or any(not isinstance(x,str) or not SYMBOL.fullmatch(x) for x in r["symbols"])):
+            raise ValueError("receipt schema")
+
+def rotation_market_pages(symbols,session,adjustment,credentials,deadline,request=None):
+    request=request or alpaca_fetch
+    key,secret=credentials
+    if not key or not secret:
+        return {},dict.fromkeys(symbols,"market_missing_credentials"),[]
+    headers={"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret,"Accept":"application/json"}
+    start=session-timedelta(days=365)
+    output,errors,receipts={},{},[]
+    attempts=0;blocked=False
+    def receipt(batch,index,depth,page,status,code):
+        receipts.append({"adjustment":adjustment,"batch_index":index,"symbols":list(batch),
+                         "split_depth":depth,"page_index":page,"http_status":status,"error_code":code})
+    def scan(batch,index,depth=0):
+        nonlocal attempts,blocked
+        if blocked:
+            errors.update(dict.fromkeys(batch,"market_unavailable"));return
+        if attempts>=60 or monotonic()+21>=deadline:
+            errors.update(dict.fromkeys(batch,"runtime_budget"));return
+        staged={s:{} for s in batch};volume={s:{} for s in batch};seen=set()
+        query={"symbols":",".join(batch),"timeframe":"1Day","feed":"sip","adjustment":adjustment,
+               "start":datetime.combine(start,time.min,NY).isoformat(),
+               "end":datetime.combine(session,time(23,59,59),NY).isoformat(),
+               "limit":10000,"sort":"asc","asof":session.isoformat(),"currency":"USD"}
+        for page_index in range(1,5):
+            if attempts>=60 or monotonic()+21>=deadline:
+                errors.update(dict.fromkeys(batch,"runtime_budget"));return
+            attempts+=1;status=None;code="transport"
+            try:
+                payload=request(query,headers,min(20,deadline-monotonic()))
+                status=200;code="invalid_page"
+                page,token=validate_page(payload,batch,staged,seen,start,session)
+                for symbol,series in (payload.get("bars") or {}).items():
+                    for bar in series:
+                        code="invalid_volume"
+                        v=bar["v"]
+                        if type(v) is not int or not 0<=v<=10**20:raise ValueError("volume")
+                        d=utc(bar["t"]).astimezone(NY).date().isoformat()
+                        volume[symbol][d]=v
+                for symbol,series in page.items():staged[symbol].update(series)
+                if token is None:
+                    complete={s:{d:(Decimal(str(p)),volume[s][d]) for d,p in staged[s].items()} for s in batch}
+                    receipt(batch,index,depth,page_index,200,"ok")
+                    output.update(complete);sleep(0.6);return
+                if page_index==4:
+                    code="page_limit";raise ValueError("page limit")
+                receipt(batch,index,depth,page_index,200,"ok")
+                seen.add(token);query["page_token"]=token;sleep(0.6);continue
+            except HTTPError as error:
+                status=error.code;error.close()
+                blocked=status in (401,403,429)
+                code="auth_or_rate_limit" if blocked else "http_error"
+            except InvalidResponse:
+                code="invalid_bar" if code=="invalid_page" else code
+            except (URLError,OSError,ValueError,TypeError,KeyError,ArithmeticError,AttributeError):
+                pass
+            receipt(batch,index,depth,page_index,status,code);sleep(0.6)
+            if not blocked and len(batch)>1 and depth<5 and attempts<60 and monotonic()+21<deadline:
+                mid=len(batch)//2
+                scan(batch[:mid],index,depth+1);scan(batch[mid:],index,depth+1)
+            else:
+                errors.update(dict.fromkeys(batch,"runtime_budget" if attempts>=60 or monotonic()+21>=deadline else "market_unavailable"))
+            return
+    for i in range(0,len(symbols),25):
+        scan(symbols[i:i+25],i//25+1)
+    validate_market_receipts(receipts)
+    return output,errors,receipts
+
 def market_history(raw,adjusted,reference,session):
     target=session.isoformat()
     if target not in reference or len(reference)<201 or target!=max(reference):
@@ -333,9 +444,12 @@ def run(now,deadline):
     session,_=completed_session(now-timedelta(minutes=16))
     credentials=(os.getenv("ALPACA_API_KEY_ID"),os.getenv("ALPACA_API_SECRET_KEY"))
     market_deadline=min(deadline-60,monotonic()+480)
-    raw,raw_errors=market_pages(symbols,session,"raw",credentials,market_deadline)
-    adj,adj_errors=market_pages(symbols,session,"all",credentials,market_deadline)
-    split,split_errors=market_pages(symbols,session,"split",credentials,market_deadline)
+    raw,raw_errors,raw_receipts=rotation_market_pages(symbols,session,"raw",credentials,market_deadline)
+    adj,adj_errors,adj_receipts=rotation_market_pages(symbols,session,"all",credentials,market_deadline)
+    split,split_errors,split_receipts=rotation_market_pages(symbols,session,"split",credentials,market_deadline)
+    receipts=raw_receipts+adj_receipts+split_receipts
+    validate_market_receipts(receipts)
+    print(json.dumps({"rotation_market_receipts":receipts},sort_keys=True,allow_nan=False))
     reference=raw.get("SPY",{})
     ref_valid=bool(reference) and set(reference)==set(adj.get("SPY",{})) and session.isoformat()==max(reference)
     if not ref_valid:reference={}
@@ -374,7 +488,8 @@ def run(now,deadline):
         rows.append(row)
         prior=state.get(cik,{}).get("score_date")
         state[cik]={"attempt_date":now.date().isoformat(),
-                    "score_date":now.date().isoformat() if row["score"] is not None else prior}
+                    "score_date":now.date().isoformat() if row["score"] is not None else prior,
+                     "market_retry":bool(set(row["reasons"])&MARKET_RETRY_REASONS or any(symbol in e for e in (raw_errors,adj_errors,split_errors)))}
     validate_state(state,members,now.date())
     for row in rows:validate_row(row,set(symbols)-{"SPY"})
     if len(rows)!=len(batch) or {r["symbol"] for r in rows}!={members[c] for c in batch}:
