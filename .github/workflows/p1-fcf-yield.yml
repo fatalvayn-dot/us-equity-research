@@ -1,0 +1,41 @@
+name: P1 FCF yield report measurement
+on:
+  workflow_dispatch:
+  push:
+    branches: [radar/p1-fcf-percentile]
+    paths: ['.github/workflows/p1-fcf-yield.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/radar/p1-fcf-percentile'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: us-score-ledger
+          path: _score_ledger
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline checks and measurement
+        env:
+          PYTHONPATH: src:.
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python -m unittest discover -s tests -p test_fcf_percentile.py
+          python -m scripts.research_distance
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p1-fcf-yield
+          path: ${{ runner.temp }}/n2-research-distance.md
+          retention-days: 7
+          if-no-files-found: error
