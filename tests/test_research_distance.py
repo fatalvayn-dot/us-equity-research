@@ -16,7 +16,7 @@ class DistanceTests(unittest.TestCase):
         self.assertTrue(m.excluded_sic("6798"))
         self.assertFalse(m.excluded_sic("7372"))
     def test_guard(self):
-        result=m.result("ABC",date(2026,12,11),3,None,{"low_pct":-20.0,"base_pct":0.0,"high_pct":33.33})
+        result=m.result("ABC",date(2026,12,11),3,None,{"low_pct":-20.0,"base_pct":0.0,"high_pct":33.33,"fcf_yield_pct":8.0})
         m.validate_result(result)
         for k in ("price","target_price","fair_value","volume","market_cap","provider_response"):
             with self.assertRaises(ValueError):m.validate_result({**result,k:1})
