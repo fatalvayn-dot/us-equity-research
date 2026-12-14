@@ -29,4 +29,16 @@ class EstimatedTests(unittest.TestCase):
         out=m.redact_fact(row)
         self.assertNotIn("value",out)
         with self.assertRaises(ValueError):m.validate_receipt({**out,"value":"100"},"0000000001")
+    def test_historical_exclusion_identity(self):
+        from unittest.mock import patch
+        ids=[str(i).zfill(10) for i in range(1,213)]
+        members={c:"X"+str(i) for i,c in enumerate(ids)}
+        excluded=ids[-1];sym=members.pop(excluded)
+        prior={c:{"symbol":members.get(c,sym)} for c in ids}
+        with patch.object(m,"BASE_TOP",()),patch.object(m.p,"registry",return_value={excluded:{"symbol":sym}}):
+            out=m.infos_for({"candidates":[]},members,prior)
+            self.assertEqual(len(out),212)
+            with self.assertRaises(ValueError):m.infos_for({"candidates":[{"issuer_id":excluded,"symbol":sym}]},members,prior)
+        with patch.object(m,"BASE_TOP",()),patch.object(m.p,"registry",return_value={}):
+            with self.assertRaises(ValueError):m.infos_for({"candidates":[]},members,prior)
 if __name__=="__main__":unittest.main()
