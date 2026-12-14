@@ -15,7 +15,9 @@ REASONS={"ok":"uygulanabilir","sector_excluded":"finans/sigorta SIC 60–67",
          "market_unavailable":"Alpaca kapanışı doğrulanamadı","sec_unavailable":"SEC kaynağı erişilemedi",
          "calculation_invalid":"hesap doğrulanamadı"}
 FIELDS={"symbol","model","session","annual_count","reason","percentages"}
-PCTS={"low_pct","base_pct","high_pct"}
+PCTS={"low_pct","base_pct","high_pct","fcf_yield_pct"}
+WARNING="hedef veya beklenen getiri DEĞİLDİR"
+MODEL_NOTE="Araştırma varsayımı v1, kalibre edilmemiş: büyüme dikkate alınmıyor; döngüsel şirketlerde medyan FCF yanıltıcı olabilir. Sıralama ve AL karar girdisi değildir."
 
 def excluded_sic(sic):
     return isinstance(sic,str) and bool(re.fullmatch(r"[0-9]{4}",sic)) and 60<=int(sic[:2])<=67
@@ -52,6 +54,30 @@ def calculate(fcf,shares,observed):
         return {k:float(((normalized/(shares*observed*y)-1)*100).quantize(Decimal(".01")))
                 for k,y in (("low_pct",Decimal(".10")),("base_pct",Decimal(".08")),("high_pct",Decimal(".06")))}
 
+def calculate_indicators(fcf,shares,observed):
+    p=calculate(fcf,shares,observed)
+    with localcontext() as ctx:
+        ctx.prec=60
+        y=median([Decimal(v) for v in fcf])/(Decimal(shares)*Decimal(observed))*100
+        p["fcf_yield_pct"]=float(y.quantize(Decimal(".000001")))
+    return p
+
+def daily_cohort(data,now):
+    # Current UTC scoring day only; a missed day does not relabel stale rows.
+    today=now.astimezone(timezone.utc).date().isoformat()
+    rows=[r for r in data.values() if r["score"] is not None and r["run_started_at"][:10]==today]
+    return today,sorted(rows,key=lambda r:r["symbol"])
+
+def percentiles(rows,members):
+    valid=[r for r in rows if r["symbol"] in members and r["reason"]=="ok"]
+    for r in valid:validate_result(r)
+    if len({r["symbol"] for r in valid})!=len(valid):raise ValueError("duplicate cohort")
+    if not valid:return {}
+    values=[r["percentages"]["fcf_yield_pct"] for r in valid]
+    return {r["symbol"]:round(100*(sum(v<r["percentages"]["fcf_yield_pct"] for v in values)
+                             +.5*sum(v==r["percentages"]["fcf_yield_pct"] for v in values))/len(values),2)
+            for r in valid}
+
 def result(symbol,session,n,reason,percentages=None):
     row={"symbol":symbol,"model":MODEL,"session":session.isoformat(),"annual_count":n,
          "reason":reason or "ok","percentages":percentages}
@@ -68,20 +94,29 @@ def validate_result(row):
         return
     if row["annual_count"]<3 or not isinstance(p,dict) or set(p)!=PCTS or any(type(v) not in (int,float) or not math.isfinite(v) or not -100<=v<=100000000 for v in p.values()):
         raise ValueError("percent schema")
-    if not p["low_pct"]<=p["base_pct"]<=p["high_pct"]:raise ValueError("sensitivity ordering")
+    if not 0<=p["fcf_yield_pct"]<=100000000 or not p["low_pct"]<=p["base_pct"]<=p["high_pct"]:raise ValueError("sensitivity ordering")
+    for key,rate in (("low_pct",.10),("base_pct",.08),("high_pct",.06)):
+        if abs(p[key]-(p["fcf_yield_pct"]/rate-100))>.011:raise ValueError("inconsistent derived ratios")
 
 def evaluate_candidates(candidates,now):
     session,_=r.completed_session(now-timedelta(minutes=16))
     if not candidates:return []
-    deadline=monotonic()+900
-    symbols=sorted({x["symbol"] for x in candidates}|{"SPY"})
-    if len(symbols)>21:raise ValueError("top20 only")
+    deadline=monotonic()+2100
+    symbols=sorted({x["symbol"] for x in candidates})
+    if len(symbols)!=len(candidates) or len(symbols)>666:raise ValueError("cohort census")
     credentials=(os.getenv("ALPACA_API_KEY_ID"),os.getenv("ALPACA_API_SECRET_KEY"))
-    market_deadline=min(deadline-60,monotonic()+240)
-    raw,_,_=r.rotation_market_pages(symbols,session,"raw",credentials,market_deadline)
-    split,_,_=r.rotation_market_pages(symbols,session,"split",credentials,market_deadline)
-    ref=raw.get("SPY",{})
-    if not ref or session.isoformat()!=max(ref) or set(ref)!=set(split.get("SPY",{})):ref={}
+    market_deadline=min(deadline-60,monotonic()+480)
+    raw={};split={};references={}
+    for i in range(0,len(symbols),134):
+        group=symbols[i:i+134];query=sorted(set(group)|{"SPY"})
+        a,_,_=r.rotation_market_pages(query,session,"raw",credentials,market_deadline)
+        b,_,_=r.rotation_market_pages(query,session,"split",credentials,market_deadline)
+        ref=a.get("SPY",{})
+        if not ref or session.isoformat()!=max(ref) or set(ref)!=set(b.get("SPY",{})):ref={}
+        for sym in group:
+            references[sym]=ref
+            if sym in a:raw[sym]=a[sym]
+            if sym in b:split[sym]=b[sym]
     sec=r.SecBudget(os.getenv("SEC_USER_AGENT"),deadline)
     rows=[]
     for x in candidates:
@@ -103,11 +138,16 @@ def evaluate_candidates(candidates,now):
             if n<3:rows.append(fail("annual_insufficient"));continue
             if median(values)<=0:rows.append(fail("nonpositive_fcf"));continue
             target=session.isoformat()
+            ref=references.get(symbol,{})
             if not ref or target not in raw.get(symbol,{}) or target not in split.get(symbol,{}):
                 rows.append(fail("market_unavailable"));continue
-            val,_=r.valuation_operand(sec,response,cik,symbol,session,raw.get(symbol,{}),split.get(symbol,{}),ref)
+            class CachedMetadata:
+                def get(self,url,accept="application/json"):
+                    if url==r.submissions_url(cik) and accept=="application/json":return metadata,None
+                    return sec.get(url,accept)
+            val,_=r.valuation_operand(CachedMetadata(),response,cik,symbol,session,raw.get(symbol,{}),split.get(symbol,{}),ref)
             if not val:rows.append(fail("shares_unverified"));continue
-            p=calculate(values,val["disclosed_shares"]["value"],val["price"]["value"])
+            p=calculate_indicators(values,val["disclosed_shares"]["value"],val["price"]["value"])
             rows.append(result(symbol,session,n,None,p))
         except Exception:
             rows.append(fail("calculation_invalid"))
@@ -115,42 +155,65 @@ def evaluate_candidates(candidates,now):
     for row in rows:validate_result(row)
     return rows
 
-def render(rows):
-    from collections import Counter
+def render(rows,ranks=None,*,cohort_day=None,cohort_count=0,applicable_count=0):
+    ranks={} if ranks is None else ranks
+    if type(cohort_count) is not int or type(applicable_count) is not int or not 0<=applicable_count<=cohort_count<=666:
+        raise ValueError("cohort counts")
+    if cohort_day is not None and date.fromisoformat(cohort_day).isoformat()!=cohort_day:raise ValueError("cohort day")
+    if any(not isinstance(k,str) or not r.SYMBOL.fullmatch(k) or type(v) not in (float,int) or not math.isfinite(v) or not 0<=v<=100 for k,v in ranks.items()):
+        raise ValueError("percentile schema")
+    if len(ranks)!=applicable_count:raise ValueError("percentile census")
     seen=set()
-    lines=["","## Hedefe uzaklık — araştırma varsayımı v1, kalibre edilmemiş",
-           "Yalnız araştırma duyarlılığı. Son 3–5 ardışık yıllık FCF medyanı, SEC doğrulanmış pay adedi ve Alpaca kapanışı kullanılır.",
-           "Uzaklık = (araştırma varsayımı / gözlenen kapanış − 1) × 100; düşük/baz/yüksek senaryolar gerekli getiri %10/%8/%6.",
-           "Kalibre edilmemiştir; AL için tek başına yeterli değildir, sıralama ve karar girdisi değildir.","",
-           "| Şirket | Seans | Yıl | Düşük | Baz | Yüksek | Durum |","|---|---|---:|---:|---:|---:|---|"]
+    lines=["","## Normalize FCF getirisi ve Büyümesiz tutucu alt sınır farkı (%)",MODEL_NOTE,
+           f"UTC puanlama günü: {cohort_day or 'yok'}; puanlı şirket: {cohort_count}; uygulanabilir karşılaştırma: {applicable_count}.",
+           "Yüzdelik dilim: yalnız bu gün puanlanan ve modeli uygulanabilir şirketler; eşitliklerde orta sıra, yüksek getiri yüksek dilim. Eski puanlı adayın dilimi hesaplanmaz.",
+           "Alt sınır farkı %10 gerekli getiri varsayımıdır; %8 ve %6 ikincil duyarlılık senaryolarıdır. Matematiksel garanti değildir.","",
+           "| Şirket | Seans | Yıl | Normalize FCF getirisi (%) | Yüzdelik dilim | Büyümesiz tutucu alt sınır farkı (%) (%10) | %8 senaryo farkı | %6 senaryo farkı | Durum | Uyarı |",
+           "|---|---|---:|---:|---:|---:|---:|---:|---|---|"]
     for row in rows:
         validate_result(row)
-        if row["symbol"] in seen:raise ValueError("duplicate distance")
-        seen.add(row["symbol"]);p=row["percentages"]
+        sym=row["symbol"]
+        if sym in seen:raise ValueError("duplicate distance")
+        seen.add(sym);p=row["percentages"]
         cells=[f"%{p[k]:+.2f}" for k in ("low_pct","base_pct","high_pct")] if p is not None else ["—"]*3
+        y=f"%{p['fcf_yield_pct']:.2f}" if p else "—"
+        rank=f"%{ranks[sym]:.2f}" if sym in ranks and p else "—"
         status=REASONS[row["reason"]] if p is not None else "model uygulanamaz: "+REASONS[row["reason"]]
-        lines.append("| "+" | ".join([row["symbol"],row["session"],str(row["annual_count"]),*cells,status])+" |")
-    lines.append(f"Uygulanabilir: {sum(x['reason']=='ok' for x in rows)}/{len(rows)}.")
+        lines.append("| "+" | ".join([sym,row["session"],str(row["annual_count"]),y,rank,*cells,status,WARNING])+" |")
+    lines.append(f"Adaylarda uygulanabilir: {sum(x['reason']=='ok' for x in rows)}/{len(rows)}.")
     return "\n".join(lines)+"\n"
+
+def evaluate_report(candidates,data,now):
+    cohort_day,cohort=daily_cohort(data,now)
+    ids={x["symbol"] for x in cohort}
+    # Evaluate the complete scored daily group; add stale leaders for yield only.
+    combined={x["symbol"]:x for x in cohort}
+    combined.update({x["symbol"]:x for x in candidates})
+    rows=evaluate_candidates(list(combined.values()),now)
+    by_symbol={x["symbol"]:x for x in rows}
+    ranks=percentiles(rows,ids)
+    selected=[by_symbol[x["symbol"]] for x in candidates]
+    return selected,ranks,cohort_day,len(cohort),len(ranks)
 
 def main():
     from scripts.score_ledger import read_batches
     from scripts.daily_research_r import latest,build,SecReader
     from collections import Counter
-    if os.getenv("GITHUB_REPOSITORY")!=r.REPO or os.getenv("GITHUB_REF") not in ("refs/heads/main","refs/heads/radar/n2-distance-report"):
+    if os.getenv("GITHUB_REPOSITORY")!=r.REPO or os.getenv("GITHUB_REF") not in ("refs/heads/main","refs/heads/radar/n2-distance-report","refs/heads/radar/p1-fcf-percentile"):
         return 1
     try:
         now=datetime.now(timezone.utc)
         batches=read_batches(Path("_score_ledger"),r.frozen_members(now))
         if not batches:raise ValueError("empty ledger")
         reader=SecReader(os.getenv("SEC_USER_AGENT"),now)
-        report=build(latest(batches),lambda row:reader.review(row["issuer_id"]),now)
-        rows=evaluate_candidates(report["candidates"],now)
-        md=render(rows)
+        data=latest(batches)
+        report=build(data,lambda row:reader.review(row["issuer_id"]),now)
+        rows,ranks,cohort_day,n,applicable=evaluate_report(report["candidates"],data,now)
+        md=render(rows,ranks,cohort_day=cohort_day,cohort_count=n,applicable_count=applicable)
         path=Path(os.environ["RUNNER_TEMP"])/"n2-research-distance.md"
         with path.open("x",encoding="utf-8") as f:f.write(md)
         print(json.dumps({"candidates":len(rows),"applicable":sum(x["reason"]=="ok" for x in rows),
-                          "reasons":dict(Counter(x["reason"] for x in rows))},ensure_ascii=False))
+                          "cohort_day":cohort_day,"cohort_count":n,"cohort_applicable":applicable,"reasons":dict(Counter(x["reason"] for x in rows))},ensure_ascii=False))
         return 0
     except Exception:
         print("N2: source or publication validation blocked");return 1
