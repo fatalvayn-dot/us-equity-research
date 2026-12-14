@@ -1,0 +1,17 @@
+name: P11 Read-only Calibration Audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require completed audit implementation
+        run: |
+          echo 'Audit implementation pending; no audit results produced.'
+          exit 1
