@@ -1,0 +1,41 @@
+name: P7 preliminary participation measurement
+on:
+  workflow_dispatch:
+  push:
+    branches: [radar/p7-preliminary-screen]
+    paths: ['.github/workflows/p7-preliminary-shariah.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/radar/p7-preliminary-screen'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: us-score-ledger
+          path: _score_ledger
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline checks and live evidence measurement
+        env:
+          PYTHONPATH: src:.
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python -m unittest discover -s tests -p test_preliminary_shariah.py
+          python -m scripts.preliminary_shariah
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p7-participation
+          path: ${{ runner.temp }}/p7-participation.json
+          retention-days: 7
+          if-no-files-found: error
