@@ -343,8 +343,10 @@ def render(rows,report):
 
 def infos_for(report,members,prior=None):
     out={}
+    exclusions=p.registry() if prior is not None else {}
     def add(cik,symbol,group):
-        if members.get(cik)!=symbol:raise ValueError("identity")
+        historical=group=="base212" and cik in exclusions and exclusions[cik]["symbol"]==symbol and cik not in members
+        if members.get(cik)!=symbol and not historical:raise ValueError("identity")
         v=out.setdefault(cik,{"symbol":symbol,"cohorts":[]})
         if group not in v["cohorts"]:v["cohorts"].append(group)
     if prior is not None:
@@ -356,15 +358,16 @@ def infos_for(report,members,prior=None):
 
 def main():
     if os.getenv("GITHUB_REPOSITORY")!=r.REPO or os.getenv("GITHUB_REF") not in ("refs/heads/main","refs/heads/radar/p9-estimated-screen"):return 1
+    stage="source"
     try:
         from scripts.daily_research_r import latest,build,SecReader
         now=datetime.now(timezone.utc);members=r.frozen_members(now);batches=read_batches(Path("_score_ledger"),members)
         prior=json.loads(old.PRIOR.read_bytes())["companies"];union=old.union_cohorts(prior,batches[0]["rows"])
         if len(union)!=201 or batches[0]["meta"]["run_id"]!=48973411032:raise ValueError("cohort")
         data=latest(batches);reader=SecReader(os.getenv("SEC_USER_AGENT"),now);report=build(data,lambda x:reader.review(x["issuer_id"]),now)
-        infos=infos_for(report,members,union)
-        rows,session,months,calls=evaluate(infos,now,True)
-        counts=publish(rows,session,months,calls,report,Path(os.environ["RUNNER_TEMP"])/"p9-participation.json")
+        stage="cohort";infos=infos_for(report,members,union)
+        stage="measurement";rows,session,months,calls=evaluate(infos,now,True)
+        stage="publication";counts=publish(rows,session,months,calls,report,Path(os.environ["RUNNER_TEMP"])/"p9-participation.json")
         print(json.dumps({"counts":counts,"observed_month_ends":months,"sec_get":calls,"review_count":len(review_list(rows,report))},ensure_ascii=False));return 0
-    except Exception:print("P9: evidence or publication validation blocked");return 1
+    except Exception:print("P9: "+stage+" validation blocked");return 1
 if __name__=="__main__":raise SystemExit(main())
