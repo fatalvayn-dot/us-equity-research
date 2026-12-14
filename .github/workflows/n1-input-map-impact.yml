@@ -1,0 +1,41 @@
+name: N1 input map impact
+on:
+  workflow_dispatch:
+  push:
+    branches: [radar/n1-input-map]
+    paths: ['.github/workflows/n1-input-map-impact.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/radar/n1-input-map'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: us-score-ledger
+          path: _score_ledger
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare primary and mapped inputs
+        env:
+          PYTHONPATH: src:.
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python -m unittest discover -s tests -p test_annual_input_map.py
+          python -m scripts.measure_input_map
+      - uses: actions/upload-artifact@v4
+        with:
+          name: n1-input-map-impact
+          path: ${{ runner.temp }}/n1-input-map-impact.json
+          retention-days: 7
+          if-no-files-found: error
