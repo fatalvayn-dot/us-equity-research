@@ -13,7 +13,7 @@ REASONS={"ok":"uygulanabilir","sector_excluded":"finans/sigorta SIC 60–67",
          "sic_unknown":"SEC SIC doğrulanamadı","annual_insufficient":"son 3 ardışık yıllık FCF verisi doğrulanamadı",
          "nonpositive_fcf":"normalize FCF pozitif değil","shares_unverified":"SEC pay adedi/sınıfı veya bölünme bazı doğrulanamadı",
          "market_unavailable":"Alpaca kapanışı doğrulanamadı","sec_unavailable":"SEC kaynağı erişilemedi",
-         "calculation_invalid":"hesap doğrulanamadı"}
+         "calculation_invalid":"hesap doğrulanamadı","source_budget":"kaynak bütçesi veya erişim sınırı"}
 FIELDS={"symbol","model","session","annual_count","reason","percentages"}
 PCTS={"low_pct","base_pct","high_pct","fcf_yield_pct"}
 WARNING="hedef veya beklenen getiri DEĞİLDİR"
@@ -68,6 +68,28 @@ def daily_cohort(data,now):
     rows=[r for r in data.values() if r["score"] is not None and r["run_started_at"][:10]==today]
     return today,sorted(rows,key=lambda r:r["symbol"])
 
+def comparison_cohort(data,now,ever_scored):
+    day,rows=daily_cohort(data,now)
+    if len(ever_scored)==666 and set(data)==set(ever_scored):
+        return day,sorted((x for x in data.values() if x["score"] is not None),key=lambda x:x["symbol"]),"full"
+    return day,rows,"daily"
+
+class FullReportBudget(r.SecBudget):
+    # Report-only budget, same 5/s limiter, one metadata/facts/filing per issuer.
+    # No changes to the rotating score pipeline.
+    def get(self,url,accept="application/json"):
+        if self.stop:return None,self.stop
+        if self.count>=1998 or monotonic()+7>=self.deadline:return None,"sec_budget"
+        self.count+=1
+        try:return self.transports[accept].get(url),None
+        except r.ProviderFailure as error:
+            code=getattr(error,"http_status",None)
+            if code in (401,403,429):
+                self.stop="sec_rate_limited" if code==429 else "sec_access_denied"
+                return None,self.stop
+            return None,"sec_unavailable"
+        except (ValueError,OSError,TypeError):return None,"sec_invalid"
+
 def percentiles(rows,members):
     valid=[r for r in rows if r["symbol"] in members and r["reason"]=="ok"]
     for r in valid:validate_result(r)
@@ -98,26 +120,29 @@ def validate_result(row):
     for key,rate in (("low_pct",.10),("base_pct",.08),("high_pct",.06)):
         if abs(p[key]-(p["fcf_yield_pct"]/rate-100))>.011:raise ValueError("inconsistent derived ratios")
 
-def evaluate_candidates(candidates,now):
+def evaluate_candidates(candidates,now,full=False):
     session,_=r.completed_session(now-timedelta(minutes=16))
     if not candidates:return []
-    deadline=monotonic()+2100
+    deadline=monotonic()+(3900 if full else 2100)
     symbols=sorted({x["symbol"] for x in candidates})
     if len(symbols)!=len(candidates) or len(symbols)>666:raise ValueError("cohort census")
     credentials=(os.getenv("ALPACA_API_KEY_ID"),os.getenv("ALPACA_API_SECRET_KEY"))
-    market_deadline=min(deadline-60,monotonic()+480)
-    raw={};split={};references={}
+    market_deadline=min(deadline-60,monotonic()+(900 if full else 480))
+    raw={};split={};references={};budget_symbols=set()
     for i in range(0,len(symbols),134):
         group=symbols[i:i+134];query=sorted(set(group)|{"SPY"})
-        a,_,_=r.rotation_market_pages(query,session,"raw",credentials,market_deadline)
-        b,_,_=r.rotation_market_pages(query,session,"split",credentials,market_deadline)
+        a,ae,_=r.rotation_market_pages(query,session,"raw",credentials,market_deadline)
+        b,be,_=r.rotation_market_pages(query,session,"split",credentials,market_deadline)
+        budget_symbols.update(s for errors in (ae,be) for s,v in errors.items() if v=="runtime_budget")
+        if "SPY" in budget_symbols:budget_symbols.update(group)
         ref=a.get("SPY",{})
         if not ref or session.isoformat()!=max(ref) or set(ref)!=set(b.get("SPY",{})):ref={}
         for sym in group:
             references[sym]=ref
             if sym in a:raw[sym]=a[sym]
             if sym in b:split[sym]=b[sym]
-    sec=r.SecBudget(os.getenv("SEC_USER_AGENT"),deadline)
+    sec=(FullReportBudget if full else r.SecBudget)(os.getenv("SEC_USER_AGENT"),deadline)
+    def bounded(err):return err in ("sec_budget","sec_rate_limited","sec_access_denied","sec_missing_agent")
     rows=[]
     for x in candidates:
         cik,symbol=x["issuer_id"],x["symbol"];n=0
@@ -125,14 +150,14 @@ def evaluate_candidates(candidates,now):
             return result(symbol,session,n,reason)
         try:
             metadata,err=sec.get(r.submissions_url(cik))
-            if err or not metadata:rows.append(fail("sec_unavailable"));continue
+            if err or not metadata:rows.append(fail("source_budget" if bounded(err) else "sec_unavailable"));continue
             obj=r.strict_json(metadata.body)
             sic=str(obj.get("sic") or "")
             if str(obj.get("cik")).zfill(10)!=cik or not re.fullmatch(r"[0-9]{4}",sic):
                 rows.append(fail("sic_unknown"));continue
             if excluded_sic(sic):rows.append(fail("sector_excluded"));continue
             response,err=sec.get(r.companyfacts_url(cik))
-            if err or not response:rows.append(fail("sec_unavailable"));continue
+            if err or not response:rows.append(fail("source_budget" if bounded(err) else "sec_unavailable"));continue
             _,payload=r.SecCompanyFacts._parse(response,cik)
             values,_=annual_fcf(payload,datetime.now(timezone.utc));n=len(values)
             if n<3:rows.append(fail("annual_insufficient"));continue
@@ -140,13 +165,13 @@ def evaluate_candidates(candidates,now):
             target=session.isoformat()
             ref=references.get(symbol,{})
             if not ref or target not in raw.get(symbol,{}) or target not in split.get(symbol,{}):
-                rows.append(fail("market_unavailable"));continue
+                rows.append(fail("source_budget" if symbol in budget_symbols else "market_unavailable"));continue
             class CachedMetadata:
                 def get(self,url,accept="application/json"):
                     if url==r.submissions_url(cik) and accept=="application/json":return metadata,None
                     return sec.get(url,accept)
-            val,_=r.valuation_operand(CachedMetadata(),response,cik,symbol,session,raw.get(symbol,{}),split.get(symbol,{}),ref)
-            if not val:rows.append(fail("shares_unverified"));continue
+            val,err=r.valuation_operand(CachedMetadata(),response,cik,symbol,session,raw.get(symbol,{}),split.get(symbol,{}),ref)
+            if not val:rows.append(fail("source_budget" if bounded(err) else "shares_unverified"));continue
             p=calculate_indicators(values,val["disclosed_shares"]["value"],val["price"]["value"])
             rows.append(result(symbol,session,n,None,p))
         except Exception:
@@ -155,7 +180,9 @@ def evaluate_candidates(candidates,now):
     for row in rows:validate_result(row)
     return rows
 
-def render(rows,ranks=None,*,cohort_day=None,cohort_count=0,applicable_count=0):
+def render(rows,ranks=None,*,cohort_day=None,cohort_count=0,applicable_count=0,scope="daily"):
+    if scope not in ("daily","full","daily_incomplete","full_incomplete"):raise ValueError("cohort scope")
+    label="tüm evrenin en güncel puanlı şirketleri" if scope.startswith("full") else "günün karşılaştırma grubu"
     ranks={} if ranks is None else ranks
     if type(cohort_count) is not int or type(applicable_count) is not int or not 0<=applicable_count<=cohort_count<=666:
         raise ValueError("cohort counts")
@@ -166,7 +193,8 @@ def render(rows,ranks=None,*,cohort_day=None,cohort_count=0,applicable_count=0):
     seen=set()
     lines=["","## Normalize FCF getirisi ve Büyümesiz tutucu alt sınır farkı (%)",MODEL_NOTE,
            f"UTC puanlama günü: {cohort_day or 'yok'}; puanlı şirket: {cohort_count}; uygulanabilir karşılaştırma: {applicable_count}.",
-           "Yüzdelik dilim: yalnız bu gün puanlanan ve modeli uygulanabilir şirketler; eşitliklerde orta sıra, yüksek getiri yüksek dilim. Eski puanlı adayın dilimi hesaplanmaz.",
+           f"Yüzdelik dilim kapsamı: {label}; yalnız modeli uygulanabilir şirketler; eşitliklerde orta sıra. Günlük kapsamda eski puanlı adayın dilimi hesaplanmaz.",
+           "Kaynak bütçesi veya erişim sınırı nedeniyle karşılaştırma tamamlanamadı; dilim yayımlanmadı." if scope.endswith("incomplete") else "Karşılaştırma kapsamı yukarıdaki payda ile sınırlıdır.",
            "Alt sınır farkı %10 gerekli getiri varsayımıdır; %8 ve %6 ikincil duyarlılık senaryolarıdır. Matematiksel garanti değildir.","",
            "| Şirket | Seans | Yıl | Normalize FCF getirisi (%) | Yüzdelik dilim | Büyümesiz tutucu alt sınır farkı (%) (%10) | %8 senaryo farkı | %6 senaryo farkı | Durum | Uyarı |",
            "|---|---|---:|---:|---:|---:|---:|---:|---|---|"]
@@ -183,17 +211,19 @@ def render(rows,ranks=None,*,cohort_day=None,cohort_count=0,applicable_count=0):
     lines.append(f"Adaylarda uygulanabilir: {sum(x['reason']=='ok' for x in rows)}/{len(rows)}.")
     return "\n".join(lines)+"\n"
 
-def evaluate_report(candidates,data,now):
-    cohort_day,cohort=daily_cohort(data,now)
+def evaluate_report(candidates,data,now,ever_scored=None):
+    cohort_day,cohort,scope=comparison_cohort(data,now,ever_scored or set())
     ids={x["symbol"] for x in cohort}
     # Evaluate the complete scored daily group; add stale leaders for yield only.
     combined={x["symbol"]:x for x in cohort}
     combined.update({x["symbol"]:x for x in candidates})
-    rows=evaluate_candidates(list(combined.values()),now)
+    rows=evaluate_candidates(list(combined.values()),now,full=scope=="full")
     by_symbol={x["symbol"]:x for x in rows}
     ranks=percentiles(rows,ids)
+    if any(x["symbol"] in ids and x["reason"]=="source_budget" for x in rows):
+        ranks={};scope+="_incomplete"
     selected=[by_symbol[x["symbol"]] for x in candidates]
-    return selected,ranks,cohort_day,len(cohort),len(ranks)
+    return selected,ranks,cohort_day,len(cohort),len(ranks),scope
 
 def main():
     from scripts.score_ledger import read_batches
@@ -208,8 +238,8 @@ def main():
         reader=SecReader(os.getenv("SEC_USER_AGENT"),now)
         data=latest(batches)
         report=build(data,lambda row:reader.review(row["issuer_id"]),now)
-        rows,ranks,cohort_day,n,applicable=evaluate_report(report["candidates"],data,now)
-        md=render(rows,ranks,cohort_day=cohort_day,cohort_count=n,applicable_count=applicable)
+        rows,ranks,cohort_day,n,applicable,scope=evaluate_report(report["candidates"],data,now,{x["issuer_id"] for b in batches for x in b["rows"] if x["score"] is not None})
+        md=render(rows,ranks,cohort_day=cohort_day,cohort_count=n,applicable_count=applicable,scope=scope)
         path=Path(os.environ["RUNNER_TEMP"])/"n2-research-distance.md"
         with path.open("x",encoding="utf-8") as f:f.write(md)
         print(json.dumps({"candidates":len(rows),"applicable":sum(x["reason"]=="ok" for x in rows),
