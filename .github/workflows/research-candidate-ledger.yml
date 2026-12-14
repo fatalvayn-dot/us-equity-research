@@ -1,0 +1,49 @@
+name: US research candidate and control ledger
+on:
+  workflow_run:
+    workflows: ["Phase R daily derived research"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '19 5 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: us-research-candidate-ledger
+  cancel-in-progress: false
+jobs:
+  record:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '19 5 * * *') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline candidate ledger verification
+        env:
+          PYTHONPATH: src:.
+        run: python -m unittest discover -s tests -p test_research_candidate_ledger.py
+      - name: Append prospective research and evaluate exact maturities
+        env:
+          PYTHONPATH: src:.
+          GH_TOKEN: ${{ github.token }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: python -m scripts.research_candidate_ledger
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-candidate-comparison
+          path: ${{ runner.temp }}/research-candidate-summary.json
+          retention-days: 7
+          if-no-files-found: error

@@ -56,5 +56,6 @@ jobs:
           path: |
             ${{ runner.temp }}/daily-research-r.md
             ${{ runner.temp }}/p7-participation.json
+            ${{ runner.temp }}/candidate-input.json
           retention-days: 7
           if-no-files-found: error

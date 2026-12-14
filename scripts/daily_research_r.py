@@ -315,6 +315,8 @@ def main():
         preliminary_shariah.publish(screening,screen_session,screen_days,screen_calls,
                                  Path(os.environ["RUNNER_TEMP"])/"p7-participation.json")
         md+=preliminary_shariah.render(screening,data)
+        from scripts.research_candidate_ledger import write_snapshot
+        write_snapshot(report,data,ranks,scope,screening,md,now,members)
         path=Path(os.environ["RUNNER_TEMP"])/"daily-research-r.md"
         with path.open("x",encoding="utf-8") as f:f.write(md)
         print(f"Faz R: {report['observed']} gözlenen; {len(report['candidates'])} aday; {len(report['waiting'])} bekleme; SEC GET {sec.calls}; AL 0")
