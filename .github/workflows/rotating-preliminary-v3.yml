@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 3 * * 1-5'
+    - cron: '11 6 * * 1-5'
 permissions:
   contents: read
   actions: read
@@ -11,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   research:
-    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '17 3 * * 1-5'))
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (github.event.schedule == '17 3 * * 1-5' || github.event.schedule == '11 6 * * 1-5')))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -25,7 +26,17 @@ jobs:
         env:
           PYTHONPATH: src:.
         run: python -m unittest discover -s tests -p test_rotating_preliminary_v3.py
+      - name: Check prior successful UTC rotation
+        id: day_gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: src:.
+        run: python -m scripts.rotation_day_gate
+      - name: 'Skip: existing successful UTC rotation'
+        if: steps.day_gate.outputs.skip == 'true'
+        run: echo 'UTC rotation already completed; no new slice.'
       - name: Memory-only rotating v3 research
+        if: steps.day_gate.outputs.skip == 'false'
         env:
           PYTHONPATH: src:.
           GH_TOKEN: ${{ github.token }}
@@ -34,6 +45,7 @@ jobs:
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
         run: python -m scripts.rotating_preliminary_v3
       - name: Publish derived results only
+        if: steps.day_gate.outputs.skip == 'false'
         uses: actions/upload-artifact@v4
         with:
           name: rotating-preliminary-v3-derived
@@ -41,6 +53,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
       - name: Publish rotation dates and CIKs only
+        if: steps.day_gate.outputs.skip == 'false'
         uses: actions/upload-artifact@v4
         with:
           name: rotating-preliminary-v3-state

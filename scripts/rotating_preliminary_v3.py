@@ -134,15 +134,10 @@ def frozen_members(now):
 def restore_state(members,today):
     # Last successful main workflow only. If a prior state expired, stop
     # instead of silently starting again at the first issuers.
-    p=subprocess.run(["gh","run","list","--repo",REPO,"--workflow",WORKFLOW,
-                      "--branch","main","--status","success","--limit","1","--json","databaseId"],
-                     capture_output=True,check=True,timeout=45)
-    runs=json.loads(p.stdout)
-    if not isinstance(runs,list) or len(runs)>1:
-        raise ValueError("invalid previous state lookup")
-    if not runs:
-        return {}
-    run=runs[0]["databaseId"]
+    from scripts.rotation_day_gate import last_production
+    prior=last_production(datetime.now(timezone.utc))
+    if prior is None:return {}
+    run=prior["id"]
     if type(run) is not int or run<=0:
         raise ValueError("invalid prior run")
     with TemporaryDirectory() as temp:
