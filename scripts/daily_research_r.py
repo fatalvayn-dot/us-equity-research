@@ -309,6 +309,12 @@ def main():
         from scripts import research_distance
         distances,ranks,cohort_day,n,applicable,scope=research_distance.evaluate_report(report["candidates"],data,now,{x["issuer_id"] for b in batches for x in b["rows"] if x["score"] is not None})
         md=render(report,(receipt,status))+research_distance.render(distances,ranks,cohort_day=cohort_day,cohort_count=n,applicable_count=applicable,scope=scope)
+        from scripts import sp_shariah_screen
+        infos=sp_shariah_screen.make_infos(report["candidates"],data)
+        screening,screen_session,screen_days,screen_calls=sp_shariah_screen.evaluate(infos,now)
+        sp_shariah_screen.publish(screening,screen_session,screen_days,screen_calls,
+                                 Path(os.environ["RUNNER_TEMP"])/"p5-participation.json")
+        md+=sp_shariah_screen.render(screening)
         path=Path(os.environ["RUNNER_TEMP"])/"daily-research-r.md"
         with path.open("x",encoding="utf-8") as f:f.write(md)
         print(f"Faz R: {report['observed']} gözlenen; {len(report['candidates'])} aday; {len(report['waiting'])} bekleme; SEC GET {sec.calls}; AL 0")
