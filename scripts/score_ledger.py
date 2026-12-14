@@ -231,6 +231,15 @@ def remote_head():
         raise ValueError("unexpected ledger ref")
     return parts[0]
 
+def proven_skip(run,batches,classify=None):
+    from scripts.rotation_day_gate import run_kind
+    classify=classify or run_kind
+    if not any(b["meta"]["run_id"]!=run["id"] and
+               stamp(b["meta"]["run_started_at"]).date()==stamp(run["run_started_at"]).date() and
+               stamp(b["meta"]["run_started_at"])<=stamp(run["run_started_at"]) for b in batches):
+        return False
+    return classify(run)=="skip"
+
 def reconcile(now,members):
     runs=successful_runs(now)
     old=remote_head()
@@ -246,10 +255,12 @@ def reconcile(now,members):
             if not old:
                 git("switch","--orphan",BRANCH,cwd=root)
             batches=read_batches(root,members)
-            known={b["meta"]["run_id"] for b in batches};added=0;missing=[]
+            known={b["meta"]["run_id"] for b in batches};added=0;missing=[];skips=0
             for run in runs:
                 if run["id"] in known:continue
                 try:
+                    if proven_skip(run,batches):
+                        skips+=1;continue
                     report,meta=source_report(run)
                     batch=append_batch(batches,report,meta,members)
                 except (ValueError,KeyError,TypeError,AttributeError,OSError,subprocess.SubprocessError):
@@ -273,7 +284,7 @@ def reconcile(now,members):
                 if remote_head()!=head:raise ValueError("remote readback")
             print(canonical({"status":"missing_source_runs" if missing else "verified",
                              "archived_runs":len(batches),"appended_runs":added,
-                             "records":len(batches)*BATCH_SIZE,"missing_run_ids":missing,
+                             "records":len(batches)*BATCH_SIZE,"missing_run_ids":missing,"verified_skip_runs":skips,
                              "head_hash":verify(batches,members)}))
             return 2 if missing else 0
         finally:
