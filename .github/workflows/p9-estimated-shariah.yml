@@ -39,3 +39,5 @@ jobs:
           path: ${{ runner.temp }}/p9-participation.json
           retention-days: 7
           if-no-files-found: error
+
+# Single retry: historical exclusion cohort identity regression.
