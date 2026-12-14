@@ -15,6 +15,8 @@ from scripts.rotating_preliminary_v3 import (
     BATCH_SIZE, ROW_KEYS, REPO,
 )
 
+from scripts.annual_input_map import EXTRA as MAP_EXTRA
+
 BRANCH = "us-score-ledger"
 SOURCE_ID = 451014319
 SOURCE_ARTIFACT = "rotating-preliminary-v3-derived"
@@ -76,9 +78,9 @@ def validate_batch(batch,members,sequence,previous):
         raise ValueError("batch census")
     symbols=set(members.values());seen=set();session=None
     for row in rows:
-        if not isinstance(row,dict) or set(row)!=ROW_KEYS|EXTRA_KEYS:
+        if not isinstance(row,dict) or set(row) not in (ROW_KEYS|EXTRA_KEYS,ROW_KEYS|EXTRA_KEYS|MAP_EXTRA):
             raise ValueError("persistent row schema")
-        validate_row({k:row[k] for k in ROW_KEYS},symbols)
+        validate_row({k:row[k] for k in row if k in ROW_KEYS|MAP_EXTRA},symbols)
         cik=row["issuer_id"]
         if not isinstance(cik,str) or not re.fullmatch(r"[0-9]{10}",cik) or members.get(cik)!=row["symbol"] or cik in seen:
             raise ValueError("issuer identity")
@@ -123,7 +125,7 @@ def append_batch(batches,report,meta,members):
     by_symbol={s:c for c,s in members.items()}
     sequence=len(batches)+1;rows=[]
     for source in report["rows"]:
-        row={**{k:source[k] for k in ROW_KEYS},"issuer_id":by_symbol[source["symbol"]],
+        row={**{k:source[k] for k in source if k in ROW_KEYS|MAP_EXTRA},"issuer_id":by_symbol[source["symbol"]],
              "model":PRELIMINARY_MODEL_VERSION,"session":report["session"],
              "run_id":meta["run_id"],"run_started_at":meta["run_started_at"],"previous_hash":previous}
         row["hash"]=digest({"sequence":sequence,"meta":meta,"row":row})

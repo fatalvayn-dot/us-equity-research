@@ -28,6 +28,7 @@ from scripts.forward_score_input import load_score_input
 from scripts.us_forward_volume_probe import SCORES, UNIVERSE, V1_SCORE_SHA, V1_UNIVERSE_SHA
 from scripts.us_market_data_probe import completed_session
 from scripts.forward_alpaca import fetch as alpaca_fetch, validate_page, SYMBOL, InvalidResponse
+from scripts import annual_input_map as input_map
 
 REPO = "fatalvayn-dot/us-equity-research"
 WORKFLOW = "rotating-preliminary-v3.yml"
@@ -46,7 +47,7 @@ REASONS = frozenset({"scored","single_component_list_only","no_observable_core_c
     "market_short_history","market_reference_missing","valuation_unverified",
     "share_class_unverified","split_basis_unverified","financial_review_pending",
     "financial_strength_missing","growth_missing","profitability_missing","cash_flow_missing",
-    "risk_missing","valuation_missing","runtime_budget"})
+    "risk_missing","valuation_missing","runtime_budget"}) | input_map.FLAGS
 CONF = {"very_low":"Düşük","low":"Düşük","medium":"Orta","high":"Yüksek"}
 ROW_KEYS = frozenset({"symbol","score","confidence","coverage_pct","component_count",
                       "very_low","ranking_eligible","decision_eligible","reasons"})
@@ -81,9 +82,12 @@ def percent(value):
     return type(value) in (int,float) and math.isfinite(value) and 0<=value<=100
 
 def validate_row(row,symbols):
-    if (not isinstance(row,dict) or set(row)!=ROW_KEYS or row["symbol"] not in symbols
+    if (not isinstance(row,dict) or set(row) not in (ROW_KEYS,ROW_KEYS|input_map.EXTRA) or row["symbol"] not in symbols
             or not SYMBOL.fullmatch(row["symbol"])):
         raise ValueError("publication schema")
+    if set(row)==ROW_KEYS|input_map.EXTRA:
+        input_map.validate_extension(row)
+        if "annual_fact_missing" in row["reasons"]:raise ValueError("legacy annual flag in new schema")
     n=row["component_count"]
     if (type(n) is not int or not 0<=n<=6 or row["confidence"] not in CONF.values()
             or not percent(row["coverage_pct"]) or
@@ -459,13 +463,13 @@ def run(now,deadline):
         symbol=members[cik]; reasons=["financial_review_pending"]
         company={"issuer_id":cik,"symbol":symbol,"fields":[],
                  "scope_status":"research_candidate","financial_assessment":{"unresolved_checks":["review_pending"]}}
-        peer=None; valuation={}
+        peer=None; valuation={}; map_receipts=[]
         if monotonic()+7<deadline:
             response,error=sec.get(companyfacts_url(cik))
             if error:reasons.append(error)
             else:
                 try:
-                    data,peer,missing=financial_inputs(response,cik,symbol,datetime.now(timezone.utc))
+                    data,peer,missing,map_receipts=input_map.mapped_inputs(response,cik,symbol,datetime.now(timezone.utc))
                     if data:company=data
                     reasons.extend(missing)
                     val,err=valuation_operand(sec,response,cik,symbol,session,raw.get(symbol,{}),split.get(symbol,{}),reference)
@@ -485,7 +489,7 @@ def run(now,deadline):
             row=public_row(symbol,result,reasons)
         except (ValueError,TypeError,KeyError,ArithmeticError):
             row=public_row(symbol,None,[*reasons,"sec_invalid"])
-        rows.append(row)
+        rows.append(input_map.decorate(row,map_receipts))
         prior=state.get(cik,{}).get("score_date")
         state[cik]={"attempt_date":now.date().isoformat(),
                     "score_date":now.date().isoformat() if row["score"] is not None else prior,
