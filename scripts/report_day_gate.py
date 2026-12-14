@@ -1,0 +1,99 @@
+"""Read-only report trigger. Trust only exact successful ledger job and report publication proof."""
+from datetime import datetime,timezone
+import json,os,re,subprocess
+from pathlib import Path
+from scripts.rotation_day_gate import api,stamp,REPO
+from scripts.score_ledger import read_batches,HEX
+from scripts.rotating_preliminary_v3 import frozen_members
+LEDGER_ID=451194897
+REPORT_ID=451975754
+SUMMARY_KEYS={"appended_runs","archived_runs","head_hash","missing_run_ids","records","status","verified_skip_runs"}
+
+def ledger_summary(log):
+    found=[]
+    for line in log.splitlines():
+        match=re.search(r'\{.*\}$',line)
+        if not match:continue
+        try:obj=json.loads(match[0])
+        except ValueError:continue
+        if isinstance(obj,dict) and set(obj)==SUMMARY_KEYS:found.append(obj)
+    if len(found)!=1:raise ValueError("ledger receipt census")
+    obj=found[0]
+    if (obj["status"]!="verified" or obj["missing_run_ids"]!=[] or
+        not isinstance(obj["head_hash"],str) or not HEX.fullmatch(obj["head_hash"]) or
+        any(type(obj[k]) is not int or obj[k]<0 for k in ("appended_runs","archived_runs","records","verified_skip_runs")) or
+        obj["records"]!=134*obj["archived_runs"] or obj["appended_runs"]>obj["archived_runs"]):
+        raise ValueError("ledger receipt schema")
+    return obj
+
+def identity(run,workflow):
+    if (run["workflow_id"]!=workflow or run["head_branch"]!="main" or
+        run["head_repository"]["full_name"]!=REPO or run["status"]!="completed" or run["conclusion"]!="success" or
+        run["event"] not in ("workflow_dispatch","schedule","workflow_run")):
+        raise ValueError("workflow identity")
+    stamp(run["run_started_at"])
+
+def jobs(run):
+    return api(f"repos/{REPO}/actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")
+
+def report_produced(obj):
+    jj=obj["jobs"]
+    if obj["total_count"]!=1 or len(jj)!=1 or jj[0]["name"]!="report" or jj[0]["conclusion"]!="success":raise ValueError("report job proof")
+    steps={s["name"]:s["conclusion"] for s in jj[0]["steps"]}
+    published=steps.get("Publish daily research report",steps.get("Run actions/upload-artifact@v4"))
+    if published=="success":return True
+    if published=="skipped":return False
+    raise ValueError("report publication unknown")
+
+def ledger_receipt(event):
+    identity(event,LEDGER_ID)
+    actual=api(f"repos/{REPO}/actions/runs/{event['id']}")
+    identity(actual,LEDGER_ID)
+    if actual["run_attempt"]!=event["run_attempt"]:raise ValueError("source attempt changed")
+    jj=jobs(actual)
+    if jj["total_count"]!=1 or len(jj["jobs"])!=1:raise ValueError("archive job census")
+    job=jj["jobs"][0]
+    if job["name"]!="archive" or job["conclusion"]!="success" or not any(s["name"]=="Reconcile all successful rotation runs" and s["conclusion"]=="success" for s in job["steps"]):
+        raise ValueError("archive step proof")
+    p=subprocess.run(["gh","api",f"repos/{REPO}/actions/jobs/{job['id']}/logs"],capture_output=True,check=True,timeout=60)
+    return ledger_summary(p.stdout.decode("utf-8",errors="replace"))
+
+def already_reported(now,current):
+    obj=api(f"repos/{REPO}/actions/workflows/{REPORT_ID}/runs?branch=main&status=success&per_page=100")
+    runs=obj["workflow_runs"]
+    if len(runs)!=min(obj["total_count"],100) or len({r["id"] for r in runs})!=len(runs):raise ValueError("report census")
+    for run in runs:
+        identity(run,REPORT_ID)
+        if run["id"]!=current and stamp(run["run_started_at"]).date()==now.date() and report_produced(jobs(run)):return True
+    if len(runs)==100 and all(stamp(run["run_started_at"]).date()>=now.date() for run in runs):raise ValueError("day census incomplete")
+    attempt=int(os.environ.get("GITHUB_RUN_ATTEMPT","1"))
+    for n in range(attempt-1,0,-1):
+        prior=api(f"repos/{REPO}/actions/runs/{current}/attempts/{n}")
+        if prior["conclusion"]=="success":
+            identity(prior,REPORT_ID)
+            if stamp(prior["run_started_at"]).date()==now.date() and report_produced(jobs(prior)):return True
+    return False
+
+def main():
+    if os.getenv("GITHUB_REPOSITORY")!=REPO or os.getenv("GITHUB_REF")!="refs/heads/main":return 1
+    try:
+        now=datetime.now(timezone.utc);reason="publish";source=None
+        if os.getenv("GITHUB_EVENT_NAME")=="workflow_run":
+            event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["workflow_run"]
+            source=ledger_receipt(event)
+            if source["appended_runs"]==0:reason="ledger_no_append"
+        if reason=="publish" and already_reported(now,int(os.environ["GITHUB_RUN_ID"])):reason="daily_report_exists"
+        if reason=="publish":
+            batches=read_batches(Path("_score_ledger"),frozen_members(now))
+            if source and (source["archived_runs"]>len(batches) or batches[source["archived_runs"]-1]["rows"][-1]["hash"]!=source["head_hash"]):
+                raise ValueError("ledger receipt not in checkout")
+            # Cron fallback cannot consume the daily slot before new data arrives.
+            if not any(stamp(b["meta"]["run_started_at"]).date()==now.date() for b in batches):reason="no_current_utc_score"
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a",encoding="utf-8") as f:
+            f.write("publish="+("true" if reason=="publish" else "false")+"\n")
+        print(json.dumps({"utc_day":now.date().isoformat(),"report_gate":reason}))
+        return 0
+    except Exception:
+        print("Report gate: source or daily proof unavailable");return 1
+
+if __name__=="__main__":raise SystemExit(main())
