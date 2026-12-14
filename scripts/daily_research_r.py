@@ -248,7 +248,7 @@ def render(report,nvda=None):
     for r in rows:validate_candidate(r)
     if any(not eligible(r) for r in report["candidates"]):raise ValueError("ranking gate")
     dates=[r["run_started_at"] for r in rows]
-    lines=["# ABD günlük araştırma raporu — Faz R","",
+    lines=["# ABD günlük araştırma raporu — Faz R","","Araştırma varsayımı v1, kalibre edilmemiş: büyüme dikkate alınmıyor; döngüsel şirketlerde medyan FCF yanıltıcı olabilir. Karar girdisi değildir.","",
            f"Rapor UTC: {report['generated_at']}. Model: {PRELIMINARY_MODEL_VERSION}.",
            f"Gözlenen şirket: {report['observed']}/666; henüz puan kaydı olmayan: {report['unobserved']}.",
            f"Puan kayıt aralığı UTC: {min(dates) if dates else 'yok'} — {max(dates) if dates else 'yok'}.",
@@ -256,7 +256,7 @@ def render(report,nvda=None):
            "%60 eşiği, eksik veri ağırlığını sınırlamak için araştırma filtresidir; model ve katılım eşiği değildir.",
            "SEC kontrolü: en fazla 60 sıralama adayı. Eşleşme bulunmaması, zayıflık yokluğu kanıtı değildir.",
            "Bileşen alt puanları ledger'da bulunmaz; yalnız gözlenen bileşen sayısı ve kayıtlı eksikler gösterilir.",
-           "Hedefe uzaklık: ayrı kalibre edilmemiş araştırma duyarlılığı bölümünde (mevcutsa). Yatırım emri veya AL onayı üretilmez.","",
+           "Normalize FCF getirisi ve büyümesiz tutucu alt sınır farkı: ayrı araştırma bölümünde (mevcutsa). Yatırım emri veya AL onayı üretilmez.","",
            "## İlk 20 araştırma adayı","","| Şirket | Ön puan | Güven (kaynak → rapor) | Tamlık | Kayıt UTC | AL durumu |",
            "|---|---:|---|---:|---|---|"]
     for r in report["candidates"]:
@@ -266,7 +266,7 @@ def render(report,nvda=None):
     for r in report["candidates"]:
         lines+=["",f"### {r['symbol']}",f"Bileşen: {r['component_count']}/6. Kayıtlı gerekçeler: {', '.join(r['reasons'])}.",
                 f"Risk: {', '.join(r['risks']) if r['risks'] else 'kanıtlı bayrak yok'}; SEC: {labels[r['risk_status']]}.",
-                "Hedefe uzaklık: hesaplanmadıysa aşağıdaki araştırma duyarlılığı bölümüne bakınız."]
+                "Normalize FCF getirisi hesaplanmadıysa aşağıdaki araştırma bölümüne bakınız."]
         if (e:=r["risk_evidence"]):
             lines.append(f"İç kontrol: [{e['form']} {e['section']}, {e['filed']}, {e['accession']}]({e['url']}).")
         if not r["filings"]:lines.append("SEC başlıkları: doğrulanamadı.")
@@ -307,8 +307,8 @@ def main():
         report=build(data,review,now)
         _,receipt,status=review({"issuer_id":"0001045810"})
         from scripts import research_distance
-        distances=research_distance.evaluate_candidates(report["candidates"],now)
-        md=render(report,(receipt,status))+research_distance.render(distances)
+        distances,ranks,cohort_day,n,applicable=research_distance.evaluate_report(report["candidates"],data,now)
+        md=render(report,(receipt,status))+research_distance.render(distances,ranks,cohort_day=cohort_day,cohort_count=n,applicable_count=applicable)
         path=Path(os.environ["RUNNER_TEMP"])/"daily-research-r.md"
         with path.open("x",encoding="utf-8") as f:f.write(md)
         print(f"Faz R: {report['observed']} gözlenen; {len(report['candidates'])} aday; {len(report['waiting'])} bekleme; SEC GET {sec.calls}; AL 0")
