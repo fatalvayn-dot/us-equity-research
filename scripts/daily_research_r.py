@@ -309,14 +309,14 @@ def main():
         from scripts import research_distance
         distances,ranks,cohort_day,n,applicable,scope=research_distance.evaluate_report(report["candidates"],data,now,{x["issuer_id"] for b in batches for x in b["rows"] if x["score"] is not None})
         md=render(report,(receipt,status))+research_distance.render(distances,ranks,cohort_day=cohort_day,cohort_count=n,applicable_count=applicable,scope=scope)
-        from scripts import sp_shariah_screen, preliminary_shariah
-        infos=sp_shariah_screen.make_infos(report["candidates"],data)
-        screening,screen_session,screen_days,screen_calls=preliminary_shariah.evaluate(infos,now)
-        preliminary_shariah.publish(screening,screen_session,screen_days,screen_calls,
+        from scripts import estimated_shariah
+        infos=estimated_shariah.infos_for(report,members)
+        screening,screen_session,screen_months,screen_calls=estimated_shariah.evaluate(infos,now)
+        estimated_shariah.publish(screening,screen_session,screen_months,screen_calls,report,
                                  Path(os.environ["RUNNER_TEMP"])/"p7-participation.json")
-        md+=preliminary_shariah.render(screening,data)
+        md+=estimated_shariah.render(screening,report)
         from scripts.research_candidate_ledger import write_snapshot
-        write_snapshot(report,data,ranks,scope,screening,md,now,members)
+        write_snapshot(report,data,ranks,scope,[{"issuer_id":x["issuer_id"],"status":"UYGUNSUZ" if x["status"]=="UYGUNSUZ" else "BELİRSİZ"} for x in screening],md,now,members)
         path=Path(os.environ["RUNNER_TEMP"])/"daily-research-r.md"
         with path.open("x",encoding="utf-8") as f:f.write(md)
         print(f"Faz R: {report['observed']} gözlenen; {len(report['candidates'])} aday; {len(report['waiting'])} bekleme; SEC GET {sec.calls}; AL 0")
