@@ -53,6 +53,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: phase-r-daily-research
-          path: ${{ runner.temp }}/daily-research-r.md
+          path: |
+            ${{ runner.temp }}/daily-research-r.md
+            ${{ runner.temp }}/p5-participation.json
           retention-days: 7
           if-no-files-found: error
