@@ -1,0 +1,41 @@
+name: P5 S&P participation measurement
+on:
+  workflow_dispatch:
+  push:
+    branches: [radar/p5-sp-shariah]
+    paths: ['.github/workflows/p5-sp-shariah.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/radar/p5-sp-shariah'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: us-score-ledger
+          path: _score_ledger
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline screening and live evidence measurement
+        env:
+          PYTHONPATH: src:.
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python -m unittest discover -s tests -p test_sp_shariah_screen.py
+          python -m scripts.sp_shariah_screen
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p5-participation
+          path: ${{ runner.temp }}/p5-participation.json
+          retention-days: 7
+          if-no-files-found: error
