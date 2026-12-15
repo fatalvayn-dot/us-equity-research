@@ -45,7 +45,7 @@ HEX=q.HEX
 
 STRONG_CATEGORIES=frozenset(("pork","alcohol","tobacco","gambling"))
 NEGATION=re.compile(r"\b(?:do not|does not|not sell|not provide)\b",re.I)
-ITEM_ONE=re.compile(r"\bitem\s*1(?![a-z0-9])",re.I)
+ITEM_ONE=re.compile(r"\bitems?\s*1(?![a-z0-9])",re.I)
 SECTION_LIMIT=200000
 START=re.compile(r"\bitem\s*1(?![a-z0-9])[\s.\-:|–—/]*(?:description\s+of\s+(?:the\s+)?business|business(?:\s+overview)?)\b",re.I)
 END=re.compile(r"\bitem\s*(?:1\s*a|1\s*b|2)(?![a-z0-9])(?:[\s.\-:|–—/]+)(?:risk\s+factors|unresolved\s+staff\s+comments|properties|[.\-:|–—])?",re.I)
@@ -54,10 +54,105 @@ def filing_text(html):
     parser=Text();parser.feed(html);parser.close()
     return re.sub(r"\s+"," ","".join(parser.parts))
 
+class SectionAnchors(Text):
+    """Preserve inline text and resolve real document targets, not contents entries."""
+    BLOCKS=frozenset(("div","p","br","tr","td","th","li","h1","h2","h3","h4","h5","h6","section","article","hr","table"))
+    HIDDEN=frozenset(("script","style","ix:hidden"))
+    def __init__(self):
+        super().__init__()
+        self.offset=0
+        self.targets={}
+        self.links=[]
+        self.link=None
+    def append(self,data):
+        self.parts.append(data)
+        self.offset+=len(data)
+    def handle_starttag(self,tag,attrs):
+        if tag in self.HIDDEN:
+            self.hidden+=1
+            return
+        if self.hidden:return
+        if tag in self.BLOCKS:self.append("\n")
+        attrs=dict(attrs)
+        for key in ("id","name"):
+            if attrs.get(key):
+                self.targets.setdefault(attrs[key],set()).add(self.offset)
+        if tag=="a":
+            href=attrs.get("href") or ""
+            self.link=[href[1:],self.offset,[]] if href.startswith("#") and len(href)>1 else None
+    def handle_data(self,data):
+        if self.hidden:return
+        self.append(data)
+        if self.link is not None:self.link[2].append(data)
+    def handle_endtag(self,tag):
+        if tag in self.HIDDEN:
+            self.hidden=max(0,self.hidden-1)
+            return
+        if self.hidden:return
+        if tag=="a" and self.link is not None:
+            target,offset,parts=self.link
+            self.links.append((target,offset,"".join(parts)))
+            self.link=None
+        if tag in self.BLOCKS:self.append("\n")
+
+def heading_key(value):
+    return re.sub(r"[\s.\-:|–—/]+","",value).lower()
+
+def start_heading(key):
+    return bool(re.fullmatch(r"(?:(?:items?)?1(?:and(?:item)?2)?)?(?:business(?:andproperties|overview)?|descriptionof(?:the)?business|corporatestructureindustryandotherinformation)|(?:item1)?abouthoneywell",key))
+
+def stop_heading(key):
+    # Recognize a boundary, not a reference inside prose.
+    return bool(re.fullmatch(r"(?:(?:item)?1a)?riskfactors|(?:item)?1b(?:unresolvedstaffcomments)?|(?:item)?1c(?:cybersecurity)?|(?:item)?2properties|(?:item)?3legalproceedings",key))
+
+def anchor_section(html):
+    parser=SectionAnchors();parser.feed(html);parser.close()
+    raw="".join(parser.parts)
+    labels={}
+    for target,offset,label in parser.links:
+        positions=parser.targets.get(target,set())
+        if len(positions)!=1:continue
+        dest=next(iter(positions))
+        if offset>=dest:continue
+        key=heading_key(label)
+        if key and not key.isdigit():labels.setdefault(dest,[]).append(key)
+    starts=set();ends=set()
+    for dest,keys in labels.items():
+        # Table columns may hold separate links to the same target.
+        options=keys+["".join(keys)]
+        if any(start_heading(k) for k in options):starts.add(dest)
+        if any(stop_heading(k) for k in options):ends.add(dest)
+    # Prefer linked body targets, especially unnumbered sections. In documents
+    # without usable links, accept only complete standalone numbered headings.
+    def choose(begins,stops):
+        candidates=[]
+        for begin in sorted(begins):
+            limit=min((x for x in stops if x>begin),default=None)
+            if limit is None:continue
+            content=re.sub(r"\s+"," ",raw[begin:limit]).strip()
+            # Reject table-of-contents fragments and heading-only spans.
+            if len(content)>=100 and len(re.findall(r"\b[A-Za-z]{3,}\b",content))>=20:
+                candidates.append(content[:SECTION_LIMIT])
+        return max(candidates,key=len,default="")
+    anchored=choose(starts,ends)
+    if anchored:return anchored,"anchor_item_end"
+    # Match block headings with split inline formatting; never search arbitrary
+    # prose for an unnumbered Business marker.
+    offset=0;block_starts=set();block_ends=set()
+    for line in raw.splitlines(keepends=True):
+        key=heading_key(line)
+        if start_heading(key) and re.match(r"(?:items?)?1",key):block_starts.add(offset)
+        if stop_heading(key):block_ends.add(offset)
+        offset+=len(line)
+    bounded=choose(block_starts,block_ends)
+    return (bounded,"combined_item_end") if bounded else ("","anchor_not_resolved")
+
 def section_details(html):
     text=filing_text(html)
     starts=list(START.finditer(text))
-    if not starts:return "",("item_one_heading_unrecognized" if ITEM_ONE.search(text) else "item_one_missing")
+    if not starts:
+        recovered,reason=anchor_section(html)
+        return (recovered,reason) if recovered else ("","item_one_heading_unrecognized" if ITEM_ONE.search(text) else "item_one_missing")
     sections=[]
     for i,m in enumerate(starts):
         # Never extend a contents entry through a later actual Item 1 heading.
@@ -68,7 +163,9 @@ def section_details(html):
         content=content[:SECTION_LIMIT].strip()
         if re.search(r"[A-Za-z]{3,}",content):
             sections.append((content,"bounded_item_end" if end else "bounded_no_end"))
-    if not sections:return "","item_one_empty"
+    if not sections:
+        recovered,reason=anchor_section(html)
+        return (recovered,reason) if recovered else ("","item_one_empty")
     return max(sections,key=lambda x:len(x[0]))
 
 def section(html):
