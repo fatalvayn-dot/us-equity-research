@@ -20,11 +20,11 @@ BASE_TOP=("0000006281","0000006951","0000089439","0000315852","0000723125","0000
 WORDS={
  "advertising":r"\b(?:advertising agency|advertising services|advertising network|advertising platform|digital advertising|advertising space|advertising inventory|advertising revenue)\b",
  "entertainment":r"\b(?:music streaming|music publishing|recorded music|music production|adult entertainment|pornograph\w*|nightclubs?|cinema operations|movie theaters?|film production|motion picture production)\b",
- "alcohol":r"\b(?:alcoholic beverages?|beer|wine|distilled spirits|brewery|breweries|distillery|distilleries)\b",
+ "alcohol":r"\b(?:alcoholic beverages?|beer|wine|distilled spirits|liquor|spirits|brewery|breweries|distillery|distilleries)\b",
  "conventional_finance":r"\b(?:insurance underwriting|insurance products?|insurance services|insurance brokerage|insurance policies|commercial banking|investment banking|retail banking|banking services|consumer lending|mortgage lending|payday loans|interest-bearing loans|financial leasing|interest income from loans)\b",
- "gambling":r"\b(?:casino gaming|casinos?|sports betting|gambling services|lottery games|lottery tickets|online gambling)\b",
+ "gambling":r"\b(?:casino gaming|casinos?|sports betting|online betting|betting services|wagering|gambling services|lottery games|lottery tickets|online gambling)\b",
  "pork":r"\b(?:pork products?|pork|swine production|pig farming|ham|bacon)\b",
- "tobacco":r"\b(?:tobacco products?|cigarettes?|vaping products?|e-cigarettes?|nicotine products?)\b",
+ "tobacco":r"\b(?:tobacco products?|cigars?|cigarettes?|vaping products?|e-cigarettes?|nicotine products?)\b",
  "cannabis":r"\b(?:recreational cannabis|recreational marijuana|adult-use cannabis|recreational drugs)\b",
  "deferred_gold_silver":r"\b(?:gold|silver)\b.{0,45}\b(?:deferred payment|forward contracts?|futures contracts?|credit sales)\b",
 }
@@ -43,42 +43,76 @@ DEBT_METHODS={"total_debt","current_noncurrent","maturity_plus_short","liabiliti
 CASH_METHODS={"combined_plus_long","cash_short_long","assets_proxy","missing"}
 HEX=q.HEX
 
-def section(html):
+STRONG_CATEGORIES=frozenset(("pork","alcohol","tobacco","gambling"))
+NEGATION=re.compile(r"\b(?:do not|does not|not sell|not provide)\b",re.I)
+ITEM_ONE=re.compile(r"\bitem\s*1(?![a-z0-9])",re.I)
+SECTION_LIMIT=200000
+START=re.compile(r"\bitem\s*1(?![a-z0-9])[\s.\-:|–—/]*(?:description\s+of\s+(?:the\s+)?business|business(?:\s+overview)?)\b",re.I)
+END=re.compile(r"\bitem\s*(?:1\s*a|1\s*b|2)(?![a-z0-9])(?:[\s.\-:|–—/]+)(?:risk\s+factors|unresolved\s+staff\s+comments|properties|[.\-:|–—])?",re.I)
+
+def filing_text(html):
     parser=Text();parser.feed(html);parser.close()
-    text=re.sub(r"\s+"," ","".join(parser.parts))
+    return re.sub(r"\s+"," ","".join(parser.parts))
+
+def section_details(html):
+    text=filing_text(html)
+    starts=list(START.finditer(text))
+    if not starts:return "",("item_one_heading_unrecognized" if ITEM_ONE.search(text) else "item_one_missing")
     sections=[]
-    for m in re.finditer(r"\bitem\s+1\s*[.\-:]?\s+business\b",text,re.I):
-        remain=text[m.end():];end=re.search(r"\bitem\s+1a\s*[.\-:]?\s+risk factors\b|\bitem\s+2\s*[.\-:]?\s+properties\b",remain,re.I)
-        if end:sections.append(remain[:end.start()])
-    return max(sections,key=len) if sections else ""
+    for i,m in enumerate(starts):
+        # Never extend a contents entry through a later actual Item 1 heading.
+        limit=starts[i+1].start() if i+1<len(starts) else len(text)
+        remain=text[m.end():limit]
+        end=END.search(remain)
+        content=remain[:end.start()] if end else remain[:SECTION_LIMIT]
+        content=content[:SECTION_LIMIT].strip()
+        if re.search(r"[A-Za-z]{3,}",content):
+            sections.append((content,"bounded_item_end" if end else "bounded_no_end"))
+    if not sections:return "","item_one_empty"
+    return max(sections,key=lambda x:len(x[0]))
+
+def section(html):
+    return section_details(html)[0]
+
+def item_one_contexts(html):
+    text=filing_text(html)
+    matches=list(ITEM_ONE.finditer(text))
+    return len(matches),[safe_excerpt(text[max(0,m.start()-60):m.end()+60]) for m in matches[:20]]
 
 def safe_excerpt(s):
     # Short SEC context, redact all numeric/currency tokens (not a market payload).
     s=re.sub(r"\S*[\d$€£¥]\S*","[redacted]",s)
     return " ".join(s.split()[:24])[:240]
 
+def term_rejection(cat,sentence,m):
+    # Strong categories are review signals, not automatic exclusions.
+    if cat in STRONG_CATEGORIES:
+        # Local negation: a separate affirmative sentence still triggers review.
+        if NEGATION.search(sentence):
+            return "negated"
+    else:
+        if len(sentence)>1600:return "sentence_too_long"
+        before=sentence[max(0,m.start()-150):m.start()]
+        if not COMMERCIAL.search(sentence):return "no_commercial"
+        if GENERIC.search(sentence) and not DIRECT.search(before):return "generic_blocked"
+        if not DIRECT.search(before):
+            near=sentence[max(0,m.start()-90):m.end()+90]
+            if not re.search(r"\b(?:our|we|the company)\b",near,re.I) or not re.search(r"\b(?:products?|services?|segments?|revenues?|sales|operations?|business)\b",near,re.I):
+                return "no_own_business_near"
+    if not re.fullmatch(r"[a-z -]{2,80}",m.group(0).lower()):return "bad_word"
+    return None
+
 def scan(html):
     text=section(html)
     if not text.strip():return "unknown",[],[],[]
     oldwords=sorted({m.group(0).lower() for pat in q.TERMS.values() for m in re.finditer(pat,text,re.I|re.S) if len(m.group(0))<=45 and re.fullmatch(r"[A-Za-z -]+",m.group(0))})
-    # count each literal keyword once per issuer. Include all original old
-    # business-section matches, not just the refined commercial context.
     hits=[];examples=[]
     for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])",text):
-        if len(sentence)>1600:continue
         for cat,pat in WORDS.items():
             for m in re.finditer(pat,sentence,re.I|re.S):
-                before=sentence[max(0,m.start()-150):m.start()]
-                if not COMMERCIAL.search(sentence):continue
-                if GENERIC.search(sentence) and not DIRECT.search(before):continue
-                if not DIRECT.search(before):
-                    # Own-company product/segment/revenue language near phrase.
-                    near=sentence[max(0,m.start()-90):m.end()+90]
-                    if not re.search(r"\b(?:our|we|the company)\b",near,re.I) or not re.search(r"\b(?:products?|services?|segments?|revenues?|sales|operations?|business)\b",near,re.I):continue
+                if term_rejection(cat,sentence,m) is not None:continue
                 word=m.group(0).lower()
-                if not re.fullmatch(r"[a-z -]{2,80}",word):continue
                 hits.append((cat,word))
-                # Keep a short actual excerpt around the match.
                 words=sentence.split();idx=len(sentence[:m.start()].split())
                 excerpt=safe_excerpt(" ".join(words[max(0,idx-12):idx+12]))
                 if excerpt:examples.append({"category":cat,"keyword":word,"excerpt":excerpt})
