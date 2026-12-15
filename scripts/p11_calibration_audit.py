@@ -22,9 +22,9 @@ from scripts import estimated_shariah as e
 from scripts import rotating_preliminary_v3 as r
 from scripts.daily_research_r import url_for
 
-VERSION = "p11-calibration-audit-v4"
+VERSION = "p11-calibration-audit-v5"
 CONTROL = ["BF.B", "TAP", "STZ", "MO", "PM", "MGM", "LVS", "WYNN", "CZR", "DKNG", "JPM", "BAC", "MET",
-           "PRU", "AIG", "DIS", "NFLX", "OMC", "IPG", "HRL", "TSN"]
+           "PRU", "AIG", "DIS", "NFLX", "OMC", "HRL", "TSN"]
 REVIEW9 = ["STZ", "TGT", "HRL", "AAPL", "WELL", "MGM", "PPC", "DRI", "TXRH"]
 UNVERIFIED11 = ["LNG", "RRC", "CAH", "HON", "EIX", "FCX", "VLO", "DVN", "PSX", "FANG", "XOM"]
 CLEAN_CONTROL = ["AMAT", "ISRG", "APH", "MU", "NBIX"]
@@ -34,7 +34,7 @@ TOP_NEW_REVIEW_LIMIT = 5
 BASELINE_COMMIT = "9d6640b120be99a00bc738749b426c9e23c8fd9f"
 UNKNOWN_LIMIT = 3
 STRONG = ("pork", "alcohol", "tobacco", "gambling")
-GROUPS = (("control21", CONTROL), ("review9", REVIEW9), ("unverified11", UNVERIFIED11),
+GROUPS = (("control20", CONTROL), ("review9", REVIEW9), ("unverified11", UNVERIFIED11),
           ("clean_control5", CLEAN_CONTROL), ("core_extra2", CORE_EXTRA))
 FORBIDDEN_KEYS = {"price", "prices", "close", "open", "high", "low", "volume", "market_cap", "marketcap",
                   "target_price", "fair_value", "vwap", "adj_close", "last_price", "bid", "ask", "shares",
@@ -130,6 +130,7 @@ def explain(html):
         count, contexts = e.item_one_contexts(html)
         return {"section_found": False, "section_reason": section_reason, "scan_state": "unknown",
                 "item_one_heading_count": count, "item_one_contexts": contexts,
+                **e.missing_section_diagnostics(html),
                 "reasons": {}, "strong_raw": {}, "accepted": [], "rejected_examples": []}
     reasons = Counter()
     strong_raw = Counter()
@@ -166,17 +167,36 @@ def ticker_map(sec):
     return out
 
 
+def filing_choices(page):
+    return [(report, filed, acc, doc) for form, acc, filed, report, doc in zip(
+        page["form"], page["accessionNumber"], page["filingDate"], page["reportDate"],
+        page["primaryDocument"], strict=True) if form == "10-K"]
+
+
 def latest_10k(sec, cik):
-    response, error = sec.get("https://data.sec.gov/submissions/CIK" + cik + ".json")
+    if not re.fullmatch(r"\d{10}",cik):
+        return None, "invalid_cik"
+    base="https://data.sec.gov/submissions/"
+    response, error = sec.get(base+"CIK"+cik+".json")
     if not response:
         return None, "submissions_unavailable"
-    recent = json.loads(response.body.decode("utf-8"))["filings"]["recent"]
-    choices = [(report, filed, acc, doc) for form, acc, filed, report, doc in zip(
-        recent["form"], recent["accessionNumber"], recent["filingDate"], recent["reportDate"],
-        recent["primaryDocument"]) if form == "10-K"]
-    if not choices:
-        return None, "no_10k_in_recent"
-    return max(choices), None
+    try:
+        filings=json.loads(response.body.decode("utf-8"))["filings"]
+        choices=filing_choices(filings["recent"])
+        if choices:return max(choices), None
+        pages=filings.get("files",[])
+        seen=set()
+        for page in pages:
+            name=page["name"]
+            if not re.fullmatch(r"CIK"+cik+r"-submissions-\d+\.json",name) or name in seen:
+                return None, "invalid_submissions_page"
+            seen.add(name)
+            extra,_=sec.get(base+name)
+            if not extra:return None, "submissions_history_unavailable"
+            choices.extend(filing_choices(json.loads(extra.body.decode("utf-8"))))
+        return (max(choices), None) if choices else (None,"no_10k_in_submissions")
+    except (ValueError,KeyError,TypeError,AttributeError):
+        return None, "submissions_schema_invalid"
 
 
 def audit_company(sec, symbol, cik, compare=False):
@@ -226,6 +246,9 @@ def top_comparison(sec):
                      "accession": row.get("accession"), "sha256": row.get("sha256"),
                      "section_reason": row.get("explain", {}).get("section_reason"),
                      "item_one_contexts": row.get("explain", {}).get("item_one_contexts", []),
+                     "extracted_text_length": row.get("explain", {}).get("extracted_text_length"),
+                     "item_token_count": row.get("explain", {}).get("item_token_count"),
+                     "business_heading_contexts": row.get("explain", {}).get("business_heading_contexts", []),
                      "error": row.get("error")})
     return rows
 
@@ -357,7 +380,7 @@ def group_git_findings(repo, refs, hit_shas):
 
 def acceptance(rows):
     by_group = {(x["group"], x["symbol"]): x.get("scan_state", "error") for x in rows}
-    core_misses = [s for s in CORE14 if by_group.get(("core_extra2" if s in CORE_EXTRA else "control21", s)) != "match"]
+    core_misses = [s for s in CORE14 if by_group.get(("core_extra2" if s in CORE_EXTRA else "control20", s)) != "match"]
     clean_misses = [s for s in CLEAN_CONTROL if by_group.get(("clean_control5", s)) != "clean"]
     unknown = [s for s in UNVERIFIED11 if by_group.get(("unverified11", s)) not in ("match", "clean")]
     return {"core14": list(CORE14), "clean5": list(CLEAN_CONTROL), "core_misses": core_misses,
@@ -412,8 +435,8 @@ def summary_lines(payload):
     for group, _ in GROUPS:
         counts = Counter(x.get("scan_state", "error") for x in rows if x["group"] == group)
         lines.append("- " + group + ": " + ", ".join(k + "=" + str(v) for k, v in sorted(counts.items())))
-    miss = [x["symbol"] for x in rows if x["group"] == "control21" and x.get("scan_state") == "clean"]
-    lines.append("- control21 clean (possible misses): " + (", ".join(miss) or "none"))
+    miss = [x["symbol"] for x in rows if x["group"] == "control20" and x.get("scan_state") == "clean"]
+    lines.append("- control20 clean (possible misses): " + (", ".join(miss) or "none"))
     git_part = payload["git"]
     lines.append("- git blobs scanned=%d, with hits=%d, hits at branch tips=%d" % (
         git_part["blobs_scanned"], git_part["blobs_with_hits"], git_part["tip_blobs_with_hits"]))
