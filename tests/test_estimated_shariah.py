@@ -17,6 +17,11 @@ class EstimatedTests(unittest.TestCase):
         self.assertEqual(scan("We do not provide betting. The issuer operates a casino."),"match")
         self.assertEqual(scan("Advertising expenses increased."),"clean")
         self.assertEqual(scan("We provide insurance underwriting services."),"match")
+    def test_betting_requires_specific_phrase(self):
+        def scan(s):return m.scan("<p>Item 1. Business</p><p>"+s+"</p><p>Item 1A. Risk Factors</p>")[0]
+        self.assertEqual(scan("Management is betting on innovation."),"clean")
+        for phrase in ("sports betting","online betting","betting services","wagering","casino"):
+            self.assertEqual(scan("Named issuer offers "+phrase+"."),"match")
     def test_section_fallback(self):
         for end in ("ITEM 1B. UNRESOLVED STAFF COMMENTS","ITEM 2. PROPERTIES",""):
             html="<table><tr><td>ITEM</td><td>1</td><td>DESCRIPTION OF BUSINESS</td></tr></table><p>Named issuer makes bacon.</p><p>"+end+"</p>"
