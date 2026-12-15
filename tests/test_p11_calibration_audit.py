@@ -53,13 +53,37 @@ class ExplainTests(unittest.TestCase):
         self.assertNotRegex(" ".join(out["item_one_contexts"]),r"[\d$€£¥]")
 
     def test_frozen_acceptance(self):
-        rows=[{"group":"control21","symbol":s,"scan_state":"match"} for s in a.CORE14]
+        rows=[{"group":"core_extra2" if s in a.CORE_EXTRA else "control21","symbol":s,"scan_state":"match"} for s in a.CORE14]
         rows += [{"group":"clean_control5","symbol":s,"scan_state":"clean"} for s in a.CLEAN_CONTROL]
         rows += [{"group":"unverified11","symbol":s,"scan_state":"unknown" if i<3 else "clean"} for i,s in enumerate(a.UNVERIFIED11)]
         self.assertTrue(a.acceptance(rows)["passed"])
         rows[-1]["scan_state"]="unknown"
         self.assertFalse(a.acceptance(rows)["passed"])
         self.assertEqual(len(a.CORE14),14)
+
+
+    def test_fixed_bank_controls_use_full_sic_path(self):
+        rows=a.fixed_bank_controls()
+        self.assertEqual([r["symbol"] for r in rows],["JPM","BAC"])
+        self.assertEqual([r["status"] for r in rows],["UYGUNSUZ","UYGUNSUZ"])
+        self.assertTrue(all(r["passed"] and r["exclusion_source"]=="sic" for r in rows))
+
+    def test_baseline_comparison_and_redaction(self):
+        result=a.compare_scans(doc("Named issuer produces bacon for retail customers. It sells products for $123.45."))
+        self.assertEqual((result["old_state"],result["new_state"]),("clean","match"))
+        self.assertIn({"category":"pork","keyword":"bacon"},result["triggers"])
+        self.assertNotRegex(json.dumps(result["redacted_context"]),r"[\d$€£¥]")
+        self.assertEqual(a.compare_scans(doc("Management is betting on innovation."))["new_state"],"clean")
+        a.guard(result)
+
+    def test_top_limit_and_missing_data(self):
+        rows=[{"cik":c,"old_state":"clean","new_state":"match" if i<5 else "clean",
+               "triggers":[],"redacted_context":[]} for i,c in enumerate(e.BASE_TOP)]
+        self.assertTrue(a.top_acceptance(rows)["passed"])
+        rows[5]["new_state"]="match"
+        self.assertEqual(a.top_acceptance(rows)["new_review_count"],6)
+        self.assertFalse(a.top_acceptance(rows)["passed"])
+        self.assertFalse(a.top_acceptance(rows[:-1])["passed"])
 
 
 class GuardTests(unittest.TestCase):
