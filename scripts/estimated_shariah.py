@@ -61,13 +61,13 @@ class SectionAnchors(Text):
     HIDDEN=frozenset(("script","style","ix:hidden"))
     def __init__(self):
         super().__init__()
-        self.offset=0
+        self.text_offset=0
         self.targets={}
         self.links=[]
         self.link=None
     def append(self,data):
         self.parts.append(data)
-        self.offset+=len(data)
+        self.text_offset+=len(data)
     def handle_starttag(self,tag,attrs):
         if tag in self.HIDDEN:
             self.hidden+=1
@@ -77,10 +77,10 @@ class SectionAnchors(Text):
         attrs=dict(attrs)
         for key in ("id","name"):
             if attrs.get(key):
-                self.targets.setdefault(attrs[key],set()).add(self.offset)
+                self.targets.setdefault(attrs[key],set()).add(self.text_offset)
         if tag=="a":
             href=attrs.get("href") or ""
-            self.link=[href[1:],self.offset,[]] if href.startswith("#") and len(href)>1 else None
+            self.link=[href[1:],self.text_offset,[]] if href.startswith("#") and len(href)>1 else None
     def handle_data(self,data):
         if self.hidden:return
         self.append(data)
