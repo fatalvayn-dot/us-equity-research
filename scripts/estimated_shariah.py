@@ -22,7 +22,7 @@ WORDS={
  "entertainment":r"\b(?:music streaming|music publishing|recorded music|music production|adult entertainment|pornograph\w*|nightclubs?|cinema operations|movie theaters?|film production|motion picture production)\b",
  "alcohol":r"\b(?:alcoholic beverages?|beer|wine|distilled spirits|liquor|spirits|brewery|breweries|distillery|distilleries)\b",
  "conventional_finance":r"\b(?:insurance underwriting|insurance products?|insurance services|insurance brokerage|insurance policies|commercial banking|investment banking|retail banking|banking services|consumer lending|mortgage lending|payday loans|interest-bearing loans|financial leasing|interest income from loans)\b",
- "gambling":r"\b(?:casino gaming|casinos?|sports betting|wagering|betting|gambling services|lottery games|lottery tickets|online gambling)\b",
+ "gambling":r"\b(?:casino gaming|casinos?|sports betting|online betting|betting services|wagering|gambling services|lottery games|lottery tickets|online gambling)\b",
  "pork":r"\b(?:pork products?|pork|swine production|pig farming|ham|bacon)\b",
  "tobacco":r"\b(?:tobacco products?|cigars?|cigarettes?|vaping products?|e-cigarettes?|nicotine products?)\b",
  "cannabis":r"\b(?:recreational cannabis|recreational marijuana|adult-use cannabis|recreational drugs)\b",
