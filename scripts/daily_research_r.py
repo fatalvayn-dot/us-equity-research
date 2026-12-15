@@ -310,11 +310,17 @@ def main():
         distances,ranks,cohort_day,n,applicable,scope=research_distance.evaluate_report(report["candidates"],data,now,{x["issuer_id"] for b in batches for x in b["rows"] if x["score"] is not None})
         md=render(report,(receipt,status))+research_distance.render(distances,ranks,cohort_day=cohort_day,cohort_count=n,applicable_count=applicable,scope=scope)
         from scripts import estimated_shariah
+        from scripts import p9_report_reference
+        from scripts.rotating_preliminary_v3 import completed_session
+        from datetime import timedelta
         infos=estimated_shariah.infos_for(report,members)
-        screening,screen_session,screen_months,screen_calls=estimated_shariah.evaluate(infos,now)
+        reference,_=completed_session(now-timedelta(minutes=16))
+        measured=p9_report_reference.measurement_for_report(report,members,reference.isoformat())
+        screening,screen_session,screen_months,screen_calls=(measured if measured is not None else estimated_shariah.evaluate(infos,now))
+        md+=p9_report_reference.render_reference(measured is not None)
         estimated_shariah.publish(screening,screen_session,screen_months,screen_calls,report,
                                  Path(os.environ["RUNNER_TEMP"])/"p7-participation.json")
-        md+=estimated_shariah.render(screening,report)
+        md+=estimated_shariah.render([x for x in screening if "top20" in x["cohorts"]],report)
         from scripts.research_candidate_ledger import write_snapshot
         write_snapshot(report,data,ranks,scope,[{"issuer_id":x["issuer_id"],"status":"UYGUNSUZ" if x["status"]=="UYGUNSUZ" else "BELİRSİZ"} for x in screening],md,now,members)
         path=Path(os.environ["RUNNER_TEMP"])/"daily-research-r.md"
