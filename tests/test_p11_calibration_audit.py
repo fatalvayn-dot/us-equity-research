@@ -76,6 +76,13 @@ class ExplainTests(unittest.TestCase):
         self.assertEqual(a.compare_scans(doc("Management is betting on innovation."))["new_state"],"clean")
         a.guard(result)
 
+    def test_base_top_rrc_style_combined_section(self):
+        body="The issuer explores for natural gas and develops energy assets. It operates equipment and supplies products to customers in commercial markets through its facilities."
+        html="<p>Items 1 and 2. Business and Properties</p><p>"+body+"</p><p>Item 1A. Risk Factors</p>"
+        row=a.compare_scans(html)
+        self.assertEqual(row["old_state"],"unknown")
+        self.assertEqual(row["new_state"],"clean")
+        self.assertEqual(a.explain(html)["section_reason"],"combined_item_end")
     def test_top_limit_and_missing_data(self):
         rows=[{"cik":c,"old_state":"clean","new_state":"match" if i<5 else "clean",
                "triggers":[],"redacted_context":[]} for i,c in enumerate(e.BASE_TOP)]
