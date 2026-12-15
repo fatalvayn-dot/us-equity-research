@@ -1,0 +1,45 @@
+name: K2 ordered research orchestrator
+on:
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: 'Origin: manual, cloudflare, or dispatch'
+        required: false
+        default: dispatch
+        type: string
+  schedule:
+    - cron: '11 6 * * 1-5'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: k2-research-chain
+  cancel-in-progress: false
+jobs:
+  orchestrate:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '11 6 * * 1-5'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline K2 contract and collision checks
+        env:
+          PYTHONPATH: src:.
+        run: python -m unittest discover -s tests -p test_k2_orchestrator.py
+      - name: Execute verified stages in order
+        env:
+          PYTHONPATH: src:.
+          GH_TOKEN: ${{ github.token }}
+          K2_TRIGGER: ${{ inputs.trigger || 'dispatch' }}
+        run: python -m scripts.k2_orchestrator
+      - name: Publish derived K2 receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k2-session-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/k2-receipt.json
+          retention-days: 7
+          if-no-files-found: error

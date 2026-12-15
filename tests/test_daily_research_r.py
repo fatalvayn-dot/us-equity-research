@@ -53,8 +53,13 @@ class ReportTests(unittest.TestCase):
     def test_workflow_is_read_only(self):
         from pathlib import Path
         y=Path(".github/workflows/daily-research-r.yml").read_text()
-        self.assertIn("cron: '50 4 * * 1-5'",y)
-        self.assertIn("github.event.schedule == '50 4 * * 1-5'",y)
+        self.assertNotIn("  schedule:",y)
+        self.assertNotIn("  workflow_run:",y)
+        self.assertIn("workflow_dispatch:",y)
+        self.assertIn("python -m scripts.k2_orchestrator guard",y)
+        self.assertIn("K2_STAGE: ${{ inputs.stage }}",y)
+        parent=Path(".github/workflows/k2-orchestrator.yml").read_text()
+        self.assertIn("cron: '11 6 * * 1-5'",parent)
         self.assertNotIn("contents: write",y)
         self.assertIn("retention-days: 7",y)
 

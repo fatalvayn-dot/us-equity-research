@@ -288,6 +288,13 @@ def read_events(root,members):
 
 def report_run(now):
     event=os.getenv("GITHUB_EVENT_NAME")
+    if os.getenv("K2_STAGE")=="registration":
+        requested=int(os.environ["K2_SOURCE_RUN"])
+        actual=gate.api(f"repos/{r.REPO}/actions/runs/{requested}")
+        gate.identity(actual,gate.REPORT_ID)
+        if actual["id"]!=requested or not gate.report_produced(gate.jobs(actual)):
+            raise ValueError("exact K2 report proof")
+        return actual
     if event=="workflow_run":
         run=source.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["workflow_run"]
         gate.identity(run,gate.REPORT_ID)
@@ -354,7 +361,8 @@ def remote_head():
     if len(parts)!=2 or not re.fullmatch(r"[0-9a-f]{40}",parts[0]) or parts[1]!="refs/heads/"+BRANCH:raise ValueError("ref")
     return parts[0]
 
-def reconcile(now,members):
+def reconcile(now,members,mode="both"):
+    if mode not in ("both","registration","maturity"):raise ValueError("candidate stage")
     from scripts.sp_shariah_screen import registry
     old=remote_head()
     with TemporaryDirectory() as tmp:
@@ -368,14 +376,16 @@ def reconcile(now,members):
         try:
             if not old:source.git("switch","--orphan",BRANCH,cwd=root)
             events=read_events(root,members);initial=len(events)
-            n=maturity(events,now,members)
+            n=maturity(events,now,members) if mode in ("both","maturity") else 0
             current=datetime.now(timezone.utc)
             registered=any(e["kind"]=="registration" and e["report"]["day"]==current.date().isoformat() for e in events)
-            reason="already_registered" if registered else "no_report"
-            if not registered:
+            reason="maturity_only" if mode=="maturity" else "already_registered" if registered else "no_report"
+            if mode in ("both","registration") and not registered:
                 run=report_run(current)
                 if run:
                     obj=read_input(run,members)
+                    if obj and mode=="registration" and obj["reference_session"]!=os.environ["K2_SESSION"]:
+                        raise ValueError("K2 report session mismatch")
                     if obj and stamp(obj["generated_at"]).date()==current.date():
                         rec,_,_=verify(events,members);ex=registry();cache={}
                         sec=r.SecBudget(os.getenv("SEC_USER_AGENT"),monotonic()+240)
@@ -424,7 +434,8 @@ def reconcile(now,members):
 def main():
     if os.getenv("GITHUB_REPOSITORY")!=r.REPO or os.getenv("GITHUB_REF")!="refs/heads/main" or os.getenv("GITHUB_WORKFLOW_REF")!=r.REPO+"/"+WORKFLOW+"@refs/heads/main" or os.getenv("GITHUB_EVENT_NAME") not in ("workflow_run","workflow_dispatch","schedule"):return 1
     try:
-        now=datetime.now(timezone.utc);return reconcile(now,r.frozen_members(now))
+        now=datetime.now(timezone.utc);mode=os.getenv("K2_STAGE","both")
+        return reconcile(now,r.frozen_members(now),mode)
     except Exception:
         print("Research candidate ledger: source, chain or persistence validation blocked");return 1
 
