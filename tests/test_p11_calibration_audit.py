@@ -52,8 +52,40 @@ class ExplainTests(unittest.TestCase):
         self.assertEqual(out["item_one_heading_count"],1)
         self.assertNotRegex(" ".join(out["item_one_contexts"]),r"[\d$€£¥]")
 
+    def test_missing_section_diagnostic_counts_and_redacts(self):
+        out=a.explain("<h1>Business overview $123.45</h1><h2>Business operations 45</h2><p>Business strategy</p><p>Business fourth</p>")
+        self.assertEqual(out["scan_state"],"unknown")
+        self.assertEqual(out["item_token_count"],0)
+        self.assertGreater(out["extracted_text_length"],0)
+        self.assertEqual(len(out["business_heading_contexts"]),3)
+        self.assertNotRegex(" ".join(out["business_heading_contexts"]),r"[\d$€£¥]")
+        self.assertEqual(a.explain("<p>Item other business</p>")["business_heading_contexts"],[])
+
+    def test_latest_10k_falls_back_to_same_cik_history(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        cik="0000012345"
+        def page(form,acc,filed,report):
+            return {"form":[form],"accessionNumber":[acc],"filingDate":[filed],
+                    "reportDate":[report],"primaryDocument":["report.htm"]}
+        recent=page("8-K","0000012345-26-000003","2026-12-10","2026-12-10")
+        older=page("10-K","0000012345-25-000001","2025-02-01","2024-12-31")
+        newer=page("10-K","0000012345-26-000001","2026-02-01","2025-12-31")
+        root={"filings":{"recent":recent,"files":[{"name":"CIK"+cik+"-submissions-001.json"},{"name":"CIK"+cik+"-submissions-002.json"}]}}
+        def response(obj):return SimpleNamespace(body=json.dumps(obj).encode()),None
+        sec=Mock()
+        sec.get.side_effect=[response(root),response(older),response(newer)]
+        picked,error=a.latest_10k(sec,cik)
+        self.assertIsNone(error)
+        self.assertEqual(picked[0],"2025-12-31")
+        self.assertEqual(sec.get.call_count,3)
+        sec.get.side_effect=[response(root),response(older),(None,"offline")]
+        self.assertEqual(a.latest_10k(sec,cik),(None,"submissions_history_unavailable"))
+        self.assertEqual(len(a.CONTROL),20)
+        self.assertNotIn("IPG",a.CONTROL)
+
     def test_frozen_acceptance(self):
-        rows=[{"group":"core_extra2" if s in a.CORE_EXTRA else "control21","symbol":s,"scan_state":"match"} for s in a.CORE14]
+        rows=[{"group":"core_extra2" if s in a.CORE_EXTRA else "control20","symbol":s,"scan_state":"match"} for s in a.CORE14]
         rows += [{"group":"clean_control5","symbol":s,"scan_state":"clean"} for s in a.CLEAN_CONTROL]
         rows += [{"group":"unverified11","symbol":s,"scan_state":"unknown" if i<3 else "clean"} for i,s in enumerate(a.UNVERIFIED11)]
         self.assertTrue(a.acceptance(rows)["passed"])
