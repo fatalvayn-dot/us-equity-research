@@ -23,6 +23,8 @@ SOURCE_ARTIFACT = "rotating-preliminary-v3-derived"
 FIRST_DAY = date(2026, 12, 12)
 GENESIS = "0"*64
 SCHEMA = "us-score-ledger-v1"
+RECEIPT_SCHEMA = "us-score-ledger-receipt-v1"
+RECEIPT_ARTIFACT = "us-score-ledger-receipt"
 META_KEYS = {"run_id","run_attempt","run_started_at","artifact_id","artifact_sha256"}
 EXTRA_KEYS = {"issuer_id","model","session","run_id","run_started_at","previous_hash","hash"}
 BATCH_KEYS = {"schema","sequence","meta","rows"}
@@ -240,6 +242,14 @@ def proven_skip(run,batches,classify=None):
         return False
     return classify(run)=="skip"
 
+def make_receipt(summary,prior_hash,run_id,run_attempt):
+    if not positive(run_id) or not positive(run_attempt) or not HEX.fullmatch(prior_hash):
+        raise ValueError("ledger receipt identity")
+    if summary["status"]!="verified" or summary["missing_run_ids"]!=[]:
+        raise ValueError("unverified ledger receipt")
+    return {"schema":RECEIPT_SCHEMA,"ledger_run_id":run_id,"ledger_run_attempt":run_attempt,
+            "prior_head_hash":prior_hash,"summary":summary}
+
 def reconcile(now,members):
     runs=successful_runs(now)
     old=remote_head()
@@ -255,6 +265,7 @@ def reconcile(now,members):
             if not old:
                 git("switch","--orphan",BRANCH,cwd=root)
             batches=read_batches(root,members)
+            prior_hash=verify(batches,members)
             known={b["meta"]["run_id"] for b in batches};added=0;missing=[];skips=0
             for run in runs:
                 if run["id"] in known:continue
@@ -282,10 +293,17 @@ def reconcile(now,members):
                 # Normal, non-force push to this exact branch only.
                 git("push","origin","HEAD:refs/heads/"+BRANCH,cwd=root)
                 if remote_head()!=head:raise ValueError("remote readback")
-            print(canonical({"status":"missing_source_runs" if missing else "verified",
-                             "archived_runs":len(batches),"appended_runs":added,
-                             "records":len(batches)*BATCH_SIZE,"missing_run_ids":missing,"verified_skip_runs":skips,
-                             "head_hash":verify(batches,members)}))
+            summary={"status":"missing_source_runs" if missing else "verified",
+                     "archived_runs":len(batches),"appended_runs":added,
+                     "records":len(batches)*BATCH_SIZE,"missing_run_ids":missing,"verified_skip_runs":skips,
+                     "head_hash":verify(batches,members)}
+            if not missing:
+                path=Path(os.environ["SCORE_LEDGER_RECEIPT_PATH"])
+                receipt=make_receipt(summary,prior_hash,int(os.environ["GITHUB_RUN_ID"]),
+                                     int(os.environ["GITHUB_RUN_ATTEMPT"]))
+                with path.open("x",encoding="utf-8") as out:
+                    out.write(canonical(receipt)+"\n")
+            print(canonical(summary))
             return 2 if missing else 0
         finally:
             git("worktree","remove","--force",str(root),check=False)

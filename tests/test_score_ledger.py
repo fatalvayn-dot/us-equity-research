@@ -57,6 +57,14 @@ class LedgerTests(unittest.TestCase):
         for patch in ({"workflow_id":9},{"head_branch":"other"},{"conclusion":"failure"},
                       {"event":"pull_request"},{"head_repository":{"full_name":"other/repo"}}):
             self.assertFalse(m.source_ok({**run,**patch}))
+    def test_verified_receipt_contains_only_derived_run_proof(self):
+        summary={"status":"verified","archived_runs":1,"appended_runs":1,"records":134,
+                 "missing_run_ids":[],"verified_skip_runs":0,"head_hash":"a"*64}
+        receipt=m.make_receipt(summary,m.GENESIS,123,1)
+        self.assertEqual(set(receipt),{"schema","ledger_run_id","ledger_run_attempt","prior_head_hash","summary"})
+        self.assertEqual(receipt["ledger_run_id"],123)
+        self.assertEqual(receipt["summary"],summary)
+        with self.assertRaises(ValueError):m.make_receipt({**summary,"missing_run_ids":[1]},m.GENESIS,123,1)
     def test_workflow_write_boundary(self):
         from pathlib import Path
         s=Path(".github/workflows/us-score-ledger.yml").read_text()
@@ -65,7 +73,10 @@ class LedgerTests(unittest.TestCase):
         self.assertIn("actions: read",s)
         self.assertIn("contents: write",s)
         self.assertIn("github.event.workflow_run.conclusion == 'success'",s)
-        self.assertNotIn("upload-artifact",s)
+        self.assertEqual(s.count("uses: actions/upload-artifact@v4"),1)
+        self.assertIn("name: us-score-ledger-receipt-${{ github.run_attempt }}",s)
+        self.assertIn("path: ${{ runner.temp }}/ledger-receipt.json",s)
+        self.assertIn("if-no-files-found: error",s)
         self.assertNotIn("GITHUB_STEP_SUMMARY",s)
 
 if __name__=="__main__":unittest.main()
