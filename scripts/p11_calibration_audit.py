@@ -22,12 +22,14 @@ from scripts import estimated_shariah as e
 from scripts import rotating_preliminary_v3 as r
 from scripts.daily_research_r import url_for
 
-VERSION = "p11-calibration-audit-v1"
+VERSION = "p11-calibration-audit-v2"
 CONTROL = ["BF.B", "TAP", "STZ", "MO", "PM", "MGM", "LVS", "WYNN", "CZR", "DKNG", "JPM", "BAC", "MET",
            "PRU", "AIG", "DIS", "NFLX", "OMC", "IPG", "HRL", "TSN"]
 REVIEW9 = ["STZ", "TGT", "HRL", "AAPL", "WELL", "MGM", "PPC", "DRI", "TXRH"]
 UNVERIFIED11 = ["LNG", "RRC", "CAH", "HON", "EIX", "FCX", "VLO", "DVN", "PSX", "FANG", "XOM"]
 CLEAN_CONTROL = ["AMAT", "ISRG", "APH", "MU", "NBIX"]
+CORE14 = ("BF.B", "TAP", "STZ", "MO", "PM", "MGM", "LVS", "WYNN", "CZR", "DKNG", "HRL", "TSN", "JPM", "BAC")
+UNKNOWN_LIMIT = 3
 STRONG = ("pork", "alcohol", "tobacco", "gambling")
 GROUPS = (("control21", CONTROL), ("review9", REVIEW9), ("unverified11", UNVERIFIED11),
           ("clean_control5", CLEAN_CONTROL))
@@ -57,10 +59,12 @@ def guard(value, path="root"):
 
 def explain(html):
     """Replay estimated_shariah.scan and record why each matched term was kept or dropped."""
-    text = e.section(html)
+    text, section_reason = e.section_details(html)
     if not text.strip():
-        return {"section_found": False, "scan_state": "unknown", "reasons": {}, "strong_raw": {},
-                "accepted": [], "rejected_examples": []}
+        count, contexts = e.item_one_contexts(html)
+        return {"section_found": False, "section_reason": section_reason, "scan_state": "unknown",
+                "item_one_heading_count": count, "item_one_contexts": contexts,
+                "reasons": {}, "strong_raw": {}, "accepted": [], "rejected_examples": []}
     reasons = Counter()
     strong_raw = Counter()
     accepted = []
@@ -70,24 +74,8 @@ def explain(html):
             for m in re.finditer(pat, sentence, re.I | re.S):
                 if cat in STRONG:
                     strong_raw[cat] += 1
-                if len(sentence) > 1600:
-                    reasons[cat + ":sentence_too_long"] += 1
-                    continue
-                before = sentence[max(0, m.start() - 150):m.start()]
-                reason = None
-                if not e.COMMERCIAL.search(sentence):
-                    reason = "no_commercial"
-                elif e.GENERIC.search(sentence) and not e.DIRECT.search(before):
-                    reason = "generic_blocked"
-                elif not e.DIRECT.search(before):
-                    near = sentence[max(0, m.start() - 90):m.end() + 90]
-                    if (not re.search(r"\b(?:our|we|the company)\b", near, re.I)
-                            or not re.search(r"\b(?:products?|services?|segments?|revenues?|sales|operations?|business)\b",
-                                             near, re.I)):
-                        reason = "no_own_business_near"
+                reason = e.term_rejection(cat, sentence, m)
                 word = m.group(0).lower()
-                if reason is None and not re.fullmatch(r"[a-z -]{2,80}", word):
-                    reason = "bad_word"
                 reasons[cat + ":" + (reason or "accepted")] += 1
                 words = sentence.split()
                 idx = len(sentence[:m.start()].split())
@@ -97,14 +85,14 @@ def explain(html):
                 elif cat in STRONG and len(rejected) < 4:
                     rejected.append({"category": cat, "keyword": word, "reason": reason, "excerpt": excerpt})
     state = e.scan(html)[0]
-    return {"section_found": True, "scan_state": state, "reasons": dict(sorted(reasons.items())),
+    return {"section_found": True, "section_reason": section_reason, "scan_state": state, "reasons": dict(sorted(reasons.items())),
             "strong_raw": dict(strong_raw), "accepted": accepted[:3], "rejected_examples": rejected}
 
 
 def ticker_map(sec):
     response, error = sec.get("https://www.sec.gov/files/company_tickers.json")
     if not response:
-        raise RuntimeError("ticker map: " + str(error))
+        raise RuntimeError("ticker_map_unavailable")
     payload = json.loads(response.body.decode("utf-8"))
     out = {}
     for row in payload.values():
@@ -115,7 +103,7 @@ def ticker_map(sec):
 def latest_10k(sec, cik):
     response, error = sec.get("https://data.sec.gov/submissions/CIK" + cik + ".json")
     if not response:
-        return None, "submissions:" + str(error)
+        return None, "submissions_unavailable"
     recent = json.loads(response.body.decode("utf-8"))["filings"]["recent"]
     choices = [(report, filed, acc, doc) for form, acc, filed, report, doc in zip(
         recent["form"], recent["accessionNumber"], recent["filingDate"], recent["reportDate"],
@@ -135,7 +123,7 @@ def audit_company(sec, symbol, cik):
     url = url_for(cik, accession, doc)
     response, error = sec.get(url, "text/html")
     if not response:
-        row["error"] = "document:" + str(error)
+        row["error"] = "document_unavailable"
         return row
     html = response.body.decode("utf-8", errors="replace")
     state, old_words, hits, _ = e.scan(html)
@@ -201,6 +189,7 @@ def git_audit(repo):
     blobs = blobs_and_paths(repo)
     tips, refs = tip_blobs(repo)
     findings = []
+    hit_shas = set()
     scanned = 0
     skipped = 0
     for sha, (path, size) in sorted(blobs.items(), key=lambda kv: kv[1][0]):
@@ -218,12 +207,42 @@ def git_audit(repo):
         keyed = len(RAW_KEYS.findall(data))
         bars = len(RAW_BARS.findall(data))
         if keyed or bars:
+            hit_shas.add(sha)
             findings.append({"path": path, "blob": sha[:12], "named_fields": keyed, "bar_fields": bars,
                              "in_branch_tip": sha in tips})
     tip_hits = [f for f in findings if f["in_branch_tip"]]
+    groups = group_git_findings(repo, refs, hit_shas)
     return {"refs_scanned": len(refs), "blobs_total": len(blobs), "blobs_scanned": scanned,
             "blobs_skipped": skipped, "blobs_with_hits": len(findings), "tip_blobs_with_hits": len(tip_hits),
-            "findings": findings[:200]}
+            "findings": findings[:200], "branch_groups": groups}
+
+
+def group_git_findings(repo, refs, hit_shas):
+    groups = {}
+    for ref in refs:
+        # Count distinct reachable hit blobs per ref and directory, not occurrences.
+        # Ref memberships overlap; totals across refs must not be added.
+        for line in git(repo, "rev-list", "--objects", ref).decode("utf-8", "replace").splitlines():
+            sha, _, path = line.partition(" ")
+            if sha not in hit_shas or not path:
+                continue
+            top = path.split("/", 1)[0] + "/**" if "/" in path else "(root)/*"
+            kind = ("radar_prediction_ledger" if ref.endswith("/radar-ledger") else
+                    "fixture" if re.search(r"(?:^|/)(?:tests?|fixtures?)(?:/|$)", path, re.I) else "other")
+            groups.setdefault((ref, top, kind), set()).add(sha)
+    return [{"branch": ref, "path_pattern": top, "blob_count": len(shas), "kind": kind}
+            for (ref, top, kind), shas in sorted(groups.items())]
+
+
+def acceptance(rows):
+    by_group = {(x["group"], x["symbol"]): x.get("scan_state", "error") for x in rows}
+    core_misses = [s for s in CORE14 if by_group.get(("control21", s)) != "match"]
+    clean_misses = [s for s in CLEAN_CONTROL if by_group.get(("clean_control5", s)) != "clean"]
+    unknown = [s for s in UNVERIFIED11 if by_group.get(("unverified11", s)) not in ("match", "clean")]
+    return {"core14": list(CORE14), "clean5": list(CLEAN_CONTROL), "core_misses": core_misses,
+            "clean_misses": clean_misses, "unknown_symbols": unknown, "unknown_count": len(unknown),
+            "unknown_limit": UNKNOWN_LIMIT,
+            "passed": not core_misses and not clean_misses and len(unknown) <= UNKNOWN_LIMIT}
 
 
 def pct(a, b):
@@ -262,7 +281,7 @@ def debt_composition(facts):
 def amat_check(sec):
     response, error = sec.get("https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json")
     if not response:
-        return {"error": "companyfacts:" + str(error)}
+        return {"error": "companyfacts_unavailable"}
     return debt_composition(json.loads(response.body.decode("utf-8")))
 
 
@@ -277,6 +296,13 @@ def summary_lines(payload):
     git_part = payload["git"]
     lines.append("- git blobs scanned=%d, with hits=%d, hits at branch tips=%d" % (
         git_part["blobs_scanned"], git_part["blobs_with_hits"], git_part["tip_blobs_with_hits"]))
+    check = payload["acceptance"]
+    lines.append("- acceptance: core=%d/14, clean=%d/5, unknown=%d (limit=%d), passed=%s" % (
+        14-len(check["core_misses"]), 5-len(check["clean_misses"]), check["unknown_count"],
+        check["unknown_limit"], check["passed"]))
+    lines.append("- git groups: reachable memberships overlap; counts not additive")
+    for row in git_part["branch_groups"]:
+        lines.append("  - %s | %s | %d | %s" % (row["branch"], row["path_pattern"], row["blob_count"], row["kind"]))
     return lines
 
 
@@ -286,6 +312,9 @@ def main(argv):
     sec = r.SecBudget(os.getenv("SEC_USER_AGENT"), monotonic() + 3000)
     payload = {"version": VERSION, "activity": activity_audit(sec), "git": git_audit(repo), "amat_debt_check": amat_check(sec),
                "sec_get": sec.count}
+    payload["acceptance"] = acceptance(payload["activity"])
+    guard(payload)
+    payload["forbidden_key_count"] = 0
     guard(payload)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     summary = "\n".join(summary_lines(payload))
