@@ -74,7 +74,7 @@ class LedgerTests(unittest.TestCase):
         self.assertIn("Rotating preliminary v3 research (manual)",s)
         self.assertIn("actions: read",s)
         self.assertIn("contents: write",s)
-        self.assertIn("inputs.stage == 'ledger'",s)
+        self.assertIn("K2_STAGE: ${{ inputs.stage }}",s)
         self.assertEqual(s.count("uses: actions/upload-artifact@v4"),1)
         self.assertIn("name: us-score-ledger-receipt-${{ github.run_attempt }}",s)
         self.assertIn("path: ${{ runner.temp }}/ledger-receipt.json",s)

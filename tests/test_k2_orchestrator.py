@@ -55,6 +55,28 @@ class ChainTests(unittest.TestCase):
         with self.assertRaises(ValueError):k.check_stage("rotation",{**x,"extra":1})
         with self.assertRaises(ValueError):k.check_stage("rotation",{**x,"run_id":True})
 
+    def test_valid_ledger_receipt_reuse_avoids_dispatch(self):
+        from unittest.mock import patch
+        b=k.Backend("2026-12-15",1,1,"a"*40,{})
+        proof={"stage":"ledger","run_id":2,"scope":134,"result":"reused"}
+        with patch.object(k,"check_session"),patch.object(b,"batches",return_value=[]),patch.object(b,"prior_ledger",return_value=proof),patch.object(b,"dispatch") as dispatch:
+            self.assertEqual(b.ledger({"run_id":1}),proof)
+            dispatch.assert_not_called()
+
+    def test_active_child_blocks_new_dispatch_before_post(self):
+        from unittest.mock import patch
+        b=k.Backend("2026-12-15",1,1,"a"*40,{})
+        with patch.object(k,"check_session"),patch.object(k,"active_children",return_value=True),patch.object(k.subprocess,"run") as post:
+            with self.assertRaises(ValueError):b.dispatch("rotation",0)
+            post.assert_not_called()
+
+    def test_child_identity_mismatch_is_rejected(self):
+        run={"id":1,"workflow_id":2,"head_repository":{"full_name":k.REPO},"head_branch":"main",
+             "head_sha":"a"*40,"event":"workflow_dispatch","display_title":"K2 fixture","run_attempt":1}
+        k.check_child_identity(run,1,2,"a"*40,"K2 fixture")
+        for changed in ({"id":3},{"run_attempt":2},{"head_sha":"b"*40},{"display_title":"other"},{"event":"schedule"}):
+            with self.assertRaises(ValueError):k.check_child_identity({**run,**changed},1,2,"a"*40,"K2 fixture")
+
     def test_single_automatic_owner_and_preserved_child_groups(self):
         y=Path(".github/workflows/k2-orchestrator.yml").read_text()
         self.assertIn("workflow_dispatch:",y)

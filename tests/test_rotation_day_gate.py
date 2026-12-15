@@ -26,7 +26,7 @@ class DayGateTests(unittest.TestCase):
     def test_backup_and_artifact_gates(self):
         y=Path(".github/workflows/rotating-preliminary-v3.yml").read_text()
         self.assertNotIn("  schedule:",y)
-        self.assertIn("inputs.stage == 'rotation'",y)
+        self.assertIn("K2_STAGE: ${{ inputs.stage }}",y)
         self.assertIn("python -m scripts.k2_orchestrator guard",y)
         self.assertIn("Skip: existing successful UTC rotation",y)
         self.assertEqual(y.count("if: steps.day_gate.outputs.skip == 'false'"),3)

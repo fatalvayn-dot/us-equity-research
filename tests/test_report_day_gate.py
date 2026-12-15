@@ -24,7 +24,7 @@ class ReportGateTests(unittest.TestCase):
         y=Path(".github/workflows/daily-research-r.yml").read_text()
         self.assertNotIn("  workflow_run:",y)
         self.assertNotIn("  schedule:",y)
-        self.assertIn("inputs.stage == 'report'",y)
+        self.assertIn("K2_STAGE: ${{ inputs.stage }}",y)
         self.assertIn("python -m scripts.k2_orchestrator guard",y)
         self.assertIn("steps.report_gate.outputs.publish == 'true'",y)
         self.assertNotIn("contents: write",y)

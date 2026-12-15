@@ -85,7 +85,7 @@ class ReportTests(unittest.TestCase):
         y=Path(".github/workflows/rotating-preliminary-v3.yml").read_text()
         self.assertIn("workflow_dispatch:",y)
         self.assertNotIn("  schedule:",y)
-        self.assertIn("inputs.stage == 'rotation'",y)
+        self.assertIn("K2_STAGE: ${{ inputs.stage }}",y)
         self.assertIn("python -m scripts.k2_orchestrator guard",y)
         self.assertIn("timeout-minutes: 60",y)
         self.assertEqual(y.count("retention-days: 7"),2)

@@ -128,6 +128,7 @@ def guard():
     title=stage_title(parent,attempt,stage,session,source_run)
     actual=api(f"actions/runs/{child}")
     check_child_identity(actual,child,workflow_id(FILES[stage]),sha,title)
+    if score.git("rev-parse","HEAD")!=sha:raise ValueError("checkout commit mismatch")
     # A repeated manual dispatch using the same live parent is not permitted.
     obj=api(f"actions/workflows/{actual['workflow_id']}/runs?branch=main&per_page=100")
     rows=obj["workflow_runs"]
@@ -216,14 +217,43 @@ class Backend:
             raise ValueError("rotation census incomplete")
         return self.verify_rotation(self.dispatch("rotation",0))
 
-    def ledger(self,rotation):
-        actual=self.dispatch("ledger",rotation["run_id"])
-        receipt=report_gate.ledger_receipt(actual)
-        batches=self.batches()
+    def ledger_proof(self,run,batches,rotation):
+        receipt=report_gate.ledger_receipt(run)
         proof=report_gate.verify_receipt_checkout(receipt,batches)
         matches=[b for b in batches[:proof["archived_runs"]] if b["meta"]["run_id"]==rotation["run_id"]]
         if len(matches)!=1 or {x["session"] for x in matches[0]["rows"]}!={self.session}:
             raise ValueError("rotation not archived by ledger receipt")
+        return proof
+
+    def prior_ledger(self,batches,rotation):
+        known={b["meta"]["run_id"] for b in batches}
+        if rotation["run_id"] not in known:return None
+        # Reconcile or verify every successful source before reusing a receipt.
+        # Never assume a matching head proves there were no newer source runs.
+        for run in score.successful_runs(now()):
+            if run["id"] not in known and not score.proven_skip(run,batches):return None
+        obj=api(f"actions/workflows/{report_gate.LEDGER_ID}/runs?branch=main&status=success&per_page=100")
+        runs=obj["workflow_runs"]
+        if len(runs)!=min(obj["total_count"],100) or len({x["id"] for x in runs})!=len(runs):
+            raise ValueError("ledger receipt census")
+        for run in sorted(runs,key=lambda x:(score.stamp(x["run_started_at"]),x["id"]),reverse=True):
+            if score.stamp(run["run_started_at"]).date()<score.day(self.session):break
+            try:
+                proof=self.ledger_proof(run,batches,rotation)
+            except (ValueError,KeyError,TypeError,AttributeError,OSError,subprocess.SubprocessError):
+                # Old or expired receipt: an actual ledger reconciliation is
+                # required, not a claimed successful reuse.
+                continue
+            if proof["archived_runs"]==len(batches):
+                return stage_record("ledger",run["id"],proof["records"],"reused")
+        return None
+
+    def ledger(self,rotation):
+        check_session(self.session)
+        prior=self.prior_ledger(self.batches(),rotation)
+        if prior is not None:return prior
+        actual=self.dispatch("ledger",rotation["run_id"])
+        proof=self.ledger_proof(actual,self.batches(),rotation)
         return stage_record("ledger",actual["id"],proof["records"],"verified" if proof["appended_runs"] else "verified_no_append")
 
     def verify_report(self,run):

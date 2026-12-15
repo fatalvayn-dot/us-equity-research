@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   archive:
-    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.stage == 'ledger'
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -35,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
