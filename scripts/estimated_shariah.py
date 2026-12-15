@@ -47,8 +47,9 @@ STRONG_CATEGORIES=frozenset(("pork","alcohol","tobacco","gambling"))
 NEGATION=re.compile(r"\b(?:do not|does not|not sell|not provide)\b",re.I)
 ITEM_ONE=re.compile(r"\bitems?\s*1(?![a-z0-9])",re.I)
 SECTION_LIMIT=200000
-START=re.compile(r"\bitem\s*1(?![a-z0-9])[\s.\-:|–—/]*(?:description\s+of\s+(?:the\s+)?business|business(?:\s+overview)?)\b",re.I)
-END=re.compile(r"\bitem\s*(?:1\s*a|1\s*b|2)(?![a-z0-9])(?:[\s.\-:|–—/]+)(?:risk\s+factors|unresolved\s+staff\s+comments|properties|[.\-:|–—])?",re.I)
+START=re.compile(r"\bitems?\s*1\b[\s.\-:|–—/]*(?:(?P<combined>and\s+(?:item\s*)?2\b)[\s.\-:|–—/]*)?(?:description\s+of\s+(?:the\s+)?business|business(?:\s+(?:overview|and\s+properties))?)\b",re.I)
+END=re.compile(r"\bitems?\s*(?:1\s*a|1\s*b|2|3)(?![a-z0-9])(?:[\s.\-:|–—/]+)(?:risk\s+factors|unresolved\s+staff\s+comments|properties|legal\s+proceedings|[.\-:|–—])?",re.I)
+COMBINED_END=re.compile(r"\bitems?\s*(?:1\s*a|3)(?![a-z0-9])(?:[\s.\-:|–—/]+)(?:risk\s+factors|legal\s+proceedings|[.\-:|–—])?",re.I)
 
 def filing_text(html):
     parser=Text();parser.feed(html);parser.close()
@@ -158,11 +159,13 @@ def section_details(html):
         # Never extend a contents entry through a later actual Item 1 heading.
         limit=starts[i+1].start() if i+1<len(starts) else len(text)
         remain=text[m.end():limit]
-        end=END.search(remain)
+        combined=bool(m.group("combined"))
+        end=(COMBINED_END if combined else END).search(remain)
+        if combined and not end:continue
         content=remain[:end.start()] if end else remain[:SECTION_LIMIT]
         content=content[:SECTION_LIMIT].strip()
         if re.search(r"[A-Za-z]{3,}",content):
-            sections.append((content,"bounded_item_end" if end else "bounded_no_end"))
+            sections.append((content,"combined_item_end" if combined else "bounded_item_end" if end else "bounded_no_end"))
     if not sections:
         recovered,reason=anchor_section(html)
         return (recovered,reason) if recovered else ("","item_one_empty")
@@ -175,6 +178,24 @@ def item_one_contexts(html):
     text=filing_text(html)
     matches=list(ITEM_ONE.finditer(text))
     return len(matches),[safe_excerpt(text[max(0,m.start()-60):m.end()+60]) for m in matches[:20]]
+
+def missing_section_diagnostics(html):
+    text=filing_text(html)
+    token_count=len(re.findall(r"\bitems?\b",text,re.I))
+    contexts=[]
+    if token_count==0:
+        parser=SectionAnchors();parser.feed(html);parser.close()
+        raw="".join(parser.parts)
+        offset=0
+        for line in raw.splitlines(keepends=True):
+            match=re.search(r"\bbusiness\b",line,re.I)
+            if match and len(line.strip())<=120 and len(line.split())<=12:
+                pos=offset+match.start()
+                contexts.append(safe_excerpt(raw[max(0,pos-60):pos+len(match[0])+60]))
+                if len(contexts)==3:break
+            offset+=len(line)
+    return {"extracted_text_length":len(text),"item_token_count":token_count,
+            "business_heading_contexts":contexts}
 
 def safe_excerpt(s):
     # Short SEC context, redact all numeric/currency tokens (not a market payload).
