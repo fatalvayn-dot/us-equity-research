@@ -68,11 +68,13 @@ class LedgerTests(unittest.TestCase):
     def test_workflow_write_boundary(self):
         from pathlib import Path
         s=Path(".github/workflows/us-score-ledger.yml").read_text()
-        self.assertIn("workflow_run:",s)
+        self.assertNotIn("  workflow_run:",s)
+        self.assertNotIn("  schedule:",s)
+        self.assertIn("python -m scripts.k2_orchestrator guard",s)
         self.assertIn("Rotating preliminary v3 research (manual)",s)
         self.assertIn("actions: read",s)
         self.assertIn("contents: write",s)
-        self.assertIn("github.event.workflow_run.conclusion == 'success'",s)
+        self.assertIn("inputs.stage == 'ledger'",s)
         self.assertEqual(s.count("uses: actions/upload-artifact@v4"),1)
         self.assertIn("name: us-score-ledger-receipt-${{ github.run_attempt }}",s)
         self.assertIn("path: ${{ runner.temp }}/ledger-receipt.json",s)

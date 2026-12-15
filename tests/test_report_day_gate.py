@@ -22,8 +22,10 @@ class ReportGateTests(unittest.TestCase):
     def test_workflow_gate(self):
         from pathlib import Path
         y=Path(".github/workflows/daily-research-r.yml").read_text()
-        self.assertIn('workflows: ["US permanent derived score ledger"]',y)
-        self.assertIn("50 4 * * 1-5",y)
+        self.assertNotIn("  workflow_run:",y)
+        self.assertNotIn("  schedule:",y)
+        self.assertIn("inputs.stage == 'report'",y)
+        self.assertIn("python -m scripts.k2_orchestrator guard",y)
         self.assertIn("steps.report_gate.outputs.publish == 'true'",y)
         self.assertNotIn("contents: write",y)
     def test_gate_failure_logs_only_stage_and_exception_class(self):

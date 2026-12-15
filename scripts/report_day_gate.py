@@ -160,7 +160,23 @@ def main():
     stage="initialize"
     try:
         now=datetime.now(timezone.utc);reason="publish";source=None;batches=None
-        if os.getenv("GITHUB_EVENT_NAME")=="workflow_run":
+        if os.getenv("K2_STAGE")=="report":
+            stage="ledger_receipt"
+            source_run=int(os.environ["K2_SOURCE_RUN"])
+            event=api(f"repos/{REPO}/actions/runs/{source_run}")
+            if event["id"]!=source_run:raise ValueError("ledger run binding")
+            receipt=ledger_receipt(event)
+            stage="read_batches"
+            batches=read_batches(Path("_score_ledger"),frozen_members(now))
+            stage="ledger_checkout"
+            source=verify_receipt_checkout(receipt,batches)
+            session=os.environ["K2_SESSION"]
+            # An exact verified no-append receipt can recover a failed report slot,
+            # but only when the requested session is already in the verified prefix.
+            if not any(b["rows"] and {x["session"] for x in b["rows"]}=={session}
+                       for b in batches[:source["archived_runs"]]):
+                raise ValueError("requested session absent from ledger receipt")
+        elif os.getenv("GITHUB_EVENT_NAME")=="workflow_run":
             stage="event"
             event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["workflow_run"]
             stage="ledger_receipt"

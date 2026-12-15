@@ -1,12 +1,23 @@
 name: Phase R daily derived research
 on:
-  workflow_run:
-    workflows: ["US permanent derived score ledger"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '50 4 * * 1-5'
+    inputs:
+      parent_run:
+        required: true
+        type: string
+      parent_attempt:
+        required: true
+        type: string
+      session:
+        required: true
+        type: string
+      stage:
+        required: true
+        type: string
+      source_run:
+        required: true
+        type: string
+run-name: K2 ${{ inputs.parent_run }}:${{ inputs.parent_attempt }} ${{ inputs.stage }} ${{ inputs.session }} ${{ inputs.source_run }}
 permissions:
   contents: read
   actions: read
@@ -15,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   report:
-    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '50 4 * * 1-5') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.stage == 'report'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -30,6 +41,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify K2 parent and session
+        env:
+          PYTHONPATH: src:.
+          GH_TOKEN: ${{ github.token }}
+          K2_PARENT: ${{ inputs.parent_run }}
+          K2_ATTEMPT: ${{ inputs.parent_attempt }}
+          K2_SESSION: ${{ inputs.session }}
+          K2_STAGE: ${{ inputs.stage }}
+          K2_SOURCE_RUN: ${{ inputs.source_run }}
+        run: python -m scripts.k2_orchestrator guard
       - name: Offline selection and publication guard
         env:
           PYTHONPATH: src:.
@@ -37,6 +58,9 @@ jobs:
       - name: Validate ledger append and UTC report slot
         id: report_gate
         env:
+          K2_SESSION: ${{ inputs.session }}
+          K2_STAGE: ${{ inputs.stage }}
+          K2_SOURCE_RUN: ${{ inputs.source_run }}
           PYTHONPATH: src:.
           GH_TOKEN: ${{ github.token }}
         run: python -m scripts.report_day_gate

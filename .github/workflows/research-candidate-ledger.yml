@@ -1,12 +1,23 @@
 name: US research candidate and control ledger
 on:
-  workflow_run:
-    workflows: ["Phase R daily derived research"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '19 5 * * *'
+    inputs:
+      parent_run:
+        required: true
+        type: string
+      parent_attempt:
+        required: true
+        type: string
+      session:
+        required: true
+        type: string
+      stage:
+        required: true
+        type: string
+      source_run:
+        required: true
+        type: string
+run-name: K2 ${{ inputs.parent_run }}:${{ inputs.parent_attempt }} ${{ inputs.stage }} ${{ inputs.session }} ${{ inputs.source_run }}
 permissions:
   contents: read
   actions: read
@@ -15,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   record:
-    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '19 5 * * *') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.stage == 'registration' || inputs.stage == 'maturity')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -29,12 +40,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify K2 parent and session
+        env:
+          PYTHONPATH: src:.
+          GH_TOKEN: ${{ github.token }}
+          K2_PARENT: ${{ inputs.parent_run }}
+          K2_ATTEMPT: ${{ inputs.parent_attempt }}
+          K2_SESSION: ${{ inputs.session }}
+          K2_STAGE: ${{ inputs.stage }}
+          K2_SOURCE_RUN: ${{ inputs.source_run }}
+        run: python -m scripts.k2_orchestrator guard
       - name: Offline candidate ledger verification
         env:
           PYTHONPATH: src:.
         run: python -m unittest discover -s tests -p test_research_candidate_ledger.py
-      - name: Append prospective research and evaluate exact maturities
+      - name: Append verified registration or evaluate exact maturities
         env:
+          K2_SESSION: ${{ inputs.session }}
+          K2_STAGE: ${{ inputs.stage }}
+          K2_SOURCE_RUN: ${{ inputs.source_run }}
           PYTHONPATH: src:.
           GH_TOKEN: ${{ github.token }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
