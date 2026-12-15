@@ -26,4 +26,14 @@ class ReportGateTests(unittest.TestCase):
         self.assertIn("50 4 * * 1-5",y)
         self.assertIn("steps.report_gate.outputs.publish == 'true'",y)
         self.assertNotIn("contents: write",y)
+    def test_gate_failure_logs_only_stage_and_exception_class(self):
+        import io,os
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+        out=io.StringIO()
+        env={"GITHUB_REPOSITORY":g.REPO,"GITHUB_REF":"refs/heads/main",
+             "GITHUB_EVENT_NAME":"workflow_dispatch","GITHUB_RUN_ID":"1"}
+        with patch.dict(os.environ,env,clear=True), patch.object(g,"already_reported",side_effect=ValueError("PRIVATE_SENTINEL")), redirect_stdout(out):
+            self.assertEqual(g.main(),1)
+        self.assertEqual(out.getvalue(),"stage=already_reported ValueError\n")
 if __name__=="__main__":unittest.main()

@@ -76,24 +76,32 @@ def already_reported(now,current):
 
 def main():
     if os.getenv("GITHUB_REPOSITORY")!=REPO or os.getenv("GITHUB_REF")!="refs/heads/main":return 1
+    stage="initialize"
     try:
         now=datetime.now(timezone.utc);reason="publish";source=None
         if os.getenv("GITHUB_EVENT_NAME")=="workflow_run":
+            stage="event"
             event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["workflow_run"]
+            stage="ledger_receipt"
             source=ledger_receipt(event)
             if source["appended_runs"]==0:reason="ledger_no_append"
+        stage="already_reported"
         if reason=="publish" and already_reported(now,int(os.environ["GITHUB_RUN_ID"])):reason="daily_report_exists"
         if reason=="publish":
+            stage="read_batches"
             batches=read_batches(Path("_score_ledger"),frozen_members(now))
+            stage="ledger_checkout"
             if source and (source["archived_runs"]>len(batches) or batches[source["archived_runs"]-1]["rows"][-1]["hash"]!=source["head_hash"]):
                 raise ValueError("ledger receipt not in checkout")
+            stage="utc_score"
             # Cron fallback cannot consume the daily slot before new data arrives.
             if not any(stamp(b["meta"]["run_started_at"]).date()==now.date() for b in batches):reason="no_current_utc_score"
+        stage="github_output"
         with Path(os.environ["GITHUB_OUTPUT"]).open("a",encoding="utf-8") as f:
             f.write("publish="+("true" if reason=="publish" else "false")+"\n")
         print(json.dumps({"utc_day":now.date().isoformat(),"report_gate":reason}))
         return 0
-    except Exception:
-        print("Report gate: source or daily proof unavailable");return 1
+    except Exception as exc:
+        print(f"stage={stage} {type(exc).__name__}");return 1
 
 if __name__=="__main__":raise SystemExit(main())
