@@ -22,7 +22,7 @@ from scripts import estimated_shariah as e
 from scripts import rotating_preliminary_v3 as r
 from scripts.daily_research_r import url_for
 
-VERSION = "p11-calibration-audit-v3"
+VERSION = "p11-calibration-audit-v4"
 CONTROL = ["BF.B", "TAP", "STZ", "MO", "PM", "MGM", "LVS", "WYNN", "CZR", "DKNG", "JPM", "BAC", "MET",
            "PRU", "AIG", "DIS", "NFLX", "OMC", "IPG", "HRL", "TSN"]
 REVIEW9 = ["STZ", "TGT", "HRL", "AAPL", "WELL", "MGM", "PPC", "DRI", "TXRH"]
@@ -224,6 +224,8 @@ def top_comparison(sec):
                      "new_state": row.get("new_state", "error"),
                      "triggers": row.get("triggers", []), "redacted_context": row.get("redacted_context", []),
                      "accession": row.get("accession"), "sha256": row.get("sha256"),
+                     "section_reason": row.get("explain", {}).get("section_reason"),
+                     "item_one_contexts": row.get("explain", {}).get("item_one_contexts", []),
                      "error": row.get("error")})
     return rows
 
