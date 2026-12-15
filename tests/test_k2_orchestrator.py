@@ -77,6 +77,46 @@ class ChainTests(unittest.TestCase):
         for changed in ({"id":3},{"run_attempt":2},{"head_sha":"b"*40},{"display_title":"other"},{"event":"schedule"}):
             with self.assertRaises(ValueError):k.check_child_identity({**run,**changed},1,2,"a"*40,"K2 fixture")
 
+    def test_child_proof_failure_identifies_only_the_mismatched_field(self):
+        run={"id":1,"workflow_id":2,"head_repository":{"full_name":k.REPO},"head_branch":"main",
+             "head_sha":"a"*40,"event":"workflow_dispatch","display_title":"K2 fixture","run_attempt":1}
+        for field,value,code in (("id",3,"child_id"),("workflow_id",3,"child_workflow"),
+                                 ("head_sha","b"*40,"child_commit"),("display_title","other","child_title"),
+                                 ("run_attempt",2,"child_attempt"),("event","schedule","child_event")):
+            with self.assertRaises(k.ProofError) as err:
+                k.check_child_identity({**run,field:value},1,2,"a"*40,"K2 fixture")
+            self.assertEqual(err.exception.code,code)
+            self.assertEqual(str(err.exception),code)
+
+    def test_pending_title_can_settle_without_relaxing_final_proof(self):
+        from unittest.mock import patch
+        child={"id":3,"workflow_id":2,"head_repository":{"full_name":k.REPO},"head_branch":"main",
+               "head_sha":"a"*40,"event":"workflow_dispatch","display_title":"K2 fixture","run_attempt":1,
+               "status":"completed","conclusion":"success"}
+        queued={**child,"status":"queued","display_title":"workflow name","conclusion":None}
+        with patch.object(k,"api",side_effect=[queued,child]),patch.object(k,"sleep") as wait:
+            self.assertEqual(k.wait_child(3,2,"a"*40,"K2 fixture",60),child)
+            wait.assert_called_once()
+
+    def test_running_wrong_title_fails_closed(self):
+        from unittest.mock import patch
+        child={"id":3,"workflow_id":2,"head_repository":{"full_name":k.REPO},"head_branch":"main",
+               "head_sha":"a"*40,"event":"workflow_dispatch","display_title":"wrong","run_attempt":1,
+               "status":"in_progress","conclusion":None}
+        with patch.object(k,"api",return_value=child),patch.object(k,"sleep") as wait:
+            with self.assertRaises(k.ProofError) as err:
+                k.wait_child(3,2,"a"*40,"K2 fixture",60)
+            self.assertEqual(err.exception.code,"child_title")
+            wait.assert_not_called()
+
+    def test_dispatch_id_accepts_exact_decimal_string_only(self):
+        self.assertEqual(k.dispatch_run_id({"workflow_run_id":3}),3)
+        self.assertEqual(k.dispatch_run_id({"workflow_run_id":"3"}),3)
+        for obj in ({},{"workflow_run_id":True},{"workflow_run_id":"03"},{"workflow_run_id":"x"},
+                    {"workflow_run_id":0},{"workflow_run_id":3.0}):
+            with self.assertRaises(k.ProofError) as err:k.dispatch_run_id(obj)
+            self.assertEqual(err.exception.code,"dispatch_run_id")
+
     def test_single_automatic_owner_and_preserved_child_groups(self):
         y=Path(".github/workflows/k2-orchestrator.yml").read_text()
         self.assertIn("workflow_dispatch:",y)
