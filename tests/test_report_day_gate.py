@@ -36,4 +36,12 @@ class ReportGateTests(unittest.TestCase):
         with patch.dict(os.environ,env,clear=True), patch.object(g,"already_reported",side_effect=ValueError("PRIVATE_SENTINEL")), redirect_stdout(out):
             self.assertEqual(g.main(),1)
         self.assertEqual(out.getvalue(),"stage=already_reported ValueError\n")
+    def test_gh_failure_safe_first_line(self):
+        import subprocess
+        cmd=["gh","api",f"repos/{g.REPO}/actions/jobs/123/logs"]
+        exc=subprocess.CalledProcessError(1,cmd,stderr=b"gh: Resource not accessible by integration (HTTP 403)\nPRIVATE_SENTINEL")
+        self.assertEqual(g.safe_gh_failure(exc),("repos/{repo}/actions/jobs/{job_id}/logs","gh: Resource not accessible by integration (HTTP 403)"))
+        exc=subprocess.CalledProcessError(1,cmd,stderr=b"gh: PRIVATE_SENTINEL (HTTP 401)\nSECOND_SECRET")
+        self.assertEqual(g.safe_gh_failure(exc),("repos/{repo}/actions/jobs/{job_id}/logs","redacted (HTTP 401)"))
+        self.assertEqual(g.safe_gh_failure(subprocess.CalledProcessError(1,["gh","api","SECRET"],stderr=b"SECRET")),("unknown","redacted"))
 if __name__=="__main__":unittest.main()

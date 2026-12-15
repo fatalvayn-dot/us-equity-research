@@ -74,6 +74,37 @@ def already_reported(now,current):
             if stamp(prior["run_started_at"]).date()==now.date() and report_produced(jobs(prior)):return True
     return False
 
+def safe_gh_failure(exc):
+    # Only recognized endpoint templates and allowlisted first-line diagnostics.
+    # Never print command arguments, response payload, URLs or credentials.
+    cmd=exc.cmd
+    path=cmd[2] if isinstance(cmd,(list,tuple)) and len(cmd)==3 and cmd[:2]==["gh","api"] else ""
+    endpoint="unknown"
+    for pattern,template in (
+        (r"actions/runs/\d+","actions/runs/{run_id}"),
+        (r"actions/runs/\d+/attempts/\d+/jobs\?per_page=100","actions/runs/{run_id}/attempts/{attempt}/jobs"),
+        (r"actions/jobs/\d+/logs","actions/jobs/{job_id}/logs"),
+        (r"actions/workflows/\d+/runs\?branch=main&status=success&per_page=100","actions/workflows/{workflow_id}/runs"),
+        (r"actions/runs/\d+/attempts/\d+","actions/runs/{run_id}/attempts/{attempt}"),
+    ):
+        if isinstance(path,str) and re.fullmatch(r"repos/"+re.escape(REPO)+"/"+pattern,path):
+            endpoint="repos/{repo}/"+template
+            break
+    err=exc.stderr or ""
+    if isinstance(err,bytes):err=err.decode("utf-8",errors="replace")
+    first=err.splitlines()[0].strip() if err.splitlines() else ""
+    status=re.search(r"\bHTTP\s+([1-5][0-9]{2})\b",first,re.I)
+    messages=("Resource not accessible by integration","Not Found","Bad credentials",
+              "API rate limit exceeded","Forbidden","Unauthorized","Requires authentication",
+              "Server Error","Service Unavailable","Gateway Timeout","Bad Gateway")
+    safe="redacted" if first else "unavailable"
+    for msg in messages:
+        if re.fullmatch(r"gh:\s*"+re.escape(msg)+r"(?:\s*\(HTTP [1-5][0-9]{2}\))?",first,re.I):
+            safe="gh: "+msg
+            break
+    if status:safe+=" (HTTP "+status[1]+")"
+    return endpoint,safe
+
 def main():
     if os.getenv("GITHUB_REPOSITORY")!=REPO or os.getenv("GITHUB_REF")!="refs/heads/main":return 1
     stage="initialize"
@@ -101,6 +132,9 @@ def main():
             f.write("publish="+("true" if reason=="publish" else "false")+"\n")
         print(json.dumps({"utc_day":now.date().isoformat(),"report_gate":reason}))
         return 0
+    except subprocess.CalledProcessError as exc:
+        endpoint,first=safe_gh_failure(exc)
+        print(f"stage={stage} CalledProcessError endpoint={endpoint} first_line={first}");return 1
     except Exception as exc:
         print(f"stage={stage} {type(exc).__name__}");return 1
 
