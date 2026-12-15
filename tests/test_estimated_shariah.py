@@ -30,6 +30,37 @@ class EstimatedTests(unittest.TestCase):
         self.assertLessEqual(len(m.section("<p>ITEM 1. BUSINESS</p>"+("word "*50000))),200000)
         html="<p>ITEM 1. BUSINESS</p><p>1</p><p>ITEM 1A. RISK FACTORS</p><p>ITEM 1. BUSINESS</p><p>Named issuer makes bacon.</p>"
         self.assertEqual(m.scan(html)[0],"match")
+    def test_combined_business_heading_recovery(self):
+        body="The issuer produces industrial equipment and operates regional factories serving customers with reliable products and maintenance services. The company supplies components to commercial clients."
+        for heading in ("Items 1. and 2. Business and Properties","1 and 2. Business and Properties","<span>Ite</span><span>ms 1 and 2. Busi</span><span>ness and Properties</span>"):
+            html="<p>"+heading+"</p><p>"+body+"</p><p>Item 1A. Risk Factors</p><p>We sell beer.</p>"
+            section,reason=m.section_details(html)
+            self.assertIn("industrial equipment",section)
+            self.assertNotIn("beer",section)
+            self.assertEqual(reason,"combined_item_end")
+            self.assertEqual(m.scan(html)[0],"clean")
+    def test_unnumbered_business_uses_toc_targets_not_page_headers(self):
+        body="Named issuer produces bacon for retail customers. The company operates manufacturing facilities and delivers products through distributors in regional markets with dedicated employees and equipment."
+        html=('<table><tr><td><a href="#biz">Business</a></td></tr><tr><td><a href="#risks">Risk Factors</a></td></tr></table>'
+              '<p>Unrelated introduction sells liquor.</p><div id="biz"><p>Business</p><p>'+body+
+              '</p><p>Business</p><p>We serve customers.</p></div><div id="risks"><p>Risk Factors</p><p>We sell beer.</p></div>')
+        section,reason=m.section_details(html)
+        self.assertEqual(reason,"anchor_item_end")
+        self.assertIn("bacon",section)
+        self.assertNotIn("liquor",section)
+        self.assertNotIn("beer",section)
+        self.assertEqual(m.scan(html)[0],"match")
+    def test_unanchored_unnumbered_and_missing_boundary_stay_unknown(self):
+        self.assertEqual(m.scan("<p>Business</p><p>We sell bacon.</p><p>Risk Factors</p>")[0],"unknown")
+        self.assertEqual(m.scan("<p>Items 1 and 2. Business and Properties</p><p>We sell bacon.</p>")[0],"unknown")
+    def test_combined_heading_ignores_item_two_and_stops_at_item_three(self):
+        for heading in ("Items 1 and 2 Business and Properties","Items 1. and 2. Business and Properties","ITEMS 1 AND 2 BUSINESS"):
+            html="<p>"+heading+"</p><p>Industrial products.</p><p>Item 2. Properties</p><p>Named issuer makes bacon.</p><p>Item 3. Legal Proceedings</p><p>We sell beer.</p>"
+            section,reason=m.section_details(html)
+            self.assertEqual(reason,"combined_item_end")
+            self.assertIn("bacon",section)
+            self.assertNotIn("beer",section)
+        self.assertNotIn("bacon",m.section("<p>Item 1. Business</p><p>Industrial products.</p><p>Item 2. Properties</p><p>Named issuer makes bacon.</p>"))
     def test_thresholds(self):
         self.assertEqual(m.decision(False,"clean",D(24),D(24),None),"TAHMİNİ UYGUN")
         self.assertEqual(m.decision(False,"clean",D("24.0001"),D(1),None),"BELİRSİZ")
