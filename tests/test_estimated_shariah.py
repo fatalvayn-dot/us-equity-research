@@ -9,6 +9,22 @@ class EstimatedTests(unittest.TestCase):
         self.assertEqual(scan("We sell alcoholic beverages through our retail stores."),"match")
         self.assertEqual(scan("We provide insurance underwriting services."),"match")
         self.assertEqual(scan("Our advertising expenses increased."),"clean")
+    def test_strong_review_and_negation(self):
+        def scan(s):return m.scan("<p>Item 1. Business</p><p>"+s+"</p><p>Item 1A. Risk Factors</p>")[0]
+        for body in ("Named issuer produces liquor and spirits.","Named issuer sells cigars.","Named issuer offers wagering and betting at its casino.","Named issuer makes bacon."):
+            self.assertEqual(scan(body),"match")
+        self.assertEqual(scan("The issuer does not sell liquor."),"clean")
+        self.assertEqual(scan("We do not provide betting. The issuer operates a casino."),"match")
+        self.assertEqual(scan("Advertising expenses increased."),"clean")
+        self.assertEqual(scan("We provide insurance underwriting services."),"match")
+    def test_section_fallback(self):
+        for end in ("ITEM 1B. UNRESOLVED STAFF COMMENTS","ITEM 2. PROPERTIES",""):
+            html="<table><tr><td>ITEM</td><td>1</td><td>DESCRIPTION OF BUSINESS</td></tr></table><p>Named issuer makes bacon.</p><p>"+end+"</p>"
+            self.assertEqual(m.scan(html)[0],"match")
+        self.assertEqual(m.section_details("<p>ITEM 1. OTHER</p>")[1],"item_one_heading_unrecognized")
+        self.assertLessEqual(len(m.section("<p>ITEM 1. BUSINESS</p>"+("word "*50000))),200000)
+        html="<p>ITEM 1. BUSINESS</p><p>1</p><p>ITEM 1A. RISK FACTORS</p><p>ITEM 1. BUSINESS</p><p>Named issuer makes bacon.</p>"
+        self.assertEqual(m.scan(html)[0],"match")
     def test_thresholds(self):
         self.assertEqual(m.decision(False,"clean",D(24),D(24),None),"TAHMİNİ UYGUN")
         self.assertEqual(m.decision(False,"clean",D("24.0001"),D(1),None),"BELİRSİZ")
