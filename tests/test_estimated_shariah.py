@@ -17,6 +17,28 @@ class EstimatedTests(unittest.TestCase):
         self.assertEqual(scan("We do not provide betting. The issuer operates a casino."),"match")
         self.assertEqual(scan("Advertising expenses increased."),"clean")
         self.assertEqual(scan("We provide insurance underwriting services."),"match")
+    def test_liquor_requires_alcohol_context(self):
+        def hits(body):
+            return m.scan("<p>Item 1. Business</p><p>"+body+"</p><p>Item 1A. Risk Factors</p>")[2]
+        for body in (
+            "Our product contains chocolate liquor.",
+            "Raw Materials and Pricing Cocoa products, including cocoa liquor, cocoa butter and cocoa powder processed from cocoa beans, are the main ingredients.",
+            "Our mills recover black liquor.",
+            "We recycle mother liquor.",
+            "Products sold primarily to industrial customers include diesel exhaust fluid (DEF), urea liquor, nitric acid and aqua ammonia.",
+            "Other segment products primarily include DEF, urea liquor, nitric acid and aqua ammonia.",
+            "We manufacture liquor.",
+            "We sell liquor to industrial customers. Alcohol is used in another process.",
+        ):
+            self.assertNotIn({"category":"alcohol","keyword":"liquor"},hits(body))
+            self.assertEqual(hits(body),[])
+        for body in ("We sell wine and liquor.","We operate a liquor store.","We distribute distilled liquor.",
+                     "We sell liquor and spirits.","We sell alcoholic liquor.","Our alcohol products include liquor."):
+            self.assertIn({"category":"alcohol","keyword":"liquor"},hits(body))
+        for body in ("We sell cocoa liquor and spirits.","We recover black liquor and distilled spirits.",
+                     "We manufacture urea liquor and alcoholic beverages."):
+            self.assertNotIn({"category":"alcohol","keyword":"liquor"},hits(body))
+        self.assertNotIn({"category":"alcohol","keyword":"liquor"},hits("We do not sell wine and liquor."))
     def test_betting_requires_specific_phrase(self):
         def scan(s):return m.scan("<p>Item 1. Business</p><p>"+s+"</p><p>Item 1A. Risk Factors</p>")[0]
         self.assertEqual(scan("Management is betting on innovation."),"clean")
