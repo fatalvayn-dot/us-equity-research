@@ -6,7 +6,11 @@ on:
         description: 'Origin: manual, cloudflare, or dispatch'
         required: false
         default: dispatch
-        type: string
+        type: choice
+        options:
+          - dispatch
+          - manual
+          - cloudflare
   schedule:
     - cron: '11 6 * * 1-5'
 permissions:

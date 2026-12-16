@@ -117,6 +117,48 @@ class ChainTests(unittest.TestCase):
             with self.assertRaises(k.ProofError) as err:k.dispatch_run_id(obj)
             self.assertEqual(err.exception.code,"dispatch_run_id")
 
+    def test_new_child_api_read_retries_transient_not_found(self):
+        import subprocess,json
+        from unittest.mock import patch
+        cmd=["gh","api","repos/"+k.REPO+"/actions/runs/3"]
+        err=subprocess.CalledProcessError(1,cmd,stderr=b"gh: Not Found (HTTP 404)")
+        ok=subprocess.CompletedProcess(cmd,0,stdout=json.dumps({"id":3}).encode())
+        with patch.object(k.subprocess,"run",side_effect=[err,ok]) as read,patch.object(k,"sleep") as pause:
+            self.assertEqual(k.api("actions/runs/3"),{"id":3})
+            self.assertEqual(read.call_count,2)
+            pause.assert_called_once()
+            self.assertTrue(all(c.args[0]==cmd for c in read.call_args_list))
+
+    def test_permission_failure_never_retried(self):
+        import subprocess
+        from unittest.mock import patch
+        err=subprocess.CalledProcessError(1,["gh","api"],stderr=b"gh: Resource not accessible by integration (HTTP 403)")
+        with patch.object(k.subprocess,"run",side_effect=err) as read,patch.object(k,"sleep") as pause:
+            with self.assertRaises(k.ProofError) as ctx:k.api("actions/runs/3")
+            self.assertEqual(ctx.exception.code,"api_http_403")
+            read.assert_called_once()
+            pause.assert_not_called()
+
+    def test_transient_read_retry_exhaustion_stops(self):
+        import subprocess
+        from unittest.mock import patch
+        err=subprocess.CalledProcessError(1,["gh","api"],stderr=b"gh: Service Unavailable (HTTP 503)")
+        with patch.object(k.subprocess,"run",side_effect=err) as read,patch.object(k,"sleep"):
+            with self.assertRaises(k.ProofError) as ctx:k.api("actions/runs/3")
+            self.assertEqual(ctx.exception.code,"api_http_503")
+            self.assertEqual(read.call_count,4)
+
+    def test_trigger_is_closed_choice_and_empty_dispatch_default(self):
+        self.assertEqual(k.trigger_for("workflow_dispatch",""),"dispatch")
+        self.assertEqual(k.trigger_for("workflow_dispatch","manual"),"manual")
+        self.assertEqual(k.trigger_for("schedule",""),"github-cron")
+        with self.assertRaises(k.ProofError) as ctx:k.trigger_for("workflow_dispatch","wrong")
+        self.assertEqual(ctx.exception.code,"trigger_input")
+        y=Path(".github/workflows/k2-orchestrator.yml").read_text()
+        self.assertIn("type: choice",y)
+        self.assertIn("- manual",y)
+        self.assertIn("- cloudflare",y)
+
     def test_single_automatic_owner_and_preserved_child_groups(self):
         y=Path(".github/workflows/k2-orchestrator.yml").read_text()
         self.assertIn("workflow_dispatch:",y)

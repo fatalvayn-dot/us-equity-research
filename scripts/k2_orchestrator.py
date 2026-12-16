@@ -31,7 +31,34 @@ def check_session(session):
     require(reference_session(now())==session,"session_changed")
 
 def api(path):
-    return rotation_gate.api(f"repos/{REPO}/"+path)
+    # Only GET calls use this wrapper. POST dispatch is intentionally not retried.
+    # GitHub may not expose a just-created run immediately.
+    for attempt in range(4):
+        try:
+            p=subprocess.run(["gh","api",f"repos/{REPO}/"+path],capture_output=True,check=True,timeout=45)
+            try:return score.loads(p.stdout)
+            except (ValueError,TypeError,UnicodeError):raise ProofError("api_invalid_json") from None
+        except subprocess.TimeoutExpired:
+            code="api_timeout";retry=True
+        except subprocess.CalledProcessError as exc:
+            err=exc.stderr or b""
+            if isinstance(err,bytes):err=err.decode("utf-8",errors="replace")
+            first=err.splitlines()[0] if err.splitlines() else ""
+            status=re.search(r"\bHTTP\s+([1-5][0-9]{2})\b",first,re.I)
+            status=int(status[1]) if status else None
+            code=f"api_http_{status}" if status in API_STATUSES else "api_read_failed"
+            # Do not retry access denials or unknown failures. 404 is transient
+            # only for a run lookup, not for arbitrary workflow/resource paths.
+            retry=status in (408,429,500,502,503,504) or (status==404 and re.fullmatch(r"actions/runs/[1-9][0-9]*",path) is not None)
+        if not retry or attempt==3:raise ProofError(code) from None
+        sleep((5,10,20)[attempt])
+
+def trigger_for(event,value):
+    if event=="schedule":return "github-cron"
+    require(event=="workflow_dispatch","trigger_input")
+    value=value or "dispatch"
+    require(value in ("dispatch","manual","cloudflare"),"trigger_input")
+    return value
 
 def run_id(value):
     if not score.positive(value):raise ValueError("run identifier")
@@ -84,7 +111,8 @@ def workflow_id(file):
     return run_id(obj["id"])
 
 # Fixed diagnostic vocabulary; no API payload, credentials or operands in logs.
-PROOF_CODES=frozenset({
+API_STATUSES=frozenset({400,401,403,404,405,408,409,410,422,429,500,502,503,504})
+PROOF_CODES=frozenset({"api_read_failed","api_timeout","api_invalid_json","trigger_input"}|{f"api_http_{n}" for n in API_STATUSES}|{
     "child_id","child_workflow","child_repository","child_branch","child_commit",
     "child_event","child_title","child_attempt","child_status","child_failed",
     "dispatch_response","dispatch_run_id","parent_id","parent_attempt",
@@ -384,10 +412,10 @@ def main():
     code=1
     try:
         parent=run_id(int(os.environ["GITHUB_RUN_ID"]));attempt=run_id(int(os.environ["GITHUB_RUN_ATTEMPT"]))
-        trigger="github-cron" if os.environ["GITHUB_EVENT_NAME"]=="schedule" else os.getenv("K2_TRIGGER","dispatch")
-        if trigger not in ("github-cron","dispatch","manual","cloudflare"):raise ValueError("trigger input")
+        receipt.update(run_id=parent,attempt=attempt)
+        trigger=trigger_for(os.environ["GITHUB_EVENT_NAME"],os.getenv("K2_TRIGGER","dispatch"))
         session=reference_session(now())
-        receipt.update(run_id=parent,attempt=attempt,trigger=trigger,session=session)
+        receipt.update(trigger=trigger,session=session)
         if active_children():raise ProofError("active_child")
         backend=Backend(session,parent,attempt,os.environ["GITHUB_SHA"],rotating.frozen_members(now()))
         execute(backend,receipt);code=0
