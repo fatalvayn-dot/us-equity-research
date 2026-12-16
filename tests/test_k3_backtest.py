@@ -176,6 +176,20 @@ class K3PublicationTests(unittest.TestCase):
             self.assertFalse(receipt["real_run_authorized"])
             self.assertEqual(receipt["mode"],"synthetic_only")
 
+    def test_draft_receipt_binds_frozen_plan_and_never_authorizes(self):
+        from datetime import time
+        cal=calendar()
+        spans=(k.Span("development",0,260),k.Span("validation",281,430),k.Span("test",451,900))
+        args=(cal,spans,21,123,time(16),"a"*40,"b"*64,"c"*64,"d"*64,"e"*64,1,10)
+        out=k.draft_plan_receipt(*args)
+        self.assertEqual(out["approval"],"required")
+        self.assertFalse(out["real_run_authorized"])
+        self.assertEqual(out["embargo_sessions"],21)
+        self.assertEqual(out["null_count"],1000)
+        self.assertEqual(out["plan_sha256"],k.digest({x:y for x,y in out.items() if x!="plan_sha256"}))
+        other=k.draft_plan_receipt(*args[:3],124,*args[4:])
+        self.assertNotEqual(out["plan_sha256"],other["plan_sha256"])
+
     def test_no_live_entry_point_or_provider_import(self):
         import ast,inspect
         source=ast.parse(inspect.getsource(k))
