@@ -17,6 +17,29 @@ class EstimatedTests(unittest.TestCase):
         self.assertEqual(scan("We do not provide betting. The issuer operates a casino."),"match")
         self.assertEqual(scan("Advertising expenses increased."),"clean")
         self.assertEqual(scan("We provide insurance underwriting services."),"match")
+    def test_liquor_requires_alcohol_context_and_excludes_industrial_terms(self):
+        def hits(body):
+            html="<p>Item 1. Business</p><p>"+body+"</p><p>Item 1A. Risk Factors</p>"
+            state,_,terms,_=m.scan(html)
+            return state,{x["keyword"] for x in terms}
+        # HSY / CF synthetic reproductions of the non-beverage term, not SEC quotations.
+        for body in ("We manufacture chocolate liquor for confectionery products.",
+                     "Our cocoa liquor is processed into cocoa butter.",
+                     "We use black liquor in the pulp process.",
+                     "Our mother liquor is recycled during fertilizer production.",
+                     "We produce liquor in our chemical process.",
+                     "We produce chocolate liquor using a solvent containing alcohol."):
+            state,terms=hits(body)
+            self.assertEqual(state,"clean",body)
+            self.assertNotIn("liquor",terms)
+        for body in ("We sell liquor and spirits.", "We operate a liquor store.",
+                     "We sell wine and liquor.", "Our liquor products are alcoholic.",
+                     "We distribute distilled liquor.", "Our liquor contains alcohol."):
+            self.assertIn("liquor",hits(body)[1],body)
+        # Another occurrence in the same sentence is judged independently.
+        self.assertIn("liquor",hits("We manufacture cocoa liquor and operate a liquor store.")[1])
+        self.assertNotIn("liquor",hits("We do not operate a liquor store.")[1])
+
     def test_betting_requires_specific_phrase(self):
         def scan(s):return m.scan("<p>Item 1. Business</p><p>"+s+"</p><p>Item 1A. Risk Factors</p>")[0]
         self.assertEqual(scan("Management is betting on innovation."),"clean")
