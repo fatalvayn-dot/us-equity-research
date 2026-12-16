@@ -202,7 +202,26 @@ def safe_excerpt(s):
     s=re.sub(r"\S*[\d$€£¥]\S*","[redacted]",s)
     return " ".join(s.split()[:24])[:240]
 
+# Liquor also denotes cocoa paste and industrial process liquids.
+# Require an explicit local alcohol cue; excluded compounds take precedence.
+LIQUOR_NONALCOHOL=re.compile(r"\b(?:chocolate|cocoa|black|mother|urea)[\s-]+liquor\b",re.I)
+LIQUOR_CONTEXT=re.compile(r"\b(?:alcohol|alcoholic|distilled|spirits)\b",re.I)
+
+def liquor_is_alcohol(sentence,m):
+    if any(x.start()<=m.start() and x.end()>=m.end() for x in LIQUOR_NONALCOHOL.finditer(sentence)):
+        return False
+    # A six-word window on either side, bounded by punctuation.
+    before=re.split(r"[.!?;:]",sentence[:m.start()])[-1]
+    after=re.split(r"[.!?;:]",sentence[m.end():])[0]
+    left=" ".join(re.findall(r"[A-Za-z]+",before)[-6:])
+    right=" ".join(re.findall(r"[A-Za-z]+",after)[:6])
+    return bool(LIQUOR_CONTEXT.search(left) or LIQUOR_CONTEXT.search(right)
+                or re.search(r"\bwine\s+and$",left,re.I)
+                or re.match(r"^stores?\b",right,re.I))
+
 def term_rejection(cat,sentence,m):
+    if cat=="alcohol" and m.group(0).lower()=="liquor" and not liquor_is_alcohol(sentence,m):
+        return "liquor_non_alcohol_context"
     # Strong categories are review signals, not automatic exclusions.
     if cat in STRONG_CATEGORIES:
         # Local negation: a separate affirmative sentence still triggers review.
