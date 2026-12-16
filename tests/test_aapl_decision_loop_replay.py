@@ -4,6 +4,7 @@ import json
 import unittest
 from datetime import date, datetime, timedelta
 from zipfile import ZipFile
+from pathlib import Path
 
 from scripts import aapl_decision_loop_replay as replay
 
@@ -44,6 +45,27 @@ class DecisionLoopTest(unittest.TestCase):
         self.assertEqual(original["decision"], alternative["decision"])
         self.assertEqual(alternative["outcome"]["label"], "dogru")
 
+    def test_evidence_and_generated_replay_publish_only_derived_results(self):
+        evidence = json.loads(Path("docs/evidence/aapl-decision-loop-replay-v1-2026-12-04.json").read_text())
+        def check(value):
+            if isinstance(value, dict):
+                self.assertFalse(set(value) & {"close", "price", "benchmark_price", "target_price",
+                                              "usd_per_eur_at_decision", "usd_per_eur_at_due"})
+                for child in value.values():
+                    check(child)
+            elif isinstance(value, list):
+                for child in value:
+                    check(child)
+        for report in (evidence, replay.replay(self.aapl, self.spy)):
+            check(report)
+            self.assertEqual(report["publication_projection"], "derived-only-v1")
+            self.assertIn("not a hash of the projected records", report["hash_scope"])
+            self.assertIn("momentum_5", report["forecast"])
+            self.assertIn("momentum_20", report["forecast"])
+            for name in ("return_pct", "benchmark_return_pct", "excess_pct"):
+                self.assertIn(name, report["outcome"])
+            self.assertEqual(report["ledger_head"], report["review"]["hash"])
+
     def test_missing_shared_session_fails_closed(self):
         day = replay.replay(self.aapl, self.spy)["decision"]["due_at"][:10]
         with self.assertRaisesRegex(ValueError, "must share all sessions"):
@@ -58,6 +80,8 @@ class DecisionLoopTest(unittest.TestCase):
         extra = replay.replay(self.aapl, self.spy, file.getvalue())
         self.assertEqual(extra["eur"]["benchmark_pct"], "-4.000")
         self.assertIn("sha256", extra["sources"]["ECB"])
+        self.assertNotIn("usd_per_eur_at_decision", extra["eur"])
+        self.assertNotIn("usd_per_eur_at_due", extra["eur"])
 
 
 if __name__ == "__main__":

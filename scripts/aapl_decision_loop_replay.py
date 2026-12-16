@@ -86,6 +86,22 @@ def _eur(rows, origin, finish, a0, a1, b0, b1):
                 excess_pp=format(net_a - net_b, ".3f"))
 
 
+def derived_projection(report):
+    """Preserve derived results and historical proof references, not operands."""
+    forbidden = frozenset(("close", "price", "benchmark_price", "target_price",
+                           "usd_per_eur_at_decision", "usd_per_eur_at_due"))
+    def project(value):
+        if isinstance(value, dict):
+            return {k: project(v) for k, v in value.items() if k not in forbidden}
+        if isinstance(value, list):
+            return [project(x) for x in value]
+        return value
+    result = project(report)
+    result["publication_projection"] = "derived-only-v1"
+    result["hash_scope"] = "Original pre-redaction simulation chain; not a hash of the projected records."
+    return result
+
+
 def replay(aapl, spy, fx=None):
     prices, benchmarks = _bars(aapl, "AAPL"), _bars(spy, "SPY")
     by_day = {r["date"]: r["close"] for r in benchmarks}
@@ -140,14 +156,14 @@ def replay(aapl, spy, fx=None):
         head = ledger.verify_chain(ledger.read(path))
     if fx is not None:
         sources["ECB"] = dict(url=ECBSOURCE, sha256=hashlib.sha256(fx).hexdigest())
-    return dict(replay_version=REPLAY, historical_reconstruction=True,
+    return derived_projection(dict(replay_version=REPLAY, historical_reconstruction=True,
                 actual_prior_decision=False, production_weights_changed=False,
                 production_rule="keep_momentum_direction_disabled_pending_out_of_sample_validation",
                 no_live_order=True, sources=sources, forecast=thesis,
                 absolute_direction=absolute_direction,
                 absolute_hit=absolute_direction == thesis["direction"], decision=decision,
                 outcome=outcome, review=review, calibration=calibration, ledger_head=head,
-                eur=_eur(fx, origin, finish, a0, a1, b0, b1) if fx else None)
+                eur=_eur(fx, origin, finish, a0, a1, b0, b1) if fx else None))
 
 
 def main():
