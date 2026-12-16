@@ -1,7 +1,7 @@
 """K2: one automatic owner, exact child run proofs, append-only stage recovery."""
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic, sleep
@@ -28,8 +28,7 @@ def reference_session(when):
 
 def check_session(session):
     score.day(session)
-    if reference_session(now())!=session:
-        raise ValueError("reference session changed")
+    require(reference_session(now())==session,"session_changed")
 
 def api(path):
     return rotation_gate.api(f"repos/{REPO}/"+path)
@@ -81,16 +80,68 @@ def registration_event(events,report_id,report_hash):
 
 def workflow_id(file):
     obj=api("actions/workflows/"+file)
-    if obj["path"]!=".github/workflows/"+file or obj["state"]!="active":
-        raise ValueError("workflow identity")
+    require(obj.get("path")==".github/workflows/"+file and obj.get("state")=="active","workflow_identity")
     return run_id(obj["id"])
 
+# Fixed diagnostic vocabulary; no API payload, credentials or operands in logs.
+PROOF_CODES=frozenset({
+    "child_id","child_workflow","child_repository","child_branch","child_commit",
+    "child_event","child_title","child_attempt","child_status","child_failed",
+    "dispatch_response","dispatch_run_id","parent_id","parent_attempt",
+    "parent_workflow","parent_repository","parent_branch","parent_commit",
+    "parent_status","parent_event","child_boundary","stage_input",
+    "checkout_commit","child_census","duplicate_child","workflow_identity",
+    "session_changed","active_child"
+})
+
+class ProofError(ValueError):
+    def __init__(self,code):
+        if code not in PROOF_CODES:raise ValueError("unrecognized proof code")
+        self.code=code
+        super().__init__(code)
+
+def require(condition,code):
+    if not condition:raise ProofError(code)
+
+def dispatch_run_id(obj):
+    value=obj.get("workflow_run_id") if isinstance(obj,dict) else None
+    if isinstance(value,str) and re.fullmatch(r"[1-9][0-9]{0,19}",value):
+        value=int(value)
+    require(score.positive(value),"dispatch_run_id")
+    return value
+
 def check_child_identity(run,expected_id,expected_workflow,expected_sha,expected_title):
-    if (run["id"]!=expected_id or run["workflow_id"]!=expected_workflow or
-        run["head_repository"]["full_name"]!=REPO or run["head_branch"]!="main" or
-        run["head_sha"]!=expected_sha or run["event"]!="workflow_dispatch" or
-        run["display_title"]!=expected_title or run["run_attempt"]!=1):
-        raise ValueError("child run binding")
+    require(type(run.get("id")) is int and run["id"]==expected_id,"child_id")
+    require(type(run.get("workflow_id")) is int and run["workflow_id"]==expected_workflow,"child_workflow")
+    require((run.get("head_repository") or {}).get("full_name")==REPO,"child_repository")
+    require(run.get("head_branch")=="main","child_branch")
+    require(run.get("head_sha")==expected_sha,"child_commit")
+    require(run.get("event")=="workflow_dispatch","child_event")
+    require(type(run.get("run_attempt")) is int and run["run_attempt"]==1,"child_attempt")
+    require(run.get("display_title")==expected_title,"child_title")
+
+def wait_child(child,wid,sha,title,timeout):
+    started=monotonic()
+    deadline=started+timeout
+    while monotonic()<deadline:
+        actual=api(f"actions/runs/{child}")
+        try:
+            check_child_identity(actual,child,wid,sha,title)
+        except ProofError as exc:
+            # A queued dispatch may temporarily display the workflow name.
+            # Retry only read-only observation, never the dispatch. All other
+            # identity checks must pass and the final title must be exact.
+            if (exc.code=="child_title" and actual.get("status") in ("queued","requested","pending","waiting")
+                and monotonic()-started<90):
+                sleep(15)
+                continue
+            raise
+        if actual.get("status")=="completed":
+            require(actual.get("conclusion")=="success","child_failed")
+            return actual
+        require(actual.get("status") in ("queued","requested","pending","waiting","in_progress"),"child_status")
+        sleep(15)
+    raise TimeoutError("child completion unproven")
 
 def active_children():
     for file in sorted(set(FILES.values())):
@@ -108,34 +159,33 @@ def guard():
     session=os.environ["K2_SESSION"]
     parent=run_id(int(os.environ["K2_PARENT"]));attempt=run_id(int(os.environ["K2_ATTEMPT"]))
     source_run=int(os.environ["K2_SOURCE_RUN"])
-    if stage not in STAGES or (stage=="rotation" and source_run!=0) or (stage!="rotation" and not score.positive(source_run)):
-        raise ValueError("stage input")
+    require(stage in STAGES and (source_run==0 if stage=="rotation" else score.positive(source_run)),"stage_input")
     if (os.getenv("GITHUB_REPOSITORY")!=REPO or os.getenv("GITHUB_REF")!="refs/heads/main" or
         os.getenv("GITHUB_EVENT_NAME")!="workflow_dispatch" or
         os.getenv("GITHUB_WORKFLOW_REF")!=REPO+"/.github/workflows/"+FILES[stage]+"@refs/heads/main" or
         os.getenv("GITHUB_RUN_ATTEMPT")!="1"):
-        raise ValueError("child boundary")
+        raise ProofError("child_boundary")
     check_session(session)
     sha=os.environ["GITHUB_SHA"]
     parent_run=api(f"actions/runs/{parent}")
-    if (parent_run["id"]!=parent or parent_run["run_attempt"]!=attempt or
-        parent_run["workflow_id"]!=workflow_id("k2-orchestrator.yml") or
-        parent_run["head_repository"]["full_name"]!=REPO or parent_run["head_branch"]!="main" or
-        parent_run["head_sha"]!=sha or parent_run["status"]!="in_progress" or
-        parent_run["event"] not in ("workflow_dispatch","schedule")):
-        raise ValueError("parent run proof")
+    require(parent_run.get("id")==parent,"parent_id")
+    require(parent_run.get("run_attempt")==attempt,"parent_attempt")
+    require(parent_run.get("workflow_id")==workflow_id("k2-orchestrator.yml"),"parent_workflow")
+    require((parent_run.get("head_repository") or {}).get("full_name")==REPO,"parent_repository")
+    require(parent_run.get("head_branch")=="main","parent_branch")
+    require(parent_run.get("head_sha")==sha,"parent_commit")
+    require(parent_run.get("status")=="in_progress","parent_status")
+    require(parent_run.get("event") in ("workflow_dispatch","schedule"),"parent_event")
     child=run_id(int(os.environ["GITHUB_RUN_ID"]))
     title=stage_title(parent,attempt,stage,session,source_run)
     actual=api(f"actions/runs/{child}")
     check_child_identity(actual,child,workflow_id(FILES[stage]),sha,title)
-    if score.git("rev-parse","HEAD")!=sha:raise ValueError("checkout commit mismatch")
+    require(score.git("rev-parse","HEAD")==sha,"checkout_commit")
     # A repeated manual dispatch using the same live parent is not permitted.
     obj=api(f"actions/workflows/{actual['workflow_id']}/runs?branch=main&per_page=100")
     rows=obj["workflow_runs"]
-    if len(rows)!=min(obj["total_count"],100) or len({x["id"] for x in rows})!=len(rows):
-        raise ValueError("child census")
-    if any(x["id"]!=child and x.get("display_title")==title for x in rows):
-        raise ValueError("duplicate child dispatch")
+    require(len(rows)==min(obj["total_count"],100) and len({x["id"] for x in rows})==len(rows),"child_census")
+    require(not any(x["id"]!=child and x.get("display_title")==title for x in rows),"duplicate_child")
 
 @contextmanager
 def remote_checkout(branch,remote_head,allow_empty=False):
@@ -171,7 +221,7 @@ class Backend:
 
     def dispatch(self,stage,source_run):
         check_session(self.session)
-        if active_children():raise ValueError("other child workflow active")
+        if active_children():raise ProofError("active_child")
         file=FILES[stage];wid=workflow_id(file)
         inputs={"parent_run":str(self.parent),"parent_attempt":str(self.attempt),"session":self.session,
                 "stage":stage,"source_run":str(source_run)}
@@ -181,17 +231,12 @@ class Backend:
         p=subprocess.run(["gh","api","-X","POST","-H","X-GitHub-Api-Version: 2026-03-10",
                           f"repos/{REPO}/actions/workflows/{wid}/dispatches","--input","-"],
                          input=payload,capture_output=True,check=True,timeout=45)
-        child=run_id(score.loads(p.stdout)["workflow_run_id"])
+        try:response=score.loads(p.stdout)
+        except (ValueError,TypeError,UnicodeError):raise ProofError("dispatch_response") from None
+        child=dispatch_run_id(response)
         title=stage_title(self.parent,self.attempt,stage,self.session,source_run)
-        deadline=monotonic()+TIMEOUT[stage]
-        while monotonic()<deadline:
-            actual=api(f"actions/runs/{child}")
-            check_child_identity(actual,child,wid,self.sha,title)
-            if actual["status"]=="completed":
-                if actual["conclusion"]!="success":raise ValueError("child not successful")
-                return actual
-            sleep(15)
-        raise TimeoutError("child completion unproven")
+        print(f"K2 dispatch accepted stage={stage} child_run_id={child}")
+        return wait_child(child,wid,self.sha,title,TIMEOUT[stage])
 
     def verify_rotation(self,run):
         if rotation_gate.run_kind(run)!="production":raise ValueError("rotation production absent")
@@ -329,7 +374,7 @@ def main():
     if len(sys.argv)>1 and sys.argv[1]=="guard":
         try:guard();return 0
         except Exception as exc:
-            print("K2 child guard: "+type(exc).__name__);return 1
+            print("K2 child guard: "+type(exc).__name__+(" code="+exc.code if isinstance(exc,ProofError) else ""));return 1
     if (os.getenv("GITHUB_REPOSITORY")!=REPO or os.getenv("GITHUB_REF")!="refs/heads/main" or
         os.getenv("GITHUB_WORKFLOW_REF")!=REPO+"/"+WORKFLOW+"@refs/heads/main" or
         os.getenv("GITHUB_EVENT_NAME") not in ("workflow_dispatch","schedule")):
@@ -343,12 +388,13 @@ def main():
         if trigger not in ("github-cron","dispatch","manual","cloudflare"):raise ValueError("trigger input")
         session=reference_session(now())
         receipt.update(run_id=parent,attempt=attempt,trigger=trigger,session=session)
-        if active_children():raise ValueError("previous or independent child active")
+        if active_children():raise ProofError("active_child")
         backend=Backend(session,parent,attempt,os.environ["GITHUB_SHA"],rotating.frozen_members(now()))
         execute(backend,receipt);code=0
     except Exception as exc:
         receipt["error_class"]=type(exc).__name__
-        print("K2 stage="+receipt["stage"]+" "+type(exc).__name__)
+        if isinstance(exc,ProofError):receipt["error_code"]=exc.code
+        print("K2 stage="+receipt["stage"]+" "+type(exc).__name__+(" code="+exc.code if isinstance(exc,ProofError) else ""))
     try:
         with (Path(os.environ["RUNNER_TEMP"])/"k2-receipt.json").open("x",encoding="utf-8") as out:
             out.write(score.canonical(receipt)+"\n")
