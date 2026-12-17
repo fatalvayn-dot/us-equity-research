@@ -1,0 +1,70 @@
+name: Atlas US pilot
+on:
+  push:
+    branches: [feature/atlas-us-pilot]
+    paths:
+      - '.github/workflows/atlas-pilot.yml'
+      - 'scripts/atlas*.py'
+  workflow_dispatch:
+  schedule:
+    - cron: '40 4 * * 2-6'
+    - cron: '40 7 * * 2-6'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: atlas-us-pilot
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/feature/atlas-us-pilot'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: us-score-ledger
+          path: build/inputs/scores
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: us-forward-ledger
+          path: build/inputs/forward
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sınır testleri
+        run: python -m unittest discover -s tests -p test_atlas_pilot.py
+      - name: Önceki pilot zincirini doğrula
+        id: prior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m scripts.atlas_restore
+      - name: Günlük tarama
+        if: steps.prior.outputs.skip != 'true'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          RADAR_FREE_LLM_ENABLED: ${{ vars.RADAR_FREE_LLM_ENABLED }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -m scripts.atlas_pilot --live
+      - name: Yalnızca türetilmiş araştırma
+        if: always() && hashFiles('build/atlas/Atlas.html') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-us
+          path: |
+            build/atlas/Atlas.html
+            build/atlas/atlas.json
+            build/atlas/state.json
+          retention-days: 30
+          if-no-files-found: error

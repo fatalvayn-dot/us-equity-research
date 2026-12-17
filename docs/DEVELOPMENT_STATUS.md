@@ -1,3 +1,16 @@
+## 17 Aralık 2026 • Atlas ABD prototipi
+
+[PR #343](https://github.com/fatalvayn-dot/us-equity-research/pull/343) bağımsız bir pilot kurdu.
+[İlk canlı koşu](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/50103158072)
+16 Aralık seansı için 25/25 şirketin fiyat serisi ve SEC bildirimlerini okudu. 100 tahmin kaydının
+96'sı sayısal hedef, 4'ü kararsız. Dil modeli 10/25 şirkette geçerli inceleme başlığı verdi.
+İlk kayıt zinciri doğrulandı. Paket 17139407444. [İkinci koşu](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/50104217100)
+aynı günü tekrar yazmadı. Yerel ilk regresyon 1.617 test, sonraki sınır paketi 12 test.
+Geçersiz vade kontrolü düzeltildi. V1, 667, K2, Learning V2 ve K3 değişmedi.
+Üç gölge sepet için ileri tarihli plan kaydedildi. Henüz sonuç veya isabet kanıtı yok.
+Sıradaki kabul ilk olgunlaşan beş seanslık kayıtların bağımsız fiyat ve SPY kontrolüdür.
+Ayrıntılar [Atlas rehberinde](ATLAS_PILOT.md).
+
 ## 6 Aralık 2026 — İzole 4 Aralık V1 kapanış replay kanıtı
 
 GitHub Actions run [47646453997](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47646453997), artifact [15986371320](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/47646453997) gerçek Alpaca SIP günlük fiyatlarıyla, yalnız `us-forward-ledger-dryrun` dalına tarihsel replay yazdı. Main/live dalı öncesi ve sonrası boş referans olarak doğrulandı; dry dalı önce `ce4b95ebbad8353c40b6c52d655171be9aa9d43b`, sonrasında `7e896ca4d486ad0de45f5a01057c5fd097345427`. Replay clock 04.12.2026 23:00 UTC; gerçek veri erişim zamanı 06.12.2026 11:56:39 UTC. Bu canlı kapanış, gerçek eski tahmin veya backtest kabulü değildir.
@@ -5711,4 +5724,3 @@ Bu oturumda Fresh100, 502 aday veya fiyat/finansal veri taraması yeniden çalı
 [Kümülatif sonuç](evidence/us-financial-preliminary-pass12-2026-12-05-summary.json): 714 aday, 666 puanlı, 48 puansız; önceki 647 puan ve tarihleri korundu. Kapanış hedefi SPY dahil 667 sembol. Bu keşif koşusu canlı kapanış, prova veya yatırım onayı değildir. 5.000 hedefi tamamlanmadı.
 
 **Sıradaki iş:** Aynı dosyadaki 29 yeni izi önceki 12 paketle tekilleştirerek doğrula ve aynı oturumda puanla. Saatlik pencere bitti; normal araştırma zincirinden sürdür. GitHub'da yalnız exact-head Foundation doğrulamasından sonra birleştir.
-
