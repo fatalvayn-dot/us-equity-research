@@ -70,14 +70,22 @@ def classify(event, cutoff, companies, sectors):
                             evidence=digest(event))
 
 
-def annotate(rows, session, events):
+def annotate(rows, session, events, intake=None):
     cutoff = utc(market("US","USD",session)["cutoff"])
     companies = {r["symbol"] for r in rows}
     sectors = {"sector:"+r["sector"] for r in rows}
     stats = dict(rejected=0, late=0, stale=0, invalid=0, duplicates=0, accepted=0)
     unique = {}
-    for event in events or []:
+    intake = intake or dict(invalid=0,unavailable=0,receipts=[],channels=[])
+    stats.update(invalid=intake["invalid"], rejected=intake["invalid"], unavailable=intake["unavailable"])
+    combined = [(event,None) for event in events or []]
+    for receipt in intake["receipts"]:
+        combined.append(({k:receipt[k] for k in KEYS},receipt))
+    for event, receipt in combined:
         status, item = classify(event,cutoff,companies,sectors)
+        if item and receipt:
+            item.update(feedHash=receipt["feedHash"], retrieved=receipt["retrieved"],
+                        evidence=digest(receipt))
         if status != "accepted":
             stats[status] += 1
             stats["rejected"] += 1
@@ -94,7 +102,7 @@ def annotate(rows, session, events):
         signals, labels = [], {}
         for kind in ("news","macro"):
             selected = [i for i in unique.values() if i["kind"] == kind and i["scope"] in relevant]
-            status = ("Kaynak bağlı değil" if events is None else "Kayıt var" if selected
+            status = ("Kaynak bağlı değil" if events is None and kind not in intake["channels"] else "Kayıt var" if selected
                       else "Geçerli kayıt yok" if stats["rejected"] else "Eşleşme yok")
             labels[kind+"Status"] = status
             signals.extend(sorted(selected,key=lambda i:(i["published"],i["url"]),reverse=True)[:5])
