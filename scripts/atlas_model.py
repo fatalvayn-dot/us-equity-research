@@ -100,7 +100,9 @@ def direction(value):
 def estimate(xs, h):
     """Fit k-nearest analogues using only labels already available at the cutoff."""
     check(xs)
-    if h not in HORIZONS or len(xs) < 190+h:
+    if type(h) is not int or h not in HORIZONS:
+        raise ValueError("Geçersiz tahmin vadesi.")
+    if len(xs) < 190+h:
         return None
 
     def features(i):

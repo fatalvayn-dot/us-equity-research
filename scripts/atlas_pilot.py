@@ -119,6 +119,30 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
                 **view)
 
 
+def thesis(r):
+    parts = []
+    if r["score"] is not None:
+        quality = "güçlü" if r["score"] >= 70 else "zayıf" if r["score"] < 40 else "orta"
+        parts.append(f"Finansal ön puan {quality}.")
+    if not r["fresh"] or r["coverage"] < 60:
+        parts.append("Veri kapsamı veya güncelliği karar için yetersiz.")
+    if r["technical"]:
+        tech = r["technical"]
+        relative = "önde" if tech["relative"] > 0 else "geride" if tech["relative"] < 0 else "aynı düzeyde"
+        parts.append(f"Son 63 seansta SPY karşısında {relative}.")
+        if r["trendText"] == UP and tech["trend"] < 50:
+            parts.append("Yukarı tahmini genel trend desteklemiyor.")
+        if r["trendText"] == DOWN and tech["trend"] >= 65:
+            parts.append("Aşağı tahmini güçlü trendle çelişiyor.")
+        if tech["vol"] > 40:
+            parts.append("Oynaklık yüksek. Hedef belirsizliği ayrıca incelenmeli.")
+    if r["risk"]:
+        parts.append("SEC risk işareti açıklığa kavuşmadan olumlu sinyal verilmez.")
+    if "Değerleme" in r["missing"]:
+        parts.append("Ucuzluk hakkında yeterli kanıt yok.")
+    return " ".join(parts) or "Güvenilir tez için ek kanıt gerekiyor."
+
+
 def settle(state, bars, session):
     existing = {e["id"] for e in state}
     for e in list(state):
@@ -201,6 +225,8 @@ def run(root, out, live=False, symbol=None, prior=None):
              if r["status"] == "uygunsuz_kullanici_alkol_kurali"}
     rows = [analyze(s, members[s], scores.get(members[s]), history, bars, session, reader,
                     results, "uygunsuz" if (s, members[s]) in flags else None) for s in universe]
+    for row in rows:
+        row["thesis"] = thesis(row)
     if live and os.getenv("RADAR_FREE_LLM_ENABLED") == "true" and os.getenv("OPENROUTER_API_KEY"):
         ai_focus([r for r in rows if r["score"] is not None])
     now = datetime.now(timezone.utc)
