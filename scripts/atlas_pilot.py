@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_outcomes import reconcile, scorecard
 from scripts.atlas_books import book_report, record_entries
 from scripts.atlas_sector import enrich
 from scripts.atlas_cards import company_card
@@ -208,7 +209,7 @@ def run(root, out, live=False, symbol=None, prior=None):
         if os.getenv("SEC_USER_AGENT"):
             reader = SecReader(os.environ["SEC_USER_AGENT"], now)
     settle(state, bars, session)
-    results = [e for e in state if e["kind"] == "result"]
+    _, _, results = reconcile(state, session)
     participation = loads(Path("docs/evidence/fresh100/us-participation-evidence-run9-2026-12-03.json").read_bytes())
     flags = {(r["symbol"], r["issuer_id"]) for r in participation["companies"]
              if r["status"] == "uygunsuz_kullanici_alkol_kurali"}
@@ -234,11 +235,11 @@ def run(root, out, live=False, symbol=None, prior=None):
     if live and not symbol:
         freeze(state, rows, session, now, inputs)
     verify(state)
-    pending = [p for e in state if e["kind"] == "day" for p in e["predictions"]]
+    pending, overdue, results = reconcile(state, session)
     report = dict(version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
                   books=book_report(state, session), results=results[-250:], total=len(results),
-                  pending=len(pending)-len(results), failures=len(errors), query=symbol,
-                  overdue=sum(p["end"] <= session for p in pending)-len(results),
+                  pending=pending, failures=len(errors), query=symbol,
+                  overdue=overdue, scorecard=scorecard(results),
                   chain=state[-1]["hash"] if state else None)
     report["gaps"] = audit_history(state, PILOT)[1]
     publication_guard(report)

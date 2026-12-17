@@ -4,6 +4,7 @@ from functools import lru_cache
 from math import isfinite
 
 from equity_research.forward_closing import close_for, digest, utc
+from scripts.atlas_outcomes import reconcile, scorecard
 from scripts.atlas_model import HORIZONS, direction, trading, verify
 
 # Explicit recursive field list. No quotes, provider responses or execution data.
@@ -15,6 +16,7 @@ cik sector score scoreDay confidence fresh missing trend trendText technical sha
 filings review events focus source eligible warning thesis relative momentum rsi macd sma vol
 high form filed accession url items name symbols net origin actual correct touch excess benchmark
 drawdown_from_entry delta_error gaps card sourced eventNote evidence counterpoint question
+scorecard samples calls cohorts nonoverlap right hit mae flatError spyError compared deltaMean
 observed cashPct phase sectorView metrics basisStatus ratioPct label annualEnd
 """.split())
 
@@ -115,6 +117,11 @@ def accept(report, state, symbols, session):
             or report["chain"] != state[-1]["hash"] or report["query"] is not None
             or report["overdue"] or report.get("gaps", gaps) != gaps):
         raise ValueError("Rapor ve kabul edilmiş seans uyuşmuyor.")
+    pending, late, results = reconcile(state, session)
+    if (late or report["pending"] != pending or report["total"] != len(results)
+            or report["results"] != results[-250:]
+            or ("scorecard" in report and report["scorecard"] != scorecard(results))):
+        raise ValueError("Vade raporu defterle uyuşmuyor.")
     current = days[-1]
     check_time(session, report["at"])
     predictions = flatten(report["rows"], session, symbols)
