@@ -19,7 +19,7 @@ drawdown_from_entry delta_error gaps card sourced eventNote evidence counterpoin
 scorecard samples calls cohorts nonoverlap right hit mae flatError spyError compared deltaMean
 market region currency zone cutoff availability rejected late stale invalid duplicates accepted
 feedHash retrieved unavailable businessProof business fundamentals riskNote blindSpots eventRefs aiResearch context signals newsStatus macroStatus scope topic published seen
-observed cashPct phase sectorView metrics basisStatus ratioPct label annualEnd
+waiting requirements sectorCoverage shareRef shareFiled partial ready observed cashPct phase sectorView metrics basisStatus ratioPct label annualEnd
 """.split())
 
 
@@ -124,6 +124,10 @@ def accept(report, state, symbols, session):
             or report["results"] != results[-250:]
             or ("scorecard" in report and report["scorecard"] != scorecard(results))):
         raise ValueError("Vade raporu defterle uyuşmuyor.")
+    if any("waiting" in r.get("sectorView",{}) for r in report["rows"]):
+        from scripts.atlas_sector import coverage
+        if report.get("sectorCoverage") != coverage(report["rows"]):
+            raise ValueError("Sektör kapsamı kayıtlarla uyuşmuyor.")
     current = days[-1]
     check_time(session, report["at"])
     decisions = [{k:r[k] for k in ("symbol","rank","action","coverage","risk","reason")}

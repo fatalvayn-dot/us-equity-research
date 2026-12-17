@@ -51,13 +51,45 @@ class Sector(unittest.TestCase):
         def basis(symbols, session, mode):
             self.assertIn(mode, ("raw", "split"))
             return {s:{session:(Decimal(1),)} for s in symbols}
-        with patch.object(sector, "financial_inputs", return_value=(data,None,[])), \
+        with patch.object(sector,"disclosed_shares",return_value=dict(
+                accession="0000000001-26-000003",value=100,filed=date(2026,10,1))), \
+                patch.object(sector, "financial_inputs", return_value=(data,None,[])), \
                 patch.object(sector, "valuation_operand", side_effect=[
                     (None,"share_class_unverified"),(proof,None)]):
             sector.enrich([row], day, basis, sec)
-            self.assertNotIn("sectorView", row)
+            self.assertEqual(row["sectorView"]["basisStatus"], "Pay veya bölünme teyidi eksik")
+            self.assertTrue(row["sectorView"]["waiting"])
             sector.enrich([row], day, basis, sec)
         publication_guard(row)
         self.assertEqual(row["sectorView"]["metrics"][0]["ratioPct"], 6)
         with self.assertRaises(ValueError):
             publication_guard(proof)
+
+    def test_all_sector_requirements_are_mandatory(self):
+        from scripts.atlas_sector import PROFILES, FIELDS, coverage
+        rows=[]
+        for sector,labels in PROFILES.items():
+            required={key for label in labels for key in FIELDS[label]}
+            good=sector_view(sector,*self.args)
+            self.assertFalse(good["waiting"])
+            self.assertEqual(len(good["requirements"]),len(required))
+            for k in required:
+                reduced={key:v for key,v in self.facts.items() if key!=k}
+                bad=sector_view(sector,reduced,*self.args[1:])
+                self.assertTrue(bad["waiting"])
+                self.assertTrue(any(m["reason"] for m in bad["metrics"]))
+            rows.extend(dict(sector=sector,sectorView=v) for v in [good,bad])
+        receipt=coverage(rows)
+        self.assertEqual(len(receipt),7)
+        self.assertTrue(all(r["total"]==2 and r["ready"]==1 and r["waiting"]==1 for r in receipt))
+        publication_guard(receipt)
+
+    def test_cross_metric_period_and_aborted_market(self):
+        from scripts.atlas_sector import enrich
+        from unittest.mock import Mock
+        self.facts["net_income"]["filing_accession"]="0000000001-26-000009"
+        self.assertTrue(sector_view("Yazılım",*self.args)["waiting"])
+        rows=[dict(sector="Yazılım",cik=self.args[2],symbol="SIM")]
+        enrich(rows,"2026-12-16",Mock(side_effect=TimeoutError()),Mock())
+        self.assertTrue(rows[0]["sectorView"]["waiting"])
+        self.assertFalse(any(m["ratioPct"] is not None for m in rows[0]["sectorView"]["metrics"]))

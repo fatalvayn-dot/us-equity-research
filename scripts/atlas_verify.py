@@ -10,6 +10,7 @@ def warnings(report):
         "HISTORY_GAP": len(report["gaps"]),
         "STALE_SCORE": sum(not r["fresh"] for r in rows),
         "CARD_GAP": sum(not r.get("card",{}).get("sourced") for r in rows),
+        "VALUE_WAIT": sum(r.get("sectorView",{}).get("waiting",False) for r in rows),
         "VALUE_GAP": sum(not any(m["ratioPct"] is not None for m in r.get("sectorView",{}).get("metrics",[]))
                          for r in rows),
         "MODEL_GAP": sum(not r["focus"] for r in rows),

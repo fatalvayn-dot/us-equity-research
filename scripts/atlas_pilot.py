@@ -12,7 +12,7 @@ from scripts.atlas_verify import warnings as quality_warnings
 from scripts.atlas_bundle import isolate, publish
 from scripts.atlas_outcomes import reconcile, scorecard
 from scripts.atlas_books import book_report, record_entries
-from scripts.atlas_sector import enrich
+from scripts.atlas_sector import coverage as sector_coverage, enrich, waiting
 from scripts.atlas_cards import CardReader as SecReader, company_card
 from scripts.atlas_acceptance import accept, check_time, flatten, history as audit_history, publication_guard
 from scripts.atlas_model import (HORIZONS, UP, DOWN, FLAT, challenger, direction, estimate,
@@ -237,7 +237,7 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
     availability = annotate(rows,session,event_index,intake)
     for row in rows:
         row["thesis"] = thesis(row)
-        row["sectorView"] = dict(metrics=[], basisStatus="Fiyat ve pay adedi temeli doğrulanamadı")
+        row["sectorView"] = waiting(row["sector"],"Piyasa ve pay temeli doğrulanamadı")
     if live and reader and os.getenv("ALPACA_API_KEY_ID"):
         enrich(rows, session)
     for row in rows:
@@ -256,7 +256,7 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
         freeze(state, rows, session, now, inputs)
     verify(state)
     pending, overdue, results = reconcile(state, session)
-    report = dict(market=profile, availability=availability, version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
+    report = dict(sectorCoverage=sector_coverage(rows), market=profile, availability=availability, version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
                   books=book_report(state, session), results=results[-250:], total=len(results),
                   pending=pending, failures=len(errors), query=symbol,
                   overdue=overdue, scorecard=scorecard(results),
@@ -266,6 +266,7 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
     accepted = publish(out, report, state, render(report), PILOT, daily)
     counts = dict(accepted=accepted, gaps=len(report["gaps"]), session=session, companies=len(rows), scored=sum(r["score"] is not None for r in rows),
                   series=sum(bool(r["technical"]) for r in rows), filings=sum(bool(r["filings"]) for r in rows),
+                  ready=sum(not r["sectorView"]["waiting"] for r in rows),
                   valued=sum(any(m["ratioPct"] is not None for m in r["sectorView"]["metrics"])
                              for r in rows),
                   cards=len(rows), aiResearch=sum(r["card"]["aiResearch"] for r in rows),
