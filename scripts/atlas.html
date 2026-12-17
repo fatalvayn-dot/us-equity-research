@@ -51,7 +51,11 @@ const table=(h,b)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'<
 const row=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join("")+'</tr>';
 const count=f=>R.filter(f).length;
 const missing=count(r=>!r.technical);
-const link=(url,title)=>'<a rel="noreferrer" target="_blank" href="'+url+'">'+title+' ↗</a>';
+const link=(url,title)=>D.version==="synthetic"?title+" (temsili)":'<a rel="noreferrer" target="_blank" href="'+url+'">'+title+' ↗</a>';
+if(D.version==="synthetic"){
+ document.title="ATLAS · Temsili deney";
+ $("h1").textContent="Temsili deney · Gerçek veri içermez";
+}
 $("#stamp").textContent="Kapanış · "+date(D.session)+"  /  "+D.version;
 $("#note").innerHTML=missing?'<div class="warn">'+missing+' şirkette uzun fiyat serisi eksik. Varsa 5 seanslık kapanış yönü gösteriliyor. Hedef üretilmedi.</div>':'<span class="muted">Yön sütunu 21 seanslık deneysel tahmini gösterir. Hedefler başlangıç kapanışına göre yüzdedir.</span>';
 if(D.gaps?.length)$("#note").append(" Eksik geçmiş seanslar · "+D.gaps.join(", "));
