@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import unittest
 
 from scripts.atlas_model import HORIZONS, estimate
-from scripts.atlas_pilot import PILOT, freeze
+from scripts.atlas_pilot import PILOT, VERSION, freeze
 
 SESSION = "2026-12-16"
 NOW = datetime(2026, 12, 17, 4, tzinfo=timezone.utc)
@@ -46,7 +46,7 @@ class Acceptance(unittest.TestCase):
         from scripts.atlas_acceptance import accept
         state, rows = [], sample()
         freeze(state, rows, SESSION, NOW, {})
-        report = dict(session=SESSION, at=NOW.isoformat(), inputs={}, version="atlas-1",
+        report = dict(session=SESSION, at=NOW.isoformat(), inputs={}, version=VERSION,
                       rows=rows, chain=state[-1]["hash"], query=None, overdue=0,
                       pending=100, total=0, results=[])
         self.assertEqual(accept(report, state, PILOT, SESSION), 100)
@@ -106,3 +106,25 @@ class Acceptance(unittest.TestCase):
             self.assertEqual(state[-1]["hash"], report["chain"])
             self.assertEqual(len(state[-1]["predictions"]), 100)
             self.assertIn("ATLAS", (out/"Atlas.html").read_text())
+
+    def test_report_decision_and_snapshot_are_bound(self):
+        from scripts.atlas_acceptance import accept
+        from scripts.atlas_pilot import VERSION
+        state, rows = [], sample()
+        freeze(state, rows, SESSION, NOW, {})
+        report = dict(session=SESSION, at=NOW.isoformat(), inputs={}, version=VERSION, rows=rows,
+                      chain=state[-1]["hash"], query=None, overdue=0, pending=100, total=0, results=[])
+        for field, value in (("action","AL"), ("rank", 99), ("warning","changed")):
+            with self.subTest(field=field):
+                modified = deepcopy(report)
+                modified["rows"][0][field] = value
+                with self.assertRaises(ValueError):
+                    accept(modified, state, PILOT, SESSION)
+
+    def test_no_future_score_or_tape(self):
+        from scripts.atlas_pilot import analyze
+        s = dict(session="2026-12-17", score=98, coverage_pct=100)
+        r = analyze("MSFT","0000789019",s,{"MSFT":{"2026-12-17":"Yukarı"}},
+                    {},SESSION,None,[],None)
+        self.assertIsNone(r["score"])
+        self.assertEqual(r["tape"], [])

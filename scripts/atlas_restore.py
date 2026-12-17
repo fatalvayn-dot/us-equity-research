@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from scripts.atlas_acceptance import accept
+from scripts.atlas_bundle import inspect_bundle
 from scripts.atlas_pilot import PILOT
 from scripts.atlas_model import verify
 from scripts.score_ledger import loads
@@ -51,7 +51,7 @@ def restore():
         check_seed(state)
         report = loads(Path("build/previous/atlas.json").read_bytes())
         source_day = completed_session(datetime.fromisoformat(r["run_started_at"]))[0].isoformat()
-        accept(report, state, PILOT, source_day)
+        inspect_bundle(Path("build/previous"), PILOT, source_day)
         session = completed_session(datetime.now(timezone.utc))[0].isoformat()
         if source_day > session:
             raise ValueError("Gelecek tarihli paket.")
@@ -71,7 +71,7 @@ def restore():
     seed = Path("build/previous/state.json")
     state = loads(seed.read_bytes())
     check_seed(state)
-    accept(loads(Path("build/previous/atlas.json").read_bytes()), state, PILOT, "2026-12-16")
+    inspect_bundle(Path("build/previous"), PILOT, "2026-12-16")
     if len(state) != 1:
         raise ValueError("Beklenmeyen ilk kayıt.")
     Path("build/atlas").mkdir(exist_ok=True)

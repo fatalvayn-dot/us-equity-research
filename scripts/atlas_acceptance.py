@@ -9,7 +9,7 @@ from scripts.atlas_model import HORIZONS, direction, trading, verify
 
 # Explicit recursive field list. No quotes, provider responses or execution data.
 FIELDS = set("""
-id kind at version inputs start exit predictions books decisions previous hash scores forward
+id kind at rowDigest version inputs start exit predictions books decisions previous hash scores forward
 h n target center direction low high eta touches alternative symbol end Temel Trend Karma
 rank action coverage risk reason session rows results total pending failures query overdue chain
 cik sector score scoreDay confidence fresh missing trend trendText technical shadow tape forecasts
@@ -124,6 +124,12 @@ def accept(report, state, symbols, session):
         raise ValueError("Vade raporu defterle uyuşmuyor.")
     current = days[-1]
     check_time(session, report["at"])
+    decisions = [{k:r[k] for k in ("symbol","rank","action","coverage","risk","reason")}
+                 for r in report["rows"]]
+    if decisions != current["decisions"] or any(r["action"] == "AL" for r in decisions):
+        raise ValueError("Karar kanıtı çelişkili veya tam teyit eksik.")
+    if current["version"] != "atlas-1" and current["rowDigest"] != digest(report["rows"]):
+        raise ValueError("Kaynaklı satırlar değiştirildi.")
     predictions = flatten(report["rows"], session, symbols)
     if (digest(predictions) != digest(current["predictions"])
             or report["inputs"] != current["inputs"] or report["at"] != current["at"]
