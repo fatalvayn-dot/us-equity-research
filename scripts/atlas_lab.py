@@ -19,7 +19,9 @@ from scripts.atlas_acceptance import history, publication_guard
 from scripts.atlas_bundle import inspect_bundle
 from scripts.atlas_model import digest, trading
 from scripts.atlas_outcomes import reconcile
-from scripts.atlas_sector import sector_view
+from scripts import atlas_sector
+from equity_research.fields import SPECS
+from equity_research.transport import Response
 from types import SimpleNamespace
 from scripts.daily_research_r import SecReader
 
@@ -45,14 +47,30 @@ def documents(url,accept):
 
 
 def profiles(rows, session):
-    for row in rows:
-        facts = {k:dict(value=Decimal(v), currency="USD", issuer_id=row["cik"],
-                        filing_accession=row["cik"]+"-26-000001",
-                        period_start=date(2025,1,1),period_end=date(2025,12,31),
-                        filed_on=date(2026,2,1)) for k,v in
-                 dict(net_income=6, operating_cash_flow=9, capital_expenditure=3, revenue=80).items()}
-        row["sectorView"] = sector_view(row["sector"],facts,Decimal(100),row["cik"],
-                                        date.fromisoformat(session))
+    """Exercise the production mapper, fiscal selection, share dates and receipt."""
+    now = datetime.fromisoformat(session+"T22:00:00+00:00")
+
+    def company(url):
+        cik = url.split("CIK")[-1][:10]
+        facts = {}
+        for key, value in dict(net_income=6,operating_cash_flow=9,capital_expenditure=3,revenue=80).items():
+            fact = dict(start="2025-01-01",end="2025-12-31",filed="2026-02-01",
+                        form="10-K",val=value,accn=cik+"-26-000001")
+            facts[SPECS[key].tag] = dict(units=dict(USD=[fact]))
+        shares = dict(end="2026-09-30",filed="2026-10-15",form="10-Q",
+                      val=100,accn=cik+"-26-000003")
+        dei = dict(EntityCommonStockSharesOutstanding=dict(units=dict(shares=[shares])))
+        obj = dict(cik=cik,entityName="SIM",facts={"us-gaap":facts,"dei":dei})
+        return Response(url,json.dumps(obj).encode(),now),None
+
+    def basis(symbols,session,mode):
+        return {s:{session:(Decimal(1),)} for s in symbols}
+
+    proof = dict(price=dict(value=Decimal(1)),disclosed_shares=dict(value=100))
+    with patch.object(atlas_sector,"valuation_operand",return_value=(proof,None)), \
+            patch.object(atlas_sector,"datetime",wraps=datetime) as clock:
+        clock.now.return_value=now
+        atlas_sector.enrich(rows,session,basis,SimpleNamespace(get=company))
 
 
 def labels(report):
@@ -133,6 +151,9 @@ def rehearse(count, screen=None):
                 and len(report["rows"][0]["context"]["signals"])==1
                 and "never-copy-title" not in (out/"Atlas.html").read_text(), "Olay aktarımı tutarsız.")
         state = json.loads((out/"state.json").read_bytes())
+        require(total["ready"]==count and len(report["sectorCoverage"])==7
+                and sum(r["ready"] for r in report["sectorCoverage"])==count
+                and all(r["sectorView"]["shareRef"] for r in report["rows"]), "Sektör kapsamı eksik.")
         require(total["cards"]==count and total["sourced"]==sum(bool(s["run_id"]) for s in scores.values())
                 and total["aiResearch"]==0 and all(
                     r["businessProof"] and "abonelik" in r["card"]["business"]
