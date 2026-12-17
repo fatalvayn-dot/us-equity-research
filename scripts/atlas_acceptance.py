@@ -15,6 +15,7 @@ cik sector score scoreDay confidence fresh missing trend trendText technical sha
 filings review events focus source eligible warning thesis relative momentum rsi macd sma vol
 high form filed accession url items name symbols net origin actual correct touch excess benchmark
 drawdown_from_entry delta_error gaps card sourced eventNote evidence counterpoint question
+sectorView metrics basisStatus ratioPct label annualEnd
 """.split())
 
 

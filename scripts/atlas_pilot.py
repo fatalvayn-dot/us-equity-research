@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_sector import enrich
 from scripts.atlas_cards import company_card
 from scripts.atlas_acceptance import accept, check_time, flatten, history as audit_history, publication_guard
 from scripts.atlas_model import (HORIZONS, UP, DOWN, FLAT, challenger, direction, estimate,
@@ -229,6 +230,10 @@ def run(root, out, live=False, symbol=None, prior=None):
     for row in rows:
         row["thesis"] = thesis(row)
         row["card"] = company_card(row, session)
+    for row in rows:
+        row["sectorView"] = dict(metrics=[], basisStatus="Fiyat ve pay adedi temeli doğrulanamadı")
+    if live and reader and os.getenv("ALPACA_API_KEY_ID"):
+        enrich(rows, session)
     if live and os.getenv("RADAR_FREE_LLM_ENABLED") == "true" and os.getenv("OPENROUTER_API_KEY"):
         scored = [r for r in rows if r["score"] is not None]
         ai_focus(scored)
@@ -262,6 +267,8 @@ def run(root, out, live=False, symbol=None, prior=None):
                           loads((out/"state.json").read_bytes()), PILOT, session)
     counts = dict(accepted=accepted, gaps=len(report["gaps"]), session=session, companies=len(rows), scored=sum(r["score"] is not None for r in rows),
                   series=sum(bool(r["technical"]) for r in rows), filings=sum(bool(r["filings"]) for r in rows),
+                  valued=sum(any(m["ratioPct"] is not None for m in r["sectorView"]["metrics"])
+                             for r in rows),
                   sourced=sum(r["card"]["sourced"] for r in rows),
                   focus=sum(bool(r["focus"]) for r in rows), forecasts=sum(len(r["forecasts"]) for r in rows),
                   completed=report["total"], overdue=report["overdue"])
