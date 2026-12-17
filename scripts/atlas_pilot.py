@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_context import annotate, market, read_sources
 from scripts.atlas_bundle import isolate, publish
 from scripts.atlas_outcomes import reconcile, scorecard
 from scripts.atlas_books import book_report, record_entries
@@ -198,9 +199,11 @@ def render(report):
         "__REPORT__", payload)
 
 
-def run(root, out, live=False, symbol=None, prior=None):
+def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency="USD", events=None):
     now = datetime.now(timezone.utc)
     session = completed_session(now)[0].isoformat()
+    profile = market(region,currency,session)
+    event_index = read_sources(events)
     daily = live and not symbol
     prior = isolate(out, prior, daily)
     members, scores, history, inputs = sources(root, now)
@@ -222,6 +225,7 @@ def run(root, out, live=False, symbol=None, prior=None):
              if r["status"] == "uygunsuz_kullanici_alkol_kurali"}
     rows = [analyze(s, members[s], scores.get(members[s]), history, bars, session, reader,
                     results, "uygunsuz" if (s, members[s]) in flags else None) for s in universe]
+    availability = annotate(rows,session,event_index)
     for row in rows:
         row["thesis"] = thesis(row)
         row["card"] = company_card(row, session)
@@ -243,7 +247,7 @@ def run(root, out, live=False, symbol=None, prior=None):
         freeze(state, rows, session, now, inputs)
     verify(state)
     pending, overdue, results = reconcile(state, session)
-    report = dict(version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
+    report = dict(market=profile, availability=availability, version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
                   books=book_report(state, session), results=results[-250:], total=len(results),
                   pending=pending, failures=len(errors), query=symbol,
                   overdue=overdue, scorecard=scorecard(results),
@@ -268,10 +272,14 @@ if __name__ == "__main__":
     cli.add_argument("--out", type=Path, default=Path("build/atlas"))
     cli.add_argument("--prior", type=Path)
     cli.add_argument("--live", action="store_true")
+    cli.add_argument("--events", type=Path, help="Kaynaklı olay üstverisi dizini (JSON)")
+    cli.add_argument("--region", default="US")
+    cli.add_argument("--currency", default="USD")
     cli.add_argument("--symbol", type=str.upper)
     args = cli.parse_args()
     if args.symbol and args.out == Path("build/atlas"):
         args.out = Path("build/query")
-    result = run(args.root, args.out, args.live, args.symbol, args.prior)
+    result = run(args.root, args.out, args.live, args.symbol, args.prior,
+                 region=args.region, currency=args.currency, events=args.events)
     if args.live and (result["overdue"] or result["forecasts"] < result["companies"]*4):
         raise SystemExit("Eksik gözlem veya tahmin. Ayrıntılar Atlas ekranında.")
