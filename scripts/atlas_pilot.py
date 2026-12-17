@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_books import book_report, record_entries
 from scripts.atlas_sector import enrich
 from scripts.atlas_cards import company_card
 from scripts.atlas_acceptance import accept, check_time, flatten, history as audit_history, publication_guard
@@ -149,6 +150,7 @@ def thesis(r):
 
 
 def settle(state, bars, session):
+    record_entries(state, bars, session)
     existing = {e["id"] for e in state}
     for e in list(state):
         if e["kind"] != "day":
@@ -164,21 +166,6 @@ def settle(state, bars, session):
                                                       abs(p["center"]-outcome["actual"]), 3)
                 seal(state, dict(p, **{"id": key, "kind": "result", "origin": e["id"],
                                       "delta_error": diff}, **{k:v for k,v in outcome.items() if k != "end"}))
-
-
-def book_report(state):
-    realized = {(e["origin"], e["symbol"]): e for e in state
-                if e["kind"] == "result" and e["h"] == 21}
-    output = []
-    for day in state:
-        if day["kind"] != "day" or not day.get("books"):
-            continue
-        for name, symbols in day["books"].items():
-            closed = [realized[day["id"], s] for s in symbols if (day["id"], s) in realized]
-            net = sum(r["net"] for r in closed)/5 if len(closed) == len(symbols) else None
-            output.append(dict(name=name, symbols=symbols, start=day["start"], end=day["exit"],
-                               net=None if net is None else round(net, 3)))
-    return output
 
 
 def freeze(state, rows, session, now, inputs):
@@ -249,7 +236,7 @@ def run(root, out, live=False, symbol=None, prior=None):
     verify(state)
     pending = [p for e in state if e["kind"] == "day" for p in e["predictions"]]
     report = dict(version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
-                  books=book_report(state), results=results[-250:], total=len(results),
+                  books=book_report(state, session), results=results[-250:], total=len(results),
                   pending=len(pending)-len(results), failures=len(errors), query=symbol,
                   overdue=sum(p["end"] <= session for p in pending)-len(results),
                   chain=state[-1]["hash"] if state else None)
