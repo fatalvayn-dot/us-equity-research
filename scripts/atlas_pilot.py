@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_cards import company_card
 from scripts.atlas_acceptance import accept, check_time, flatten, history as audit_history, publication_guard
 from scripts.atlas_model import (HORIZONS, UP, DOWN, FLAT, challenger, direction, estimate,
                                  evaluate, indicators, portfolios, research, seal, trading, verify)
@@ -89,6 +90,8 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
     shadow = tape.get(session)
     trend = tech["trend"] if tech else {UP: 75, DOWN: 25, FLAT: 50}.get(shadow)
     filings, _, review = reader.review(cik) if reader else ([], None, "unknown")
+    # Date-only filings are not evidence of an intraday release time.
+    filings = [f for f in filings if f["filed"] <= session]
     events = sorted({ITEMS[i] for f in filings for i in f["items"]})
     risk = review in ("confirmed", "dated_confirmed") or any(
         set(f["items"]) & {"1.03", "4.02", "3.01"} for f in filings)
@@ -225,6 +228,7 @@ def run(root, out, live=False, symbol=None, prior=None):
                     results, "uygunsuz" if (s, members[s]) in flags else None) for s in universe]
     for row in rows:
         row["thesis"] = thesis(row)
+        row["card"] = company_card(row, session)
     if live and os.getenv("RADAR_FREE_LLM_ENABLED") == "true" and os.getenv("OPENROUTER_API_KEY"):
         scored = [r for r in rows if r["score"] is not None]
         ai_focus(scored)
@@ -258,6 +262,7 @@ def run(root, out, live=False, symbol=None, prior=None):
                           loads((out/"state.json").read_bytes()), PILOT, session)
     counts = dict(accepted=accepted, gaps=len(report["gaps"]), session=session, companies=len(rows), scored=sum(r["score"] is not None for r in rows),
                   series=sum(bool(r["technical"]) for r in rows), filings=sum(bool(r["filings"]) for r in rows),
+                  sourced=sum(r["card"]["sourced"] for r in rows),
                   focus=sum(bool(r["focus"]) for r in rows), forecasts=sum(len(r["forecasts"]) for r in rows),
                   completed=report["total"], overdue=report["overdue"])
     print(json.dumps(counts))

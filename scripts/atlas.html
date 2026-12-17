@@ -55,7 +55,8 @@ const link=(url,title)=>'<a rel="noreferrer" target="_blank" href="'+url+'">'+ti
 $("#stamp").textContent="Kapanış · "+date(D.session)+"  /  "+D.version;
 $("#note").innerHTML=missing?'<div class="warn">'+missing+' şirkette uzun fiyat serisi eksik. Varsa 5 seanslık kapanış yönü gösteriliyor. Hedef üretilmedi.</div>':'<span class="muted">Yön sütunu 21 seanslık deneysel tahmini gösterir. Hedefler başlangıç kapanışına göre yüzdedir.</span>';
 if(D.gaps?.length)$("#note").append(" Eksik geçmiş seanslar · "+D.gaps.join(", "));
-$("#cards").innerHTML=[["Puanlanan",count(r=>r.score!=null)+" / "+R.length],["İncelemeye uygun",count(r=>r.eligible)],["Vade tahmini",R.reduce((n,r)=>n+r.forecasts.length,0)],["Dil modeli önceliği",count(r=>r.focus)+" / "+R.length]].map(a=>'<div class="card"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join("");
+$("#cards").innerHTML=[["Puanlanan",count(r=>r.score!=null)+" / "+R.length],["İncelemeye uygun",count(r=>r.eligible)],["Vade tahmini",R.reduce((n,r)=>n+r.forecasts.length,0)],["Kaynaklı kart",count(r=>r.card?.sourced)+" / "+R.length]].map(a=>'<div class="card"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join("");
+$("#cards").insertAdjacentHTML("afterend",'<p class="muted">Dil modeli önceliği · '+count(r=>r.focus)+' / '+R.length+' · Kaynaklı kart için güncel finansal puan, teknik seri ve SEC belgesi gerekir.</p>');
 let selected;
 function companies(){
  $("#page").innerHTML='<div class="grid"><article><div class="flex"><input id="ticker" aria-label="Sembol ara" placeholder="Sembol ara"><select id="sector" aria-label="Sektör"><option value="">Tüm sektörler</option>'+[...new Set(R.map(r=>r.sector))].sort().map(s=>'<option>'+s+'</option>').join("")+'</select><select id="sort" aria-label="Sıralama"><option value="rank">Puan sırası</option><option value="coverage">Veri kapsamı</option><option value="symbol">A – Z</option></select></div><div id="list"></div></article><aside id="detail"></aside></div>';
@@ -77,6 +78,10 @@ function detail(){
  html+='<h3>Yön ve araştırma tezi</h3><p>'+(t?'21 seanslık model':'5 seanslık kapanış sinyali')+' · '+pill(r.trendText)+'</p>';
  if(r.tape.length)html+='<div class="tape">'+r.tape.map(([d,v])=>'<div title="'+v+'" class="'+cls(v)+'">'+date(d).slice(0,5)+'<br>'+(v==='Yukarı'?'↗':v==='Aşağı'?'↘':'—')+'</div>').join("")+'</div><small>Son kapanış sinyalleri · fiyat grafiği değildir</small>';
  html+='<p>'+r.thesis+'</p><p>'+(r.focus?'Yapay zekânın inceleme önceliği · '+r.focus:'Dil modeli yorumu yok.')+'</p><p class="muted">Eksikler · '+(r.missing.join(", ")||"Kayıtlı eksik yok")+'</p>';
+ if(r.card){
+  const c=r.card, f=r.filings.find(v=>v.accession===c.evidence);
+  html+='<h3>'+(c.sourced?"Kaynaklı inceleme":"Eksik kanıt")+'</h3><p>'+c.eventNote+'</p>'+(f?link(f.url,f.form+" · "+date(f.filed)):"")+'<p>'+c.counterpoint+'</p><p><b>'+c.question+'</b></p>';
+ }
  if(t)html+=line("12–1 momentum",percent(t.momentum))+line("SPY farkı · 63 seans",fmt(t.relative)+" puan")+line("RSI · 14",fmt(t.rsi))+line("MACD sinyali",t.macd?"Üstünde":"Altında veya eşit")+line("Ortalamalar · 20 / 50 / 200",t.sma.map(v=>v?"↑":"↓").join(" / "))+line("Zirveye uzaklık",percent(t.high))+line("Yıllık oynaklık",percent(t.vol));
  if(r.forecasts.length)html+='<h3>Hedef senaryoları</h3>'+table(["Seans","Hedef","Orta %60","Süre"],r.forecasts.map(p=>row([p.h,percent(p.target),percent(p.low)+" … "+percent(p.high),p.eta??"—"])).join(""))+'<small>Süre, hedefi gören benzer örneklerde ortanca seans sayısıdır.</small>';
  html+='<h3>Şirket bildirimleri</h3>'+(r.filings.map(f=>'<p>'+link(f.url,f.form+" · "+date(f.filed))+'</p>').join("")||'SEC incelemesi yok.')+'<p>'+r.events.join(" · ")+'</p>';

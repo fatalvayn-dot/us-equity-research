@@ -14,7 +14,7 @@ rank action coverage risk reason session rows results total pending failures que
 cik sector score scoreDay confidence fresh missing trend trendText technical shadow tape forecasts
 filings review events focus source eligible warning thesis relative momentum rsi macd sma vol
 high form filed accession url items name symbols net origin actual correct touch excess benchmark
-drawdown_from_entry delta_error gaps
+drawdown_from_entry delta_error gaps card sourced eventNote evidence counterpoint question
 """.split())
 
 
