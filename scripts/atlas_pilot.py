@@ -7,7 +7,7 @@ from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
 from scripts.atlas_intake import read_intake
-from scripts.atlas_context import annotate, market, read_sources
+from scripts.atlas_context import annotate, capabilities, market, read_sources
 from scripts.atlas_verify import warnings as quality_warnings
 from scripts.atlas_bundle import isolate, publish
 from scripts.atlas_outcomes import reconcile, scorecard
@@ -256,7 +256,7 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
         freeze(state, rows, session, now, inputs)
     verify(state)
     pending, overdue, results = reconcile(state, session)
-    report = dict(sectorCoverage=sector_coverage(rows), market=profile, availability=availability, version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
+    report = dict(markets=capabilities(), sectorCoverage=sector_coverage(rows), market=profile, availability=availability, version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
                   books=book_report(state, session), results=results[-250:], total=len(results),
                   pending=pending, failures=len(errors), query=symbol,
                   overdue=overdue, scorecard=scorecard(results),

@@ -45,3 +45,25 @@ class ContextTests(TestCase):
                 ("US","EUR","2026-12-16"),("US","USD","2026-12-25"),("US","USD","2028-01-03")]:
             with self.assertRaises(ValueError):
                 market(region,currency,session)
+
+    def test_market_contract_and_fail_before_source_access(self):
+        from scripts.atlas_context import capabilities
+        from scripts.atlas_pilot import run
+        from unittest.mock import patch
+        from pathlib import Path
+        from datetime import date
+        adapters = capabilities()
+        self.assertEqual([a["region"] for a in adapters if a["supported"]],["US"])
+        self.assertEqual({a["region"] for a in adapters},{"US","BIST","EU"})
+        self.assertTrue(all(not a["fx"] for a in adapters))
+        publication_guard(adapters)
+        for profile in adapters:
+            if not profile["supported"]:
+                self.assertIsNone(profile["calendar"])
+                self.assertTrue(profile["blockers"])
+                with patch("scripts.atlas_pilot.sources") as sources, \
+                        patch("scripts.atlas_pilot.completed_session",return_value=(date(2026,12,16),)), \
+                        self.assertRaisesRegex(ValueError,"USD"):
+                    run(Path("."),Path("."),region=profile["region"],currency=profile["currency"])
+                sources.assert_not_called()
+        self.assertEqual(market("US","USD","2026-12-16")["calendar"],"NYSE")

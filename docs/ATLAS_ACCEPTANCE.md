@@ -19,7 +19,7 @@ Dosyalar `scripts/` ve `tests/` altındadır. Bu tablo geliştirilen son sürüm
 | Finansal ve teknik ön puan | atlas_model | test_atlas_pilot · eksik değerler, göstergeler | Yöntemler deneysel. Puan olasılık değildir. Ayrı finansal teyit olmadan AL kapalı |
 | Katılım | atlas_model.research | test_atlas_pilot · aynı puan ve eylem | Yalnızca görsel uyarı. Güncel sertifikasyon yapılmıyor |
 | SEC bildirimleri | atlas_cards | test_atlas_cards · erişim adresi, tarih ve karşı görüş | Başlık olay etkisi kanıtlamaz. SEC ve genel haber kapsamı ayrı |
-| Haber ve makro | atlas_context | test_atlas_context · kaynak, kapsam, eskilik, tekrar, zaman | İsteğe bağlı üstveri. Otomatik haber aboneliği ve tam metin analizi bağlı değil |
+| Haber ve makro | atlas_intake, atlas_context | test_atlas_intake, test_atlas_context · kaynak, kapsam, eskilik, tekrar, zaman | İsteğe bağlı üstveri. Otomatik haber aboneliği ve tam metin analizi bağlı değil |
 | Kaynaklı yorum | atlas_cards, atlas_pilot.thesis | test_atlas_cards · odak etiketi tek başına geçersiz | Dil modeli yalnız öncelik seçer. Kaynaklı kartlar kurallı özetlerdir |
 | Sektörel değerlendirme | atlas_sector | test_atlas_sector · 7 profil, pay sınıfı, dönem, eksik ve negatif oran | Gösterge niteliğindedir. Tam şirket değerleme ve finansal teyit bekler |
 | Tahmin ve süre | atlas_model.estimate | test_atlas_pilot · 5/21/63/126, boş hedef ve süre | Temas süreleri koşulludur. Aralıklar kalibre edilmedi |
@@ -71,6 +71,55 @@ etiketin isabeti doğrulanmış sayılmaz. Tam metin veya kişisel veri eklenmez
 Bu katman portföy, tahmin ve puanları değiştirmez. Dosya sağlanmadığında
 bağlantı durumu ekranda görülür. Dönemsel makro veri revizyonu modeli yoktur.
 
+### RSS alım sözleşmesi
+
+Yetkili üst süreç tek bir JSON listesi ile `python -m scripts.atlas_intake`
+komutunun standart girişini besler. Her elemanda `kind`, `topic`, `scope`
+ve `news` vardır. Son alan mevcut `market_radar_pilot.news_digest` sonucunun
+şemasıdır. Üst süreç bu alanı bellekte iletir. Karma bir akışta konular ve
+şirketler önceden ayrılmalıdır. ATLAS içerikten sembol veya konu tahmin etmez.
+Yalnız kaynak ve konu izin listesindeki bağlantılar kullanılabilir.
+
+Çıktı yalnız süzülmüş makbuzdur. Yetkili üretici başarıdan sonra geçici
+dosyayı atomik olarak ATLAS girdi kökündeki `atlas-intake.json` ile değiştirir.
+Tarama bu dosyayı varsa otomatik okur. Yinelenen teslim için ilk makbuz korunur.
+Bozuk bütünlükte işlem durur. Makbuz yoksa veya kanal bağlı değilse durum
+kartta görünür. Alım seans kapanışından sonra olursa ilk uygun seans beklenir.
+Geçmiş oturuma sonradan kayıt eklenmez. SHA-256 kaynak iddiasını tek başına
+doğrulamaz. Yetkili üretici, güvenilir saat, kesintisiz zamanlanmış teslim,
+dağıtım izni ve sürümlü makro seri henüz sağlanmadı. Mevcut zamanlayıcılar
+değişmedi. Yerel `--events` seçeneği güvenilir, önceden kaydedilmiş üstveri içindir.
+
+## Kart ve veri kapsamı
+
+Her şirketin kartı finansal koşu ve tarih, teknik seri, belge numarası,
+olay izleri, risk, karşı tez ve eksik bilgiyi ayrı gösterir. Kaynaklı kart
+sayacı için güncel puan, koşu kimliği, seri ve SEC belgesi gerekir. İş modeli
+yalnız indirilen 10-K Bölüm 1 içinde tanımlı gelir kalıbına uyarsa ipucu olarak
+gösterilir. Belge özeti eşleşmenin izidir. Risk ve SEC bildirimi için saat
+yoksa aynı gün kullanılmaz. Odak etiketi, kapsamlı model araştırması sayılmaz.
+
+| Sektör | Zorunlu yıllık girdiler |
+|---|---|
+| Yazılım | Faaliyet nakdi, yatırım harcaması, net kâr |
+| Yarı iletken | Net kâr, satışlar, yatırım harcaması |
+| Sağlık | Net kâr, faaliyet nakdi |
+| Tüketim | Net kâr, faaliyet nakdi, yatırım harcaması, satışlar |
+| Sanayi | Faaliyet nakdi, yatırım harcaması |
+| Enerji | Faaliyet nakdi, yatırım harcaması |
+| İletişim | Faaliyet nakdi, yatırım harcaması, net kâr |
+
+Oranlar için aynı şirket ve USD, 350–380 günlük dönem, en fazla 460 günlük
+dönem sonu, seans öncesi bildirim ve ortak yıllık belge aranır. Seans kapanışı,
+doğrulanmış pay sınıfı, en çok 120 günlük pay tarihi ve bölünme kontrolü ortak
+payda koşullarıdır. Sonradan indirilen SEC anlık görüntüleri tarihsel veri
+arşivi yerine kullanılamaz. Kısmi oran görülebilir. Tamamı kullanılabilir
+olana kadar sektör incelemesi bekler. Bu durum ön puanı silmez.
+`sectorCoverage` her sektörde toplam, hazır, bekleyen ve bekleyenlerin
+kısmi alt kümesini verir. Pay sınıfı kontrolü laboratuvarda taklit edilir.
+BIST ve Avrupa için `capabilities()` eksikleri listeler. Avrupa tek bir
+borsa, para birimi veya tatil takvimi olarak varsayılmaz.
+
 ## Salt okunur işletim kabulü
 
 Doğru commit için GitHub üzerinde yalnız main ve schedule koşusu kabul
@@ -85,7 +134,7 @@ aynı yazılım sürümünden doğrulama yapılır.
 
 RECORD_VERIFIED yalnızca kayıt kabulüdür. REJECTED ve çıkış kodu 2
 işlemi durdurur. HISTORY_GAP, OVERDUE, ENTRY_GAP, EXIT_GAP kayıt incelemesi,
-STALE_SCORE, CARD_GAP, VALUE_GAP, MODEL_GAP, NEWS_OFFLINE, MACRO_OFFLINE
+STALE_SCORE, CARD_GAP, VALUE_GAP, VALUE_WAIT, MODEL_GAP, NEWS_OFFLINE, MACRO_OFFLINE
 ve EVENT_REJECTED kapsam incelemesi gerektirir. Uyarıların yokluğu
 getiri kanıtlamaz. Geçmiş sürümün ekranda taşımadığı alanlar eksik kalır.
 Yazma hatasında mevcut dosyalar geri alınır. Eksik paketi kopyalayarak,
@@ -107,7 +156,11 @@ yeni geçmiş üreterek veya saat değiştirerek kontrol geçilemez.
    entegrasyon denetimleri. Bir sürümün zorunlu güvenlik düzeltmesi
    sonraki PR'daysa ilk canlı adımdan önce bağımlılıkları birlikte
    sınayıp güvenli paket oluştur. Tek tek eski kusurları canlıya çıkarma.
-5. Hata halinde ilerlemeyi durdur. Son geçerli paketi, SHA ve çalışma
+5. #353 RSS makbuzu, #354 kart ve SEC kesimi, #355 sektör kapsamı
+   ve pazar sözleşmesi aynı kabul dizisinde sınanır. İlk canlı sürümün
+   zaman ve kapsam düzeltmelerini içerdiğini doğrula. İkinci bir tarama
+   aynı seansın ilk kabul edilmiş satırlarını değiştiremez.
+6. Hata halinde ilerlemeyi durdur. Son geçerli paketi, SHA ve çalışma
    kimliğiyle sakla. Yalnız kod için yeni düzeltme veya geri alma PR'ı
    hazırla. Son defter sürümünü okuma ve tekrar deneme testleri geçmeden
    yayına dönme. Defter geçmişini geri sarma. Gerçek emir ve canlı evren

@@ -19,13 +19,29 @@ PRESS = {"www.reuters.com","apnews.com"}
 KEYS = {"kind","topic","scope","published","seen","url"}
 
 
+def capabilities():
+    """Only reviewed calendars and native reporting currencies can become selectable."""
+    return [
+        dict(region="US",currency="USD",zone="America/New_York",calendar="NYSE",
+             benchmark="SPY",supported=True,fx=False,blockers=[]),
+        dict(region="BIST",currency="TRY",zone="Europe/Istanbul",calendar=None,
+             benchmark=None,supported=False,fx=False,
+             blockers=["İşlem takvimi","KAP ve şirket kimliği","Yerel kıyas","Kur ve veri hakları"]),
+        dict(region="EU",currency=None,zone=None,calendar=None,benchmark=None,
+             supported=False,fx=False,
+             blockers=["Ülke ve borsa seçimi","Yerel takvim ve para birimi",
+                       "Bildirim ve kimlik eşleştirme","Yerel kıyas","Kur ve veri hakları"]),
+    ]
+
+
 def market(region, currency, session):
-    if (region,currency) != ("US","USD"):
+    profile = next((p for p in capabilities() if p["region"]==region and p["supported"]),None)
+    if not profile or currency!=profile["currency"]:
         raise ValueError("Yalnızca ABD ve USD destekleniyor. BIST, Avrupa ve kur dönüşümü kapalı.")
     end = close_for(date.fromisoformat(session))
     if end is None:
         raise ValueError("Kapalı borsa günü.")
-    return dict(region=region, currency=currency, zone="America/New_York", cutoff=end.isoformat())
+    return dict(profile,cutoff=end.isoformat())
 
 
 def read_sources(path):
