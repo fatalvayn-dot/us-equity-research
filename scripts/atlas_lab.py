@@ -1,0 +1,161 @@
+"""Isolated synthetic acceptance exercise. No access to provider, repository or production state."""
+import argparse
+from contextlib import redirect_stdout
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
+from io import StringIO
+import json
+from math import sin
+import os
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from time import perf_counter
+from unittest.mock import patch
+
+from scripts import atlas_pilot as pilot
+from scripts.atlas_acceptance import history, publication_guard
+from scripts.atlas_bundle import inspect_bundle
+from scripts.atlas_model import digest, trading
+from scripts.atlas_outcomes import reconcile
+from scripts.atlas_sector import sector_view
+from scripts.daily_research_r import url_for
+
+FIRST = "2026-12-16"
+SECOND = "2026-12-17"
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+class Documents:
+    def __init__(self, agent, now):
+        self.now = now
+
+    def review(self, cik):
+        acc = cik+"-26-000001"
+        return [dict(form="8-K", filed="2026-12-15", accession=acc, items=["1.01"],
+                     url=url_for(cik,acc,"sample.htm"))], None, "no_confirmed_match"
+
+
+def profiles(rows, session):
+    for row in rows:
+        facts = {k:dict(value=Decimal(v), currency="USD", issuer_id=row["cik"],
+                        filing_accession=row["cik"]+"-26-000001",
+                        period_start=date(2025,1,1),period_end=date(2025,12,31),
+                        filed_on=date(2026,2,1)) for k,v in
+                 dict(net_income=6, operating_cash_flow=9, capital_expenditure=3, revenue=80).items()}
+        row["sectorView"] = sector_view(row["sector"],facts,Decimal(100),row["cik"],
+                                        date.fromisoformat(session))
+
+
+def labels(report):
+    """Count forbidden dictionary keys in addition to the production field allowlist."""
+    if isinstance(report,dict):
+        return sum(bool(re.search(r"(?i)price|quote|^close$|^open$|^raw|response|^bars$|secret|token|^payload$|^volume$", k))
+                   + labels(v) for k,v in report.items())
+    if isinstance(report,list):
+        return sum(labels(v) for v in report)
+    return 0
+
+
+def rehearse(count, screen=None):
+    require(count in (25,100), "Desteklenmeyen deney boyutu.")
+    started = perf_counter()
+    sectors = list(pilot.GROUPS)
+    universe = {f"SIM{i:03}":sectors[i%len(sectors)] for i in range(count)}
+    members = {s:str(8000000000+i) for i,s in enumerate(universe)}
+    scores = {c:dict(session=FIRST,score=60+i%38,coverage_pct=90,confidence="Orta",
+                     ranking_eligible=True,run_id=None if i%9==0 else i+1,reasons=[])
+              for i,c in enumerate(members.values())}
+    dates = [str(date.fromisoformat(SECOND)-timedelta(days=i)) for i in range(760,-1,-1)]
+    dates = [d for d in dates if date.fromisoformat(d).weekday()<5]
+    data = {s:{day:1+(.0004*(i%5)+.0001)*j+.012*sin(j/5+i) for j,day in enumerate(dates)}
+            for i,s in enumerate([*members,"SPY"])}
+    marker = {"scores":digest(scores),"forward":digest(members)}
+    evidence = [dict(kind="macro",topic="policy",scope="US",
+                     published="2026-12-15T18:00:00Z", seen="2026-12-15T18:01:00Z",
+                     url="https://www.federalreserve.gov/newsevents/pressreleases/synthetic.htm")]
+    partial = True
+
+    def collected(symbols, session, **kwargs):
+        subset = {s:series for s,series in data.items() if s in symbols}
+        if partial:
+            del subset["SIM000"]
+        return subset, {}, {}, 0
+
+    with TemporaryDirectory() as tmp, patch.dict(os.environ, clear=True,
+            SEC_USER_AGENT="synthetic",ALPACA_API_KEY_ID="synthetic"), \
+            patch("socket.socket.connect",side_effect=AssertionError("Network prohibited")), \
+            patch.object(pilot,"PILOT",universe),patch.object(pilot,"VERSION","synthetic"), \
+            patch.object(pilot,"datetime",wraps=datetime) as clock, \
+            patch.object(pilot,"sources",return_value=(members,scores,{},marker)), \
+            patch.object(pilot,"SecReader",Documents), patch.object(pilot,"enrich",profiles), \
+            patch.object(pilot,"collect_bars",side_effect=collected),redirect_stdout(StringIO()):
+        root = Path(tmp)
+        out = root/"daily"
+        index = root/"topics.json"
+        index.write_text(json.dumps(evidence))
+        clock.now.return_value = datetime(2026,12,17,4,50,tzinfo=timezone.utc)
+        try:
+            pilot.run(root,out,live=True,events=index)
+        except ValueError as exc:
+            require("Eksik tahmin sayısı 4." in str(exc), "Beklenmedik red nedeni.")
+        else:
+            raise ValueError("Eksik seans kabul edildi.")
+        require(not out.exists(), "Kısmi rapor yayımlandı.")
+        partial = False
+        complete_start = perf_counter()
+        total = pilot.run(root,out,live=True,events=index)
+        elapsed = perf_counter()-complete_start
+        require(total["accepted"] == count*4, "Hatalı kabul sayısı.")
+        require(inspect_bundle(out,universe,FIRST)==count*4,"İlk kayıt geçersiz.")
+        original = (out/"state.json").read_bytes()
+        query = pilot.run(root,root/"query",live=True,symbol="SIM001",events=index)
+        require((out/"state.json").read_bytes()==original, "Sorgu günlük defteri değiştirdi.")
+        clock.now.return_value += timedelta(days=1)
+        pilot.run(root,out,live=True,events=index)
+        require(inspect_bundle(out,universe,SECOND)==count*4,"İkinci kayıt geçersiz.")
+        report = json.loads((out/"atlas.json").read_bytes())
+        state = json.loads((out/"state.json").read_bytes())
+        require(state[0] == json.loads(original)[0],"İlk kayıt değişti.")
+        require(all(r["action"]!="AL" for r in report["rows"]), "Teyitsiz AL.")
+        require(report["pending"]==count*8,"İki günlük kayıt sayısı yanlış.")
+        if screen is not None:
+            dest = Path(screen)
+            if dest.suffix != ".html" or dest.exists():
+                raise ValueError("Deney ekranı yeni bir HTML dosyası olmalı.")
+            dest.write_text((out/"Atlas.html").read_text(encoding="utf-8"),encoding="utf-8")
+        future = trading(FIRST,128)
+        simulated = {s:dict.fromkeys(future,1) for s in data}
+        for i in (5,21,63,126,127):
+            today = future[i]
+            pilot.settle(state,simulated,today)
+            head = state[-1]["hash"]
+            pilot.settle(state,simulated,today)
+            require(state[-1]["hash"]==head,"Çift vade kaydı.")
+            history(state,universe)
+            pending,late,realized = reconcile(state,today)
+            require(not late and pending+len(realized)==count*8,"Vade tutarsızlığı.")
+        require(not pending,"Açık vade kaldı.")
+        require(all(b["phase"]=="Kapandı" for b in pilot.book_report(state,today)),
+                "Sanal sepet kapanmadı.")
+        publication_guard([state,report])
+        forbidden = labels([state,report])
+        require(not forbidden,"Yayım dışı alan.")
+        return dict(mode="synthetic",companies=count,forecasts=total["accepted"],
+                    pending=report["pending"],blocked=(count-1)*4,completed=len(realized),
+                    sectorProfiles=len({r["sector"] for r in report["rows"]
+                                        if r["sectorView"]["basisStatus"]=="Tam"}),
+                    query=query["companies"],forbidden=forbidden,
+                    scanMs=round(1000*elapsed),totalMs=round(1000*(perf_counter()-started)))
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--companies", type=int,choices=[25,100],default=25)
+    cli.add_argument("--screen",type=Path)
+    args=cli.parse_args()
+    print(json.dumps(rehearse(args.companies,args.screen)))
