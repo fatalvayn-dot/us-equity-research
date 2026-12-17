@@ -18,7 +18,7 @@ high form filed accession url items name symbols net origin actual correct touch
 drawdown_from_entry delta_error gaps card sourced eventNote evidence counterpoint question
 scorecard samples calls cohorts nonoverlap right hit mae flatError spyError compared deltaMean
 market region currency zone cutoff availability rejected late stale invalid duplicates accepted
-context signals newsStatus macroStatus scope topic published seen
+feedHash retrieved unavailable context signals newsStatus macroStatus scope topic published seen
 observed cashPct phase sectorView metrics basisStatus ratioPct label annualEnd
 """.split())
 

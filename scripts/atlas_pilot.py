@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_intake import read_intake
 from scripts.atlas_context import annotate, market, read_sources
 from scripts.atlas_verify import warnings as quality_warnings
 from scripts.atlas_bundle import isolate, publish
@@ -205,6 +206,7 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
     session = completed_session(now)[0].isoformat()
     profile = market(region,currency,session)
     event_index = read_sources(events)
+    intake = read_intake(root/"atlas-intake.json")
     daily = live and not symbol
     prior = isolate(out, prior, daily)
     members, scores, history, inputs = sources(root, now)
@@ -226,7 +228,7 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
              if r["status"] == "uygunsuz_kullanici_alkol_kurali"}
     rows = [analyze(s, members[s], scores.get(members[s]), history, bars, session, reader,
                     results, "uygunsuz" if (s, members[s]) in flags else None) for s in universe]
-    availability = annotate(rows,session,event_index)
+    availability = annotate(rows,session,event_index,intake)
     for row in rows:
         row["thesis"] = thesis(row)
         row["card"] = company_card(row, session)

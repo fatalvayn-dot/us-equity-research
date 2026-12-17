@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 from unittest.mock import patch
 
+from scripts.atlas_intake import capture
 from scripts import atlas_pilot as pilot
 from scripts.atlas_acceptance import history, publication_guard
 from scripts.atlas_bundle import inspect_bundle
@@ -75,9 +76,14 @@ def rehearse(count, screen=None):
     data = {s:{day:1+(.0004*(i%5)+.0001)*j+.012*sin(j/5+i) for j,day in enumerate(dates)}
             for i,s in enumerate([*members,"SPY"])}
     marker = {"scores":digest(scores),"forward":digest(members)}
-    evidence = [dict(kind="macro",topic="policy",scope="US",
-                     published="2026-12-15T18:00:00Z", seen="2026-12-15T18:01:00Z",
-                     url="https://www.federalreserve.gov/newsevents/pressreleases/synthetic.htm")]
+    evidence = []
+    for kind,topic,scope,host in [("news","demand","SIM001","www.reuters.com"),
+                                  ("macro","policy","US","www.federalreserve.gov")]:
+        item = dict(title="never-copy-title", categories=[], url="https://"+host+"/synthetic.htm",
+                    published_at_utc="2026-12-15T18:00:00Z")
+        evidence.append(dict(kind=kind,topic=topic,scope=scope,
+                             news=dict(status="ok",items=[item,item],source_sha256=digest(item),
+                                       retrieved_at_utc="2026-12-15T18:01:00Z")))
     partial = True
 
     def collected(symbols, session, **kwargs):
@@ -96,11 +102,11 @@ def rehearse(count, screen=None):
             patch.object(pilot,"collect_bars",side_effect=collected),redirect_stdout(StringIO()):
         root = Path(tmp)
         out = root/"daily"
-        index = root/"topics.json"
-        index.write_text(json.dumps(evidence))
+        index = root/"atlas-intake.json"
+        index.write_text(json.dumps(capture(evidence,datetime(2026,12,15,19,tzinfo=timezone.utc))))
         clock.now.return_value = datetime(2026,12,17,4,50,tzinfo=timezone.utc)
         try:
-            pilot.run(root,out,live=True,events=index)
+            pilot.run(root,out,live=True)
         except ValueError as exc:
             require("Eksik tahmin sayısı 4." in str(exc), "Beklenmedik red nedeni.")
         else:
@@ -108,17 +114,21 @@ def rehearse(count, screen=None):
         require(not out.exists(), "Kısmi rapor yayımlandı.")
         partial = False
         complete_start = perf_counter()
-        total = pilot.run(root,out,live=True,events=index)
+        total = pilot.run(root,out,live=True)
         elapsed = perf_counter()-complete_start
         require(total["accepted"] == count*4, "Hatalı kabul sayısı.")
         require(inspect_bundle(out,universe,FIRST)==count*4,"İlk kayıt geçersiz.")
         original = (out/"state.json").read_bytes()
-        query = pilot.run(root,root/"query",live=True,symbol="SIM001",events=index)
+        query = pilot.run(root,root/"query",live=True,symbol="SIM001")
         require((out/"state.json").read_bytes()==original, "Sorgu günlük defteri değiştirdi.")
         clock.now.return_value += timedelta(days=1)
-        pilot.run(root,out,live=True,events=index)
+        pilot.run(root,out,live=True)
         require(inspect_bundle(out,universe,SECOND)==count*4,"İkinci kayıt geçersiz.")
         report = json.loads((out/"atlas.json").read_bytes())
+        require(report["availability"]["accepted"]==2 and report["availability"]["duplicates"]==2
+                and len(report["rows"][1]["context"]["signals"])==2
+                and len(report["rows"][0]["context"]["signals"])==1
+                and "never-copy-title" not in (out/"Atlas.html").read_text(), "Olay aktarımı tutarsız.")
         state = json.loads((out/"state.json").read_bytes())
         require(state[0] == json.loads(original)[0],"İlk kayıt değişti.")
         require(all(r["action"]!="AL" for r in report["rows"]), "Teyitsiz AL.")
