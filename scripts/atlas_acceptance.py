@@ -15,7 +15,7 @@ cik sector score scoreDay confidence fresh missing trend trendText technical sha
 filings review events focus source eligible warning thesis relative momentum rsi macd sma vol
 high form filed accession url items name symbols net origin actual correct touch excess benchmark
 drawdown_from_entry delta_error gaps card sourced eventNote evidence counterpoint question
-sectorView metrics basisStatus ratioPct label annualEnd
+observed cashPct phase sectorView metrics basisStatus ratioPct label annualEnd
 """.split())
 
 
@@ -76,6 +76,14 @@ def history(state, symbols):
     publication_guard(state)
     days, gaps = [], []
     for event in state:
+        if event["kind"] == "entry":
+            origin = next((d for d in days if d["id"] == event["origin"]), None)
+            if (not origin or event["start"] != origin["start"]
+                    or event["symbols"] != origin["books"].get(event["name"])
+                    or event["observed"] < event["start"]
+                    or event["id"] != f"entry/{event['origin']}/{event['name']}"):
+                raise ValueError("Sanal giriş kaydı planla uyuşmuyor.")
+            continue
         if event["kind"] == "result":
             continue
         if event["kind"] != "day":
@@ -93,6 +101,9 @@ def history(state, symbols):
                 if close_for(cursor):
                     gaps.append(cursor.isoformat())
                 cursor += timedelta(days=1)
+        for basket in event["books"].values():
+            if len(set(basket)) != len(basket) or len(basket) > 5 or not set(basket) <= set(symbols):
+                raise ValueError("Geçersiz sanal sepet.")
         days.append(event)
     return days, gaps
 

@@ -113,7 +113,7 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(scan(), r)
         settle(state, bars, days[-1])
         settle(state, bars, days[-1])
-        self.assertEqual(len(state), 3)
+        self.assertEqual(sum(e['kind']=='result' for e in state), 2)
         verify(state)
         self.assertEqual(len(book_report(state)), 3)
         self.assertNotIn('"close"', json.dumps(state))
