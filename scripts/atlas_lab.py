@@ -20,7 +20,8 @@ from scripts.atlas_bundle import inspect_bundle
 from scripts.atlas_model import digest, trading
 from scripts.atlas_outcomes import reconcile
 from scripts.atlas_sector import sector_view
-from scripts.daily_research_r import url_for
+from types import SimpleNamespace
+from scripts.daily_research_r import SecReader
 
 FIRST = "2026-12-16"
 SECOND = "2026-12-17"
@@ -31,14 +32,16 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-class Documents:
-    def __init__(self, agent, now):
-        self.now = now
-
-    def review(self, cik):
-        acc = cik+"-26-000001"
-        return [dict(form="8-K", filed="2026-12-15", accession=acc, items=["1.01"],
-                     url=url_for(cik,acc,"sample.htm"))], None, "no_confirmed_match"
+def documents(url,accept):
+    if accept=="text/html":
+        body = b"Item 1. Business We generate revenue from subscription fees. Item 1A. Risk Factors"
+    else:
+        cik = url.split("CIK")[-1][:10]
+        recent = dict(form=["8-K","10-K"],filingDate=["2026-12-15","2026-02-01"],
+                      accessionNumber=[cik+"-26-000002",cik+"-26-000001"],
+                      primaryDocument=["sample.htm","annual.htm"],items=["1.01",""])
+        body = json.dumps(dict(cik=cik,filings=dict(recent=recent))).encode()
+    return SimpleNamespace(body=body)
 
 
 def profiles(rows, session):
@@ -98,7 +101,7 @@ def rehearse(count, screen=None):
             patch.object(pilot,"PILOT",universe),patch.object(pilot,"VERSION","synthetic"), \
             patch.object(pilot,"datetime",wraps=datetime) as clock, \
             patch.object(pilot,"sources",return_value=(members,scores,{},marker)), \
-            patch.object(pilot,"SecReader",Documents), patch.object(pilot,"enrich",profiles), \
+            patch.object(SecReader,"get",side_effect=documents), patch.object(pilot,"enrich",profiles), \
             patch.object(pilot,"collect_bars",side_effect=collected),redirect_stdout(StringIO()):
         root = Path(tmp)
         out = root/"daily"
@@ -130,6 +133,12 @@ def rehearse(count, screen=None):
                 and len(report["rows"][0]["context"]["signals"])==1
                 and "never-copy-title" not in (out/"Atlas.html").read_text(), "Olay aktarımı tutarsız.")
         state = json.loads((out/"state.json").read_bytes())
+        require(total["cards"]==count and total["sourced"]==sum(bool(s["run_id"]) for s in scores.values())
+                and total["aiResearch"]==0 and all(
+                    r["businessProof"] and "abonelik" in r["card"]["business"]
+                    and r["card"]["eventRefs"] and r["card"]["riskNote"] and r["card"]["counterpoint"]
+                    and r["card"]["evidence"]==r["filings"][0]["accession"]
+                    and r["card"]["fundamentals"] for r in report["rows"]), "Kart kanıtı eksik.")
         require(state[0] == json.loads(original)[0],"İlk kayıt değişti.")
         require(all(r["action"]!="AL" for r in report["rows"]), "Teyitsiz AL.")
         require(report["pending"]==count*8,"İki günlük kayıt sayısı yanlış.")
@@ -155,7 +164,8 @@ def rehearse(count, screen=None):
         publication_guard([state,report])
         forbidden = labels([state,report])
         require(not forbidden,"Yayım dışı alan.")
-        return dict(mode="synthetic",companies=count,forecasts=total["accepted"],
+        return dict(mode="synthetic",companies=count,cards=total["cards"],sourced=total["sourced"],
+                    aiResearch=total["aiResearch"],forecasts=total["accepted"],
                     pending=report["pending"],blocked=(count-1)*4,completed=len(realized),
                     sectorProfiles=len({r["sector"] for r in report["rows"]
                                         if r["sectorView"]["basisStatus"]=="Tam"}),
