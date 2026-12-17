@@ -47,7 +47,8 @@ class Acceptance(unittest.TestCase):
         state, rows = [], sample()
         freeze(state, rows, SESSION, NOW, {})
         report = dict(session=SESSION, at=NOW.isoformat(), inputs={}, version="atlas-1",
-                      rows=rows, chain=state[-1]["hash"], query=None, overdue=0)
+                      rows=rows, chain=state[-1]["hash"], query=None, overdue=0,
+                      pending=100, total=0, results=[])
         self.assertEqual(accept(report, state, PILOT, SESSION), 100)
         for field, value in [("session","2026-12-15"), ("chain","other"), ("overdue",1),
                              ("raw", {}), ("inputs", {"scores":"bad"})]:

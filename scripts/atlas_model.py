@@ -147,7 +147,7 @@ def evaluate(p, bars, spy):
     bench = 100*(spy[dates[-1]]/spy[dates[0]]-1)
     touch = next((j for j, v in enumerate(path, 1)
                   if p["target"] is not None and reached(v, p["target"])), None)
-    ok = None if p["direction"] == FLAT else direction(ret) == p["direction"]
+    ok = None if p["direction"] == FLAT else direction(round(ret, 3)) == p["direction"]
     return dict(end=dates[-1], correct=ok, touch=touch, actual=round(ret, 3),
                 net=round(ret-COST, 3), excess=round(ret-COST-bench, 3),
                 benchmark=round(bench, 3), drawdown_from_entry=round(min(0, *path), 3))

@@ -15,7 +15,7 @@ mkdir -p build/inputs
 git clone --depth=1 -b us-score-ledger --single-branch https://github.com/fatalvayn-dot/us-equity-research.git build/inputs/scores
 git clone --depth=1 -b us-forward-ledger --single-branch https://github.com/fatalvayn-dot/us-equity-research.git build/inputs/forward
 export PYTHONPATH=src:.
-python -m unittest discover -s tests -p test_atlas_pilot.py
+python -m unittest discover -s tests -p 'test_atlas*.py'
 python -m scripts.atlas_pilot --out build/offline
 python -m scripts.atlas_pilot --symbol AAPL --out build/query
 ```
@@ -34,7 +34,7 @@ dakika garantisi vermez. İş yalnızca okuma yetkisiyle çalışır.
 Ücretsiz dil modeli yalnızca mevcut etkinleştirme ayarı ve anahtarıyla
 çalışır. Gizli anahtarları yerel dosyaya kopyalamayın.
 Ham fiyatlar, API cevapları ve modelin serbest metni kaydedilmez.
-Yerel fiyat kutusu hiçbir yere gönderilmez. 666 şirketin içinden tek
+Yalnızca oransal senaryolar gösterilir. 666 şirketin içinden tek
 sembol için `--symbol` kullanılabilir. Bu çağrı günlük kaydı değiştirmez.
 
 ## Hesap ve kanıt sınırları
@@ -58,8 +58,7 @@ sembol için `--symbol` kullanılabilir. Bu çağrı günlük kaydı değiştirm
   %0,20 ve altında mutlak merkez değişimi kararsız kalır.
 - Giriş, kayıt sonrası ilk takvim kapanışı. Vade girişten H seans sonradır.
   Temas düzeltilmiş kapanışta ölçülür. Gün içi temas sayılmaz. Başlangıca
-  göre USD toplam getiri vekili kullanılır. Kullanıcının girdiği fiyata
-  uygulanan oran örnek bir dönüşümdür. Bölünme ve temettü gerçekleşirse
+  göre USD toplam getiri vekili kullanılır. Bölünme ve temettü gerçekleşirse
   işlem fiyatıyla doğrudan karşılaştırılamaz. Net sonuçta 20 baz puan
   gidiş dönüş varsayımı, kıyasta maliyetsiz SPY var. Vergi, kur ve gerçek
   kayma modellenmez.
@@ -79,3 +78,32 @@ sembol için `--symbol` kullanılabilir. Bu çağrı günlük kaydı değiştirm
 - Henüz genel haber, merkez bankası, küresel olay ve yönetim bağlamını
   tüm şirketlerde kapsayan bir uzman yoktur. Yeni modelin kalıcı olması
   için kaynak kapsamı, yön başarısı, hedef hatası ve net kıyas farkı ayrıca izlenmelidir.
+
+## Aşamalı kabul
+
+1. Yalnızca 25 sembol × 4 vadeli benzersiz, güncel seans paketi yayımlanır.
+   Birinci denemede 96 kayıt varsa kabul yoktur. Giriş kapanışı öncesinde
+   yapılabilen ikinci deneme bağımsız bir tam set sunmalıdır. Önceden
+   yayımlanan kayıt değişmez. Eksik tarihler geriye doldurulmaz.
+2. Rapor satırları ve defter aynı tahminleri, zaman damgasını, kaynak
+   özetlerini ve zincir başını taşımalıdır. Başarısız çalışmalar geri yükleme
+   kaynağı olamaz. Zincir veya yayımlanmış paket bozuksa inceleme gerekir.
+3. Kaynaklı kart için güncel finansal ön puan, doğrulanabilir SEC bildirimi
+   ve teknik geçmiş gerekir. Dil modeli yalnızca araştırma önceliği seçer.
+   Bunlar iki ayrı kapsama sayısıdır.
+4. Sektör profilleri yıllık net kâr, nakit, yatırım ve satış verilerinden
+   farklı oranlar seçer. Pay adedi ve sınıfı teyidi ile bölünme kontrolü
+   olmadan piyasa değeri kullanılmaz. Yalnızca oran ve kaynak gösterilir.
+   Bunlar deneysel göstergelerdir. Tam finansal teyit sağlamaz.
+5. Giriş kapanışı eksikse simülasyon bekler. Çıkış gerçekleştiğinde aynı
+   nakit oranlı SPY kıyası gösterilir. Son 250 sonuç ayrıntı içindir.
+   Tüm sonuçlar yön, temas, mutlak hata, sıfır değişim ve SPY farkı için
+   ayrı değerlendirilir. SPY'nin gerçekleşmiş değişimi ileriye dönük model
+   sayılmaz. Alternatifin hatası sadece eşleşen tahminlerde karşılaştırılır.
+   Örtüşmeyen dönem sayısı ayrıca gösterilir.
+
+Her sürümün tam kod kimliği için PR testleri geçmeli, yasaklı yayımlanmış
+alan bulunmamalı ve önceki sürümün kabulü doğrulanmalıdır. Canlı kabul
+yalnız doğal zamanlı koşuda yapılır. Sorunda sonraki aşamayı durdurun,
+kayıtları koruyun ve düzeltmeyi ayrı PR ile sınayın. Eski bir sürüme
+geçmeden önce yeni defter olaylarıyla uyumluluğunu doğrulayın.
