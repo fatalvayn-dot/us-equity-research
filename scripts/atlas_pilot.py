@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_bundle import isolate, publish
 from scripts.atlas_outcomes import reconcile, scorecard
 from scripts.atlas_books import book_report, record_entries
 from scripts.atlas_sector import enrich
@@ -31,7 +32,7 @@ FOCUS = {"cash": "Nakit akışının sürekliliğini incele", "filing": "Son SEC
 REASONS = {"growth_missing": "Büyüme", "financial_strength_missing": "Finansal güç",
            "profitability_missing": "Kârlılık", "valuation_missing": "Değerleme",
            "risk_missing": "Risk", "cash_flow_missing": "Nakit akışı"}
-VERSION = "atlas-1"
+VERSION = "atlas-2"
 
 
 def sources(root, now):
@@ -40,9 +41,13 @@ def sources(root, now):
     journal, _ = read(root / "forward" / "journal.jsonl")
     if not batches or not journal:
         raise ValueError("Gözlem defteri boş.")
+    cutoff = completed_session(now)[0].isoformat()
     if (any(utc(b["meta"]["run_started_at"]) > now for b in batches)
             or any(utc(r["published_at_utc"]) > now for r in journal)):
         raise ValueError("Gelecek tarihli girdi.")
+    batches = [b for b in batches if all(r["session"] <= cutoff for r in b["rows"])]
+    if not batches:
+        raise ValueError("Kesim tarihinde finansal tarama yok.")
     final = {(r["session"], r["run_id"]) for r in journal if r["kind"] == "closing_run"}
     history = {}
     for r in journal:
@@ -89,7 +94,7 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
                 adjustment = challenger(results, h)
                 p["alternative"] = None if adjustment is None else round(p["center"]+adjustment, 2)
                 forecasts.append(p)
-    tape = history.get(symbol, {})
+    tape = {d:v for d,v in history.get(symbol, {}).items() if d <= session}
     shadow = tape.get(session)
     trend = tech["trend"] if tech else {UP: 75, DOWN: 25, FLAT: 50}.get(shadow)
     filings, _, review = reader.review(cik) if reader else ([], None, "unknown")
@@ -98,7 +103,7 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
     events = sorted({ITEMS[i] for f in filings for i in f["items"]})
     risk = review in ("confirmed", "dated_confirmed") or any(
         set(f["items"]) & {"1.03", "4.02", "3.01"} for f in filings)
-    s = score or {}
+    s = score if score and score.get("session") and score["session"] <= session else {}
     score_day = s.get("session")
     fresh = bool(score_day and 0 <= (date.fromisoformat(session)-date.fromisoformat(score_day)).days <= 7)
     missing = [v for k, v in REASONS.items() if k in s.get("reasons", [])]
@@ -176,12 +181,12 @@ def freeze(state, rows, session, now, inputs):
     if existing and existing[-1]["id"] >= session:
         frozen = existing[-1]
         if (frozen["id"] != session or digest(frozen["predictions"]) != digest(predictions)
-                or frozen["inputs"] != inputs):
+                or frozen["inputs"] != inputs or frozen.get("rowDigest") != digest(rows)):
             raise ValueError("Kayıtlı tahmin değiştirilemez.")
         return
     last = next((d for d in reversed(existing) if d.get("books")), None)
     books = portfolios(rows) if not last or session >= last["exit"] else {}
-    seal(state, dict(id=session, kind="day", at=now.isoformat(), version=VERSION, inputs=inputs,
+    seal(state, dict(id=session, kind="day", at=now.isoformat(), version=VERSION, inputs=inputs, rowDigest=digest(rows),
                      start=start, exit=trading(start, 21)[-1], predictions=predictions, books=books,
                      decisions=[{k:r[k] for k in ("symbol","rank","action","coverage","risk","reason")}
                                 for r in rows]))
@@ -196,12 +201,14 @@ def render(report):
 def run(root, out, live=False, symbol=None, prior=None):
     now = datetime.now(timezone.utc)
     session = completed_session(now)[0].isoformat()
+    daily = live and not symbol
+    prior = isolate(out, prior, daily)
     members, scores, history, inputs = sources(root, now)
     if symbol and symbol not in members:
         raise ValueError("Sembol mevcut ABD araştırma evreninde bulunamadı.")
     universe = [symbol] if symbol else list(PILOT)
     state = loads(prior.read_bytes()) if prior else []
-    verify(state)
+    audit_history(state, PILOT)
     reader = None
     bars, errors = {}, {}
     if live:
@@ -243,16 +250,7 @@ def run(root, out, live=False, symbol=None, prior=None):
                   chain=state[-1]["hash"] if state else None)
     report["gaps"] = audit_history(state, PILOT)[1]
     publication_guard(report)
-    accepted = accept(report, state, PILOT, session) if live and not symbol else 0
-    out.mkdir(parents=True, exist_ok=True)
-    for name, obj in (("atlas.json", report), ("state.json", state)):
-        temp = out/(name+".tmp")
-        temp.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-        temp.replace(out/name)
-    (out/"Atlas.html").write_text(render(report), encoding="utf-8")
-    if live and not symbol:
-        accepted = accept(loads((out/"atlas.json").read_bytes()),
-                          loads((out/"state.json").read_bytes()), PILOT, session)
+    accepted = publish(out, report, state, render(report), PILOT, daily)
     counts = dict(accepted=accepted, gaps=len(report["gaps"]), session=session, companies=len(rows), scored=sum(r["score"] is not None for r in rows),
                   series=sum(bool(r["technical"]) for r in rows), filings=sum(bool(r["filings"]) for r in rows),
                   valued=sum(any(m["ratioPct"] is not None for m in r["sectorView"]["metrics"])
@@ -274,8 +272,6 @@ if __name__ == "__main__":
     args = cli.parse_args()
     if args.symbol and args.out == Path("build/atlas"):
         args.out = Path("build/query")
-    if not args.prior and (args.out/"state.json").is_file():
-        args.prior = args.out/"state.json"
     result = run(args.root, args.out, args.live, args.symbol, args.prior)
     if args.live and (result["overdue"] or result["forecasts"] < result["companies"]*4):
         raise SystemExit("Eksik gözlem veya tahmin. Ayrıntılar Atlas ekranında.")
