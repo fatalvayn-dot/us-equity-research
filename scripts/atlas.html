@@ -82,6 +82,17 @@ function detail(){
   const c=r.card, f=r.filings.find(v=>v.accession===c.evidence);
   html+='<h3>'+(c.sourced?"Kaynaklı inceleme":"Eksik kanıt")+'</h3><p>'+c.eventNote+'</p>'+(f?link(f.url,f.form+" · "+date(f.filed)):"")+'<p>'+c.counterpoint+'</p><p><b>'+c.question+'</b></p>';
  }
+ if(r.sectorView){
+  const v=r.sectorView;
+  html+='<h3>Sektörel değerleme · deneysel</h3><p>'+v.basisStatus+'</p>';
+  if(v.metrics.length){
+   html+='<small>Yıllık tutar / tahmini piyasa değeri. Puanı etkilemez. Kâr ve nakit göstergeleri farklıdır.</small>';
+   for(const m of v.metrics){
+    const ref=m.accession?link("https://www.sec.gov/Archives/edgar/data/"+Number(r.cik)+"/"+m.accession.replaceAll("-","")+"/",date(m.annualEnd)):"";
+    html+=line(m.label+" "+ref,percent(m.ratioPct));
+   }
+  }
+ }
  if(t)html+=line("12–1 momentum",percent(t.momentum))+line("SPY farkı · 63 seans",fmt(t.relative)+" puan")+line("RSI · 14",fmt(t.rsi))+line("MACD sinyali",t.macd?"Üstünde":"Altında veya eşit")+line("Ortalamalar · 20 / 50 / 200",t.sma.map(v=>v?"↑":"↓").join(" / "))+line("Zirveye uzaklık",percent(t.high))+line("Yıllık oynaklık",percent(t.vol));
  if(r.forecasts.length)html+='<h3>Hedef senaryoları</h3>'+table(["Seans","Hedef","Orta %60","Süre"],r.forecasts.map(p=>row([p.h,percent(p.target),percent(p.low)+" … "+percent(p.high),p.eta??"—"])).join(""))+'<small>Süre, hedefi gören benzer örneklerde ortanca seans sayısıdır.</small>';
  html+='<h3>Şirket bildirimleri</h3>'+(r.filings.map(f=>'<p>'+link(f.url,f.form+" · "+date(f.filed))+'</p>').join("")||'SEC incelemesi yok.')+'<p>'+r.events.join(" · ")+'</p>';
