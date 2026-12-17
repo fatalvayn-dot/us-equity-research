@@ -7,6 +7,7 @@ from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
 from scripts.atlas_context import annotate, market, read_sources
+from scripts.atlas_verify import warnings as quality_warnings
 from scripts.atlas_bundle import isolate, publish
 from scripts.atlas_outcomes import reconcile, scorecard
 from scripts.atlas_books import book_report, record_entries
@@ -262,6 +263,9 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
                   sourced=sum(r["card"]["sourced"] for r in rows),
                   focus=sum(bool(r["focus"]) for r in rows), forecasts=sum(len(r["forecasts"]) for r in rows),
                   completed=report["total"], overdue=report["overdue"])
+    counts["warnings"] = quality_warnings(report)
+    if os.getenv("GITHUB_ACTIONS") == "true" and daily and counts["warnings"]:
+        print("::warning::ATLAS kapsamı " + json.dumps(counts["warnings"]))
     print(json.dumps(counts))
     return counts
 
