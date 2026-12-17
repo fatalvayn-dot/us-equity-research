@@ -71,7 +71,8 @@ sembol için `--symbol` kullanılabilir. Bu çağrı günlük kaydı değiştirm
   Yeni alternatifin mutlak hata farkı ileri tarihte ölçülür. Asıl modeli
   otomatik değiştirmez. Tahminler örtüşebilir. Tam dönem dışı kabul için
   bağımsız dönemler, farklı piyasa koşulları ve maliyet duyarlılığı gerekir.
-- Deney defteri aynı dalın önceki Actions paketinden sürdürülür. 30 günlük
+- İlk ana dal çalışması [ilk tahmin kaydını](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/50103158072)
+  sabit zincir özetiyle doğrular. Sonrasında deney defteri aynı dalın önceki Actions paketinden sürdürülür. 30 günlük
   saklama uzun süreli arşiv değildir. Yeni paket geçmişi taşır. Süresi geçen
   kayıt ve bozuk zincirde işlem durur. Takvim 2027 sonuna kadardır. En uzun
   vade bu sınırı aşmadan önce takvim güncellenmelidir.

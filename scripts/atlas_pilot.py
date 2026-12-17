@@ -228,7 +228,12 @@ def run(root, out, live=False, symbol=None, prior=None):
     for row in rows:
         row["thesis"] = thesis(row)
     if live and os.getenv("RADAR_FREE_LLM_ENABLED") == "true" and os.getenv("OPENROUTER_API_KEY"):
-        ai_focus([r for r in rows if r["score"] is not None])
+        scored = [r for r in rows if r["score"] is not None]
+        ai_focus(scored)
+        # One bounded second pass for missing classifications. Never call a paid model.
+        gaps = [r for r in scored if not r["focus"]]
+        if gaps and len(gaps) < len(scored):
+            ai_focus(gaps)
     now = datetime.now(timezone.utc)
     if completed_session(now)[0].isoformat() != session:
         raise ValueError("Seans değişti. Taramayı yenileyin.")

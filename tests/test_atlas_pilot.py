@@ -151,3 +151,12 @@ class AtlasTests(unittest.TestCase):
                 check([value])
         with self.assertRaises(ValueError):
             estimate(market(), 0)
+
+    def test_seed_must_match_initial_published_cohort(self):
+        from scripts.atlas_restore import check_seed
+        with self.assertRaises(ValueError):
+            check_seed([])
+        wrong = []
+        seal(wrong, {"id": "2026-12-16"})
+        with self.assertRaises(ValueError):
+            check_seed(wrong)
