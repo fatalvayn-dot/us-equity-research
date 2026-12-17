@@ -13,11 +13,11 @@ from scripts.atlas_bundle import isolate, publish
 from scripts.atlas_outcomes import reconcile, scorecard
 from scripts.atlas_books import book_report, record_entries
 from scripts.atlas_sector import enrich
-from scripts.atlas_cards import company_card
+from scripts.atlas_cards import CardReader as SecReader, company_card
 from scripts.atlas_acceptance import accept, check_time, flatten, history as audit_history, publication_guard
 from scripts.atlas_model import (HORIZONS, UP, DOWN, FLAT, challenger, direction, estimate,
                                  evaluate, indicators, portfolios, research, seal, trading, verify)
-from scripts.daily_research_r import ITEMS, SecReader, latest
+from scripts.daily_research_r import ITEMS, latest
 from scripts.forward_alpaca import collect_bars
 from scripts.llm_team import ask
 from scripts.rotating_preliminary_v3 import frozen_members
@@ -100,9 +100,15 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
     tape = {d:v for d,v in history.get(symbol, {}).items() if d <= session}
     shadow = tape.get(session)
     trend = tech["trend"] if tech else {UP: 75, DOWN: 25, FLAT: 50}.get(shadow)
-    filings, _, review = reader.review(cik) if reader else ([], None, "unknown")
+    filings, receipt, review = reader.review(cik) if reader else ([], None, "unknown")
     # Date-only filings are not evidence of an intraday release time.
-    filings = [f for f in filings if f["filed"] <= session]
+    if (receipt and receipt["filed"]>=session) or (
+            not receipt and any(f["filed"]>=session for f in filings)):
+        review = "unknown"
+    filings = [f for f in filings if f["filed"] < session]
+    proof = getattr(reader,"business",None)
+    if not isinstance(proof,dict) or not any(f["url"]==proof["url"] for f in filings):
+        proof = None
     events = sorted({ITEMS[i] for f in filings for i in f["items"]})
     risk = review in ("confirmed", "dated_confirmed") or any(
         set(f["items"]) & {"1.03", "4.02", "3.01"} for f in filings)
@@ -110,7 +116,7 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
     score_day = s.get("session")
     fresh = bool(score_day and 0 <= (date.fromisoformat(session)-date.fromisoformat(score_day)).days <= 7)
     missing = [v for k, v in REASONS.items() if k in s.get("reasons", [])]
-    if not score:
+    if not s:
         missing.append("Finansal puan")
     if not tech:
         missing.append("Uzun seri")
@@ -129,7 +135,7 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
                 coverage=coverage, confidence=s.get("confidence", "Yok"), fresh=fresh, risk=risk,
                 missing=missing, trend=trend, trendText=trend_text, technical=tech, shadow=shadow,
                 tape=sorted(tape.items())[-5:], forecasts=forecasts, filings=filings,
-                review=review, events=events, focus=None, reason=reason, source=s.get("run_id"),
+                review=review, businessProof=proof, events=events, focus=None, reason=reason, source=s.get("run_id"),
                 eligible=bool(fresh and s.get("ranking_eligible") and coverage >= 60 and not risk),
                 **view)
 
@@ -231,11 +237,11 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
     availability = annotate(rows,session,event_index,intake)
     for row in rows:
         row["thesis"] = thesis(row)
-        row["card"] = company_card(row, session)
-    for row in rows:
         row["sectorView"] = dict(metrics=[], basisStatus="Fiyat ve pay adedi temeli doğrulanamadı")
     if live and reader and os.getenv("ALPACA_API_KEY_ID"):
         enrich(rows, session)
+    for row in rows:
+        row["card"] = company_card(row, session)
     if live and os.getenv("RADAR_FREE_LLM_ENABLED") == "true" and os.getenv("OPENROUTER_API_KEY"):
         scored = [r for r in rows if r["score"] is not None]
         ai_focus(scored)
@@ -262,6 +268,7 @@ def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency
                   series=sum(bool(r["technical"]) for r in rows), filings=sum(bool(r["filings"]) for r in rows),
                   valued=sum(any(m["ratioPct"] is not None for m in r["sectorView"]["metrics"])
                              for r in rows),
+                  cards=len(rows), aiResearch=sum(r["card"]["aiResearch"] for r in rows),
                   sourced=sum(r["card"]["sourced"] for r in rows),
                   focus=sum(bool(r["focus"]) for r in rows), forecasts=sum(len(r["forecasts"]) for r in rows),
                   completed=report["total"], overdue=report["overdue"])
