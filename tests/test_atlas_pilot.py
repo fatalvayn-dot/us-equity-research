@@ -102,8 +102,10 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(len(r["forecasts"]), 4)
         self.assertNotEqual(r["action"], "AL")
         state = []
-        freeze(state, [r], session, now, {})
-        freeze(state, [r], session, now, {})
+        from scripts.atlas_pilot import PILOT
+        rows = [dict(r, symbol=s) for s in PILOT]
+        freeze(state, rows, session, now, {})
+        freeze(state, rows, session, now, {})
         self.assertEqual(len(state), 1)
         days = trading(session, 22)
         for series in bars.values():

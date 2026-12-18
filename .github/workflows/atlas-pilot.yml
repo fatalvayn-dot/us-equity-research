@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Sınır testleri
-        run: python -m unittest discover -s tests -p test_atlas_pilot.py
+        run: python -m unittest discover -s tests -p 'test_atlas*.py'
       - name: Önceki pilot zincirini doğrula
         id: prior
         env:
@@ -58,7 +58,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python -m scripts.atlas_pilot --live
       - name: Yalnızca türetilmiş araştırma
-        if: always() && hashFiles('build/atlas/Atlas.html') != ''
+        if: success() && steps.prior.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: atlas-us

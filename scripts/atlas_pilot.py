@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_acceptance import accept, check_time, flatten, history as audit_history, publication_guard
 from scripts.atlas_model import (HORIZONS, UP, DOWN, FLAT, challenger, direction, estimate,
                                  evaluate, indicators, portfolios, research, seal, trading, verify)
 from scripts.daily_research_r import ITEMS, SecReader, latest
@@ -177,17 +178,14 @@ def book_report(state):
 
 
 def freeze(state, rows, session, now, inputs):
-    existing = [e for e in state if e["kind"] == "day"]
+    existing, _ = audit_history(state, PILOT)
+    start, _ = check_time(session, now)
+    predictions = flatten(rows, session, PILOT)
     if existing and existing[-1]["id"] >= session:
-        if existing[-1]["id"] > session:
-            raise ValueError("Takvim geriye gitti.")
-        return
-    start = trading(session, 1)[0]
-    predictions = []
-    for r in rows:
-        for p in r["forecasts"]:
-            predictions.append(dict(p, symbol=r["symbol"], start=start, end=trading(start, p["h"])[-1]))
-    if not predictions:
+        frozen = existing[-1]
+        if (frozen["id"] != session or digest(frozen["predictions"]) != digest(predictions)
+                or frozen["inputs"] != inputs):
+            raise ValueError("Kayıtlı tahmin değiştirilemez.")
         return
     last = next((d for d in reversed(existing) if d.get("books")), None)
     books = portfolios(rows) if not last or session >= last["exit"] else {}
@@ -237,7 +235,7 @@ def run(root, out, live=False, symbol=None, prior=None):
     now = datetime.now(timezone.utc)
     if completed_session(now)[0].isoformat() != session:
         raise ValueError("Seans değişti. Taramayı yenileyin.")
-    if not symbol:
+    if live and not symbol:
         freeze(state, rows, session, now, inputs)
     verify(state)
     pending = [p for e in state if e["kind"] == "day" for p in e["predictions"]]
@@ -246,13 +244,19 @@ def run(root, out, live=False, symbol=None, prior=None):
                   pending=len(pending)-len(results), failures=len(errors), query=symbol,
                   overdue=sum(p["end"] <= session for p in pending)-len(results),
                   chain=state[-1]["hash"] if state else None)
+    report["gaps"] = audit_history(state, PILOT)[1]
+    publication_guard(report)
+    accepted = accept(report, state, PILOT, session) if live and not symbol else 0
     out.mkdir(parents=True, exist_ok=True)
     for name, obj in (("atlas.json", report), ("state.json", state)):
         temp = out/(name+".tmp")
         temp.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False), encoding="utf-8")
         temp.replace(out/name)
     (out/"Atlas.html").write_text(render(report), encoding="utf-8")
-    counts = dict(session=session, companies=len(rows), scored=sum(r["score"] is not None for r in rows),
+    if live and not symbol:
+        accepted = accept(loads((out/"atlas.json").read_bytes()),
+                          loads((out/"state.json").read_bytes()), PILOT, session)
+    counts = dict(accepted=accepted, gaps=len(report["gaps"]), session=session, companies=len(rows), scored=sum(r["score"] is not None for r in rows),
                   series=sum(bool(r["technical"]) for r in rows), filings=sum(bool(r["filings"]) for r in rows),
                   focus=sum(bool(r["focus"]) for r in rows), forecasts=sum(len(r["forecasts"]) for r in rows),
                   completed=report["total"], overdue=report["overdue"])
