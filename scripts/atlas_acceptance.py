@@ -4,17 +4,22 @@ from functools import lru_cache
 from math import isfinite
 
 from equity_research.forward_closing import close_for, digest, utc
+from scripts.atlas_outcomes import reconcile, scorecard
 from scripts.atlas_model import HORIZONS, direction, trading, verify
 
 # Explicit recursive field list. No quotes, provider responses or execution data.
 FIELDS = set("""
-id kind at version inputs start exit predictions books decisions previous hash scores forward
+id kind at rowDigest version inputs start exit predictions books decisions previous hash scores forward
 h n target center direction low high eta touches alternative symbol end Temel Trend Karma
 rank action coverage risk reason session rows results total pending failures query overdue chain
 cik sector score scoreDay confidence fresh missing trend trendText technical shadow tape forecasts
 filings review events focus source eligible warning thesis relative momentum rsi macd sma vol
 high form filed accession url items name symbols net origin actual correct touch excess benchmark
-drawdown_from_entry delta_error gaps
+drawdown_from_entry delta_error gaps card sourced eventNote evidence counterpoint question
+scorecard samples calls cohorts nonoverlap right hit mae flatError spyError compared deltaMean
+markets calendar supported fx blockers market region currency zone cutoff availability rejected late stale invalid duplicates accepted
+feedHash retrieved unavailable businessProof business fundamentals riskNote blindSpots eventRefs aiResearch context signals newsStatus macroStatus scope topic published seen
+waiting requirements sectorCoverage shareRef shareFiled partial ready observed cashPct phase sectorView metrics basisStatus ratioPct label annualEnd
 """.split())
 
 
@@ -75,6 +80,14 @@ def history(state, symbols):
     publication_guard(state)
     days, gaps = [], []
     for event in state:
+        if event["kind"] == "entry":
+            origin = next((d for d in days if d["id"] == event["origin"]), None)
+            if (not origin or event["start"] != origin["start"]
+                    or event["symbols"] != origin["books"].get(event["name"])
+                    or event["observed"] < event["start"]
+                    or event["id"] != f"entry/{event['origin']}/{event['name']}"):
+                raise ValueError("Sanal giriş kaydı planla uyuşmuyor.")
+            continue
         if event["kind"] == "result":
             continue
         if event["kind"] != "day":
@@ -92,6 +105,9 @@ def history(state, symbols):
                 if close_for(cursor):
                     gaps.append(cursor.isoformat())
                 cursor += timedelta(days=1)
+        for basket in event["books"].values():
+            if len(set(basket)) != len(basket) or len(basket) > 5 or not set(basket) <= set(symbols):
+                raise ValueError("Geçersiz sanal sepet.")
         days.append(event)
     return days, gaps
 
@@ -103,8 +119,23 @@ def accept(report, state, symbols, session):
             or report["chain"] != state[-1]["hash"] or report["query"] is not None
             or report["overdue"] or report.get("gaps", gaps) != gaps):
         raise ValueError("Rapor ve kabul edilmiş seans uyuşmuyor.")
+    pending, late, results = reconcile(state, session)
+    if (late or report["pending"] != pending or report["total"] != len(results)
+            or report["results"] != results[-250:]
+            or ("scorecard" in report and report["scorecard"] != scorecard(results))):
+        raise ValueError("Vade raporu defterle uyuşmuyor.")
+    if any("waiting" in r.get("sectorView",{}) for r in report["rows"]):
+        from scripts.atlas_sector import coverage
+        if report.get("sectorCoverage") != coverage(report["rows"]):
+            raise ValueError("Sektör kapsamı kayıtlarla uyuşmuyor.")
     current = days[-1]
     check_time(session, report["at"])
+    decisions = [{k:r[k] for k in ("symbol","rank","action","coverage","risk","reason")}
+                 for r in report["rows"]]
+    if decisions != current["decisions"] or any(r["action"] == "AL" for r in decisions):
+        raise ValueError("Karar kanıtı çelişkili veya tam teyit eksik.")
+    if current["version"] != "atlas-1" and current["rowDigest"] != digest(report["rows"]):
+        raise ValueError("Kaynaklı satırlar değiştirildi.")
     predictions = flatten(report["rows"], session, symbols)
     if (digest(predictions) != digest(current["predictions"])
             or report["inputs"] != current["inputs"] or report["at"] != current["at"]

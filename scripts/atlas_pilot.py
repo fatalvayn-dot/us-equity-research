@@ -6,10 +6,18 @@ import os
 from pathlib import Path
 
 from equity_research.forward_closing import digest, read, utc
+from scripts.atlas_intake import read_intake
+from scripts.atlas_context import annotate, capabilities, market, read_sources
+from scripts.atlas_verify import warnings as quality_warnings
+from scripts.atlas_bundle import isolate, publish
+from scripts.atlas_outcomes import reconcile, scorecard
+from scripts.atlas_books import book_report, record_entries
+from scripts.atlas_sector import coverage as sector_coverage, enrich, waiting
+from scripts.atlas_cards import CardReader as SecReader, company_card
 from scripts.atlas_acceptance import accept, check_time, flatten, history as audit_history, publication_guard
 from scripts.atlas_model import (HORIZONS, UP, DOWN, FLAT, challenger, direction, estimate,
                                  evaluate, indicators, portfolios, research, seal, trading, verify)
-from scripts.daily_research_r import ITEMS, SecReader, latest
+from scripts.daily_research_r import ITEMS, latest
 from scripts.forward_alpaca import collect_bars
 from scripts.llm_team import ask
 from scripts.rotating_preliminary_v3 import frozen_members
@@ -27,7 +35,7 @@ FOCUS = {"cash": "Nakit akışının sürekliliğini incele", "filing": "Son SEC
 REASONS = {"growth_missing": "Büyüme", "financial_strength_missing": "Finansal güç",
            "profitability_missing": "Kârlılık", "valuation_missing": "Değerleme",
            "risk_missing": "Risk", "cash_flow_missing": "Nakit akışı"}
-VERSION = "atlas-1"
+VERSION = "atlas-2"
 
 
 def sources(root, now):
@@ -36,9 +44,13 @@ def sources(root, now):
     journal, _ = read(root / "forward" / "journal.jsonl")
     if not batches or not journal:
         raise ValueError("Gözlem defteri boş.")
+    cutoff = completed_session(now)[0].isoformat()
     if (any(utc(b["meta"]["run_started_at"]) > now for b in batches)
             or any(utc(r["published_at_utc"]) > now for r in journal)):
         raise ValueError("Gelecek tarihli girdi.")
+    batches = [b for b in batches if all(r["session"] <= cutoff for r in b["rows"])]
+    if not batches:
+        raise ValueError("Kesim tarihinde finansal tarama yok.")
     final = {(r["session"], r["run_id"]) for r in journal if r["kind"] == "closing_run"}
     history = {}
     for r in journal:
@@ -85,18 +97,26 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
                 adjustment = challenger(results, h)
                 p["alternative"] = None if adjustment is None else round(p["center"]+adjustment, 2)
                 forecasts.append(p)
-    tape = history.get(symbol, {})
+    tape = {d:v for d,v in history.get(symbol, {}).items() if d <= session}
     shadow = tape.get(session)
     trend = tech["trend"] if tech else {UP: 75, DOWN: 25, FLAT: 50}.get(shadow)
-    filings, _, review = reader.review(cik) if reader else ([], None, "unknown")
+    filings, receipt, review = reader.review(cik) if reader else ([], None, "unknown")
+    # Date-only filings are not evidence of an intraday release time.
+    if (receipt and receipt["filed"]>=session) or (
+            not receipt and any(f["filed"]>=session for f in filings)):
+        review = "unknown"
+    filings = [f for f in filings if f["filed"] < session]
+    proof = getattr(reader,"business",None)
+    if not isinstance(proof,dict) or not any(f["url"]==proof["url"] for f in filings):
+        proof = None
     events = sorted({ITEMS[i] for f in filings for i in f["items"]})
     risk = review in ("confirmed", "dated_confirmed") or any(
         set(f["items"]) & {"1.03", "4.02", "3.01"} for f in filings)
-    s = score or {}
+    s = score if score and score.get("session") and score["session"] <= session else {}
     score_day = s.get("session")
     fresh = bool(score_day and 0 <= (date.fromisoformat(session)-date.fromisoformat(score_day)).days <= 7)
     missing = [v for k, v in REASONS.items() if k in s.get("reasons", [])]
-    if not score:
+    if not s:
         missing.append("Finansal puan")
     if not tech:
         missing.append("Uzun seri")
@@ -115,7 +135,7 @@ def analyze(symbol, cik, score, history, bars, session, reader, results, status)
                 coverage=coverage, confidence=s.get("confidence", "Yok"), fresh=fresh, risk=risk,
                 missing=missing, trend=trend, trendText=trend_text, technical=tech, shadow=shadow,
                 tape=sorted(tape.items())[-5:], forecasts=forecasts, filings=filings,
-                review=review, events=events, focus=None, reason=reason, source=s.get("run_id"),
+                review=review, businessProof=proof, events=events, focus=None, reason=reason, source=s.get("run_id"),
                 eligible=bool(fresh and s.get("ranking_eligible") and coverage >= 60 and not risk),
                 **view)
 
@@ -145,6 +165,7 @@ def thesis(r):
 
 
 def settle(state, bars, session):
+    record_entries(state, bars, session)
     existing = {e["id"] for e in state}
     for e in list(state):
         if e["kind"] != "day":
@@ -162,21 +183,6 @@ def settle(state, bars, session):
                                       "delta_error": diff}, **{k:v for k,v in outcome.items() if k != "end"}))
 
 
-def book_report(state):
-    realized = {(e["origin"], e["symbol"]): e for e in state
-                if e["kind"] == "result" and e["h"] == 21}
-    output = []
-    for day in state:
-        if day["kind"] != "day" or not day.get("books"):
-            continue
-        for name, symbols in day["books"].items():
-            closed = [realized[day["id"], s] for s in symbols if (day["id"], s) in realized]
-            net = sum(r["net"] for r in closed)/5 if len(closed) == len(symbols) else None
-            output.append(dict(name=name, symbols=symbols, start=day["start"], end=day["exit"],
-                               net=None if net is None else round(net, 3)))
-    return output
-
-
 def freeze(state, rows, session, now, inputs):
     existing, _ = audit_history(state, PILOT)
     start, _ = check_time(session, now)
@@ -184,12 +190,12 @@ def freeze(state, rows, session, now, inputs):
     if existing and existing[-1]["id"] >= session:
         frozen = existing[-1]
         if (frozen["id"] != session or digest(frozen["predictions"]) != digest(predictions)
-                or frozen["inputs"] != inputs):
+                or frozen["inputs"] != inputs or frozen.get("rowDigest") != digest(rows)):
             raise ValueError("Kayıtlı tahmin değiştirilemez.")
         return
     last = next((d for d in reversed(existing) if d.get("books")), None)
     books = portfolios(rows) if not last or session >= last["exit"] else {}
-    seal(state, dict(id=session, kind="day", at=now.isoformat(), version=VERSION, inputs=inputs,
+    seal(state, dict(id=session, kind="day", at=now.isoformat(), version=VERSION, inputs=inputs, rowDigest=digest(rows),
                      start=start, exit=trading(start, 21)[-1], predictions=predictions, books=books,
                      decisions=[{k:r[k] for k in ("symbol","rank","action","coverage","risk","reason")}
                                 for r in rows]))
@@ -201,15 +207,20 @@ def render(report):
         "__REPORT__", payload)
 
 
-def run(root, out, live=False, symbol=None, prior=None):
+def run(root, out, live=False, symbol=None, prior=None, *, region="US", currency="USD", events=None):
     now = datetime.now(timezone.utc)
     session = completed_session(now)[0].isoformat()
+    profile = market(region,currency,session)
+    event_index = read_sources(events)
+    intake = read_intake(root/"atlas-intake.json")
+    daily = live and not symbol
+    prior = isolate(out, prior, daily)
     members, scores, history, inputs = sources(root, now)
     if symbol and symbol not in members:
         raise ValueError("Sembol mevcut ABD araştırma evreninde bulunamadı.")
     universe = [symbol] if symbol else list(PILOT)
     state = loads(prior.read_bytes()) if prior else []
-    verify(state)
+    audit_history(state, PILOT)
     reader = None
     bars, errors = {}, {}
     if live:
@@ -217,14 +228,20 @@ def run(root, out, live=False, symbol=None, prior=None):
         if os.getenv("SEC_USER_AGENT"):
             reader = SecReader(os.environ["SEC_USER_AGENT"], now)
     settle(state, bars, session)
-    results = [e for e in state if e["kind"] == "result"]
+    _, _, results = reconcile(state, session)
     participation = loads(Path("docs/evidence/fresh100/us-participation-evidence-run9-2026-12-03.json").read_bytes())
     flags = {(r["symbol"], r["issuer_id"]) for r in participation["companies"]
              if r["status"] == "uygunsuz_kullanici_alkol_kurali"}
     rows = [analyze(s, members[s], scores.get(members[s]), history, bars, session, reader,
                     results, "uygunsuz" if (s, members[s]) in flags else None) for s in universe]
+    availability = annotate(rows,session,event_index,intake)
     for row in rows:
         row["thesis"] = thesis(row)
+        row["sectorView"] = waiting(row["sector"],"Piyasa ve pay temeli doğrulanamadı")
+    if live and reader and os.getenv("ALPACA_API_KEY_ID"):
+        enrich(rows, session)
+    for row in rows:
+        row["card"] = company_card(row, session)
     if live and os.getenv("RADAR_FREE_LLM_ENABLED") == "true" and os.getenv("OPENROUTER_API_KEY"):
         scored = [r for r in rows if r["score"] is not None]
         ai_focus(scored)
@@ -238,28 +255,27 @@ def run(root, out, live=False, symbol=None, prior=None):
     if live and not symbol:
         freeze(state, rows, session, now, inputs)
     verify(state)
-    pending = [p for e in state if e["kind"] == "day" for p in e["predictions"]]
-    report = dict(version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
-                  books=book_report(state), results=results[-250:], total=len(results),
-                  pending=len(pending)-len(results), failures=len(errors), query=symbol,
-                  overdue=sum(p["end"] <= session for p in pending)-len(results),
+    pending, overdue, results = reconcile(state, session)
+    report = dict(markets=capabilities(), sectorCoverage=sector_coverage(rows), market=profile, availability=availability, version=VERSION, at=now.isoformat(), session=session, inputs=inputs, rows=rows,
+                  books=book_report(state, session), results=results[-250:], total=len(results),
+                  pending=pending, failures=len(errors), query=symbol,
+                  overdue=overdue, scorecard=scorecard(results),
                   chain=state[-1]["hash"] if state else None)
     report["gaps"] = audit_history(state, PILOT)[1]
     publication_guard(report)
-    accepted = accept(report, state, PILOT, session) if live and not symbol else 0
-    out.mkdir(parents=True, exist_ok=True)
-    for name, obj in (("atlas.json", report), ("state.json", state)):
-        temp = out/(name+".tmp")
-        temp.write_text(json.dumps(obj, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-        temp.replace(out/name)
-    (out/"Atlas.html").write_text(render(report), encoding="utf-8")
-    if live and not symbol:
-        accepted = accept(loads((out/"atlas.json").read_bytes()),
-                          loads((out/"state.json").read_bytes()), PILOT, session)
+    accepted = publish(out, report, state, render(report), PILOT, daily)
     counts = dict(accepted=accepted, gaps=len(report["gaps"]), session=session, companies=len(rows), scored=sum(r["score"] is not None for r in rows),
                   series=sum(bool(r["technical"]) for r in rows), filings=sum(bool(r["filings"]) for r in rows),
+                  ready=sum(not r["sectorView"]["waiting"] for r in rows),
+                  valued=sum(any(m["ratioPct"] is not None for m in r["sectorView"]["metrics"])
+                             for r in rows),
+                  cards=len(rows), aiResearch=sum(r["card"]["aiResearch"] for r in rows),
+                  sourced=sum(r["card"]["sourced"] for r in rows),
                   focus=sum(bool(r["focus"]) for r in rows), forecasts=sum(len(r["forecasts"]) for r in rows),
                   completed=report["total"], overdue=report["overdue"])
+    counts["warnings"] = quality_warnings(report)
+    if os.getenv("GITHUB_ACTIONS") == "true" and daily and counts["warnings"]:
+        print("::warning::ATLAS kapsamı " + json.dumps(counts["warnings"]))
     print(json.dumps(counts))
     return counts
 
@@ -270,12 +286,14 @@ if __name__ == "__main__":
     cli.add_argument("--out", type=Path, default=Path("build/atlas"))
     cli.add_argument("--prior", type=Path)
     cli.add_argument("--live", action="store_true")
+    cli.add_argument("--events", type=Path, help="Kaynaklı olay üstverisi dizini (JSON)")
+    cli.add_argument("--region", default="US")
+    cli.add_argument("--currency", default="USD")
     cli.add_argument("--symbol", type=str.upper)
     args = cli.parse_args()
     if args.symbol and args.out == Path("build/atlas"):
         args.out = Path("build/query")
-    if not args.prior and (args.out/"state.json").is_file():
-        args.prior = args.out/"state.json"
-    result = run(args.root, args.out, args.live, args.symbol, args.prior)
+    result = run(args.root, args.out, args.live, args.symbol, args.prior,
+                 region=args.region, currency=args.currency, events=args.events)
     if args.live and (result["overdue"] or result["forecasts"] < result["companies"]*4):
         raise SystemExit("Eksik gözlem veya tahmin. Ayrıntılar Atlas ekranında.")

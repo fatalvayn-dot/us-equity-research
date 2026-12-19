@@ -1,0 +1,34 @@
+name: Atlas offline integration
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/atlas-offline-check.yml'
+      - 'scripts/atlas*'
+      - 'tests/test_atlas*'
+      - 'docs/ATLAS_*'
+permissions:
+  contents: read
+jobs:
+  clean-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Temiz ortam ve paket sınaması
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONPATH: src:.
+        run: |
+          set -euo pipefail
+          python -m venv --without-pip "$RUNNER_TEMP/atlas"
+          export PATH="$RUNNER_TEMP/atlas/bin:$PATH"
+          python -m equity_research status
+          python -m unittest discover -s tests -p 'test_atlas*.py' -v
+          python -m scripts.atlas_lab --companies 25
+          python -m scripts.atlas_lab --companies 100
