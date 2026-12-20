@@ -82,18 +82,33 @@ class Access(TestCase):
         self.assertEqual(packet[-1], self.clock)
         self.client.daily_dates.assert_not_called()
         inbox = {}
-        def confirm(proof):
-            return gate.confirm_fiscal(*args, packet, private_lookup=Mock(return_value=proof), inbox=inbox)
+        def confirm():
+            return gate.confirm_fiscal(*args, packet, inbox=inbox)
         delivered = self.clock + timedelta(minutes=1)
         self.clock += timedelta(hours=1)
         digest = app.seal(packet)
-        for invalid in (None, (self.day,"bad",delivered), (self.day,digest,app.closing(self.day))):
-            with self.assertRaises(ValueError):
-                confirm(invalid)
-        self.assertFalse(inbox)
-        proof = self.day,digest,delivered
-        self.assertTrue(confirm(proof))
-        self.assertFalse(confirm(proof))
-        self.pins.clear()
         with self.assertRaises(PermissionError):
-            confirm(proof)
+            confirm()
+        with self.assertRaises(TypeError):
+            gate.confirm_fiscal(*args, packet, private_lookup=Mock(), inbox=inbox)
+        receipt = gate.Deposit(self.account, self.day, digest, delivered, delivered,
+                               self.clock+timedelta(days=1), 1)
+        reader = Mock()
+        with patch.object(gate, "PRIVATE_READERS", {self.account: reader}):
+            for bad in (None, (self.day, digest, delivered), replace(receipt, digest="bad"),
+                        replace(receipt, account="other"), replace(receipt, session="2026-12-23"),
+                        replace(receipt, updated=self.clock), replace(receipt, generation=2),
+                        replace(receipt, expires=self.clock),
+                        replace(receipt, committed=app.closing(self.day), updated=app.closing(self.day))):
+                reader.return_value = bad
+                with self.assertRaises(ValueError):
+                    confirm()
+            self.assertFalse(inbox)
+            reader.return_value = receipt
+            self.assertTrue(confirm())
+            self.assertFalse(confirm())
+            reader.side_effect = OSError("unavailable")
+            with self.assertRaisesRegex(ValueError,"NO_DELIVERY_PROOF"):
+                confirm()
+        with self.assertRaises(PermissionError):
+            confirm()

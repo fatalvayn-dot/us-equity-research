@@ -109,18 +109,44 @@ def prepare_fiscal(account, grant, factory, *, stream, registry, day):
     return stage(stream, item, registry, observed, day)
 
 
-def confirm_fiscal(account, grant, packet, *, private_lookup, inbox):
-    """Lookup is a trusted independent private store, never the news client."""
+# Only separately audited, authenticated, private read adapters may be pinned
+# here. A caller cannot supply a clock, a receipt, or its own lookup function.
+PRIVATE_READERS = MappingProxyType({})
+
+
+@dataclass(frozen=True)
+class Deposit:
+    account: str
+    session: str
+    digest: str
+    committed: datetime
+    updated: datetime
+    expires: datetime
+    generation: int
+
+
+def confirm_fiscal(account, grant, packet, *, inbox):
+    """Reopen from independent storage on every attempt, including replay."""
     authorize("fiscal", account, grant)
     from .delivery import deliver, seal
     from .fiscal import utc
+    reader = PRIVATE_READERS.get(account)
+    if reader is None:
+        raise PermissionError("NO_PRIVATE_STORE")
     if not packet:
         raise ValueError("NO_PACKET")
     try:
-        session, digest, delivered = private_lookup(account, seal(packet))
-        if utc(delivered) > now():
+        key = seal(packet)
+        proof = reader(account, key)
+        if (type(proof) is not Deposit or proof.account != account
+                or proof.session != packet[0] or proof.digest != key
+                or type(proof.generation) is not int or proof.generation != 1
+                or utc(proof.committed) != utc(proof.updated)
+                or not utc(proof.committed) <= now() < utc(proof.expires)):
             raise ValueError
     except Exception:
         raise ValueError("NO_DELIVERY_PROOF") from None
     authorize("fiscal", account, grant)
-    return deliver(packet, digest, delivered, session, inbox)
+    if PRIVATE_READERS.get(account) is not reader:
+        raise PermissionError("STORE_REVOKED")
+    return deliver(packet, key, proof.committed, proof.session, inbox)
