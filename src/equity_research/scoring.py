@@ -5,7 +5,7 @@ from datetime import date,datetime,timedelta
 from decimal import Decimal,localcontext
 
 from .cache import encode
-from . import cyclical_risk, cyclical_normalization
+from . import core_full, cyclical_risk, cyclical_normalization
 from .companyfacts import SecCompanyFacts,companyfacts_url
 from .comparative import build_comparative_report
 from .fields import SPECS
@@ -80,7 +80,7 @@ def confirm_score_field(fact, companyfacts, payload, *, annual, original, as_of)
                               'retrieved_at':original.retrieved_at, 'raw_sha256':original.sha256})
 
 
-def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_of,model_version=MODEL_VERSION):
+def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_of,model_version=MODEL_VERSION,core_research=False):
     """Rebuild evidence and all components; incoming scores/approvals are ignored.
 
     Model coverage is restricted to explicitly reviewed SIC-exact operating routes.
@@ -90,6 +90,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
     if not aware(as_of):raise ValueError('aware scoring cutoff required')
     if model_version not in (MODEL_VERSION, OPERATING_MODEL_V1, ACTIVE_MODEL_VERSION, V3_MODEL_VERSION, *PRELIMINARY_MODEL_VERSIONS):
         raise ValueError('unsupported model version')
+    if type(core_research) is not bool or (core_research and model_version != V3_MODEL_VERSION):
+        raise ValueError('core-full research requires explicit v3 opt-in')
     model_registry=LEGACY_MODELS if model_version==MODEL_VERSION else MODELS
     sources = {}
     sources_by_proof = {}
@@ -130,6 +132,9 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             if model_version == PRELIMINARY_MODEL_VERSION:
                 row.update(ranking_eligible=False, decision_eligible=False)
         companies.append(row)
+        if core_research:
+            row.update(score_type='unscored',data_coverage_pct=Decimal(0),confidence='low',
+                       risk_flags=[],ranking_eligible=False,decision_eligible=False,missing_fields=[])
         # Permanent user policy takes precedence over financial quality and
         # model eligibility. Never publish bank/insurance research scores.
         metadata_for_exclusion=sources.get(submissions_url(cik))
@@ -143,11 +148,16 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 if model_version in (TWO_COMPONENT_MODEL_VERSION, PRELIMINARY_MODEL_VERSION):
                     if symbol in exclusion_snapshot.tickers and exclusion_snapshot.retrieved_at <= as_of:
                         reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
+                elif core_research:
+                    if symbol in exclusion_snapshot.tickers:
+                        reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
+                        if not reason and excluded_banking_or_insurance(exclusion_snapshot.sic_label):
+                            reason = 'banking_or_insurance_permanently_excluded'
                 elif excluded_banking_or_insurance(exclusion_snapshot.sic_label):
                     reason = 'banking_or_insurance_permanently_excluded'
             if reason:
                 row.update(status='excluded_sector',blockers=[reason])
-                if model_version in PRELIMINARY_MODEL_VERSIONS:
+                if model_version in PRELIMINARY_MODEL_VERSIONS or core_research:
                     row.update(score_type='excluded',hard_exclusion=reason)
                 if model_version in (TWO_COMPONENT_MODEL_VERSION, PRELIMINARY_MODEL_VERSION):
                     row['exclusion_evidence'] = dict(sic=exclusion_snapshot.sic_label,
@@ -169,7 +179,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 scope_snapshot=None
             if (scope_snapshot is not None and
                     (scope_snapshot.entity_type_label!='operating'
-                     or scope_snapshot.sic_label not in model_registry)):
+                     or (scope_snapshot.sic_label not in model_registry and not (
+                         core_research and core_full.scope_candidate(scope_snapshot,symbol))))):
                 row['sector_evidence']=dict(sic=scope_snapshot.sic_label,
                     entity_type=scope_snapshot.entity_type_label,
                     source_url=metadata_for_scope.url,
@@ -187,9 +198,17 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             metadata=sources[submissions_url(cik)];snapshot=parse_submissions(metadata,cik)
             row['sector_evidence']=dict(sic=snapshot.sic_label,entity_type=snapshot.entity_type_label,
                 source_url=metadata.url,raw_sha256=metadata.sha256,retrieved_at=metadata.retrieved_at)
-            if snapshot.entity_type_label!='operating' or snapshot.sic_label not in model_registry:
+            using_core = snapshot.sic_label not in model_registry
+            if snapshot.entity_type_label!='operating' or (using_core and not (
+                    core_research and core_full.scope_candidate(snapshot,symbol))):
                 row['blockers']=['specialized_or_unmodeled_sector'];continue
-            row['model_id']=model_registry[snapshot.sic_label]
+            if using_core:
+                validation_stage = 'core_qualitative_scope_screen'
+                blocker = core_full.filing_risk_blocker(metadata, as_of=as_of)
+                if blocker:
+                    row['blockers'] = [blocker]
+                    continue
+            row['model_id'] = core_full.POLICY if using_core else model_registry[snapshot.sic_label]
             validation_stage='original_share_filing_legal_flags'
             legal=_legal_contraindications(sources[value['disclosed_shares']['original_filing']['url']],cik)
             row['legal_disclosure_review']=legal
@@ -255,7 +274,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 strength=_at_most(leverage,[('.3',10),('.5',7.5),('.7',5),('1',2.5)])+_at_least(liquidity,[('2',10),('1.5',7.5),('1',5),('.75',2.5)])
                 valuation=_at_least(stressed_yield,[('.08',20),('.06',15),('.04',10),('.02',5)])
                 growth_points=_at_least(growth['value'],[('.20',20),('.10',15),('.05',10),('0',5)])
-                thresholds=PROFIT_BANDS[row['model_id']]
+                thresholds=core_full.PROFIT_BANDS if using_core else PROFIT_BANDS[row['model_id']]
                 profit=_at_least(margin,thresholds)
                 cash_points=_at_least(cash_margin,[('.20',15),('.10',10),('.05',5),('0',2)])
                 vol=market['annualized_sample_volatility'];dollar_volume=market['median_63_session_close_times_volume']
@@ -272,7 +291,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                         liabilities_to_assets=leverage,current_ratio=liquidity),
                     valuation=dict(formula='OCF less PP&E payments / stressed indicated capitalization band',value=stressed_yield),
                     growth=dict(formula='exact annual contract revenue / prior comparable annual contract revenue - 1 band',value=growth['value']),
-                    profitability=dict(formula='operating income / contract revenue, sector-specific band',value=margin),
+                    profitability=dict(formula=('operating income / contract revenue, generic research band'
+                        if using_core else 'operating income / contract revenue, sector-specific band'),value=margin),
                     cash_flow=dict(formula='OCF less PP&E payments / contract revenue band',value=cash_margin),
                     risk=dict(formula='max(0, 10 - 2*watch-count - net-loss penalty - observed-volatility penalty - dollar-volume penalty)',
                         watch_flags=company['financial_assessment']['watch_flags'],net_loss_penalty=income_loss_penalty,
@@ -298,6 +318,18 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     risk_flags=['participation_screen_pending','alcohol_activity_screen_pending'])
                 if model_version == PRELIMINARY_MODEL_VERSION:
                     row.update(ranking_eligible=True, decision_eligible=True)
+            if core_research and not using_core:
+                row.update(score_type='full', data_coverage_pct=Decimal(100), confidence='high',
+                           ranking_eligible=True, decision_eligible=False)
+            if using_core:
+                row.update(score_type=core_full.SCORE_TYPE,status='core_full_research_hypothesis',
+                           data_coverage_pct=Decimal(100),confidence='medium',observed_component_count=len(points),
+                           used_weights=dict(SCORE_WEIGHTS),ranking_eligible=False,decision_eligible=False,
+                           core_rank=None, model_scope_eligible=False,
+                           risk_flags=[core_full.RISK_FLAG,'participation_screen_pending','alcohol_activity_screen_pending'],
+                           stage_only=True,approved_for_live=False)
+                row['limitations']+=['generic_operating_hypothesis_without_sector_model',
+                                     'SEC_recent_filing_screen_not_qualitative_clearance']
             if model_version==V3_MODEL_VERSION and cyclical_risk.applicable(snapshot.sic_label,cik):
                 # This optional risk note never changes an accepted total.
                 try:
@@ -328,6 +360,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             row.update(status='evidence_rejected',failed_validation_stage=validation_stage,blockers=['source_period_definition_class_or_market_contract_failed'],
                 provider_status=exc.status.value if isinstance(exc,ProviderFailure) else Status.INVALID_DATA.value,
                 total_score=None,model_scope_eligible=False,components={k:dict(weight=w,score=None) for k,w in SCORE_WEIGHTS.items()})
+            if core_research:
+                row.update(score_type='unscored',ranking_eligible=False,decision_eligible=False,core_rank=None)
     if model_version in PRELIMINARY_MODEL_VERSIONS:
         financial_by_id={c['issuer_id']:c for c in financial['companies']}
         for row in companies:
@@ -377,6 +411,18 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
         summary=dict(candidates=len(companies),scored_companies=len(ranking),
             critical_review=sum(c['status']=='critical_review_required' for c in companies),
             unscored=len(companies)-len(ranking))
+    if core_research:
+        ranked_core=sorted((c for c in companies if c['score_type']==core_full.SCORE_TYPE),
+                           key=lambda c:(-c['total_score'],c['symbol'],c['issuer_id']))
+        core_ranking=[]
+        for i,c in enumerate(ranked_core,1):
+            c['core_rank']=i
+            core_ranking.append(dict(rank=i,symbol=c['symbol'],issuer_id=c['issuer_id'],score=c['total_score'],
+                                     confidence=c['confidence'],score_type=core_full.SCORE_TYPE))
+        summary.update(core_full_companies=len(ranked_core), full_score_companies=len(ranking),
+                       unscored=sum(c['score_type']=='unscored' for c in companies),
+                       excluded_companies=sum(c['score_type']=='excluded' for c in companies))
+        market_policy.update(core_ranking=core_ranking,core_policy=core_full.POLICY,research_staging_only=True)
     return dict(**market_policy,schema_version=1,model_version=model_version,as_of=as_of,score_weights=dict(SCORE_WEIGHTS),
         companies=companies,ranking=ranking,input_provenance=provenance,summary=summary,
         mvp_accepted=False,hundred_active_common_shares_accepted=False,new_network_requests=0,
@@ -403,6 +449,12 @@ def render_score_markdown(report):
     for i,c in enumerate(sorted_rows,1):
         lines.append('| '+' | '.join(cell(v) for v in (i,c['symbol'],c.get('score_type'),c['total_score'],
             c.get('data_coverage_pct'),c.get('confidence'),c.get('model_id') or c.get('model_version')))+' |')
+    if report.get('core_policy'):
+        lines.extend(['', '### Çekirdek-tam (ayrı araştırma sırası, karar dışı)', '',
+            '| Sıra | Sembol | Puan / 100 | Güven | Risk |', '| ---: | --- | ---: | --- | --- |'])
+        for r in report['core_ranking']:
+            lines.append('| '+' | '.join(cell(v) for v in
+                (r['rank'],r['symbol'],r['score'],r['confidence'],core_full.RISK_FLAG))+' |')
     list_only=sorted((c for c in report['companies'] if c.get('confidence')=='very_low'),
                      key=lambda c:(c['symbol'],c['issuer_id']))
     if list_only:
@@ -431,6 +483,8 @@ def render_score_markdown(report):
                 'Risk bayrakları: '+cell(', '.join(c.get('risk_flags',[])) or 'yok')+'.',
                 'Yeniden ölçeklenen ağırlıklar: '+cell(json.dumps(c.get('used_weights',{}),ensure_ascii=False,default=str))+'.'])
             continue
+        if c.get('score_type')==core_full.SCORE_TYPE:
+            lines.append('Çekirdek-tam (no_sector_model): sektöre özgü model puanı değil, ayrı araştırma sırası; karar dışı.')
         lines.extend(['','Değerlemede bildirilen hisse adedine %25 ve bir raporlama hassasiyet birimi eklenir. Bu bir stres varsayımıdır; gözlenen hisse sayısı veya güven aralığı değildir.',
             'Finansal uygunluk, değerleme puanı ve gözlenen piyasa riski ayrı değerlendirilir. Nitel risk, yönetim ve sermaye değişiklikleri onaylanmamıştır; yatırım onayı verilmemiştir.',''])
         for field,value in c['metrics'].items():lines.append(cell(field)+': '+cell(format(Decimal(str(value)),'.6f'))+'.')

@@ -13,6 +13,14 @@ def render_score_html(report):
     def number(value,digits=6):return format(Decimal(str(value)),f'.{digits}f')
     ranked_rows=sorted((c for c in report['companies'] if c.get('total_score') is not None and allows_research_ranking(c)),key=lambda c:(-Decimal(str(c['total_score'])),c['symbol']))
     ranked=''.join('<tr>'+''.join('<td>'+e(v)+'</td>' for v in (i,c['symbol'],c.get('score_type','full'),c['total_score'],c.get('data_coverage_pct','—'),c.get('confidence','medium')))+'</tr>' for i,c in enumerate(ranked_rows,1))
+    core_section=''
+    if report.get('core_policy'):
+        rows=''.join('<tr>'+''.join('<td>'+e(v)+'</td>' for v in
+            (r['rank'],r['symbol'],r['score'],r['confidence'],'no_sector_model'))+'</tr>'
+            for r in report['core_ranking'])
+        core_section=('<h2>Çekirdek-tam (ayrı araştırma sırası, karar dışı)</h2>'
+                      '<div class="scroll"><table><thead><tr><th>Sıra</th><th>Sembol</th><th>Puan / 100</th>'
+                      '<th>Güven</th><th>Risk</th></tr></thead><tbody>'+rows+'</tbody></table></div>')
     cards=[]
     for c in report['companies']:
         score='puan yok' if c['total_score'] is None else e(c['total_score'])+' / 100'
@@ -28,7 +36,7 @@ def render_score_html(report):
                 '<a href="'+e(verified['source_url'])+'" target="_blank" rel="noopener noreferrer">'+verification_label+'</a><small>'+e(verified['raw_sha256'])+'</small>'))+'</tr>')
         from .valuation_diagnostics import diagnostic_lines
         extra=''.join('<p>'+e(line)+'</p>' for line in diagnostic_lines(c.get('valuation_diagnostics')))
-        if c['total_score'] is not None and c.get('score_type','full') == 'full':
+        if c['total_score'] is not None and c.get('score_type','full') in ('full','core_full'):
             metrics=''.join('<li>'+e(k)+': '+e(number(v))+'</li>' for k,v in c['metrics'].items())
             market=c['market_risk'];v=c['valuation'];p=v['indication']['price'];s=v['indication']['disclosed_shares']
             extra=f'''<p>Finansal oranlar:</p><ul>{metrics}</ul>
@@ -40,6 +48,8 @@ Bu, gerçek hisse sayısı veya istatistiksel güven aralığı değildir. Böl�
 63 seanslık medyan kapanış × hacim: {e(number(market['median_63_session_close_times_volume'],2))} USD.</p>
 <p><a href="{e(market['source_url'])}" target="_blank" rel="noopener noreferrer">Piyasa geçmişi</a><small>{e(market['raw_sha256'])}</small></p>
 <div class="scroll"><table><thead><tr><th>Alan</th><th>Değer</th><th>Dönem</th><th>İlk kaynak</th><th>Bağımsız kontrol</th></tr></thead><tbody>{''.join(proof)}</tbody></table></div>'''
+            if c.get('score_type') == 'core_full':
+                extra+='<p>Çekirdek-tam (no_sector_model): ayrı araştırma sırası, karar dışı.</p>'
             assumption=s.get('assumption')
             if assumption:
                 extra+=('<p>Risk bayrağı: '+e(assumption['label'])+
@@ -62,6 +72,7 @@ Bu, gerçek hisse sayısı veya istatistiksel güven aralığı değildir. Böl�
 <details><summary>Bileşenler, gerekçe ve kaynaklar</summary><div class="scroll"><table><thead><tr><th>Bileşen</th><th>Puan</th><th>Ağırlık</th></tr></thead><tbody>{components}</tbody></table></div>{extra}
 <p>Nitel riskler, yönetim ve tüm sermaye değişiklikleri onaylanmış değildir. Yatırım onayı: verilmedi.</p></details></article>''')
     summary=report['summary']
+    core_count=(str(summary['core_full_companies'])+' çekirdek-tam · ' if report.get('core_policy') else '')
     provenance=''
     market_policy=''
     if report.get('market_evidence_policy'):
@@ -81,11 +92,11 @@ summary{{cursor:pointer;font-weight:600}}label{{display:inline-block;margin:10px
 [hidden]{{display:none!important}}a{{color:#075b9e}}
 </style></head><body><header><h1>ABD Hisse Araştırması</h1><p>Araştırma puanlama prototipi · Kaynak verilerinin kesim zamanı: {e(report['as_of'])}</p>
 {archive_notice}{provenance}{market_policy}<p>{summary['candidates']} aday · {summary.get('scored_with_full_or_preliminary',summary['scored_companies'])} araştırma puanı · {summary['unscored']} puansız · {summary['critical_review']} kritik inceleme</p>
-<p>{summary.get('full_score_companies',summary.get('scored_companies',0))} tam puan · {summary.get('preliminary_score_companies',0)} ön puan · {summary.get('excluded_companies',0)} kesin kural nedeniyle elendi · {summary.get('unscored',0)} puansız.</p>
+<p>{summary.get('full_score_companies',summary.get('scored_companies',0))} tam puan · {core_count}{summary.get('preliminary_score_companies',0)} ön puan · {summary.get('excluded_companies',0)} kesin kural nedeniyle elendi · {summary.get('unscored',0)} puansız.</p>
 <p class="notice">100 aktif adi hisselik MVP henüz kabul edilmedi. Puanlar araştırma hipotezidir;
 getiri başarısı, alım önerisi veya yatırım onayı değildir. Kayıtlı veriler canlı fiyat hizmeti olarak sunulmaz.</p>
 <h2>Puanlanan şirketler</h2><div class="scroll"><table><thead><tr><th>Sıra</th><th>Sembol</th><th>Skor türü</th><th>Puan / 100</th><th>Kapsam %</th><th>Güven</th></tr></thead><tbody>{ranked}</tbody></table></div>
-<label>Sembol / CIK ara <input id="search" type="search"></label><label>Görünüm <select id="mode"><option value="">Tüm adaylar</option><option value="true">Puanlananlar</option><option value="false">Puansızlar</option></select></label>
+{core_section}<label>Sembol / CIK ara <input id="search" type="search"></label><label>Görünüm <select id="mode"><option value="">Tüm adaylar</option><option value="true">Puanlananlar</option><option value="false">Puansızlar</option></select></label>
 <p id="count" aria-live="polite">{summary['candidates']} aday gösteriliyor</p></header><main>{''.join(cards)}</main><script>
 const search=document.getElementById('search'),mode=document.getElementById('mode');
 function filter(){{let n=0;const query=search.value.trim().toLowerCase();for(const card of document.querySelectorAll('article')){{const show=card.querySelector('h2').textContent.toLowerCase().includes(query)&&(!mode.value||card.dataset.scored===mode.value);card.hidden=!show;if(show)n++;}}document.getElementById('count').textContent=n+' aday gösteriliyor';}}
