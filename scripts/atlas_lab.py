@@ -57,6 +57,10 @@ def profiles(rows, session):
             fact = dict(start="2025-01-01",end="2025-12-31",filed="2026-02-01",
                         form="10-K",val=value,accn=cik+"-26-000001")
             facts[SPECS[key].tag] = dict(units=dict(USD=[fact]))
+        for tag in ("Assets", "StockholdersEquity"):
+            instant = dict(end="2025-12-31", filed="2026-02-01", form="10-K",
+                           val=8, accn=cik+"-26-000001")
+            facts[tag] = dict(units=dict(USD=[instant]))
         shares = dict(end="2026-09-30",filed="2026-10-15",form="10-Q",
                       val=100,accn=cik+"-26-000003")
         dei = dict(EntityCommonStockSharesOutstanding=dict(units=dict(shares=[shares])))

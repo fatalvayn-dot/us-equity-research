@@ -134,6 +134,9 @@ def enrich(rows, session, read_market=market_basis, sec=None):
             if not company:
                 continue
             facts = {x["query"]["field"]: x["fact"] for x in company["fields"]}
+            if os.getenv("ATLAS_SEC_SHADOW") == "1":
+                from scripts.atlas_sec_shadow import observe
+                observe(response, r, day, facts)
             equity = proof["price"]["value"] * Decimal(proof["disclosed_shares"]["value"])
             r["sectorView"] = dict(sector_view(r["sector"], facts, equity, cik, day),
                                    shareRef=shares["accession"],shareFiled=shares["filed"].isoformat())
