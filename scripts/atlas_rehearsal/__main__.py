@@ -2,51 +2,14 @@
 import argparse
 import json
 from datetime import timedelta
-from hashlib import sha256
-from unittest.mock import patch, Mock
+from unittest.mock import patch
 
 from . import entry17, sip
 from .fiscal import PressFixture, closing, need, utc, NY
 
 
-# Empty until independently reviewed account-specific rights are pinned.
-# A digest supplied by a caller alone never establishes rights.
-APPROVED = {"sip": frozenset(), "fiscal": frozenset()}
-
-
-def dispatch(channel, account_ref, proof_ref, client):
-    grants = APPROVED.get(channel)
-    if not grants or (account_ref, proof_ref) not in grants:
-        raise PermissionError("NO_VERIFIED_GRANT")
-    return client()
-
-
-def stage(stream, item, registry, seen, day):
-    cut = closing(day)
-    need(utc(seen).astimezone(NY).date().isoformat() == day)
-    event = stream.ingest("alpaca", item, registry, seen, cut)
-    row = stream.at(event, cut)
-    need(row and row["research_only"] and not row["authorized"])
-    return (day, event, row["version"], row["link_hash"], row["ids"],
-            row["published"], row["revision"], row["seen"])
-
-
-def seal(packet):
-    return sha256(repr(packet).encode()).hexdigest()
-
-
-def deliver(packet, receipt, delivered, day, inbox):
-    need(packet and receipt and delivered and packet[0] == day and seal(packet) == receipt)
-    need(packet[-1] <= utc(delivered) < closing(day))
-    key = packet[:2]
-    previous = inbox.get(key)
-    if previous:
-        if previous == packet:
-            return False
-        need(previous[2]+1 == packet[2] and previous[4:6] == packet[4:6]
-             and previous[6] < packet[6] and previous[7] <= packet[7])
-    inbox[key] = packet
-    return True
+from .delivery import stage, seal, deliver
+from .access import authorize
 
 
 def fixture():
@@ -61,11 +24,10 @@ def fixture():
 def rehearse(fit=False):
     with patch("socket.socket.connect", side_effect=AssertionError("NETWORK")):
         for channel in ("sip", "fiscal"):
-            client = Mock()
             try:
-                dispatch(channel, "fixture", "fixture", client)
+                authorize(channel, "fixture", None)
             except PermissionError:
-                client.assert_not_called()
+                pass
             else:
                 raise ValueError("FIXTURE_ESCAPED")
         gate = entry17.run(5)["receipt"]

@@ -8,21 +8,6 @@ from scripts.atlas_lab import labels
 
 
 class Isolation(unittest.TestCase):
-    def test_channels(self):
-        for allowed, other in (("sip", "fiscal"), ("fiscal", "sip")):
-            client = Mock()
-            with patch.dict(app.APPROVED, {allowed: frozenset({("account", "ref")})}):
-                for args in ((other,"account","ref"), (allowed,"other","ref"),
-                             (allowed,"account","fixture"), ("fed","account","ref")):
-                    with self.assertRaises(PermissionError):
-                        app.dispatch(*args, client)
-                client.assert_not_called()
-                app.dispatch(allowed, "account", "ref", client)
-                client.assert_called_once_with()
-            with self.assertRaises(PermissionError):
-                app.dispatch(allowed, "account", "ref", client)
-            self.assertEqual(client.call_count, 1)
-
     def test_fiscal(self):
         day, seen, registry, item = app.fixture()
         cut = app.closing(day)

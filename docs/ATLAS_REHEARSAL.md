@@ -4,11 +4,15 @@ PYTHONPATH=src python -B -m scripts.atlas_rehearsal
 
 Standart kitaplık ile Eğitim 17 reddi, 5 seans, 20 olgun etiket, 20 SPY eşleşmesi, Fiscal v2 teslimi ve tekrar sınanır. scikit-learn mevcutsa aynı komuta --fit-fixture eklemek Eğitim 13 lojistik regresyon ve sınırlı ağaç provasını, yön ve 21 seans momentumu kıyasını da çalıştırır. Girdiler sentetik. Sonuçlar model seçmez. 16 dakika sadece temsili gecikme payıdır. 2024 ve 2025 kapalıdır. Eğitim 17 önceki manifest özetlerini denetler, geçici SQLite kullanır. Bu özetler gerçek kapsam belgesi değildir.
 
-PYTHONPATH=src python -B -m unittest tests.test_atlas_rehearsal
+PYTHONPATH=src python -B -m unittest tests.test_atlas_access tests.test_atlas_rehearsal
 
 Fiscal zarfı ayrı bellek içi araştırma kutusuna gider. Örnek makbuz kendi içinde üretilir, bağımsız gerçek teslim kanıtı oluşturmaz. Fed veya SEC kanalı yoktur. Dış istemci, kimlik bilgisi, gerçek yetki, otomatik yayım veya canlıya geçiş anahtarı bulunmaz.
 
-## Teyit sonrası
-1. Her hat için hesap ve amaç kapsamını ayrı doğrula. Paper Only geçmiş gecikmeli SIP işleme, özel bellek ve türetilmiş model saklama ile Fiscal üstveri, kurum eşlemesi ve türetilmiş araştırma haklarını ayrı incele. Onaylanan hesap ve belge referansını sadece ilgili kanala bağla. Boş izin listesi reddeder.
-2. Yetkili kanalı özel salt okunur istemciye ayrı bağla. SIP için önce kapsam, gerçek yayım, olaylar, olgun etiket ve bağımsız blokları denetle. Eğitim 17 gerçek ret kararını atlama. Fiscal için güvenilir ilk gözlem ve bağımsız depo teslim zamanını kapanış öncesi doğrula.
-3. Yeni kesin sürüm testlerini ve doğal gölge kanıtını doğrula. Geri almada ilgili izni kaldır, aracı durdur, diğer kanalı değiştirme. Ret makbuzunda kanalı ve sıfır çağrıyı doğrula. Bu dalı kaldırmak mevcut taramayı etkilemez.
+## Özel ortamda devreye alma
+
+1. scripts.atlas_rehearsal.access içindeki REVIEWED varsayılan olarak boştur. Yetkili özel süreç, inceleme sonrası her kanal ve anonim hesap özeti için yalnız onaylı Grant parmak izini güvenilir yerel kaynaktan sağlar. Makbuz kapsamı PURPOSE ile birebir eşleşir. Başlangıç dahil, bitiş hariç ve zaman dilimi zorunludur. İstekten veya makbuzun kendisinden onay listesi oluşturulmaz. Parmak izi tek başına imza doğrulamaz.
+2. Yetkili süreç factory(channel, account_ref) içinde yalnız eşlenmiş mevcut istemciyi geç yükler. SIP için sip_coverage(account, grant, factory, sessions=..., symbols=...) önceden kilitlenmiş, kesintisiz tarih ve SPY dahil sembol demetlerini alır. daily_dates yalnız sembol ve seans çiftleri döndürür. Kapsam tamamlanınca bile Eğitim 17 seçim reddi sürer.
+3. Fiscal için prepare_fiscal(account, grant, factory, stream=..., registry=..., day=...) çağrısında metadata() yalnız Fiscal v2 üstverisi döndürür. Akış geçmişi oturum boyunca korunur. Özel depo packet özetini teslim anında bağımsız kaydeder. confirm_fiscal(account, grant, packet, private_lookup=..., inbox=...) için private_lookup(account, digest) yalnız bu hesaba bağlı doğrulanmış seans, özet ve zaman damgası döndürür. Haber istemcisi bu kanıtı sağlayamaz. İlk gözlem süreç kapsamındadır. Yeniden başlatmada geçmiş doğrulanmadan devam edilmez.
+4. Geri alma için ilgili güvenilir kaydı kaldırın, o kanalı durdurun ve yeniden açmadan önce test_no_construction kontrolünü çalıştırın. Yetki değişikliği sonraki girişte uygulanır. Başlamış bir isteği geriye dönük iptal etmez. Bağımsız Fed ve SEC akışları etkilenmez.
+
+Bu dal sağlayıcıya erişmez. Özel hesap eşlemesi, yetkili istemci, bağımsız zaman damgalı depo ve gerçek kapsama kanıtı dış bağımlılıktır.
