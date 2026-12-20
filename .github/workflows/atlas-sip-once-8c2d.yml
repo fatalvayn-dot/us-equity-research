@@ -1,0 +1,71 @@
+name: ATLAS isolated SIP coverage 8c2d
+on:
+  push:
+    branches: ['diagnostic/atlas-sip-once-ef013119-8c2d']
+    paths: ['.github/workflows/atlas-sip-once-8c2d.yml']
+permissions:
+  contents: read
+jobs:
+  coverage:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/diagnostic/atlas-sip-once-ef013119-8c2d' && github.event.before == 'ef013119abad60d8754d8a9d728f857b5c11ec74' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Aggregate historical coverage only
+        env:
+          KEY: ${{ secrets.ALPACA_API_KEY_ID }}
+          SECRET: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python3 -I -B - <<'PY'
+          import os, json, math, sys, http.client
+          from datetime import datetime, timezone
+          from urllib.parse import urlencode
+          from zoneinfo import ZoneInfo
+          
+          days = {11,12,13,14,15,18,19}
+          symbols = ('AAPL','SPY')
+          def counts(payload):
+              bars = payload['bars']
+              if payload.get('next_page_token') or set(bars)-set(symbols):
+                  raise ValueError
+              seen=set()
+              valid=set()
+              for symbol in symbols:
+                  for row in bars.get(symbol,[]):
+                      stamp=datetime.fromisoformat(row['t'].replace('Z','+00:00'))
+                      if stamp.tzinfo is None:
+                          raise ValueError
+                      local=stamp.astimezone(ZoneInfo('America/New_York'))
+                      key=(symbol,local.day)
+                      if (local.year,local.month)!=(2023,12) or local.day not in days or key in seen:
+                          raise ValueError
+                      seen.add(key)
+                      if all(type(row[k]) in (int,float) and math.isfinite(row[k]) and row[k]>0 for k in ('o','h','l','c','v')) and row['l']<=min(row['o'],row['c'])<=max(row['o'],row['c'])<=row['h']:
+                          valid.add(key)
+              complete=sum(all((s,d) in valid for d in days) for s in symbols)
+              return len(valid),14-len(valid),complete
+          
+          def probe():
+              if not os.getenv('KEY') or not os.getenv('SECRET'):
+                  return 'NO_ACCESS'
+              q=urlencode(dict(timeframe='1Day',feed='sip',adjustment='raw',symbols=','.join(symbols),start='2023-12-11T05:00:00Z',end='2023-12-20T04:59:59Z',limit=100))
+              conn=http.client.HTTPSConnection('data.alpaca.markets',timeout=12)
+              try:
+                  conn.request('GET','/v2/stocks/bars?'+q,headers={'APCA-API-KEY-ID':os.environ['KEY'],'APCA-API-SECRET-KEY':os.environ['SECRET']})
+                  r=conn.getresponse()
+                  if r.status!=200:
+                      return 'HTTP_'+str(int(r.status))
+                  body=r.read(65537)
+                  if len(body)>65536:
+                      return 'LIMIT'
+                  valid,gaps,complete=counts(json.loads(body))
+                  return f'SIP_OK sessions=7 expected=14 valid={valid} gaps={gaps} complete_symbols={complete}' if gaps==0 else f'SIP_PARTIAL expected=14 valid={valid} gaps={gaps} complete_symbols={complete}'
+              finally:
+                  conn.close()
+          try:
+              code=probe()
+          except Exception:
+              code='UNVERIFIED'
+          print('ATLAS_CHECK plan=UNKNOWN '+code)
+          sys.exit(0 if code.startswith('SIP_OK ') else 1)
+          PY
