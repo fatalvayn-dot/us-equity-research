@@ -1,0 +1,90 @@
+name: ATLAS isolated IEX coverage ab62
+on:
+  push:
+    branches: ['diagnostic/atlas-iex6-dates-ef013119-ab62']
+    paths: ['.github/workflows/atlas-iex6-dates-ab62.yml']
+permissions:
+  contents: read
+jobs:
+  coverage:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/diagnostic/atlas-iex6-dates-ef013119-ab62' && github.event.before == 'ef013119abad60d8754d8a9d728f857b5c11ec74' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Aggregate historical coverage only
+        env:
+          KEY: ${{ secrets.ALPACA_API_KEY_ID }}
+          SECRET: ${{ secrets.ALPACA_API_SECRET_KEY }}
+        run: |
+          python3 -I -B - <<'PY'
+          import os, json, http.client, sys
+          from urllib.parse import urlencode
+          from datetime import date, datetime, timedelta, timezone
+          from zoneinfo import ZoneInfo
+          NY = ZoneInfo('America/New_York')
+          LOCK = datetime(2023, 12, 29, 21, tzinfo=timezone.utc)
+          HOLIDAYS = set('20220117 20220221 20220415 20220530 20220620 20220704 '
+                         '20220905 20221124 20221226 20230102 20230116 20230220 '
+                         '20230407 20230529 20230619 20230704 20230904 20231123 20231225'.split())
+          
+          
+          def sessions(year):
+              days = (date(year, 1, 1) + timedelta(days=i) for i in range(365))
+              return tuple(datetime(d.year, d.month, d.day,
+                                    13 if d.isoformat() in ('2022-11-25','2023-07-03','2023-11-24') else 16,
+                                    tzinfo=NY)
+                           for d in days if d.weekday() < 5 and d.strftime('%Y%m%d') not in HOLIDAYS)
+          
+          
+          def windows(year):
+              days = sessions(year)
+              return tuple(days[i-21:i+7] for i in range(21, len(days)-6, 7)
+                           if days[i+6] < LOCK)[:20]
+          
+          
+          
+          def plan():
+              for year in (2022,2023):
+                  days=sorted({d.date() for w in windows(year) for d in w})
+                  assert len(days)==161
+                  for symbols,dates in [(('SLB','IVZ','NCLH','CB','SPY'),days),
+                      (('RE',),[d for d in days if d<date(2023,7,10)]),
+                      (('EG',),[d for d in days if d>=date(2023,7,10)]),
+                      (('INFO',),[d for d in days if d<date(2022,2,28)])]:
+                      if dates: yield symbols,dates
+          
+          def audit(data,symbols,days):
+              bars=data['bars']
+              if data.get('next_page_token') or set(bars)-set(symbols): raise ValueError()
+              out=[]
+              for s in symbols:
+                  seen=set()
+                  for item in bars.get(s,[]):
+                      t=datetime.fromisoformat(item['t'].replace('Z','+00:00'))
+                      if t.utcoffset() is None: raise ValueError()
+                      t=t.astimezone(NY)
+                      if t.time()!=datetime.min.time() or t.date() not in days or t.date() in seen: raise ValueError()
+                      seen.add(t.date())
+                  gaps=sorted(set(days)-seen)
+                  out.append(f'IEX6 {s} {days[0]} {days[-1]} expected={len(days)} dates={len(seen)} missing={len(gaps)} empty={int(not seen)}')
+              return out
+          
+          def run():
+              if not os.getenv('KEY') or not os.getenv('SECRET'): return 'ACCESS_UNKNOWN'
+              for i,(symbols,days) in enumerate(plan(),1):
+                  q=urlencode(dict(symbols=','.join(symbols),timeframe='1Day',feed='iex',adjustment='raw',asof='-',start=datetime.combine(days[0],datetime.min.time(),NY).astimezone(timezone.utc).isoformat(),end=days[-1].isoformat()+'T23:59:59Z',limit=10000))
+                  c=http.client.HTTPSConnection('data.alpaca.markets',timeout=10)
+                  try:
+                      c.request('GET','/v2/stocks/bars?'+q,headers={'APCA-API-KEY-ID':os.environ['KEY'],'APCA-API-SECRET-KEY':os.environ['SECRET']})
+                      r=c.getresponse()
+                      if r.status!=200: return f'BATCH_{i}_HTTP_{int(r.status)}'
+                      b=r.read(2000001)
+                      if len(b)>2000000: return 'SIZE'
+                      for line in audit(json.loads(b),symbols,days): print(line)
+                  finally: c.close()
+              return 'COUNTED'
+          try: result=run()
+          except Exception: result='UNVERIFIED'
+          print('IEX6 '+result)
+          sys.exit(int(result!='COUNTED'))
+          PY
