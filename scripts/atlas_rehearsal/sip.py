@@ -17,9 +17,9 @@ def read(i,prefix):
     def memory():
         for u in ('SIM','SPY'):
             f[u]=[]
-            for j in (range(i-21,i+1) if prefix else range(i-20,i+7)):
+            for j in (list(range(i-22,i)) + ([] if prefix else list(range(i+1,i+7)))):
                 m[u,D[j]]=(u+'Co',u,t(j))
-                f[u].append(dict(id=u,date=D[j],known=t(j),source=S[1],issuer=u+'Co',
+                f[u].append(dict(id=u,date=D[j],first_seen=t(j)+timedelta(minutes=16),source=S[1],issuer=u+'Co',
                     ticker=u,status='open',events=[],events_verified=True,basis='synthetic_raw',
                     mark=100+sin(j/(4 if u=='SIM' else 7))))
         return f
@@ -29,16 +29,15 @@ def read(i,prefix):
 K=('SIM','prior','feature','unit','scope')
 def features(i,late=False,reader=read):
     a,b=Version(K,'A','',t(0)),Version(K,'B','A',t(100))
-    first=t(i)+timedelta(minutes=16) if late else t(1)
-    decision=t(i)+timedelta(minutes=16)
+    first=t(i) if late else t(1)
+    decision=t(i)
     v=select(K,decision,[a,b],{'A':(a,first,first,'proofA'),'B':(b,t(101),t(101),'proofB')})
     require(v is not None,'publication')
     rows=reader(i,True)['SIM']
-    require(all(instant(r["known"])+timedelta(minutes=15)<decision for r in rows),"DELAY")
+    check_prefix(rows, i)
     return (rows[-1]['mark']/rows[0]['mark']-1,v=='B')
 def result(i,bound):
     r=adapt(read(i,False),D[i],5,bound)
-    r['known']=(instant(r['known'])+timedelta(minutes=16)).isoformat()
     require(before(5,t(i+6),r['known'],bound),'purge')
     return r
 def digest(x):return sha256(repr(x).encode()).hexdigest()
@@ -74,8 +73,8 @@ def exercise(fit):
         frozen=(i,'SIM',x[0]>0,True,False,*(bool(m.predict([x])[0]) for m in models))
         seal=digest(frozen)
         r=reveal(frozen,seal,result)
-        windows.append((ts(i)+960,ts(i+1),ts(i+6),known,['SIM']))
-        rows.append((ts(i)+960,'SIM',ts(i)+960,ts(i+1),ts(i+6),int(instant(r['known']).timestamp()),r['net'],r['benchmark'],None))
+        windows.append((ts(i),ts(i+1),ts(i+6),known,['SIM']))
+        rows.append((ts(i),'SIM',ts(i),ts(i+1),ts(i+6),int(instant(r['known']).timestamp()),r['net'],r['benchmark'],None))
         data[i,'SIM']=(r['net']>0,frozen[2],*frozen[-2:])
     a=audit(5,windows,rows,ts(321))
     if not fit:

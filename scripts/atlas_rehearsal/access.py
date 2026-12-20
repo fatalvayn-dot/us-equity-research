@@ -93,20 +93,20 @@ def sip_coverage(account, grant, factory, *, sessions, symbols):
 def prepare_fiscal(account, grant, factory, *, stream, registry, day):
     authorize("fiscal", account, grant)
     from .delivery import stage
-    from .fiscal import closing, NY
+    from .fiscal import closing, NY, single_article
     start = now()
     if start.astimezone(NY).date().isoformat() != day or start >= closing(day):
         raise ValueError("SESSION")
     client = _open("fiscal", account, grant, factory)
     try:
-        item = client.metadata()
+        frame = client.news_frame()
         observed = now()
     except Exception:
         raise RuntimeError("METADATA_UNAVAILABLE") from None
     authorize("fiscal", account, grant)
     if observed < start:
         raise ValueError("CLOCK")
-    return stage(stream, item, registry, observed, day)
+    return stage(stream, single_article(frame), registry, observed, day)
 
 
 # Only separately audited, authenticated, private read adapters may be pinned

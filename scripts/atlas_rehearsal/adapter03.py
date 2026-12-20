@@ -3,9 +3,24 @@ from .daily import D,I,H,close_utc
 from .boundary import LOCK,instant,mature_at
 from .train import require
 from math import isfinite
+from datetime import timedelta
+
+
+def observed(row):
+    """First observation is evidence, never inferred from the delay policy."""
+    seen = instant(row.get("first_seen"))
+    require(close_utc(row["date"]) + timedelta(minutes=15) < seen, "delay")
+    return seen
+
+
+def check_prefix(rows, i):
+    # 22 observations for 21 returns, ending on the prior exchange session.
+    require(i >= 22 and [r["date"] for r in rows] == D[i-22:i], "prefix dates")
+    require(all(observed(r) < close_utc(D[i]) for r in rows), "future")
+
 
 def adapt(feed,cut,h,first,fee_bp=10):
-    require(h in H and cut in I and I[cut]>=20 and I[cut]+1+h<len(D),'calendar')
+    require(h in H and cut in I and I[cut]>=22 and I[cut]+1+h<len(D),'calendar')
     require(type(fee_bp)==int and 0<=fee_bp<=100,'fee')
     bound=min(instant(first),LOCK)
     t=close_utc(cut)
@@ -20,11 +35,11 @@ def adapt(feed,cut,h,first,fee_bp=10):
         previous=None
         seen=set()
         features=[]
-        for d in D[i-20:i+h+2]:
+        for d in D[i-22:i] + D[i+1:i+h+2]:
             r=next(rows,None)
             require(r and r['date']==d and r['id']==uid and r['basis']=='synthetic_raw','identity or gap')
             require(r['status']=='open' and r['events_verified'] is True,'unresolved halt/exit/actions')
-            known=instant(r['known'])
+            known=observed(r)
             px=r['mark']
             require(isfinite(px) and px>0 and close_utc(d)<=known<bound,'bar')
             split=1.;cash=0.
@@ -35,13 +50,13 @@ def adapt(feed,cut,h,first,fee_bp=10):
                 if kind=='split':split*=value
                 else:cash+=value
             require(known<bound,'late')
-            if d<=cut:require(known<=t,'future')
+            if d<cut:require(known<t,'future')
             stamps.append(known)
             if previous is not None:
                 # Dividends per pre-event share, reinvested at ex-close.
                 factor=(split*px+cash)/previous
                 require(isfinite(factor) and factor>0,'factor')
-                if d<=cut:features.append(factor-1)
+                if d<cut:features.append(factor-1)
                 if d>entry:wealth*=factor
             previous=px
         require(next(rows,None) is None,'extra')

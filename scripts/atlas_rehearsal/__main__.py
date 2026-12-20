@@ -5,7 +5,7 @@ from datetime import timedelta
 from unittest.mock import patch
 
 from . import entry17, sip
-from .fiscal import PressFixture, closing, need, utc, NY
+from .fiscal import single_article, PressFixture, closing, need, utc, NY
 
 
 from .delivery import stage, seal, deliver
@@ -19,6 +19,11 @@ def fixture():
     item = dict(id=1, source="fiscal.ai", url="https://moomoo.com/news/post/1",
                 symbols=["SIM"], created_at=seen-timedelta(minutes=2), updated_at=seen)
     return day, seen, registry, item
+
+
+def envelope(item):
+    message = dict(item, T="n", headline="SIM", summary="SIM", author="SIM", content="SIM")
+    return json.dumps([message], default=lambda v: v.isoformat())
 
 
 def rehearse(fit=False):
@@ -38,7 +43,7 @@ def rehearse(fit=False):
         counts = sip.exercise(fit)
         day, seen, registry, item = fixture()
         stream, inbox = PressFixture(), {}
-        packet = stage(stream, item, registry, seen, day)
+        packet = stage(stream, single_article(envelope(item)), registry, seen, day)
         delivered = seen+timedelta(minutes=1)
         need(deliver(packet, seal(packet), delivered, day, inbox))
         need(not deliver(packet, seal(packet), delivered, day, inbox))

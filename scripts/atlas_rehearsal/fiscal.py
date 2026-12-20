@@ -2,6 +2,7 @@
 from datetime import date,timedelta
 from hashlib import sha256
 import re
+import json
 from equity_research.forward_closing import close_for,utc,NY
 def need(ok):
     if not ok: raise ValueError('REJECT')
@@ -9,6 +10,51 @@ def closing(day):
     cut=close_for(date.fromisoformat(day))
     need(cut)
     return cut
+
+def article_link(link):
+    return isinstance(link, str) and len(link) <= 512 and bool(
+        re.fullmatch(r'https://(?:www\.)?moomoo\.com/news/post/[0-9]+(?:/[a-zA-Z0-9_-]+)?', link))
+
+
+def unique_object(pairs):
+    obj = dict(pairs)
+    need(len(obj) == len(pairs))
+    return obj
+
+
+def project(frame):
+    """Only return transport status and allowlisted metadata. No URL resolution."""
+    need(type(frame) in (bytes, str) and 0 < len(frame) <= 1_000_000)
+    try:
+        messages = json.loads(frame, object_pairs_hook=unique_object)
+        need(type(messages) is list and 1 <= len(messages) <= 100)
+        results = []
+        for msg in messages:
+            need(type(msg) is dict and msg.get("T") == "n")
+            if msg.get("source") != "fiscal.ai" or not article_link(msg.get("url")):
+                results.append(("UNSOURCED", None))
+                continue
+            keys = ("id", "source", "url", "created_at", "updated_at", "symbols")
+            need(type(msg["id"]) is int and msg["id"] > 0)
+            need(type(msg["symbols"]) is list and 0 < len(msg["symbols"]) <= 25)
+            need(all(isinstance(s, str) and re.fullmatch("[A-Z][A-Z0-9.-]{0,11}", s)
+                     for s in msg["symbols"]))
+            for key in ("created_at", "updated_at"):
+                utc(msg[key])
+            results.append(("CANDIDATE", {k:msg[k] for k in keys}))
+        return results
+    except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+        raise ValueError("INVALID_FRAME") from None
+
+
+def single_article(frame):
+    # Single-packet receiver must not silently discard other messages.
+    batch = project(frame)
+    need(len(batch) == 1)
+    if batch[0][0] != "CANDIDATE":
+        raise ValueError("UNSOURCED")
+    return batch[0][1]
+
 
 class PressFixture:
     """Memory only. Provider is supplied by transport, never inferred from URLs."""
@@ -19,8 +65,7 @@ class PressFixture:
         need(provider=='alpaca' and set(item)=={'id','source','url','created_at','updated_at','symbols'})
         need(item['source']=='fiscal.ai' and type(item['id']) is int and item['id']>0)
         link=item['url']
-        need(isinstance(link,str) and len(link)<=512 and
-             re.fullmatch(r'https://(?:www\.)?moomoo\.com/news/post/[0-9]+(?:/[a-zA-Z0-9_-]+)?',link))
+        need(article_link(link))
         pub,rev,seen,cut=map(utc,(item['created_at'],item['updated_at'],seen,cut))
         need(pub<=rev<=seen<cut and cut-pub<=timedelta(days=7))
         symbols=item['symbols']

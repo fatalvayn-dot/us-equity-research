@@ -12,7 +12,7 @@ class Access(TestCase):
     def setUp(self):
         self.day, self.clock, registry, item = app.fixture()
         self.client = Mock()
-        self.client.metadata.return_value = item
+        self.client.news_frame.return_value = app.envelope(item)
         self.factory = Mock(return_value=self.client)
         self.account = "a"*64
         self.grants = {c:gate.Grant(c, self.account, purpose, "b"*64,
@@ -69,7 +69,7 @@ class Access(TestCase):
                                    missing=7, selection=False))
         self.assertEqual(labels(out),0)
         self.client.daily_dates.assert_called_once_with(feed="sip",**self.sip)
-        self.client.metadata.assert_not_called()
+        self.client.news_frame.assert_not_called()
         self.pins.clear()
         with self.assertRaises(PermissionError):
             gate.sip_coverage(*args, **self.sip)
@@ -112,3 +112,12 @@ class Access(TestCase):
                 confirm()
         with self.assertRaises(PermissionError):
             confirm()
+
+    def test_unsourced_wire_never_stages(self):
+        self.allow("fiscal")
+        _, _, _, item = app.fixture()
+        self.client.news_frame.return_value = app.envelope(dict(
+            item, url="https://www.moomoo.com/stock/SIM/news?tracking=synthetic"))
+        with self.assertRaisesRegex(ValueError, "UNSOURCED"):
+            gate.prepare_fiscal(self.account, self.grants["fiscal"], self.factory, **self.news)
+        self.assertFalse(self.news["stream"]._history)
