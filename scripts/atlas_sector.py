@@ -8,7 +8,7 @@ from time import monotonic
 from equity_research.companyfacts import companyfacts_url
 from equity_research.valuation import disclosed_shares
 from equity_research.providers import ProviderFailure
-from scripts.forward_alpaca import collect_bars, fetch
+from scripts.atlas_sip_guard import collect_bars
 from scripts.rotating_preliminary_v3 import SecBudget, financial_inputs, valuation_operand
 
 FCF = "Serbest nakit akışı"
@@ -89,10 +89,7 @@ def sector_view(sector, facts, equity, cik, session):
 
 
 def market_basis(symbols, session, mode):
-    def request(query, headers, timeout):
-        return fetch(dict(query, adjustment=mode), headers, timeout)
-    prices, _, _, _ = collect_bars(symbols, session, days=250, request=request, total_budget=45)
-    return {s: {d: (Decimal(str(p)),) for d, p in series.items()} for s, series in prices.items()}
+    return collect_bars(symbols, session, adjustment=mode)
 
 
 def enrich(rows, session, read_market=market_basis, sec=None):
