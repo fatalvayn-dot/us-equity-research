@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 from decimal import Decimal
 
 from equity_research.forward_closing import digest
+from scripts.atlas_model import seal, verify
 from scripts import atlas_iex25 as iex
 
 FIRST = "2026-12-16"
@@ -47,16 +48,19 @@ class OfflineIex25(unittest.TestCase):
                     dict(receipt,lastSeen=SECOND+"T23:00:00Z")):
             with self.assertRaises(ValueError):
                 iex.rehearse(members,days,bad,load,at=SECOND+"T21:20:00Z")
-        prior[0]["version"]="atlas-2"
-        with self.assertRaises(ValueError):
-            iex.rehearse(members,days,receipt,load,at=SECOND+"T21:20:00Z",prior=prior)
+        sip = []
+        body = {k:v for k,v in prior[0].items() if k not in {"hash","previous"}}
+        seal(sip,dict(body,version="atlas-2",inputs={"scores":digest("legacy"),"forward":digest("sip")}))
+        verify(sip)
+        with self.assertRaisesRegex(ValueError,"IEX_FOREIGN_COHORT"):
+            iex.rehearse(members,days,receipt,load,at=SECOND+"T21:20:00Z",prior=sip)
         load.assert_not_called()
 
     def test_bad_symbol_series_and_benchmark_are_rejected(self):
         members, days, receipt, data = case(FIRST)
-        for basis,symbol in (("all","SPY"),("raw","MSFT"),("split","AAPL")):
+        for basis,symbol in (("all","SPY"),("raw","MSFT"),("split","NVDA")):
             broken = deepcopy(data)
-            broken[basis].get(symbol,broken[basis]["MSFT"]).pop(days[-1])
+            broken[basis][symbol].pop(days[-1])
             with self.assertRaises(ValueError):
                 iex.rehearse(members,days,receipt,Mock(return_value=broken),at=FIRST+"T21:20:00Z")
 
