@@ -135,7 +135,8 @@ class AtlasScale(unittest.TestCase):
                        session=self.first, identity={"MATCH": 100}, actionsVerified=100,
                        chain="x", failures=0, missingSessions=0, duplicates=0, observedSymbols=101,
                        minHistory=316, benchmark="SPY", budgetStops=0, forbidden=0, seconds=60,
-                       started="2026-12-28T22:00:00Z", lastSeen="2026-12-28T22:00:59Z",
+                       started="2026-12-28T22:00:00Z", firstSeen="2026-12-28T22:00:01Z",
+                       lastSeen="2026-12-28T22:00:59Z",
                        calls=dict(iex=18, documents=200, facts=100), secPeakPerSecond=4)
         with patch.object(scale, "read_bundle", return_value=(report, [{"hash": "x"}])):
             self.assertEqual(scale.capacity(None, self.first, receipt)["records"], 400)

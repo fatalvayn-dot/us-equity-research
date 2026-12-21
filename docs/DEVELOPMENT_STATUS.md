@@ -1,3 +1,14 @@
+## 21 Aralık 2026 • ATLAS 100 ayrı IEX hazırlığı
+
+[#360](https://github.com/fatalvayn-dot/us-equity-research/pull/360) için
+[operatör adımları](ATLAS_100.md). Önceki 6a0169a sürümüne varsayılan kapalı
+IEX okuyucu, bağımsız seans takvimi ve ayrı paket geri yüklemesi eklendi.
+Erken kapanış negatif testinde girdi zamanının önce reddedildiği görüldü.
+Temsili zamanlar düzeltilince hedeflenen kontrol doğrulandı. Yerelde 72 test geçti.
+İki temsili seansta 36'şar sayfa, 400'er tahmin, aynı gün tekrarı sıfır ek istek.
+Doğal 25 paketi, gerçek IEX ve olay kapsamı, bağımsız özel depolama kanıtı açık.
+Sıradaki işlem doğal paket kontrolü. Ana dal ve mevcut canlı işlerde değişiklik yok.
+
 ## 21 Aralık 2026 • ATLAS 100 için ayrı kabul provası
 
 [Geçiş kılavuzu](ATLAS_100.md) ve [kilitli adaylar](../scripts/atlas100.json).

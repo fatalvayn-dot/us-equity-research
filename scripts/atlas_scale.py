@@ -84,6 +84,7 @@ class Budget:
         self.clock = clock
         self.start = clock()
         self.calls = Counter()
+        self.peak = 0
         self.recent = deque()
         self.failure = None
 
@@ -104,6 +105,7 @@ class Budget:
             if len(self.recent) >= 4:
                 self.failure = "SEC_RATE"
             self.recent.append(elapsed)
+            self.peak = max(self.peak, len(self.recent))
         self.check()
         self.calls[kind] += 1
         try:
@@ -169,18 +171,50 @@ def already_done(out, cohort, session):
     return session == previous
 
 
+# Only a reviewed change can pin another exact natural run. Never take a date override
+# or the current branch tip from the candidate, CLI or environment.
+# Key: (full head SHA, UTC launch date, run ID, artifact ID, "sha256:...").
+# Value: (actual completed session, exact previously reviewed missing sessions).
+REVIEWED_REPLACEMENTS = {}
+
+
+def reviewed_slot(run, artifact):
+    import re
+    require(run["event"] == "schedule" and run["status"] == "completed"
+            and run["conclusion"] == "success" and run["head_branch"] == "main"
+            and run["workflow_id"] == 458189619
+            and run["repository"]["full_name"] == "fatalvayn-dot/us-equity-research"
+            and run["head_repository"]["full_name"] == run["repository"]["full_name"]
+            and run["repository"]["id"] == run["head_repository"]["id"] == 1442650965
+            and run["run_attempt"] == 1 and type(run["id"]) is int and run["id"] > 0
+            and re.fullmatch("[a-f0-9]{40}", run["head_sha"]), "NATURAL_25_REQUIRED")
+    started = utc(run["created_at"])
+    launch = started.date().isoformat()
+    target = pilot.completed_session(started)[0].isoformat()
+    if launch == "2026-12-22":
+        require(run["head_sha"] == BASE and target == DAY, "NATURAL_25_REQUIRED")
+        return DAY, ()
+    key = (run["head_sha"], launch, run["id"], artifact["id"], artifact["digest"])
+    require(launch > "2026-12-22" and key in REVIEWED_REPLACEMENTS, "UNREVIEWED_SLOT")
+    session, gaps = REVIEWED_REPLACEMENTS[key]
+    require(target == session and session >= DAY and type(gaps) is tuple
+            and all(DAY <= g < session for g in gaps), "SLOT_CONFLICT")
+    return session, gaps
+
+
 def natural_core(package, run, artifact):
     """Read-only check against independently fetched Actions metadata and original zip."""
     from zipfile import ZipFile
-    require(run["event"] == "schedule" and run["status"] == "completed"
-            and run["conclusion"] == "success" and run["head_sha"] == BASE
-            and run["head_branch"] == "main" and run["workflow_id"] == 458189619
-            and run["repository"]["full_name"] == "fatalvayn-dot/us-equity-research"
-            and utc(run["created_at"]).date().isoformat() == "2026-12-22", "NATURAL_25_REQUIRED")
+    target, reviewed_gaps = reviewed_slot(run, artifact)
     require(package.stat().st_size < 32_000_000, "ARCHIVE_SIZE")
     original = package.read_bytes()
     require(artifact["name"] == "atlas-us" and artifact["expired"] is False
             and artifact["workflow_run"]["id"] == run["id"]
+            and artifact["workflow_run"]["head_sha"] == run["head_sha"]
+            and artifact["workflow_run"]["head_branch"] == "main"
+            and artifact["workflow_run"]["repository_id"] == artifact["workflow_run"]["head_repository_id"]
+            == run["repository"]["id"]
+            and type(artifact["id"]) is int and artifact["id"] > 0
             and artifact["digest"] == "sha256:" + sha256(original).hexdigest(),
             "PACKAGE_HASH")
     with TemporaryDirectory() as tmp, ZipFile(BytesIO(original)) as archive:
@@ -189,11 +223,12 @@ def natural_core(package, run, artifact):
         root = Path(tmp)
         for n in NAMES:
             (root / n).write_bytes(archive.read(n))
-        result = audit(root, DAY)
+        result = audit(root, target)
         report = loads((root / "atlas.json").read_bytes())
         state = loads((root / "state.json").read_bytes())
         cohort = manifest()
-        require(result["records"] == 100 and not report["gaps"] and report["version"] == "atlas-2"
+        require(result["records"] == 100 and tuple(report["gaps"]) == reviewed_gaps
+                and report["version"] == "atlas-2"
                 and not report["failures"] and not lab.labels([state, report])
                 and all(r["cik"] == cohort[r["symbol"]][0] and r["sector"] == CORE[r["symbol"]]
                         and r["card"]["sourced"] for r in report["rows"])
@@ -201,7 +236,8 @@ def natural_core(package, run, artifact):
                 "443d7bceff64c1eb6bd57cec7b0273b83a0ab2b8ee7abfdea016f095f061b767"
                 and utc(run["created_at"]) <= utc(report["at"]) <= utc(artifact["created_at"]),
                 "CORE_EVIDENCE")
-        return {"coreRun": run["id"], "coreDigest": artifact["digest"], **result}
+        return {"coreRun": run["id"], "coreDigest": artifact["digest"], "coreSha": run["head_sha"],
+                "historyGaps": list(reviewed_gaps), **result}
 
 
 def capacity(out, session, receipt):
@@ -229,7 +265,8 @@ def capacity(out, session, receipt):
             and 0 < receipt["secPeakPerSecond"] <= 4
             and counts["documents"] >= 100 and counts["facts"] >= 100
             and 0 <= (utc(report["at"]) - utc(receipt["started"])).total_seconds() <= seconds + 1
-            and schedule(session)[0] <= utc(receipt["lastSeen"]) <= utc(report["at"]),
+            and schedule(session)[0] <= utc(receipt["started"]) <= utc(receipt["firstSeen"])
+            <= utc(receipt["lastSeen"]) <= utc(report["at"]),
             "CAPACITY")
     return {"session": session, "records": 400, "chain": report["chain"]}
 
@@ -237,7 +274,7 @@ def capacity(out, session, receipt):
 def review(core_zip, run, artifact, out, session, receipt):
     # Evidence inputs must be supplied by the trusted observer, not the candidate job.
     core = natural_core(core_zip, run, artifact)
-    require(receipt["coreDigest"] == core["coreDigest"]
+    require(session > core["session"] and receipt["coreDigest"] == core["coreDigest"]
             and utc(artifact["created_at"]) < utc(receipt["started"])
             <= utc(receipt["lastSeen"]), "PREDECESSOR")
     return {"core": core, "shadow": capacity(out, session, receipt), "published": False}
