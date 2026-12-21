@@ -1,0 +1,111 @@
+"""Offline projections. No network SDK. Timestamps label sessions, not availability."""
+from datetime import datetime, timezone
+from math import isfinite
+from zoneinfo import ZoneInfo
+from .boundary import instant, LOCK, close_utc
+from .daily import I
+
+NY = ZoneInfo("America/New_York")
+
+
+def connect(provider, factory):
+    # No reviewed transport credentials or private execution binding in this build.
+    # A caller-supplied statement of rights must never authorize a client.
+    raise PermissionError("TRANSPORT_DISABLED")
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("UNVERIFIED")
+
+
+def positive(x):
+    return type(x) in (float, int) and isfinite(x) and x > 0
+
+
+def daily(provider, symbol, payload):
+    """Consume one instrument's complete daily response, return only a date mask."""
+    if provider == "iex":
+        require(payload["feed"] == "iex" and payload["adjustment"] == "raw")
+        data = payload["response"]
+        require(not data.get("next_page_token") and set(data["bars"]) == {symbol})
+        rows = data["bars"][symbol]
+    elif provider == "massive":
+        require(payload["ticker"] == symbol and payload["adjusted"] is False
+                and payload["status"] == "OK" and not payload.get("next_url"))
+        rows = payload["results"]
+        require(len(rows) == payload["resultsCount"])
+    elif provider == "tiingo":
+        # Single-ticker historical endpoint binds symbol in request path.
+        require(payload["requested"] == symbol)
+        rows = payload["response"]
+    else:
+        raise ValueError("FEED")
+    require(type(rows) is list and rows)
+    dates = set()
+    for row in rows:
+        if provider == "tiingo":
+            stamp = instant(row["date"].replace("Z","+00:00"))
+            require(row.get("ticker", symbol) == symbol and positive(row["splitFactor"])
+                    and type(row["divCash"]) in (int,float) and isfinite(row["divCash"]))
+            names = ("open", "high", "low", "close")
+        else:
+            if provider == "massive":
+                require(type(row["t"]) is int)
+                stamp = datetime.fromtimestamp(row["t"]/1000, timezone.utc)
+            else:
+                stamp = instant(row["t"].replace("Z","+00:00"))
+            stamp = stamp.astimezone(NY)
+            names = ("o","h","l","c")
+        day = stamp.date().isoformat()
+        require(stamp.time() == datetime.min.time() and day in I and day not in dates)
+        o,h,l,c = (row[k] for k in names)
+        require(all(positive(x) for x in (o,h,l,c)) and l <= min(o,c) <= max(o,c) <= h)
+        dates.add(day)
+    return frozenset(dates)
+
+
+def event_dates(provider, symbol, rows):
+    """Hints only. Absence never certifies a complete event ledger."""
+    require(provider in ("massive","tiingo"))
+    hints = set()
+    for r in rows:
+        require(r.get("ticker", symbol if provider=="tiingo" else None) == symbol)
+        if provider == "massive":
+            if "execution_date" in r:
+                require(positive(r["split_from"]) and positive(r["split_to"]))
+                hints.add((r["execution_date"], "split"))
+            else:
+                hints.add((r["ex_dividend_date"], "dividend"))
+        else:
+            d = instant(r["date"].replace("Z","+00:00")).date().isoformat()
+            if r["splitFactor"] != 1:
+                hints.add((d,"split"))
+            if r["divCash"] != 0:
+                hints.add((d,"dividend"))
+    require(all(d in I for d,_ in hints))
+    return hints
+
+
+def evidence(provider, symbol, day, proof, bound):
+    """Independent receipt for the exact source, symbol and session."""
+    require(provider in ("iex","tiingo","massive") and day in I)
+    if not proof or proof.get("key") != (provider,symbol,day):
+        return {"IDENTITY"}
+    errors = set()
+    end = min(instant(bound),LOCK)
+    for field,reason in (("observed","CLOCK"),("dividend","DIVIDEND"),
+                         ("split","SPLIT"),("exit","EXIT")):
+        try:
+            if not close_utc(day) <= instant(proof.get(field)) < end:
+                errors.add(reason)
+        except (TypeError,ValueError):
+            errors.add(reason)
+    try:
+        if not close_utc(day) <= instant(proof.get("source_at")) <= instant(proof.get("observed")):
+            errors.add("SOURCE_CLOCK")
+    except (TypeError, ValueError):
+        errors.add("SOURCE_CLOCK")
+    if proof.get("terminal") is not False:
+        errors.add("UNSETTLED_EXIT")
+    return errors

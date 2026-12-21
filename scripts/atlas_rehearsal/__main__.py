@@ -53,5 +53,13 @@ def rehearse(fit=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(allow_abbrev=False)
-    parser.add_argument("--fit-fixture", action="store_true")
-    print(json.dumps(rehearse(parser.parse_args().fit_fixture), sort_keys=True))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--fit-fixture", action="store_true")
+    mode.add_argument("--iex-coverage", action="store_true")
+    args = parser.parse_args()
+    if args.iex_coverage:
+        from .iex import rehearse as iex_coverage
+        result = iex_coverage()
+    else:
+        result = rehearse(args.fit_fixture)
+    print(json.dumps(result, sort_keys=True))
