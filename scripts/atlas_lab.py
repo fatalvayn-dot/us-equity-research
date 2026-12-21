@@ -46,11 +46,16 @@ def documents(url,accept):
     return SimpleNamespace(body=body)
 
 
-def profiles(rows, session):
+def profiles(rows, session, *, measure=None):
     """Exercise the production mapper, fiscal selection, share dates and receipt."""
     now = datetime.fromisoformat(session+"T22:00:00+00:00")
 
     def company(url):
+        if measure:
+            return measure("facts", fixture, url)
+        return fixture(url)
+
+    def fixture(url):
         cik = url.split("CIK")[-1][:10]
         facts = {}
         for key, value in dict(net_income=6,operating_cash_flow=9,capital_expenditure=3,revenue=80).items():
@@ -64,7 +69,12 @@ def profiles(rows, session):
         return Response(url,json.dumps(obj).encode(),now),None
 
     def basis(symbols,session,mode):
-        return {s:{session:(Decimal(1),)} for s in symbols}
+        def chunk(batch):
+            return {s:{session:(Decimal(1),)} for s in batch}
+        if not measure:
+            return chunk(symbols)
+        return {s: v for i in range(0, len(symbols), 20)
+                for s, v in measure("iex", chunk, symbols[i:i+20]).items()}
 
     proof = dict(price=dict(value=Decimal(1)),disclosed_shares=dict(value=100))
     with patch.object(atlas_sector,"valuation_operand",return_value=(proof,None)), \
