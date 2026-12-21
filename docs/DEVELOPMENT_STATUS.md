@@ -1,3 +1,12 @@
+## 21 Aralık 2026 • ATLAS 100 için ayrı kabul provası
+
+[Geçiş kılavuzu](ATLAS_100.md) ve [kilitli adaylar](../scripts/atlas100.json).
+#356 ana dalı üzerinde mevcut 25 + 75 yeni aday, 100 SEC kimlik eşleşmesi.
+Yerel ATLAS testlerinde ilk bütünleşik denemede eksik datetime içe aktarımı düzeltildi.
+62 test ve ağsız iki seans geçti. Gerçek IEX kapasitesi, şirket olayları, kaynaklı kart
+kapsamı ve doğal 25 kabulü açık. Canlı kapsam, takvim ve tüm eski kayıtlar korunuyor.
+Sıradaki işlem 22 Aralık doğal 25 paketini kontrol etmek.
+
 ## 17 Aralık 2026 • Atlas ABD prototipi
 
 [PR #343](https://github.com/fatalvayn-dot/us-equity-research/pull/343) bağımsız bir pilot kurdu.
