@@ -14,7 +14,8 @@ from types import SimpleNamespace
 from zipfile import ZipFile
 
 from equity_research.forward_closing import digest, utc
-from scripts import atlas_scale as scale, atlas_sector
+from scripts import atlas_scale as scale, atlas_sector, atlas_core_iex
+from functools import partial
 from scripts.atlas_scale import LOCK, NAMES, require, schedule
 from scripts.atlas_shadow_iex import authorized_transport, collect
 
@@ -105,7 +106,8 @@ def build(root, cohort, session, prior, data, context, meter, now, pause, mode):
 
     def enrich(rows, day):
         sec = SimpleNamespace(get=fact)
-        atlas_sector.enrich(rows, day, read_market=basis, sec=sec)
+        atlas_sector.enrich(rows, day, read_market=basis, sec=sec,
+                            operand=partial(atlas_core_iex.iex_operand, source=atlas_core_iex.SOURCE))
 
     worker.collect_bars = bars
     worker.SecReader = lambda _, at: scale.MeteredReader(at, measured, document)
@@ -161,10 +163,9 @@ def observe(session, *, enabled=False, observer=None):
     """Trusted host interface only. No CLI live option or automatic fallback to a local store."""
     require(enabled is True and observer is not None, "DISABLED")
     try:
-        package, run, artifact = observer.core()
-        core = scale.natural_core(package, run, artifact)
-        require(session > core["session"] and utc(artifact["created_at"]) < datetime.now(timezone.utc),
-                "PREDECESSOR")
+        records = observer.iex_core_pair()
+        core = {"coreDigest": atlas_core_iex.prerequisite(records, session)}
+        require(utc(records[-1]["reopened"]) < datetime.now(timezone.utc), "PREDECESSOR")
         context = observer.verified_inputs(session, LOCK, core["coreDigest"])
         require(context.proof["coreDigest"] == core["coreDigest"]
                 and context.proof["purpose"] == "atlas100-forward-only"

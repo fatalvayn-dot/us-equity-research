@@ -95,7 +95,7 @@ def market_basis(symbols, session, mode):
     return {s: {d: (Decimal(str(p)),) for d, p in series.items()} for s, series in prices.items()}
 
 
-def enrich(rows, session, read_market=market_basis, sec=None):
+def enrich(rows, session, read_market=market_basis, sec=None, *, operand=None):
     """Bounded, separate denominator proof. Missing basis never borrows a total-return close."""
     day = date.fromisoformat(session)
     sec = sec or SecBudget(os.getenv("SEC_USER_AGENT"), monotonic()+180)
@@ -120,7 +120,7 @@ def enrich(rows, session, read_market=market_basis, sec=None):
             if error or not response:
                 continue
             r["sectorView"] = waiting(r["sector"], "Pay veya bölünme teyidi eksik")
-            proof, error = valuation_operand(sec, response, cik, symbol, day,
+            proof, error = (operand or valuation_operand)(sec, response, cik, symbol, day,
                                             raw[symbol], split.get(symbol, {}), reference)
             if not proof or error:
                 continue

@@ -1,3 +1,16 @@
+# IEX 25 → 100 geçişi kapalı
+
+#362 yalnız temsili bir okuyucu sağlar. Üretim sürümü henüz yoktur.
+Aşağıdaki eski atlas-us kontrolü yalnız geçmiş paket incelemesidir. 100 istemcisini açamaz.
+Yeni observe girişi iki ardışık doğal 25 seansı, bağımsız geri okuma, 100'er çift,
+kimlik, zaman, kaynaklı kart ve zincir devamı arar. Bu yapısal kontroller tek başına
+yetki sağlamaz. Henüz bağımsız imzalı üretici ve hesap/depo kanıtı yoktur.
+Bu nedenle prerequisite tüm canlı denemeleri istemci oluşmadan reddeder.
+Sıradaki adım gerçek üretici sürümünü, yetkili çalıştırıcıyı, özel kalıcı depoyu
+ve geri okuma kanıtını bağımsız doğrulayıcıya bağlamaktır. Tekrar kayıt sayılmaz.
+Değerleme doğrulaması #362 4f5817e1 sürümündeki iex_operand ile aynıdır.
+Eski fiyat etiketi taşınmaz. Yalnız doğrulanmış IEX girdisi ve SEC payı kullanılır.
+
 # ATLAS 100 için kabul ve geri dönüş
 
 21 Aralık 2026. Ana dal tabanı [#356](https://github.com/fatalvayn-dot/us-equity-research/pull/356).
