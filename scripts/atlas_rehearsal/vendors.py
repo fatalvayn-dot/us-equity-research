@@ -109,3 +109,30 @@ def evidence(provider, symbol, day, proof, bound):
     if proof.get("terminal") is not False:
         errors.add("UNSETTLED_EXIT")
     return errors
+
+
+
+def tiingo_preview(policy, now, symbol, identity, day, bound, proof, payload, news=None):
+    """Offline contract only. Subscription time is separate from research time."""
+    require(policy["plan"] == "Individual Power" and policy["active"] is True
+            and instant(policy["starts"]) <= instant(now) < instant(policy["ends"])
+            and policy["destination"] == "private-personal"
+            and policy["purpose"] in ("research", "backtest", "personal-signals", "training")
+            and policy["model"] == "non-generative-predictive"
+            and policy["raw"] == "memory-only"
+            and set(policy["after_expiry"]) <= {"irreversible-parameters", "aggregate-metrics"})
+    require(isinstance(identity, str) and identity.strip() and proof["identity"] == identity
+            and proof["from"] <= day < proof["until"]
+            and payload["feed"] == "tiingo" and payload["identity"] == identity
+            and instant(bound) <= LOCK and not evidence("tiingo", symbol, day, proof, bound))
+    require(daily("tiingo", symbol, payload) == {day})
+    out = {"feed": "tiingo", "sessions": 1,
+           "event_hints": len(event_dates("tiingo", symbol, payload["response"]))}
+    if news is not None:
+        # Normalized projection only. Never accept article text or arbitrary event labels.
+        require(set(news) == {"source", "symbol", "published", "observed", "event"}
+                and news["source"] == "tiingo" and news["symbol"] == symbol
+                and news["event"] in ("earnings", "dividend", "split", "merger", "exit")
+                and instant(news["published"]) <= instant(news["observed"]) < instant(bound))
+        out["news"] = dict(news)
+    return out
