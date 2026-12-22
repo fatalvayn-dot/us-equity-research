@@ -56,8 +56,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--fit-fixture", action="store_true")
     mode.add_argument("--iex-coverage", action="store_true")
+    mode.add_argument("--gmh-plan", action="store_true")
     args = parser.parse_args()
-    if args.iex_coverage:
+    if args.gmh_plan:
+        from .gmh_free import rehearse as gmh_plan
+        result = gmh_plan()
+    elif args.iex_coverage:
         from .iex import rehearse as iex_coverage
         result = iex_coverage()
     else:

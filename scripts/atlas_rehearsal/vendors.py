@@ -151,7 +151,8 @@ def basic_budget(companies, rounds=1, extra=0):
 def basic_preview(symbol, day, bound, proof, policy, response):
     """Synthetic time_series date coverage only. Never substitute for IEX."""
     from datetime import date, timedelta
-    require(policy["plan"] == "Basic" and all(policy[k] is True for k in
+    require(policy["plan"] == "Basic" and policy.get("purpose") == "coverage-only"
+            and all(policy[k] is True for k in
             ("private_storage", "private_cloud", "retention", "research_rights",
              "events_verified", "delists_verified")))
     require(day in I and instant(bound) <= LOCK

@@ -14,7 +14,7 @@ class FreePreview(unittest.TestCase):
         t = "2023-03-14T04:05:00+00:00"
         policy = dict.fromkeys(("private_storage", "private_cloud", "retention",
                                "research_rights", "events_verified", "delists_verified"), True)
-        policy["plan"] = "Basic"
+        policy.update(plan="Basic", purpose="coverage-only")
         proof = dict(key=("twelve-basic", "SIM", day), identity="SIM1", mic="XNAS",
                      identity_verified=True, terminal=False, adjust="none",
                      observed=t, source_at=t, exit=t, split=t, dividend=t,
@@ -27,6 +27,7 @@ class FreePreview(unittest.TestCase):
         for change in [dict(cut=t), dict(cut="2023-03-13T20:00:00+00:00"),
                        dict(source_at="2023-03-14T03:59:00+00:00"), dict(terminal=True),
                        dict(split=None), dict(key=("iex","SIM",day)),
+                       dict(rights=dict(policy, purpose="recurring-backtest")),
                        dict(rights=dict(policy, private_storage=False))]:
             with self.assertRaises(ValueError):
                 check(**change)
