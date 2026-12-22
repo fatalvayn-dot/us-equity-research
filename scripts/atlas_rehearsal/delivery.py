@@ -29,3 +29,31 @@ def deliver(packet, receipt, delivered, day, inbox):
              and previous[6] < packet[6] and previous[7] == packet[7] and previous[8] <= packet[8])
     inbox[key] = packet
     return True
+
+
+
+def gdelt_shadow(item, registry, seen, delivered, day, inbox):
+    """Normalized metadata only. Registry separately verifies publisher and issuer."""
+    import re
+    need(set(item) == {"publisher", "link_hash", "issuer", "published", "gdelt_seen",
+                       "revision", "attribution"} and item["attribution"] == "GDELT")
+    ref = item["link_hash"]
+    need(re.fullmatch("[a-f0-9]{64}", ref) and item["issuer"]
+         and registry.get((item["publisher"], ref)) == item["issuer"])
+    need(all(item[k] for k in ("published", "gdelt_seen", "revision")))
+    pub, first, rev = (utc(item[k]) for k in ("published", "gdelt_seen", "revision"))
+    local = utc(seen)
+    need(pub <= first <= local and pub <= rev <= local <= utc(delivered) < closing(day)
+         and local.astimezone(NY).date().isoformat() == day)
+    event = ("GDELT", item["publisher"], ref)
+    prior = [p for (_, key), p in inbox.items() if key == event]
+    version = 1
+    if prior:
+        prev = max(prior, key=lambda p: p[2])
+        need(prev[4:6] == ((item["issuer"],), pub) and prev[7] == first
+             and rev >= prev[6] and local >= prev[8])
+        if rev == prev[6]:
+            return False
+        version = prev[2] + 1
+    packet = (day, event, version, ref, (item["issuer"],), pub, rev, first, local)
+    return deliver(packet, seal(packet), delivered, day, inbox)
