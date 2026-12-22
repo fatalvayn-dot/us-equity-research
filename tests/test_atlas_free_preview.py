@@ -33,7 +33,7 @@ class FreePreview(unittest.TestCase):
 
     def test_gdelt(self):
         box = {}
-        day = "2023-03-13"
+        day = "2026-12-16"
         def at(h):
             return day + f"T{h}:00:00+00:00"
         item = dict(attribution="GDELT", publisher="example.org", issuer="SIM1",
@@ -48,4 +48,6 @@ class FreePreview(unittest.TestCase):
                        dict(gdelt_seen=at(19)), dict(revision=at(20)), dict(signal="BUY")]:
             with self.assertRaises(ValueError):
                 ingest(**change)
+        with self.assertRaises(ValueError):
+            d.gdelt_shadow(item, {("example.org","a"*64):"SIM1"}, at(17), at(21), day, {})
         self.assertEqual(len(box), 1)
