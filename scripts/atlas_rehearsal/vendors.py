@@ -89,7 +89,7 @@ def event_dates(provider, symbol, rows):
 
 def evidence(provider, symbol, day, proof, bound):
     """Independent receipt for the exact source, symbol and session."""
-    require(provider in ("iex","tiingo","massive") and day in I)
+    require(provider in ("iex","tiingo","massive","twelve-basic") and day in I)
     if not proof or proof.get("key") != (provider,symbol,day):
         return {"IDENTITY"}
     errors = set()
@@ -136,3 +136,35 @@ def tiingo_preview(policy, now, symbol, identity, day, bound, proof, payload, ne
                 and instant(news["published"]) <= instant(news["observed"]) < instant(bound))
         out["news"] = dict(news)
     return out
+
+
+
+def basic_budget(companies, rounds=1, extra=0):
+    """One time_series credit per symbol per round, including SPY."""
+    require(all(type(n) is int for n in (companies, rounds, extra))
+            and companies > 0 and rounds > 0 and extra >= 0)
+    credits = (companies + 1) * rounds + extra
+    require(credits <= 800)
+    return credits, (credits + 7) // 8, 800 - credits
+
+
+def basic_preview(symbol, day, bound, proof, policy, response):
+    """Synthetic time_series date coverage only. Never substitute for IEX."""
+    from datetime import date, timedelta
+    require(policy["plan"] == "Basic" and all(policy[k] is True for k in
+            ("private_storage", "private_cloud", "retention", "research_rights",
+             "events_verified", "delists_verified")))
+    require(day in I and instant(bound) <= LOCK
+            and not evidence("twelve-basic", symbol, day, proof, bound))
+    midnight = datetime.combine(date.fromisoformat(day) + timedelta(days=1),
+                                datetime.min.time(), NY)
+    require(midnight < instant(proof["source_at"]) <= instant(proof["observed"])
+            < instant(bound))
+    meta = response["meta"]
+    require(response["status"] == "ok" and meta["symbol"] == symbol
+            and meta["interval"] == "1day" and meta["mic_code"] == proof["mic"]
+            and proof["mic"] in ("XNYS", "XNAS", "ARCX")
+            and proof["identity"] and proof["from"] <= day < proof["until"]
+            and proof["adjust"] == "none" and proof["identity_verified"] is True
+            and len(response["values"]) == 1 and response["values"][0]["datetime"] == day)
+    return {"feed": "twelve-basic", "date_masks": 1, "training": False}
