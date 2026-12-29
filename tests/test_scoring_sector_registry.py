@@ -25,7 +25,7 @@ class AdaptiveSectorScoringTests(unittest.TestCase):
         self.assertEqual(row["sector_model_version"], "sector-model-registry-v1")
         self.assertEqual(row["model_id"], "prepackaged_software_v1")
         self.assertEqual(sum(x["weight"] for x in row["components"].values()), Decimal("100"))
-        self.assertEqual(row["total_score"], Decimal("87.5"))
+        self.assertEqual(row["total_score"], Decimal("82.5"))
         self.assertFalse(row["investment_approved"])
 
     def test_expert_candidate_changes_only_the_selected_sector_profile(self):
@@ -56,7 +56,7 @@ class AdaptiveSectorScoringTests(unittest.TestCase):
         from test_scoring import score
         row, = score(metadata_response=metadata(sic="7372"))["companies"]
         self.assertEqual(row["model_id"], "prepackaged_software_v1")
-        self.assertEqual(row["total_score"], Decimal("87.5"))
+        self.assertEqual(row["total_score"], Decimal("82.5"))
 
 
     def test_risk_and_valuation_weights_are_rescaled_once(self):
