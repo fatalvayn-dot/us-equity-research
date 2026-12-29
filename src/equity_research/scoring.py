@@ -296,7 +296,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                                             if dollar_volume>=Decimal(str(minimum))),Decimal(2))
                     income_loss_penalty=Decimal(str(criteria['risk']['net_loss_penalty'])) if ni<0 else Decimal(0)
                     watch_penalty=Decimal(str(criteria['risk']['watch_flag_penalty']))*len(company['financial_assessment']['watch_flags'])
-                    risk=max(Decimal(0),sector_spec.weights['risk']-watch_penalty-income_loss_penalty-vol_penalty-liquidity_penalty)
+                    risk=max(Decimal(0),BASELINE_WEIGHTS['risk']-watch_penalty-income_loss_penalty-vol_penalty-liquidity_penalty)
                     points=dict(financial_strength=strength,valuation=valuation,growth=growth_points,profitability=profit,cash_flow=cash_points,risk=risk)
                     component_weights=sector_spec.weights
                     points=rescale_component_points(points,BASELINE_WEIGHTS,component_weights)
