@@ -1,29 +1,49 @@
 # Development contract
 
-Apply the user’s permanent project rules in [docs/PROJECT_WORKING_RULES.md](docs/PROJECT_WORKING_RULES.md).
+The authoritative Atlas engineering and model-governance policy is
+[docs/ATLAS_GOVERNANCE.md](docs/ATLAS_GOVERNANCE.md). Product and user constraints
+are summarized in [docs/RESEARCH_OPERATING_POLICY.md](docs/RESEARCH_OPERATING_POLICY.md).
+Historical project decisions and evidence are retained for reference, not as
+current workflow instructions.
 
-Read docs/RESEARCH_OPERATING_POLICY.md, docs/PROJECT_BRIEF.md and
-docs/DEVELOPMENT_STATUS.md before changes. The operating policy supersedes
-historical scope and cadence statements. Choose at most one main task and an
-optional bug fix; research or testing may be sufficient without new code.
-Inspect main, open PRs and Actions when GitHub is available. Use a feature
-branch, execute unit/regression and relevant integration tests, create a PR,
-and merge only verified changes. Do not commit secrets or cached provider data.
-Do not use the legacy radar repository for new development.
+## Engineering
 
-Prioritize a concrete, tested improvement each session. Record failures, live
-evidence, local-only results, commits/PRs, blockers and the next task in the
-status file. Never count a fixture or unavailable adapter as live validation.
-Preserve first-valid field priority and distinguish missing from unavailable.
-No paid services, new permissions or real-money orders. Do not mark a later
-stage complete while its prerequisite acceptance gate is unverified.
+- Work in `fatalvayn-dot/us-equity-research`; do not modify the legacy
+  `fatalvayn-dot/radar-agent` repository.
+- Inspect the relevant code, tests, current main and directly related open PRs
+  before changing behavior. Do not reread or replay unrelated historical work.
+- Use a feature branch and focused PR. Run tests selected by the risk of the
+  change; merge only when relevant checks pass.
+- Independent modules and companies may progress in parallel. Only explicit
+  dependencies block a task.
+- Isolate failures at the narrowest scope. One symbol, source or module failure
+  must not stop unrelated work.
+- Use test-driven development for behavior changes: add a failing regression
+  test, implement the smallest fix, then refactor.
+- Distinguish offline fixtures, synthetic rehearsals, live source validation
+  and forward investment performance. Never claim one proves another.
+- Record meaningful implementation evidence and blockers in the status history;
+  do not append repetitive no-change entries.
 
-When repository creation is unavailable, preserve a Git bundle plus source
-archive as a persistent checkpoint, and report the precise repository action
-required. Avoid repeated identical notifications during scheduled attempts.
+## Data and safety
 
-# Proje dili
+- Never invent facts, identifiers, source results, dates, hashes or successful
+  test runs. Missing, unavailable, stale, conflicting and true-zero values are
+  distinct states.
+- Preserve source, period, currency, unit, issuer identity and publication /
+  retrieval timestamps. Never use information unavailable at a decision cutoff.
+- Preserve the existing V1 universe, source evidence, decision journals and
+  ledgers unless a separately reviewed migration and rollback plan authorizes a
+  change.
+- Do not store secrets, raw provider responses or prohibited raw market fields
+  in code, logs, artifacts or reports.
+- No paid APIs or subscriptions, new permissions, real-money orders, leverage,
+  margin, options or futures.
+- Do not mark a dependent investment decision ready while its own critical
+  evidence gate is unresolved. This does not block independent modules.
 
-Kullanıcıya görünen radar ekranları, raporlar, hata/eksik veri açıklamaları ve
-yeni durum bildirimleri Türkçe hazırlanır. JSON anahtarları, kaynak metinleri,
-muhasebe etiketleri, semboller, bağlantılar ve kanıt tarihleri özgün biçimde korunur.
+## User-facing language
+
+Reports, dashboards, missing-data explanations and status messages are in
+Turkish. Preserve original source text, symbols, URLs, accounting labels and
+machine-readable field names.
