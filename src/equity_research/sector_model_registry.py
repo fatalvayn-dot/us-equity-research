@@ -5,6 +5,7 @@ truth. Sector-specific profitability bands are inherited from sector_models.
 Candidates are immutable and require a rationale plus evidence references.
 """
 from dataclasses import dataclass
+from collections.abc import Mapping
 from decimal import Decimal, InvalidOperation
 from types import MappingProxyType
 import re
@@ -53,23 +54,54 @@ def _decimal(value):
 
 
 def _freeze_criteria(criteria):
-    if not isinstance(criteria, dict) or set(criteria) != set(COMPONENTS):
+    expected = {
+        "financial_strength": {"liabilities_to_assets", "current_ratio"},
+        "valuation": {"fcf_yield"},
+        "growth": {"revenue_growth"},
+        "profitability": {"operating_margin"},
+        "cash_flow": {"fcf_margin"},
+        "risk": {"volatility_penalty", "dollar_volume_tiers", "net_loss_penalty", "watch_flag_penalty"},
+    }
+    if not isinstance(criteria, Mapping) or set(criteria) != set(COMPONENTS):
         raise ValueError("sector criteria must define all six components")
     frozen = {}
     for component in COMPONENTS:
         section = criteria[component]
-        if not isinstance(section, dict) or not section:
-            raise ValueError("sector component criteria must be non-empty")
-        frozen[component] = MappingProxyType({
-            key: tuple(tuple(item) if isinstance(item, (list, tuple)) else item
-                       for item in value) if isinstance(value, (list, tuple)) else value
-            for key, value in section.items()
-        })
+        if not isinstance(section, Mapping) or set(section) != expected[component]:
+            raise ValueError("sector component criteria schema mismatch")
+        normalized = {}
+        for key, value in section.items():
+            if key in {"net_loss_penalty", "watch_flag_penalty"}:
+                penalty = _decimal(value)
+                if penalty < 0:
+                    raise ValueError("risk penalties must be nonnegative")
+                normalized[key] = penalty
+                continue
+            if not isinstance(value, (list, tuple)) or not value:
+                raise ValueError("criterion bands must be non-empty")
+            pairs = []
+            for pair in value:
+                if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+                    raise ValueError("criterion band must be a threshold/points pair")
+                threshold, points = _decimal(pair[0]), _decimal(pair[1])
+                if points < 0 or points > BASELINE_WEIGHTS[component]:
+                    raise ValueError("criterion points outside baseline component range")
+                pairs.append((threshold, points))
+            if len({threshold for threshold, _ in pairs}) != len(pairs):
+                raise ValueError("duplicate criterion threshold")
+            if key == "dollar_volume_tiers":
+                if any(pairs[i][0] <= pairs[i+1][0] or pairs[i][1] > pairs[i+1][1]
+                       for i in range(len(pairs)-1)):
+                    raise ValueError("liquidity penalty tiers must descend in volume and rise in penalty")
+            elif any(pairs[i][1] < pairs[i+1][1] for i in range(len(pairs)-1)):
+                raise ValueError("criterion points must not increase at weaker bands")
+            normalized[key] = tuple(pairs)
+        frozen[component] = MappingProxyType(normalized)
     return MappingProxyType(frozen)
 
 
 def _validate_weights(weights):
-    if not isinstance(weights, dict) and not isinstance(weights, MappingProxyType):
+    if not isinstance(weights, Mapping):
         raise ValueError("weights must be a mapping")
     if set(weights) != set(COMPONENTS):
         raise ValueError("weights must define all six components")
