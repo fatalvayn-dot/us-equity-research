@@ -1,3 +1,5 @@
+> **Arşiv notu (29.12.2026):** Bu dosya tarihli teslim ve kanıt geçmişidir; eski öncelik, tek-sonraki-iş veya aşama kilitleri güncel geliştirme kuralı değildir. Güncel politika [ATLAS_GOVERNANCE.md](ATLAS_GOVERNANCE.md) ve [RESEARCH_OPERATING_POLICY.md](RESEARCH_OPERATING_POLICY.md) içindedir. Tarihli kanıtlar silinmez veya geriye dönük değiştirilmez.
+
 ## 21 Aralık 2026 • ATLAS 100 ayrı IEX hazırlığı
 
 [#360](https://github.com/fatalvayn-dot/us-equity-research/pull/360) için
