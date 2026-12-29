@@ -122,6 +122,10 @@ class SectorModel:
     rationale: str = ""
     evidence: tuple = ()
 
+    @property
+    def profitability_bands(self):
+        return self.criteria["profitability"]["operating_margin"]
+
 
 def for_sic(sic):
     """Return the exact SIC model; unknown or malformed SIC never gets a generic fallback."""
