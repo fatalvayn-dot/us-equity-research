@@ -59,5 +59,24 @@ class AdaptiveSectorScoringTests(unittest.TestCase):
         self.assertEqual(row["total_score"], Decimal("87.5"))
 
 
+    def test_risk_and_valuation_weights_are_rescaled_once(self):
+        parent = for_sic("7372")
+        weights = dict(parent.weights)
+        weights["valuation"] = Decimal("15")
+        weights["risk"] = Decimal("15")
+        candidate = candidate_from(
+            parent, version="prepackaged-software-risk-v2-candidate",
+            weights=weights, rationale="Test risk-weight adjustment",
+            evidence=("forward-journal:sha256:def",),
+        )
+        row, = self.build(override={candidate.model_id: candidate})["companies"]
+        self.assertEqual(row["components"]["valuation"]["weight"], Decimal("15"))
+        self.assertEqual(row["components"]["risk"]["weight"], Decimal("15"))
+        self.assertLessEqual(row["components"]["risk"]["score"], Decimal("15"))
+        self.assertLessEqual(row["components"]["valuation"]["score"], Decimal("15"))
+        self.assertEqual(sum(x["weight"] for x in row["components"].values()), Decimal("100"))
+
+
+
 if __name__ == "__main__":
     unittest.main()
