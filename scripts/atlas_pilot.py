@@ -183,7 +183,7 @@ def settle(state, bars, session):
                                       "delta_error": diff}, **{k:v for k,v in outcome.items() if k != "end"}))
 
 
-def freeze(state, rows, session, now, inputs):
+def freeze(state, rows, session, now, inputs, *, version=None):
     existing, _ = audit_history(state, PILOT)
     start, _ = check_time(session, now)
     predictions = flatten(rows, session, PILOT)
@@ -195,7 +195,7 @@ def freeze(state, rows, session, now, inputs):
         return
     last = next((d for d in reversed(existing) if d.get("books")), None)
     books = portfolios(rows) if not last or session >= last["exit"] else {}
-    seal(state, dict(id=session, kind="day", at=now.isoformat(), version=VERSION, inputs=inputs, rowDigest=digest(rows),
+    seal(state, dict(id=session, kind="day", at=now.isoformat(), version=VERSION if version is None else version, inputs=inputs, rowDigest=digest(rows),
                      start=start, exit=trading(start, 21)[-1], predictions=predictions, books=books,
                      decisions=[{k:r[k] for k in ("symbol","rank","action","coverage","risk","reason")}
                                 for r in rows]))
