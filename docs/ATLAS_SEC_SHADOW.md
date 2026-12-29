@@ -1,3 +1,5 @@
+> **Güncel yönetişim:** Bu belge SEC gölge gözlem prototipinin dar kapsamını açıklar. Bu modülün canlı kabulü diğer bağımsız Atlas modüllerini durdurmaz. Genel geliştirme, veri bütünlüğü ve kabul kuralları [ATLAS_GOVERNANCE.md](ATLAS_GOVERNANCE.md) içindedir. Sentetik/yerel gözlem, gerçek yayın zamanı veya canlı kaynak erişimi kanıtı değildir.
+
 # SEC gözlem provası
 
 Varsayılan kapalıdır. Yalnız izole ve kalıcı özel kullanıcı dizininde ATLAS_SEC_SHADOW=1 ile etkinleştirilir. Kapatmak için değişkeni kaldırın. İş akışı bu ayarı yapmaz. Dizin geçici ise koşular arası ilk gözlem kanıtlanamaz. ~/.atlas-sec-shadow/observations.sqlite özel kalır ve rapora veya artifact paketine girmez.

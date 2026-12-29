@@ -1,3 +1,5 @@
+> **Güncel yönetişim:** Bu belge yalnız 100 şirketlik IEX ölçek deneyinin teknik kabul ve geri dönüş koşullarını tanımlar. Genel Atlas geliştirme sırası, test yükü ve modüller arası bağımlılık için [ATLAS_GOVERNANCE.md](ATLAS_GOVERNANCE.md) geçerlidir. Bu deneyin canlı kabul koşulları 25 şirketlik pilotu, 667 sembollük V1'i veya bağımsız finansal/katılım geliştirmelerini durdurmaz. Ağsız prova teknik hazırlıktır; gerçek veri/performans kabulü değildir.
+
 # IEX 25 → 100 geçişi kapalı
 
 #362 yalnız temsili bir okuyucu sağlar. Üretim sürümü henüz yoktur.

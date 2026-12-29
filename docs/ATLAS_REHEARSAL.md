@@ -1,3 +1,5 @@
+> **Güncel yönetişim:** Bu belge yalnız varsayılan kapalı SIP/Fiscal çevrimdışı prova sözleşmesidir. Prova koşulları başka modüllerin geliştirme veya teknik kabulünü bloke etmez. Genel çalışma ve kabul politikası [ATLAS_GOVERNANCE.md](ATLAS_GOVERNANCE.md) içindedir. Gerçek veri, yetki veya sağlayıcı erişimi bu belgedeki sentetik testlerle kanıtlanmış sayılmaz.
+
 # ATLAS • Ayrı izin provası
 
 PYTHONPATH=src python -B -m scripts.atlas_rehearsal
