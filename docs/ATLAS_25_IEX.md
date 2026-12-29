@@ -1,3 +1,5 @@
+> **Güncel yönetişim:** Bu belge 25 şirketlik IEX uyum deneyi için teknik sözleşmedir. Pilotun özel kabul kapıları yalnız bu deneyin canlı IEX yayını için geçerlidir; 667 evreni, ana finansal analiz ve diğer bağımsız işler bekletilmez. Genel Atlas politikası [ATLAS_GOVERNANCE.md](ATLAS_GOVERNANCE.md) içindedir.
+
 # ATLAS 25: IEX'e geçiş provası
 - Mevcut canlı `atlas_pilot --live`, zamanlayıcı ve eski defter değişmez.
 - `scripts.atlas_iex25.rehearse` yalnız `synthetic` makbuzunu tanır; yerleşik ağ, CLI, kimlik bilgisi veya kaydetme yolu yoktur. IEX ve SIP birbirinin yerine geçmez.
