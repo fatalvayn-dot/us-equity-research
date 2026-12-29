@@ -1,3 +1,23 @@
+## 21 Aralık 2026 • ATLAS 100 ayrı IEX hazırlığı
+
+[#360](https://github.com/fatalvayn-dot/us-equity-research/pull/360) için
+[operatör adımları](ATLAS_100.md). Önceki 6a0169a sürümüne varsayılan kapalı
+IEX okuyucu, bağımsız seans takvimi ve ayrı paket geri yüklemesi eklendi.
+Erken kapanış negatif testinde girdi zamanının önce reddedildiği görüldü.
+Temsili zamanlar düzeltilince hedeflenen kontrol doğrulandı. Yerelde 72 test geçti.
+İki temsili seansta 36'şar sayfa, 400'er tahmin, aynı gün tekrarı sıfır ek istek.
+Doğal 25 paketi, gerçek IEX ve olay kapsamı, bağımsız özel depolama kanıtı açık.
+Sıradaki işlem doğal paket kontrolü. Ana dal ve mevcut canlı işlerde değişiklik yok.
+
+## 21 Aralık 2026 • ATLAS 100 için ayrı kabul provası
+
+[Geçiş kılavuzu](ATLAS_100.md) ve [kilitli adaylar](../scripts/atlas100.json).
+#356 ana dalı üzerinde mevcut 25 + 75 yeni aday, 100 SEC kimlik eşleşmesi.
+Yerel ATLAS testlerinde ilk bütünleşik denemede eksik datetime içe aktarımı düzeltildi.
+62 test ve ağsız iki seans geçti. Gerçek IEX kapasitesi, şirket olayları, kaynaklı kart
+kapsamı ve doğal 25 kabulü açık. Canlı kapsam, takvim ve tüm eski kayıtlar korunuyor.
+Sıradaki işlem 22 Aralık doğal 25 paketini kontrol etmek.
+
 ## 17 Aralık 2026 • Atlas ABD prototipi
 
 [PR #343](https://github.com/fatalvayn-dot/us-equity-research/pull/343) bağımsız bir pilot kurdu.
