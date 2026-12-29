@@ -1,3 +1,5 @@
+> **Politika notu (29.12.2026):** Bu dosya tarihli ürün kararları ve geçmiş proje bağlamını koruyan arşiv/brief'tir. Güncel geliştirme akışı, kabul kuralları, model yöneticisinin yetkisi ve sektör bazlı puanlama için [ATLAS_GOVERNANCE.md](ATLAS_GOVERNANCE.md) ile [RESEARCH_OPERATING_POLICY.md](RESEARCH_OPERATING_POLICY.md) geçerlidir. Aşağıdaki eski MVP hedefleri, aşama kilitleri ve sabit puan ağırlıkları tarihsel kayıttır; güncel kural değildir.
+
 # Kullanıcı tanımlı ürün akışı — 26 Kasım 2026
 
 Aşağıdaki akış bu brief içindeki daha eski aşama sıralamalarını ve katı puanlama ifadesini günceller; #135–#142 GitHub issue'ları teknik teslim listesidir, aşağıdaki kullanıcı akışıyla aynı numaralandırma değildir.

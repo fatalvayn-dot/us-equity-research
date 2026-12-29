@@ -1,3 +1,5 @@
+> **Güncel politika:** Bu pilot belgesi 25 şirketlik deneyin teknik/deneysel tanımını ve geçmiş kanıtını korur. Geliştirme sırası, test yükü, genel kabul kapıları ve yatırım modelinin değiştirilebilirliği için [ATLAS_GOVERNANCE.md](ATLAS_GOVERNANCE.md) üstündür. Buradaki sabit tahmin vadeleri, deney kayıtlarının değişmezliği ve pilot ölçüm tanımları yalnız bu deneyin sözleşmesidir; genel Atlas geliştirmesini bloke etmez.
+
 # Atlas • ABD pilotu
 
 Atlas, mevcut araştırma evreninden seçilen 25 şirketlik bir deneydir.

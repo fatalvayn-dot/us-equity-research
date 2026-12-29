@@ -63,7 +63,7 @@ Optional installation: `python3 -m pip install -e .` (requires setuptools).
   symbol, missing, unconfigured and invalid-data statuses. SEC companyfacts is implemented; other financial adapters remain pending.
 - SQLite accepted-fact cache with semantic keys, TTL and persistence. Live
   incremental orchestration remains pending.
-- Immutable 20/20/20/15/15/10 scoring specification, with no score fabrication.
+- Initial 20/20/20/15/15/10 scoring hypothesis; criteria, weights and sector models are versioned and may evolve under docs/ATLAS_GOVERNANCE.md. Missing scores are never fabricated.
 - Unit/regression tests, resolver-to-SQLite integration and real-response SEC replay.
 - SEC directory adapter with HTTPS host restrictions, timeouts, bounded retries,
   rate limiting, response checksums and exact symbol/CIK checks. This directory
