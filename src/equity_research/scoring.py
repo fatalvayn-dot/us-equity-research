@@ -267,9 +267,6 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 precision=shares['decimals'];rounding=Decimal(0) if precision=='INF' else Decimal(10)**(-int(precision))
                 stressed_cap=price['value']*(shares['value']+rounding)*(1+SHARE_UPLIFT)
                 stressed_yield=cash/stressed_cap
-                strength=_at_most(leverage,[('.3',10),('.5',7.5),('.7',5),('1',2.5)])+_at_least(liquidity,[('2',10),('1.5',7.5),('1',5),('.75',2.5)])
-                valuation=_at_least(stressed_yield,[('.08',20),('.06',15),('.04',10),('.02',5)])
-                growth_points=_at_least(growth['value'],[('.20',20),('.10',15),('.05',10),('0',5)])
                 criteria = sector_spec.criteria if model_version == SECTOR_ADAPTIVE_MODEL_VERSION else None
                 if criteria is None:
                     thresholds=PROFIT_BANDS[row['model_id']]
