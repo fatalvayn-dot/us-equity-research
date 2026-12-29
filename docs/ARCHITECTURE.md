@@ -1,3 +1,5 @@
+> **Tarihsel mimari notu:** Bu belge erken mimari tasarım ve kabul varsayımlarını korur. İçindeki “not implemented”, “planned”, eski aşama/kapsam ve kabul ifadeleri güncel çalışma zamanı durumu olarak okunmamalıdır. Güncel geliştirme ve model yetkisi [ATLAS_GOVERNANCE.md](ATLAS_GOVERNANCE.md), ürün akışı [RESEARCH_OPERATING_POLICY.md](RESEARCH_OPERATING_POLICY.md) içindedir. Güncel teknik durum için doğrudan kod, testler ve Actions kanıtı esas alınır.
+
 # Architecture and evidence contracts
 
 | Layer | Contract | Current implementation |
