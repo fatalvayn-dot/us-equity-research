@@ -71,5 +71,16 @@ class SectorModelRegistryTests(unittest.TestCase):
         self.assertEqual(sum(result.values()), Decimal("50"))
 
 
+    def test_candidate_rejects_criteria_outside_component_scale(self):
+        parent = for_sic("7372")
+        criteria = {name: dict(section) for name, section in parent.criteria.items()}
+        criteria["profitability"]["operating_margin"] = ((".30", 16),)
+        with self.assertRaises(ValueError):
+            candidate_from(parent, version="software-v2-bad-criteria",
+                           criteria=criteria, rationale="invalid threshold points",
+                           evidence=("journal:sha256:abc",))
+
+
+
 if __name__ == "__main__":
     unittest.main()
