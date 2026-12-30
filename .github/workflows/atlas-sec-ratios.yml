@@ -1,0 +1,46 @@
+name: Atlas SEC sector indicators
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 15 * * 6'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/atlas-sec-ratios.yml'
+      - 'scripts/atlas_sec_ratios.py'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-sec-ratios
+  cancel-in-progress: false
+jobs:
+  annual:
+    if: github.repository == 'fatalvayn-dot/us-equity-research' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact accounting concepts and independent expansion
+        run: python -m unittest discover -s tests -p test_atlas_sec_ratios.py
+      - name: Read annual filings with the existing SEC request budget
+        id: observe
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m scripts.atlas_sec_ratios
+      - name: Publish derived annual percentages and source evidence
+        if: always() && steps.observe.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-sec-sector-percentages
+          path: |
+            ${{ runner.temp }}/atlas-sec/pilot.json
+            ${{ runner.temp }}/atlas-sec/extension.json
+          retention-days: 14
+          if-no-files-found: error
