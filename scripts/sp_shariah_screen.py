@@ -156,6 +156,9 @@ def history(symbols,session,deadline):
     key=os.getenv("ALPACA_API_KEY_ID");secret=os.getenv("ALPACA_API_SECRET_KEY")
     if not key or not secret:return {},{},[]
     headers={"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret,"Accept":"application/json"}
+    end = r.delayed_end(session, r.market_now())
+    if end is None:
+        return {}, {}, []
     start=three_years(session);attempts=0;blocked=False
     def collect(adjustment):
         nonlocal attempts,blocked
@@ -166,7 +169,7 @@ def history(symbols,session,deadline):
             staged={s:{} for s in batch};seen=set()
             query={"symbols":",".join(batch),"timeframe":"1Day","feed":"sip","adjustment":adjustment,
                    "start":datetime.combine(start,time.min,r.NY).isoformat(),
-                   "end":datetime.combine(session,time(23,59,59),r.NY).isoformat(),
+                   "end":end.isoformat(),
                    "limit":10000,"sort":"asc","asof":session.isoformat(),"currency":"USD"}
             try:
                 for _ in range(4):
