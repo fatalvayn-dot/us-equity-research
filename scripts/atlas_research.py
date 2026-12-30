@@ -8,13 +8,17 @@ from equity_research.sector_policy import definite_primary_activity_exclusion, e
 from scripts import estimated_shariah, research_candidate_ledger as journal
 from scripts import rotating_preliminary_v3 as rotation, score_ledger as ledger
 from scripts.atlas_pilot import PILOT
+from scripts.atlas_routing import ACTIVITY, CHECKS, routes
 from scripts.atlas_scale import manifest
 from scripts.atlas_sector import FIELDS, LABELS, PROFILES
 from scripts.daily_research_r import latest
 from scripts.sp_shariah_screen import registry
 from scripts.us_market_data_probe import session_lag
 
+LABELS = {**LABELS, "operating_income":"Faaliyet kârı"}
 MISSING = {
+    "alcohol_activity":"alkollü içecek üretimi", "financial_policy":"finans sektörü filtresi",
+    "sic_conflict":"sektör kodu değişti",
     "sec_unavailable": "SEC erişimi", "sec_invalid": "SEC doğrulaması",
     "annual_period_missing": "yıllık dönem", "financial_strength_missing": "finansal güç",
     "growth_missing": "büyüme", "cash_flow_missing": "nakit akışı",
@@ -26,7 +30,7 @@ MISSING = {
     "financial_review_pending": "mali inceleme", "alternative_concept": "alternatif muhasebe tanımı",
     "annual_unverified": "yıllık alan teyidi", "screen_conflict": "katılım kaydı",
 }
-ISSUES = {"manifest_100":"100 şirket listesi doğrulanamadı",
+ISSUES = {"classifications":"Tarihli SEC sektör kaydı kullanılamadı","manifest_100":"100 şirket listesi doğrulanamadı",
           "registry":"Dışlama listesi doğrulanamadı", "screening":"Katılım belgesi doğrulanamadı",
           "journal":"Sonuç defteri doğrulanamadı"}
 STATES = {"current":"son seans", "prior":"önceki seans", "missing":"kayıt yok",
@@ -34,7 +38,7 @@ STATES = {"current":"son seans", "prior":"önceki seans", "missing":"kayıt yok"
 BAD = (ValueError, TypeError, AttributeError, KeyError, IndexError, ArithmeticError, OSError)
 
 
-def screens(rows, members, day):
+def screens(rows, members, day, codes):
     status = {}
     for item in rows:
         cik = item.get("issuer_id") if isinstance(item, dict) else None
@@ -46,6 +50,8 @@ def screens(rows, members, day):
                     item["reference_session"] != day):
                 raise ValueError("participation identity or date")
             sic = (item["sic"] or {}).get("code")
+            if sic:
+                codes[cik] = sic
             if (item["status"] == "UYGUNSUZ" or definite_primary_activity_exclusion(sic)
                     or excluded_banking_or_insurance(sic)):
                 status[cik] = "uygunsuz"
@@ -59,11 +65,20 @@ def screens(rows, members, day):
     return status
 
 
-def research_row(symbol, cik, sector, row, session, now, part, excluded):
+def research_row(symbol, cik, sector, row, session, now, part, excluded, route, current_sic):
     # Never copy arbitrary source fields, exception messages or proposal outputs.
+    family = route.get("family")
+    mismatch = bool(current_sic and route and current_sic!=route["sic"])
+    if mismatch or part=="teyitsiz":
+        family = None
     result = dict(symbol=symbol, issuer_id=cik, sector=sector, score=None, coverage=None, count=None,
+                  industry=route.get("industry"), sic=route.get("sic"), family=family,
+                  source=route.get("evidence"), policy_hold=route.get("hold"),
                   session=None, lag=None, confidence=None, deep_score=None, decision="BEKLE",
                   participation=part, state="missing", blockers=[], sector_gaps=[], run_id=None)
+    hold = "alcohol_activity" if (cik,symbol) in ACTIVITY else route.get("hold")
+    if hold:
+        return dict(result,state="excluded",decision="KAPSAM DIŞI",blockers=[hold],policy_hold=hold)
     if (excluded is not None and cik in excluded) or part == "uygunsuz":
         return dict(result, state="excluded", participation="uygunsuz", decision="KAPSAM DIŞI")
     if row is None:
@@ -82,13 +97,16 @@ def research_row(symbol, cik, sector, row, session, now, part, excluded):
             raise ValueError("identity or time")
         reasons = set(row["reasons"])
         gaps = []
-        if sector not in PROFILES:
+        if mismatch:
+            reasons.add("sic_conflict")
+        if sector not in PROFILES and not family:
             reasons.add("model_missing")
         elif ("input_map_version" not in row or any(k.startswith("sec_") for k in reasons)
               or reasons & {"runtime_budget", "annual_period_missing"}):
             reasons.add("annual_unverified")
         else:
-            required = {f for metric in PROFILES[sector] for f in FIELDS[metric]}
+            required = {f for metric in PROFILES.get(sector,()) for f in FIELDS[metric]}
+            required.update(CHECKS.get(family,()))
             gaps = sorted(f for f in required if "annual_missing_"+f in reasons)
             if any(x["field"] in required for x in row["input_map_receipts"]):
                 reasons.add("alternative_concept")
@@ -111,7 +129,9 @@ def summarize(rows):
                 scored=sum(r["score"] is not None for r in rows),
                 current=sum(r["state"]=="current" and r["score"] is not None for r in rows),
                 complete=sum(r["count"]==6 for r in rows),
-                sector=sum(r["sector"] is not None for r in rows),
+                sector=sum(r["sector"] is not None or r["family"] is not None for r in rows),
+                classified=sum(r["industry"] is not None for r in rows),
+                models=sum(r["family"] is not None for r in rows),
                 excluded=sum(r["state"]=="excluded" for r in rows),
                 conflicts=sum(r["state"]=="conflict" for r in rows))
 
@@ -139,12 +159,21 @@ def build(data, members, now, screening=(), events=None):
     except BAD:
         excluded = None
         issues.append("registry")
-    part = screens(screening, members, session.isoformat())
+    try:
+        routing = routes(members,now)
+    except BAD:
+        routing = {}
+        issues.append("classifications")
+    codes = {}
+    part = screens(screening, members, session.isoformat(),codes)
     if "teyitsiz" in part.values():
         issues.append("screening")
     rows = {s:research_row(s,c,profiles.get(s),data.get(c),session,now,
-                           part.get(c,"incelenmedi"),excluded) for s,c in sorted(by_symbol.items())}
-    stats = [summarize([rows[s] for s in group]) for group in groups]
+                           part.get(c,"incelenmedi"),excluded,routing.get(s,{}),codes.get(c))
+            for s,c in sorted(by_symbol.items())}
+    stats = [dict(summarize([rows[s] for s in group]),
+                  recorded=sum(by_symbol[s] in data for s in group))
+             for group in groups]
     outcomes = None
     if events is not None:
         try:
@@ -172,11 +201,21 @@ def render(view, full=False):
              f"Referans seans {view['session']}. Rapor zamanı {view['generated']} (UTC).",
              "Ön puanlar doğrulanan son tarama kaydından gelir. Son denemede puan yoksa eski puan taşınmaz.",
              "Gruplar iç içedir. SPY yalnız karşılaştırma için kullanılır.", "",
-             "| Şirket | Kayıt | Ön puan | Son seansta puan | 6 bileşen | Sektör profili | Dışlanan | Tutarsız |",
+             "| Şirket | Kaynak kaydı | Filtre sonrası ön puan | Son seansta puan | 6 bileşen | Sektör profili | Dışlanan | Tutarsız |",
              "|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for item in view["cohorts"]:
         lines.append("| "+" | ".join(str(item[k]) for k in
-            ("size","observed","scored","current","complete","sector","excluded","conflicts"))+" |")
+            ("size","recorded","scored","current","complete","sector","excluded","conflicts"))+" |")
+    all_stats = view["cohorts"][-1]
+    if all_stats["classified"]:
+        lines += ["", f'6 Aralık 2026 tarihli SEC sınıflandırması {all_stats["classified"]} şirketle eşleşti. '
+                  f'{all_stats["models"]} şirkette sektör modeli için doğrudan kod eşleşmesi var. '
+                  'Elle incelenmiş sektör istisnaları otomatik modele aktarılmadı.']
+    for row in rows.values():
+        if row["policy_hold"]:
+            reason = MISSING[row["policy_hold"]]
+            label = f'{row["symbol"]} · {reason}'
+            lines.append(f'- [{label}]({row["source"]})' if row["source"] else "- "+label)
     parts = Counter(r["participation"] for r in rows.values())
     lines += ["", "Katılım taramasında durum dağılımı " + ", ".join(f"{key} ({n})" for key,n in sorted(parts.items())) + ".",
               "Derin puan ve yatırım onayı için ek kanıt gerekiyor. Tahmini uygunluk onay sayılmaz.",
@@ -194,8 +233,8 @@ def render(view, full=False):
             lines += ["", f"Bekleyen ilk ölçümün seans tarihi {out['due']}."]
     title = "Şirket ayrıntıları" if full else "25 şirketlik pilot"
     lines += ["", "### "+title, "",
-              "| Sembol | Profil | Puan seansı | Ön puan | Tamlık (%) | Güven | Katılım | Durum | Eksikler ve kontroller |",
-              "|---|---|---|---:|---:|---|---|---|---|"]
+              "| Sembol | SEC sektörü | Profil | Puan seansı | Ön puan | Tamlık (%) | Güven | Katılım | Durum | Eksikler ve kontroller |",
+              "|---|---|---|---|---:|---:|---|---|---|---|"]
     for s in (rows if full else PILOT):
         r=rows[s]
         notes = [STATES[r["state"]]]
@@ -203,7 +242,7 @@ def render(view, full=False):
         notes.extend(MISSING[k] for k in r["blockers"])
         day = "—" if r["run_id"] is None else (
             f"[{r['session']}](https://github.com/{rotation.REPO}/actions/runs/{r['run_id']})")
-        lines.append("| "+" | ".join((s, r["sector"] or "—", day, number(r["score"]),
+        lines.append("| "+" | ".join((s, r["industry"] or "—", r["sector"] or r["family"] or "—", day, number(r["score"]),
                             number(r["coverage"]), r["confidence"] or "—",r["participation"],
                             r["decision"], ", ".join(notes)))+" |")
     return "\n".join(lines)+"\n"
