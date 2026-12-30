@@ -42,5 +42,6 @@ jobs:
           path: |
             ${{ runner.temp }}/atlas-sec/pilot.json
             ${{ runner.temp }}/atlas-sec/extension.json
+            ${{ runner.temp }}/atlas-sec/matched.json
           retention-days: 14
           if-no-files-found: error
