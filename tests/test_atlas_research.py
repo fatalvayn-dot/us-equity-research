@@ -131,3 +131,51 @@ class ResearchTests(unittest.TestCase):
         with patch.object(a.estimated_shariah,"validate_row"):
             view=self.build(screening=[item,{**item,"status":"BELİRSİZ"}])
         self.assertEqual(view["rows"]["MSFT"]["state"],"excluded")
+
+    def test_verified_routes_distinguish_models_exclusions_and_overrides(self):
+        from scripts.atlas_routing import routes
+        x=routes(self.members,NOW)
+        self.assertEqual(len(x),666)
+        self.assertEqual(sum(bool(k["family"]) for k in x.values()),374)
+        self.assertEqual(x["MSFT"]["family"],"prepackaged_software_v1")
+        self.assertTrue(x["SBET"]["hold"])
+        self.assertIsNone(x["META"]["family"])
+        self.assertEqual(x["META"]["industry"],"İletişim")
+        self.assertEqual(sum(v["override"] for v in x.values()),9)
+
+    def test_cannot_borrow_a_different_issuers_code_or_use_later_review(self):
+        from scripts.atlas_routing import routes
+        wrong=dict(self.members)
+        wrong[self.cik]="AAA"
+        with self.assertRaises(ValueError):
+            routes(wrong,NOW)
+        with self.assertRaises(ValueError):
+            routes(self.members,datetime(2026,12,5,tzinfo=timezone.utc))
+
+    def test_policy_hold_is_not_an_investment_or_a_false_participation_label(self):
+        symbol="SBET"
+        cik=next(c for c,s in self.members.items() if s==symbol)
+        self.data[cik]=example(cik,symbol,score=99)
+        view=self.build()
+        self.assertEqual(view["rows"][symbol]["decision"],"KAPSAM DIŞI")
+        self.assertIsNone(view["rows"][symbol]["score"])
+        self.assertEqual(view["rows"][symbol]["participation"],"incelenmedi")
+        self.assertEqual(view["cohorts"][-1]["sector"],395)
+
+    def test_unavailable_classifications_keep_the_pilot_but_block_model_selection(self):
+        with patch.object(a,"routes",side_effect=ValueError("bad archive")):
+            v=self.build()
+        self.assertEqual(v["cohorts"][-1]["sector"],100)
+        self.assertIn("classifications",v["issues"])
+        self.assertIsNone(v["rows"]["MSFT"]["family"])
+        self.assertEqual(v["rows"]["MSFT"]["score"],0)
+
+    def test_activity_hold_does_not_erase_ledger_or_count_as_a_recommendation(self):
+        cik=next(c for c,s in self.members.items() if s=="STZ")
+        self.data[cik]=example(cik,"STZ",score=99)
+        view=self.build()
+        self.assertEqual(view["rows"]["STZ"]["policy_hold"],"alcohol_activity")
+        self.assertIsNone(view["rows"]["STZ"]["score"])
+        self.assertEqual(view["cohorts"][-1]["recorded"],3)
+        self.assertEqual(view["cohorts"][-1]["scored"],2)
+        self.assertEqual(self.data[cik]["score"],99)

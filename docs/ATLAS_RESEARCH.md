@@ -23,3 +23,9 @@ PYTHONPATH=src:. python -m scripts.atlas_research --ledger _score_ledger --journ
 ```
 
 Günlük raporun içinde katılım kanıtı da işlenir. Bağımsız komutta bu kanıt yoktur. Defterin bütünlüğü doğrulanamazsa o kaynağa bağlı sonuç kullanılmaz. Tek şirketin geçersiz tarih veya kimliği, bağlı olmayan şirketlerin görünümünü engellemez. Raporlama modülü kaldırılırsa eski defterler ve seçilmiş şirketler değişmez.
+
+## Sektör kapsamının genişletilmesi
+
+6 Aralık tarihli 666 şirketlik sınıflandırma, aynı V1 kimliği, şirket ve sembol çifti, SEC kaynağı, belge özeti ve inceleme tarihi ile doğrulanır. Şirketin bildirimine göre özel olarak sınıflandırılmış 9 şirketin sektör bilgisi korunur. Bu şirketlere yalnız SIC koduyla model atanmaz. 17 model ailesinin gerektirdiği alanlar, 100 şirketlik profil kontrolüne eklenir. Hiçbir ön puan, sektörün derin puanına dönüştürülmez.
+
+29 Aralık seansıyla sınırlı yeniden çalıştırma 666 sektör, 374 doğrudan model eşleşmesi, pilot profilleriyle birlikte 395 alan kontrolü gösterdi. SBET eski sektör filtresine, STZ ise [ihraççının faaliyet açıklamasına](https://www.sec.gov/Archives/edgar/data/16918/000001691826000039/stzex991_83120268kearnings.htm) göre ATLAS araştırma görünümünden çıkarıldı. 664 kaynak puanından 662'si kaldı. Tarihsel defterler değişmedi.
