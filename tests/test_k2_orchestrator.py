@@ -15,7 +15,7 @@ class Fake:
     def ledger(self,rotation):return self.stage("ledger",rotation)
     def report(self,ledger):return self.stage("report",ledger)
     def registration(self,report):return self.stage("registration",report)
-    def maturity(self,registration):return self.stage("maturity",registration)
+    def maturity(self,registration=None):return self.stage("maturity",registration)
 
 class ChainTests(unittest.TestCase):
     def test_strict_sequence(self):
@@ -25,10 +25,11 @@ class ChainTests(unittest.TestCase):
         self.assertEqual([x["stage"] for x in receipt["stages"]],list(k.STAGES))
         self.assertEqual(receipt["result"],"verified")
 
-    def test_failed_stage_stops_all_later_work(self):
+    def test_failed_stage_stops_only_dependent_work(self):
         io=Fake("ledger");receipt={"stages":[]}
         with self.assertRaises(ValueError):k.execute(io,receipt)
-        self.assertEqual(io.calls,["rotation","ledger"])
+        self.assertEqual(io.calls,["rotation","ledger","maturity"])
+        self.assertEqual(receipt["independent_maturity"]["result"],"verified")
         self.assertEqual(len(receipt["stages"]),1)
         self.assertEqual(receipt["stage"],"ledger")
 
@@ -36,7 +37,53 @@ class ChainTests(unittest.TestCase):
         io=Fake()
         io.rotation=lambda:{"stage":"rotation","run_id":1,"scope":1,"result":"failed"}
         with self.assertRaises(ValueError):k.execute(io,{"stages":[]})
-        self.assertEqual(io.calls,[])
+        self.assertEqual(io.calls,["maturity"])
+
+    def test_maturity_failure_does_not_suppress_registration_failure_or_retry(self):
+        io=Fake("registration")
+        io.maturity=lambda *_: (_ for _ in ()).throw(RuntimeError("do not echo"))
+        receipt={"stages":[]}
+        with self.assertRaisesRegex(ValueError,"fixture failure"):
+            k.execute(io,receipt)
+        self.assertEqual(receipt["stage"], "registration")
+        self.assertEqual(receipt["independent_maturity"], {"result":"failed"})
+        io=Fake("maturity")
+        with self.assertRaises(ValueError):
+            k.execute(io,{"stages":[]})
+        self.assertEqual(io.calls.count("maturity"),1)
+
+    def test_completed_failed_job_can_still_check_existing_observations(self):
+        io=Fake()
+        def failed(report):
+            raise k.ProofError("child_failed")
+        io.registration=failed
+        receipt={"stages":[]}
+        with self.assertRaises(k.ProofError):
+            k.execute(io,receipt)
+        self.assertEqual(io.calls,["rotation","ledger","report","maturity"])
+        self.assertEqual(receipt["stage"],"registration")
+
+    def test_no_dispatch_on_ambiguous_child_or_identity_failure(self):
+        for exc in (k.ProofError("active_child"), k.ProofError("parent_commit"),
+                    k.ProofError("dispatch_response"), TimeoutError()):
+            io=Fake()
+            io.rotation=lambda: (_ for _ in ()).throw(exc)
+            with self.assertRaises(type(exc)):
+                k.execute(io,{"stages":[]})
+            self.assertEqual(io.calls,[])
+
+    def test_independent_maturity_uses_oldest_verified_due_record(self):
+        from unittest.mock import patch, Mock
+        io=k.Backend("2026-12-29",7,1,"a"*40,{})
+        io.events=Mock(return_value=[])
+        io.pending_maturities=Mock(side_effect=[
+            [{"report_run_id":15,"due_session":"2026-12-29"},
+             {"report_run_id":13,"due_session":"2026-12-28"}], []])
+        io.dispatch=Mock(return_value={"id":24})
+        with patch.object(k,"check_session"):
+            result=io.maturity(None)
+        io.dispatch.assert_called_once_with("maturity",13)
+        self.assertEqual(result["result"],"verified")
 
     def test_duplicate_session_and_registration_selection(self):
         batches=[{"meta":{"run_id":10},"rows":[{"session":"2026-12-14"}]},
