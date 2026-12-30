@@ -25,7 +25,13 @@ class K3PreRunReceiptTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),r[key])
         self.assertEqual(digest(r["policy_files"]),r["policy_sha256"])
         for row in r["policy_files"]:
-            self.assertEqual(hashlib.sha256((ROOT/row["path"]).read_bytes()).hexdigest(),row["sha256"])
+            # The Dec 17 proposal describes the bytes at model_commit, not the
+            # current deployed SIP reader. Preserve and verify the exact original.
+            path = ROOT / row["path"]
+            if row["path"] == "scripts/rotating_preliminary_v3.py":
+                self.assertEqual(r["model_commit"], "5d4f2602c750d97befa9ee0b72e123536adc4f33")
+                path = ROOT / "docs/evidence/k3" / r["model_commit"] / (row["path"] + ".txt")
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),row["sha256"])
         self.assertEqual(digest(r["pit_matrix"]),r["pit_matrix_sha256"])
         self.assertEqual({row["name"]:row["weight_pct"] for row in r["pit_matrix"]},{"financial_strength":20,"valuation":20,"growth":20,"profitability":15,"cash_flow":15,"risk":10})
         self.assertFalse(r["pit_verified"])

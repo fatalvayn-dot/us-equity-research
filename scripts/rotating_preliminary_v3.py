@@ -257,11 +257,30 @@ def financial_inputs(response,cik,symbol,now):
              "fields":[{"query":{"field":k},"state":"collected","fact":v} for k,v in facts.items()]}
     return company,peer,[] if len(facts)==len(FIELDS) else ["annual_fact_missing"]
 
+def market_now():
+    return datetime.now(timezone.utc)
+
+
+def delayed_end(session, now):
+    """Freeze the historical SIP boundary once for all pages and splits.
+    The same buffer as forward_alpaca.collect_bars protects the delayed feed.
+    """
+    cutoff = utc(now) - timedelta(minutes=16)
+    close = close_for(session)
+    if close is None or cutoff < close:
+        return None
+    day_end = datetime.combine(session, time(23, 59, 59), NY).astimezone(timezone.utc)
+    return min(day_end, cutoff)
+
+
 def market_pages(symbols,session,adjustment,credentials,deadline):
     key,secret=credentials
     if not key or not secret:
         return {},{s:"market_missing_credentials" for s in symbols}
     headers={"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret,"Accept":"application/json"}
+    end = delayed_end(session, market_now())
+    if end is None:
+        return {}, dict.fromkeys(symbols, "market_unavailable")
     start=session-timedelta(days=365)
     output,errors={},{}
     for i in range(0,len(symbols),25):
@@ -269,7 +288,7 @@ def market_pages(symbols,session,adjustment,credentials,deadline):
         staged={s:{} for s in batch}; volume={s:{} for s in batch}; seen=set()
         query={"symbols":",".join(batch),"timeframe":"1Day","feed":"sip","adjustment":adjustment,
                "start":datetime.combine(start,time.min,NY).isoformat(),
-               "end":datetime.combine(session,time(23,59,59),NY).isoformat(),
+               "end":end.isoformat(),
                "limit":10000,"sort":"asc","asof":session.isoformat(),"currency":"USD"}
         try:
             for _ in range(4):
@@ -325,6 +344,9 @@ def rotation_market_pages(symbols,session,adjustment,credentials,deadline,reques
     if not key or not secret:
         return {},dict.fromkeys(symbols,"market_missing_credentials"),[]
     headers={"APCA-API-KEY-ID":key,"APCA-API-SECRET-KEY":secret,"Accept":"application/json"}
+    end = delayed_end(session, market_now())
+    if end is None:
+        return {}, dict.fromkeys(symbols, "market_unavailable"), []
     start=session-timedelta(days=365)
     output,errors,receipts={},{},[]
     attempts=0;blocked=False
@@ -340,7 +362,7 @@ def rotation_market_pages(symbols,session,adjustment,credentials,deadline,reques
         staged={s:{} for s in batch};volume={s:{} for s in batch};seen=set()
         query={"symbols":",".join(batch),"timeframe":"1Day","feed":"sip","adjustment":adjustment,
                "start":datetime.combine(start,time.min,NY).isoformat(),
-               "end":datetime.combine(session,time(23,59,59),NY).isoformat(),
+               "end":end.isoformat(),
                "limit":10000,"sort":"asc","asof":session.isoformat(),"currency":"USD"}
         for page_index in range(1,5):
             if attempts>=60 or monotonic()+21>=deadline:
