@@ -1,0 +1,65 @@
+name: Atlas verified research observer
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["K2 ordered research orchestrator"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/atlas-research-observer.yml'
+      - 'scripts/atlas_research.py'
+      - 'scripts/atlas_routing.py'
+permissions:
+  contents: read
+concurrency:
+  group: atlas-verified-research
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: >-
+      github.repository == 'fatalvayn-dot/us-equity-research' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_branch == 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline checks
+        env:
+          PYTHONPATH: src:.
+        run: python -m unittest discover -s tests -p 'test_atlas_research.py'
+      - name: Read score history
+        uses: actions/checkout@v4
+        with:
+          ref: us-score-ledger
+          path: _score_ledger
+          persist-credentials: false
+      - name: Read outcome history
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: us-research-candidate-ledger
+          path: _candidate_ledger
+          persist-credentials: false
+      - name: Verify histories and render dated coverage
+        env:
+          PYTHONPATH: src:.
+        run: |
+          python -m scripts.atlas_research --ledger _score_ledger --journal _candidate_ledger --full --output "$RUNNER_TEMP/atlas.md"
+          sed '/^### Şirket ayrıntıları/,$d' "$RUNNER_TEMP/atlas.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-derived-research
+          path: ${{ runner.temp }}/atlas.md
+          if-no-files-found: error
+          retention-days: 7
