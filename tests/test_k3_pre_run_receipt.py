@@ -45,7 +45,7 @@ class K3PreRunReceiptTests(unittest.TestCase):
         self.assertEqual(c["horizon_sessions"],21)
         self.assertEqual(c["embargo_sessions"],21)
         self.assertEqual(c["cutoff_utc"],"14:00:00")
-    def test_scope_not_real_measurement_and_no_publication(self):
+    def test_scope_measurement_does_not_authorize_backtest_or_prove_pit(self):
         r=self.r;s=r["source_scope"]
         self.assertEqual(s["feed"],"sip")
         self.assertEqual(s["account_plan"],"unknown")
@@ -54,7 +54,17 @@ class K3PreRunReceiptTests(unittest.TestCase):
         self.assertEqual(s["issuer_count"],666)
         self.assertIsNone(s["actual_coverage_pct"])
         self.assertTrue(all(x["coverage_pct"] is None for x in r["pit_matrix"]))
-        self.assertFalse(r["coverage_probe"]["workflow_created"])
+        e=r["coverage_probe"]["evidence"]
+        self.assertTrue(r["coverage_probe"]["workflow_created"])
+        self.assertEqual(r["coverage_probe"]["status"],"completed_one_time_counts_only")
+        self.assertEqual(e["sec_annual"]+e["sec_quarterly"],e["sec_original_filings"])
+        self.assertEqual(e["sec_acceptance_count"],e["sec_original_filings"])
+        self.assertEqual(e["sip_completed"],s["scope_symbols"])
+        self.assertEqual(e["sec_completed"],s["issuer_count"])
+        self.assertEqual(e["spy_bar_count"],r["calendar"]["session_count"])
+        self.assertIsNone(r["calendar"]["eligible_formation_months"])
+        self.assertEqual(sum(x["count"] for x in r["calendar"]["spans"]),r["calendar"]["proposed_formation_months"])
+        self.assertCountEqual([x["status"] for x in r["pit_matrix"]],["partial"]*5+["not_reproduced"])
         self.assertFalse(r["publication"]["raw_persistence"])
         self.assertFalse(r["publication"]["provider_response_persistence"])
         self.assertEqual(r["gates"]["current_status"],"BELIRSIZ_PILOT")

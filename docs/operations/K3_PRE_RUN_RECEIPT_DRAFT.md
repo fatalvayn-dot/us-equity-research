@@ -1,6 +1,6 @@
 # K3 koşu öncesi makbuz taslağı — 17 Aralık 2026
 
-**ONAY BEKLİYOR — gerçek koşu kapalı.** Bu belge fiyat, SEC belge içeriği veya hesap erişimi ölçümü içermez; yalnız mevcut kod/evren kimlikleri, kamuya açık dokümantasyon ve ağsız takvim hesabı. Makbuz onayı kapsam yoklaması onayı değildir; kapsam yoklaması onayı da gerçek backtest onayı değildir.
+**ONAY BEKLİYOR — gerçek koşu kapalı.** Bu belge fiyat, SEC belge içeriği veya ham sağlayıcı yanıtı içermez; onaylı tek yoklamanın türetilmiş sayıları aşağıdadır. Makbuz onayı kapsam yoklaması onayı değildir; kapsam yoklaması onayı da gerçek backtest onayı değildir.
 
 ## Kapsam ve feed
 
@@ -22,13 +22,15 @@ H=21, embargo=21, seed=20261217, null sha256-rank-v1, formasyon başına 1000 ad
 
 Protokol §6 kapıları: nihai test ortalama IC ve %95 alt sınır pozitif; bağımlılık duyarlılığı tersine dönerse başarı yok (önceden daha sıkı öneri HAC alt sınırı da pozitif). V1 ilk beş maliyet sonrası getirisi null medyanından yüksek; birincil ve ekonomik sonuç çelişirse karışık, başka metrikle başarı yok. En az 12 geçerli nihai IC ayı, 36+ toplam ay tercih; 12 ay toplam yalnız pilot. PIT, kapsam, süre veya bağımlılık kanıtı yetersizse BELİRSİZ/PİLOT. Yeterli kanıtta birincil kapı sağlanmazsa başarısız; karışık durum ayrı. Hayatta kalma çözülmediyse yalnız mevcut evrene ilişkin sınırlı sonuç. Nihai test tek bakış; eşikler sonuç sonrası değişmez.
 
-## İsteğe bağlı kapsam yoklaması (henüz yetki yok)
+## Tamamlanan tek seferlik kapsam yoklaması
 
-Kullanıcı açık onay verirse ayrı tek PR: tek manuel workflow_dispatch, contents: read; mevcut Alpaca secret. SIP 1Day 2019 başlangıcından sabit bitişe tüm sayfalar, sadece benzersiz seans sayısı ve ilk/son gün, başarısız/kısmi ayrımı. SEC 10-K/10-Q benzersiz accession sayısı ve geçerli kabul saati bulunan oranı; eski submissions sayfaları dahil, düzeltmeler ayrı, SPY N/A. Çıktı yalnız sembol, sayılar, tarih, yüzde ve sabit hata kodları. Tamamlanmayan sayım sıfır değil null. Ham veri yalnız bellekte, hiçbir log/artifact/summary/cache/repoya yazılmaz; sağlayıcı yanıtı ve secret asla basılmaz. Yayım şeması ve sıfır yasaklı alan denetimi önce. Kapsam çıktısı geldikten sonra takvim ve PIT matrisi yeni hash ile güncellenir, onaya sunulur. Gerçek backtest yetkisi kapalı kalır.
+[Manuel kapsam yoklaması #50028077442](https://github.com/fatalvayn-dot/us-equity-research/actions/runs/50028077442) yalnız SIP ve SEC sayımlarını üretti. SIP sorgusu 667/667 sembolde tamamlandı ve her birinde çubuk vardı: toplam 1.199.019. Başlangıç sınırına 480, bitiş sınırına 666 sembol ulaştı; her iki sınırda gözlemi ve 2.001 çubuğu olan 479 sembol var. SPY 2.001/2.001. Toplamlar ve uç tarihler tek tek seansların sürekliliğini veya aylık karar/giriş/vade uygunluğunu kanıtlamaz. Bu yüzden önerilen 77 tarih değişmedi; geçerli ay sayısı bilinmiyor.
+
+SEC sayımı SPY hariç 666/666 şirkette tamamlandı. 18.998 özgün bildirimin tümünde kabul zamanı var: 4.685 yıllık, 14.313 çeyreklik; 487 düzeltme ayrı. Kabul zamanı bulunan bildirim oranı %100; bu, V1 bileşenlerinin o anda mevcut veya geçmiş evren üyeliğinin doğrulanmış olduğu anlamına gelmez. PIT dereceleri değişmedi. Bir kez verilen yoklama yetkisi kullanıldı; tekrar veya gerçek backtest yetkisi yok.
 
 ## Hash bağlı makbuz
 
-SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları sıralı, boşluksuz JSON. Model SHA-256 kaynak dosyasıdır; score manifest SHA-256 sabit V1 arşiv kimliğidir. Politika SHA-256 sıralı dosya/yazılı içerik SHA-256 çiftlerinin kanonik JSON hash'idir; tüm dosyalar model_commit noktasından okundu. PIT matrisi hash'i durum ve gerekçeleri bağlar. Bu bir öneri makbuzudur; gerçek hesap planı ve kaynakların kapsama ölçümü yapılmadı. 
+SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları sıralı, boşluksuz JSON. Model SHA-256 kaynak dosyasıdır; score manifest SHA-256 sabit V1 arşiv kimliğidir. Politika SHA-256 sıralı dosya/yazılı içerik SHA-256 çiftlerinin kanonik JSON hash'idir; tüm dosyalar model_commit noktasından okundu. PIT matrisi hash'i durum ve gerekçeleri bağlar. Bu bir öneri makbuzudur; sayım tamamlandı, hesap planı ve V1 zamanında erişilebilirlik teyitsiz. 
 
 ```json
 {
@@ -47,7 +49,7 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
     "sec_xbrl_start_year": 2009,
     "probe_start": "2019-01-01",
     "probe_end": "2026-12-16",
-    "actual_access": "unmeasured",
+    "actual_access": "counts_measured_sip_and_sec_submissions",
     "actual_coverage_pct": null,
     "scope_symbols": 667,
     "issuer_count": 666,
@@ -175,7 +177,9 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
     "entry_policy": "next_session_close",
     "due_policy": "entry_plus_21_sessions_close",
     "formation_close_data": "prior_completed_session_only",
-    "actual_calendar_coverage": "unmeasured"
+    "actual_calendar_coverage": "daily_sequence_and_valid_formation_months_unverified",
+    "eligible_formation_months": null,
+    "proposed_formation_months": 77
   },
   "model_commit": "5d4f2602c750d97befa9ee0b72e123536adc4f33",
   "model_version": "fresh100-common-core-preliminary-v3",
@@ -242,7 +246,7 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
       "weight_pct": 20,
       "status": "partial",
       "source": "SEC annual original filing",
-      "reason": "Balance sheet same-period concepts; accession and original acceptance evidence not audited.",
+      "reason": "Balance sheet same-period concepts; accession and original acceptance evidence not audited. Coverage receipt measures counts, not historical V1 input availability at each decision.",
       "coverage_pct": null
     },
     {
@@ -250,7 +254,7 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
       "weight_pct": 20,
       "status": "partial",
       "source": "SEC shares/class and Alpaca SIP",
-      "reason": "Historical class identity, disclosed share timing, split basis and exact historical quote not proven; source substitution equivalence unproven.",
+      "reason": "Historical class identity, disclosed share timing, split basis and exact historical quote not proven; source substitution equivalence unproven. Coverage receipt measures counts, not historical V1 input availability at each decision.",
       "coverage_pct": null
     },
     {
@@ -258,7 +262,7 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
       "weight_pct": 20,
       "status": "partial",
       "source": "SEC comparable annual revenue",
-      "reason": "Original comparable periods and concept identity, amendments and filing cutoff not audited.",
+      "reason": "Original comparable periods and concept identity, amendments and filing cutoff not audited. Coverage receipt measures counts, not historical V1 input availability at each decision.",
       "coverage_pct": null
     },
     {
@@ -266,7 +270,7 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
       "weight_pct": 15,
       "status": "partial",
       "source": "SEC same-period operating/net/gross margin",
-      "reason": "Exact fallback branch and filing availability per issuer not audited.",
+      "reason": "Exact fallback branch and filing availability per issuer not audited. Coverage receipt measures counts, not historical V1 input availability at each decision.",
       "coverage_pct": null
     },
     {
@@ -274,7 +278,7 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
       "weight_pct": 15,
       "status": "partial",
       "source": "SEC annual operating cash flow/capex/revenue",
-      "reason": "Original consolidated concepts and same-period availability not audited.",
+      "reason": "Original consolidated concepts and same-period availability not audited. Coverage receipt measures counts, not historical V1 input availability at each decision.",
       "coverage_pct": null
     },
     {
@@ -286,7 +290,7 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
       "coverage_pct": null
     }
   ],
-  "pit_matrix_sha256": "1b97dca69c475c19eb87e01037a1c477ecdc77320548e5e956201da50e3fca6d",
+  "pit_matrix_sha256": "4f87f679dd3960fdee4e0da1263c0e0acc7750d479ba1505df489893c18237ac",
   "pit_verified": false,
   "historical_universe_verified": false,
   "survivorship_label": "current_universe_only",
@@ -331,8 +335,8 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
     "real_backtest": false
   },
   "coverage_probe": {
-    "status": "not_authorized",
-    "workflow_created": false,
+    "status": "completed_one_time_counts_only",
+    "workflow_created": true,
     "permissions": "contents: read",
     "trigger": "workflow_dispatch",
     "scope": "667 symbols including SPY; 666 issuer filing counts; SPY SEC N/A",
@@ -341,8 +345,29 @@ SHA-256: aşağıdaki JSON'un receipt_sha256 alanı hariç, UTF-8, anahtarları 
     "output": "symbol identifiers, counts, dates, coverage percentages, fixed error codes only",
     "missing": "null not zero on unavailable or incomplete pagination; separate completed/partial/error counts",
     "secrets": "existing Alpaca secret only; no credential or body logs",
-    "no_automatic_fallback": true
+    "no_automatic_fallback": true,
+    "evidence": {
+      "run_id": 50028077442,
+      "artifact_id": 17103321585,
+      "source_receipt_sha256": "fd7e8552bfa7bad878c9474d69276e078fb830f06c58a32982ad749cadebd78b",
+      "artifact_json_sha256": "7d043e0178308f053b5350239883dce3b3a93a07200a30ca098895bde150159a",
+      "sip_completed": 667,
+      "sip_nonempty": 667,
+      "sip_bar_count": 1199019,
+      "sip_first_session": "2019-01-02",
+      "sip_last_session": "2026-12-16",
+      "sip_symbols_at_first_session": 480,
+      "sip_symbols_at_last_session": 666,
+      "sip_symbols_at_both_bounds_with_2001_bars": 479,
+      "spy_bar_count": 2001,
+      "sec_completed": 666,
+      "sec_original_filings": 18998,
+      "sec_acceptance_count": 18998,
+      "sec_annual": 4685,
+      "sec_quarterly": 14313,
+      "sec_amendments": 487
+    }
   },
-  "receipt_sha256": "fd7e8552bfa7bad878c9474d69276e078fb830f06c58a32982ad749cadebd78b"
+  "receipt_sha256": "8a694f53ac9dae022d63218cbfed3275361d81f20b805b081fc948c7bdd440c5"
 }
 ```
