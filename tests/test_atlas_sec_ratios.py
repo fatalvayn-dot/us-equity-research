@@ -79,3 +79,47 @@ class SecRatios(unittest.TestCase):
         self.assertEqual(len(m.METRICS),7)
         self.assertFalse(row["decision_eligible"])
         self.assertEqual(row["retrieved_at"],NOW.isoformat())
+
+    def test_alternate_revenue_stays_in_separate_series(self):
+        row=m.analyze(self.entry,response(revenue_total=200,operating_income=20),NOW)
+        self.assertEqual(row["status"],"missing")
+        self.assertIsNone(row["percent"]["operating"])
+        self.assertEqual(row["alternate_percent"],{"operating":10})
+        self.assertEqual(row["alternates"],{"revenue":"us-gaap:Revenues"})
+        self.assertIsNone(row["percent"]["fcf"])
+
+    def test_alternate_spend_cannot_replace_exact_cash_flow(self):
+        item=response(revenue=200,operating_income=10,operating_cash_flow=20,
+                      productive_asset_cash_payments=5)
+        row=m.analyze(self.entry,item,NOW)
+        self.assertEqual(row["percent"],{"operating":5,"fcf":None})
+        self.assertEqual(row["alternate_percent"],{"fcf":7.5})
+        self.assertEqual(row["status"],"partial")
+
+    def test_ambiguous_contract_revenue_never_unlocks_proxy(self):
+        item=response(revenue=200,revenue_total=200,operating_income=20)
+        obj=json.loads(item.body)
+        rows=obj["facts"]["us-gaap"][m.SPECS["revenue"].tag]["units"]["USD"]
+        rows.append({**rows[0],"val":300})
+        row=m.analyze(self.entry,Response(item.url,json.dumps(obj).encode(),NOW),NOW)
+        self.assertFalse(row["alternate_percent"])
+        self.assertIsNone(row["percent"]["operating"])
+
+    def test_no_dimension_or_quarterly_substitution(self):
+        for extra in ({"form":"10-Q"},{"segment":"Europe"}):
+            obj=json.loads(self.data.body)
+            obj["facts"]["us-gaap"][m.SPECS["operating_income"].tag]["units"]["USD"][0].update(extra)
+            row=m.analyze(self.entry,Response(self.data.url,json.dumps(obj).encode(),NOW),NOW)
+            self.assertIsNone(row["percent"]["operating"])
+            self.assertEqual(row["percent"]["fcf"],-2.5)
+
+    def test_later_stage_uses_only_supported_non_overlapping_models(self):
+        members=m.frozen_members(NOW)
+        core,extension=m.stages(members)
+        rest=m.expansion(members,core+extension,NOW)
+        self.assertEqual(len(rest),295)
+        self.assertEqual(len({r[1] for r in core+extension+rest}),395)
+        self.assertFalse({"SBET","STZ","SPY"} & {r[0] for r in rest})
+        self.assertEqual(len({r[2] for r in rest}),17)
+        with patch.object(m,"routes",side_effect=ValueError("archive")):
+            self.assertEqual(m.expansion(members,core+extension,NOW),[])

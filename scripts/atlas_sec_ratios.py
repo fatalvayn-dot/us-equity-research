@@ -6,12 +6,14 @@ import os
 from pathlib import Path
 from time import monotonic
 
-from equity_research.companyfacts import companyfacts_url
+from equity_research.companyfacts import companyfacts_url, SecCompanyFacts
+from scripts import annual_input_map as annual
+from scripts.atlas_routing import routes
 from equity_research.fields import SPECS
 from equity_research.providers import ProviderFailure
 from scripts.atlas_pilot import PILOT
 from scripts.atlas_scale import manifest
-from scripts.rotating_preliminary_v3 import SecBudget, financial_inputs, frozen_members
+from scripts.rotating_preliminary_v3 import SecBudget, frozen_members
 from scripts.score_ledger import canonical, digest
 from scripts.sp_shariah_screen import registry
 
@@ -21,6 +23,26 @@ METRICS = {
     "Sanayi": ("operating","ocf","capex"), "Enerji": ("ocf","capex","fcf"),
     "İletişim": ("net","fcf","capex"),
 }
+FAMILIES = {
+    "prepackaged_software_v1": ("operating","fcf"),
+    "digital_services_v1": ("operating","capex"),
+    "semiconductors_v1": ("operating","capex"),
+    "healthcare_devices_v1": ("net","ocf"),
+    "pharmaceuticals_biotech_v1": ("net","ocf"),
+    "hardware_networks_v1": ("operating","ocf"),
+    "electronic_computers_v1": ("operating","capex"),
+    "industrial_instruments_v1": ("operating","ocf","capex"),
+    "industrial_manufacturing_v1": ("ocf","fcf","capex"),
+    "transport_v1": ("operating","fcf"),
+    "consumer_products_v1": ("net","ocf"),
+    "retail_and_distribution_v1": ("net","fcf"),
+    "restaurants_v1": ("operating","capex"),
+    "oil_gas_refining_v1": ("ocf","capex","fcf"),
+    "materials_mining_v1": ("net","fcf","capex"),
+    "regulated_utilities_v1": ("operating","ocf","capex"),
+    "telecommunications_v1": ("net","fcf","capex"),
+}
+PLANS = {**METRICS, **FAMILIES}
 NUMERATOR = {"operating":("operating_income",), "net":("net_income",),
              "fcf":("operating_cash_flow","capital_expenditure"),
              "ocf":("operating_cash_flow",), "capex":("capital_expenditure",)}
@@ -44,6 +66,38 @@ def stages(members):
     return core, extension
 
 
+def expansion(members, earlier, now):
+    if len(earlier)!=100:
+        return []
+    used = {x[1] for x in earlier}
+    try:
+        by_symbol = routes(members,now)
+        return [(s,c,by_symbol[s]["family"]) for c,s in sorted(members.items())
+                if c not in used and not by_symbol[s]["hold"]
+                and by_symbol[s]["family"] in FAMILIES]
+    except BAD:
+        return []
+
+
+def annual_evidence(facts,payload,now):
+    # A 10-Q may contain a 12-month value. Verify the selected accession
+    # and amount against a non-segmented annual filing before computing.
+    verified={}
+    for key,f in facts.items():
+        if key not in annual.MAP or not f["period_start"]:
+            continue
+        try:
+            tag=f["accounting_definition"].removeprefix("us-gaap:")
+            if tag not in annual.MAP[key]:
+                continue
+            chosen=annual.exact_annual(payload,tag,f["period_start"],f["period_end"],now)
+            if chosen and chosen[2:]==(f["filed_on"],f["filing_accession"],f["value"]):
+                verified[key]=f
+        except BAD:
+            continue
+    return verified
+
+
 def ratio(facts, name, cik, now):
     fields = ("revenue", *NUMERATOR[name])
     if not all(k in facts for k in fields):
@@ -51,7 +105,7 @@ def ratio(facts, name, cik, now):
     items = [facts[k] for k in fields]
     for k,f in zip(fields,items):
         if (f["currency"] != "USD" or f["issuer_id"] != cik
-            or f["accounting_definition"] != SPECS[k].accounting_definition
+            or f["accounting_definition"] not in {"us-gaap:"+tag for tag in annual.MAP[k]}
             or not f["value"].is_finite() or not f["period_start"]
             or not 350 <= (f["period_end"]-f["period_start"]).days <= 380
             or not f["period_end"] <= f["filed_on"] < now.date()
@@ -71,26 +125,41 @@ def ratio(facts, name, cik, now):
 def blank(entry,status):
     s,c,k=entry
     return dict(symbol=s,issuer_id=c,profile=k,status=status,decision_eligible=False,
-                percent={name:None for name in METRICS[k]},source=companyfacts_url(c))
+                percent={name:None for name in PLANS[k]},alternate_percent={},alternates={},
+                source=companyfacts_url(c))
 
 
 def analyze(entry,response,now):
     symbol,cik,profile=entry
     if not timedelta(0) <= now-response.retrieved_at <= timedelta(minutes=10):
         raise ValueError("retrieval cutoff")
-    company,_,_=financial_inputs(response,cik,symbol,response.retrieved_at)
+    company,_,_,_=annual.mapped_inputs(response,cik,symbol,response.retrieved_at)
     result=blank(entry,"missing")
     result.update(retrieved_at=response.retrieved_at.isoformat(),source_sha256=response.sha256)
     if not company:
         return result
     facts={item["query"]["field"]:item["fact"] for item in company["fields"]}
-    values={key:ratio(facts,key,cik,response.retrieved_at) for key in METRICS[profile]}
-    result["percent"]=values
-    if not any(x is not None for x in values.values()):
+    _,payload=SecCompanyFacts._parse(response,cik)
+    facts=annual_evidence(facts,payload,response.retrieved_at)
+    for key in PLANS[profile]:
+        value=ratio(facts,key,cik,response.retrieved_at)
+        if value is None:
+            continue
+        alternative={field:facts[field]["accounting_definition"]
+                     for field in ("revenue",*NUMERATOR[key])
+                     if facts[field]["accounting_definition"]!=SPECS[field].accounting_definition}
+        if alternative:
+            result["alternates"].update(alternative)
+            result["alternate_percent"][key]=value
+        else:
+            result["percent"][key]=value
+    present=sum(x is not None for x in result["percent"].values())
+    if not present and not result["alternate_percent"]:
         return result
+    if present:
+        result["status"]="complete" if present==len(PLANS[profile]) else "partial"
     base=facts["revenue"]
-    result.update(status="complete" if all(x is not None for x in values.values()) else "partial",
-                  period_start=str(base["period_start"]), period_end=str(base["period_end"]),
+    result.update(period_start=str(base["period_start"]),period_end=str(base["period_end"]),
                   accession=base["filing_accession"],filed=str(base["filed_on"]))
     return result
 
@@ -120,13 +189,15 @@ def main():
         or os.getenv("GITHUB_EVENT_NAME") not in {"push","schedule","workflow_dispatch"}):
         return 1
     start=clock()
-    core,extra=stages(frozen_members(start))
+    members=frozen_members(start)
+    core,extra=stages(members)
+    matched=expansion(members,core+extra,start)
     excluded=registry()
     reader=SecBudget(os.getenv("SEC_USER_AGENT"),monotonic()+900)
     out=Path(os.environ["RUNNER_TEMP"])/"atlas-sec"
     out.mkdir(mode=0o700,exist_ok=False)
     usable=0
-    for label,entries in (("pilot",core),("extension",extra)):
+    for label,entries in (("pilot",core),("extension",extra),("matched",matched)):
         if not entries:
             print("Ek liste doğrulanamadı.")
             continue
@@ -134,8 +205,9 @@ def main():
         rows.extend(blank(x,"excluded") for x in entries if x[1] in excluded)
         counts=Counter(r["status"] for r in rows)
         usable+=counts["complete"]+counts["partial"]
-        record=dict(schema="atlas-sec-ratios-v1",scope=label,started_at=start.isoformat(),
+        record=dict(schema="atlas-sec-ratios-v2",scope=label,started_at=start.isoformat(),
                     observed_at=clock().isoformat(),count=len(rows),counts=dict(counts),
+                    alternate_count=sum(bool(r["alternate_percent"]) for r in rows),
                     requested_total=reader.count,unit="percent",currency="USD",
                     annual_fields={k:SPECS[k].accounting_definition for k in
                                    sorted({"revenue"}|{k for v in NUMERATOR.values() for k in v})},
@@ -147,7 +219,7 @@ def main():
         if target.read_text(encoding="utf-8")!=canonical(record)+"\n":
             raise ValueError("readback")
         print(canonical(dict(scope=label,count=len(rows),counts=dict(counts),requests=reader.count)))
-    return 0 if usable and extra and not reader.stop else 1
+    return 0 if usable and extra and matched and not reader.stop else 1
 
 
 if __name__=="__main__":
