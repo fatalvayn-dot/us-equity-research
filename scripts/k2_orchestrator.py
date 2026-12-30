@@ -84,8 +84,19 @@ def execute(backend,receipt):
     for stage in STAGES:
         receipt["stage"]=stage
         method=getattr(backend,stage)
-        result=method() if previous is None else method(previous)
-        previous=check_stage(stage,result)
+        try:
+            result=method() if previous is None else method(previous)
+            previous=check_stage(stage,result)
+        except ValueError as exc:
+            # Prior cohorts have their own verified ledger. Only try them after
+            # a local validation error or a definitively completed, failed job.
+            # Never redispatch on timeouts, identity mismatch or ambiguous POST.
+            if stage != "maturity" and (not isinstance(exc, ProofError) or exc.code == "child_failed"):
+                try:
+                    receipt["independent_maturity"] = check_stage("maturity", backend.maturity(None))
+                except Exception:
+                    receipt["independent_maturity"] = {"result": "failed"}
+            raise
         receipt["stages"].append(previous)
     receipt["result"]="verified"
 
@@ -390,9 +401,12 @@ class Backend:
     def maturity(self,registration):
         check_session(self.session)
         before=self.events()
-        if not self.pending_maturities(before,now()):
+        due=self.pending_maturities(before,now())
+        if not due:
             return stage_record("maturity",None,0,"verified_no_pending")
-        run=self.dispatch("maturity",self.report_id)
+        source = self.report_id if registration is not None else min(
+            due, key=lambda r:(r["due_session"], r["report_run_id"]))["report_run_id"]
+        run=self.dispatch("maturity",run_id(source))
         after=self.events()
         if after[:len(before)]!=before:raise ValueError("candidate ledger history changed")
         pending=self.pending_maturities(after,now())
