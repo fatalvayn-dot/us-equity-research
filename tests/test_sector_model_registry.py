@@ -81,6 +81,41 @@ class SectorModelRegistryTests(unittest.TestCase):
                            evidence=("journal:sha256:abc",))
 
 
+class RegistryIntegrityTests(unittest.TestCase):
+    def setUp(self):
+        self.base = for_sic("7372")
+
+    def test_invalid_threshold_direction_and_combined_budget_are_rejected(self):
+        for group, key, bands in (
+            ("financial_strength", "liabilities_to_assets", ((".6", 10), (".2", 7))),
+            ("growth", "revenue_growth", ((".05", 20), (".1", 7))),
+            ("financial_strength", "current_ratio", (("3", 11),)),
+            ("risk", "dollar_volume_tiers", (("1000", 0), ("1", 2))),
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                criteria = {k:dict(v) for k,v in self.base.criteria.items()}
+                criteria[group][key] = bands
+                candidate_from(self.base, version="new", criteria=criteria,
+                               rationale="Regresyon", evidence=("test",))
+
+    def test_version_and_evidence_cannot_be_bypassed_by_copy_or_spaces(self):
+        from dataclasses import replace
+        base = self.base
+        with self.assertRaises(ValueError):
+            candidate_from(base, version=" " + base.version, rationale="Test", evidence=("x",))
+        for change in (dict(evidence=()), dict(family="wrong"), dict(version="other"),
+                       dict(weights={**base.weights, "risk": 0}),
+                       dict(weights={**base.weights, "growth": 15, "risk": 15})):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                replace(base, **change)
+
+    def test_copied_candidate_cannot_share_mutable_weights(self):
+        from dataclasses import replace
+        weights = dict(self.base.weights)
+        copy = replace(self.base, weights=weights)
+        weights["growth"] = -1
+        self.assertEqual(copy.weights["growth"], self.base.weights["growth"])
+
 
 if __name__ == "__main__":
     unittest.main()

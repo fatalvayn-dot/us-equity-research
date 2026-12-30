@@ -95,6 +95,8 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
         raise ValueError('unsupported model version')
     model_registry=LEGACY_MODELS if model_version==MODEL_VERSION else MODELS
     if sector_model_overrides is not None:
+        if model_version != SECTOR_ADAPTIVE_MODEL_VERSION:
+            raise ValueError('sector overrides require adaptive model')
         if not isinstance(sector_model_overrides, dict) or any(
             not isinstance(value, SectorModel) or key != value.model_id
             for key, value in sector_model_overrides.items()
@@ -152,6 +154,10 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 if model_version in (TWO_COMPONENT_MODEL_VERSION, PRELIMINARY_MODEL_VERSION):
                     if symbol in exclusion_snapshot.tickers and exclusion_snapshot.retrieved_at <= as_of:
                         reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
+                elif (model_version == SECTOR_ADAPTIVE_MODEL_VERSION and
+                      symbol in exclusion_snapshot.tickers and
+                      definite_primary_activity_exclusion(exclusion_snapshot.sic_label)):
+                    reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
                 elif excluded_banking_or_insurance(exclusion_snapshot.sic_label):
                     reason = 'banking_or_insurance_permanently_excluded'
             if reason:
@@ -204,7 +210,11 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 sector_spec = (sector_model_overrides or {}).get(row['model_id']) or sector_model_for_sic(snapshot.sic_label)
                 if sector_spec is None or sector_spec.model_id != row['model_id']:
                     row['blockers']=['specialized_or_unmodeled_sector'];continue
-                row['sector_model_version']=sector_spec.version
+                row.update(sector_model_version=sector_spec.version,
+                           sector_parent_version=sector_spec.parent_version,
+                           used_weights=dict(sector_spec.weights))
+                for name, weight in sector_spec.weights.items():
+                    row['components'][name]['weight'] = weight
             validation_stage='original_share_filing_legal_flags'
             legal=_legal_contraindications(sources[value['disclosed_shares']['original_filing']['url']],cik)
             row['legal_disclosure_review']=legal
@@ -313,6 +323,11 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     risk=dict(formula='max(0, 10 - 2*watch-count - net-loss penalty - observed-volatility penalty - dollar-volume penalty)',
                         watch_flags=company['financial_assessment']['watch_flags'],net_loss_penalty=income_loss_penalty,
                         volatility_penalty=vol_penalty,liquidity_penalty=liquidity_penalty))
+                if criteria is not None:
+                    bases['risk'].update(
+                        formula='max(0, 10 - watch penalty - loss - volatility - liquidity) * weight / 10',
+                        watch_flag_penalty=criteria['risk']['watch_flag_penalty'],
+                        watch_penalty=watch_penalty)
                 for name,basis in bases.items():row['components'][name]['basis']=basis
                 row['total_score']=sum(points.values())
             if alternates:
@@ -330,7 +345,7 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     'valuation uses explicit dated-share stress assumption','qualitative risk clearance and investment approval remain absent'])
             if model_version in PRELIMINARY_MODEL_VERSIONS:
                 row.update(score_type='full',data_coverage_pct=Decimal(100),confidence='high',missing_fields=[],
-                    used_weights=dict(sector_spec.weights if model_version == SECTOR_ADAPTIVE_MODEL_VERSION else SCORE_WEIGHTS),
+                    used_weights=dict(SCORE_WEIGHTS),
                     risk_flags=['participation_screen_pending','alcohol_activity_screen_pending'])
                 if model_version == PRELIMINARY_MODEL_VERSION:
                     row.update(ranking_eligible=True, decision_eligible=True)
@@ -414,7 +429,9 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             critical_review=sum(c['status']=='critical_review_required' for c in companies),
             unscored=len(companies)-len(ranking))
     return dict(**market_policy,schema_version=1,model_version=model_version,as_of=as_of,score_weights=dict(SCORE_WEIGHTS),
-        **({'sector_model_registry_version':REGISTRY_VERSION} if model_version == SECTOR_ADAPTIVE_MODEL_VERSION else {}),
+        **({'sector_model_registry_version': REGISTRY_VERSION, 'score_weights_scope': 'baseline',
+            'score_weights_by_model': {r['model_id']: r['used_weights'] for r in companies if 'used_weights' in r}}
+           if model_version == SECTOR_ADAPTIVE_MODEL_VERSION else {}),
         companies=companies,ranking=ranking,input_provenance=provenance,summary=summary,
         mvp_accepted=False,hundred_active_common_shares_accepted=False,new_network_requests=0,
         limitations=[('limited_SIC_model_coverage' if model_version==MODEL_VERSION else 'provisional_SIC_sector_hypotheses'),

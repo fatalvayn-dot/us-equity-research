@@ -77,6 +77,27 @@ class AdaptiveSectorScoringTests(unittest.TestCase):
         self.assertEqual(sum(x["weight"] for x in row["components"].values()), Decimal("100"))
 
 
+class SectorAuditTests(unittest.TestCase):
+    def test_adaptive_report_carries_effective_parameters(self):
+        parent = for_sic("7372")
+        criteria = {k: dict(v) for k,v in parent.criteria.items()}
+        criteria["risk"]["watch_flag_penalty"] = 3
+        candidate = candidate_from(parent, version="research-v2",
+            weights={**parent.weights, "growth":25, "profitability":10}, criteria=criteria,
+            rationale="Kontrol", evidence=["audit"])
+        report = AdaptiveSectorScoringTests().build(override={parent.model_id: candidate})
+        row, = report["companies"]
+        self.assertEqual(row["used_weights"], candidate.weights)
+        self.assertEqual(row["sector_parent_version"], parent.version)
+        self.assertEqual(row["components"]["risk"]["basis"]["watch_flag_penalty"], 3)
+        self.assertEqual(report["score_weights_by_model"][parent.model_id], candidate.weights)
+        self.assertFalse(row["investment_approved"])
+
+    def test_adaptive_excludes_specific_alcohol_sic_before_valuation(self):
+        row, = AdaptiveSectorScoringTests().build(sic="2085")["companies"]
+        self.assertEqual(row["status"], "excluded_sector")
+        self.assertIsNone(row["total_score"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -89,13 +89,22 @@ def _freeze_criteria(criteria):
                 pairs.append((threshold, points))
             if len({threshold for threshold, _ in pairs}) != len(pairs):
                 raise ValueError("duplicate criterion threshold")
+            ascending = key == "liabilities_to_assets"
+            if any((a[0] < b[0]) != ascending for a, b in zip(pairs, pairs[1:])):
+                raise ValueError("criterion thresholds out of order")
             if key == "dollar_volume_tiers":
+                if pairs[-1][0] != 0:
+                    raise ValueError("liquidity penalty must cover zero volume")
                 if any(pairs[i][0] <= pairs[i+1][0] or pairs[i][1] > pairs[i+1][1]
                        for i in range(len(pairs)-1)):
                     raise ValueError("liquidity penalty tiers must descend in volume and rise in penalty")
             elif any(pairs[i][1] < pairs[i+1][1] for i in range(len(pairs)-1)):
                 raise ValueError("criterion points must not increase at weaker bands")
             normalized[key] = tuple(pairs)
+        if component == "financial_strength" and sum(
+            bands[0][1] for bands in normalized.values()
+        ) > BASELINE_WEIGHTS[component]:
+            raise ValueError("combined financial strength exceeds budget")
         frozen[component] = MappingProxyType(normalized)
     return MappingProxyType(frozen)
 
@@ -122,9 +131,41 @@ class SectorModel:
     rationale: str = ""
     evidence: tuple = ()
 
+    def __post_init__(self):
+        if self.model_id not in PROFIT_BANDS or self.family != self.model_id:
+            raise ValueError("unknown sector family")
+        if not isinstance(self.version, str) or not self.version.strip():
+            raise ValueError("model version required")
+        if not isinstance(self.rationale, str) or not self.rationale.strip():
+            raise ValueError("model change rationale required")
+        if not isinstance(self.evidence, (list, tuple)) or not self.evidence or any(
+            not isinstance(item, str) or not item.strip() for item in self.evidence
+        ):
+            raise ValueError("model change evidence references required")
+        weights = _validate_weights(self.weights)
+        criteria = _freeze_criteria(self.criteria)
+        version = self.version.strip()
+        if version == REGISTRY_VERSION:
+            if (self.parent_version is not None or weights != BASELINE_WEIGHTS or
+                    criteria != _baseline_criteria(self.model_id)):
+                raise ValueError("registry baseline cannot be overridden in place")
+        elif (not isinstance(self.parent_version, str) or not self.parent_version.strip()
+              or self.parent_version.strip() == version):
+            raise ValueError("distinct parent version required")
+        object.__setattr__(self, "weights", weights)
+        object.__setattr__(self, "criteria", criteria)
+        object.__setattr__(self, "version", version)
+        object.__setattr__(self, "evidence", tuple(item.strip() for item in self.evidence))
+
     @property
     def profitability_bands(self):
         return self.criteria["profitability"]["operating_margin"]
+
+
+def _baseline_criteria(model_id):
+    criteria = {name: dict(section) for name, section in _BASE_CRITERIA.items()}
+    criteria["profitability"] = {"operating_margin": PROFIT_BANDS[model_id]}
+    return _freeze_criteria(criteria)
 
 
 def for_sic(sic):
@@ -134,14 +175,12 @@ def for_sic(sic):
     model_id = MODELS.get(sic)
     if model_id is None:
         return None
-    criteria = {name: dict(section) for name, section in _BASE_CRITERIA.items()}
-    criteria["profitability"] = {"operating_margin": PROFIT_BANDS[model_id]}
     return SectorModel(
         model_id=model_id,
         family=model_id,
         version=REGISTRY_VERSION,
         weights=BASELINE_WEIGHTS,
-        criteria=_freeze_criteria(criteria),
+        criteria=_baseline_criteria(model_id),
         rationale="100 puanlık başlangıç hipotezi; SIC ailesine özgü faaliyet kâr marjı eşikleri.",
         evidence=("src/equity_research/policy.py", "src/equity_research/sector_models.py"),
     )
@@ -151,27 +190,15 @@ def candidate_from(parent, *, version, weights=None, criteria=None, rationale, e
     """Build a new immutable challenger; never mutates or silently replaces its parent."""
     if not isinstance(parent, SectorModel):
         raise ValueError("valid parent sector model required")
-    if not isinstance(version, str) or not version.strip() or version == parent.version:
-        raise ValueError("new distinct model version required")
-    if not isinstance(rationale, str) or not rationale.strip():
-        raise ValueError("model change rationale required")
-    if not isinstance(evidence, (list, tuple)) or not evidence or any(
-        not isinstance(item, str) or not item.strip() for item in evidence
-    ):
-        raise ValueError("model change evidence references required")
-    next_weights = _validate_weights(dict(parent.weights) if weights is None else weights)
-    next_criteria = _freeze_criteria(
-        {name: dict(parent.criteria[name]) for name in COMPONENTS} if criteria is None else criteria
-    )
     return SectorModel(
         model_id=parent.model_id,
         family=parent.family,
-        version=version.strip(),
-        weights=next_weights,
-        criteria=next_criteria,
+        version=version,
+        weights=parent.weights if weights is None else weights,
+        criteria=parent.criteria if criteria is None else criteria,
         parent_version=parent.version,
-        rationale=rationale.strip(),
-        evidence=tuple(evidence),
+        rationale=rationale,
+        evidence=evidence,
     )
 
 
