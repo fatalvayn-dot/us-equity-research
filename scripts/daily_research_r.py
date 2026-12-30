@@ -290,6 +290,16 @@ def render(report,nvda=None):
             lines.append(f"| {r['symbol']} | — | — | — | — | [{e['filed']} {e['accession']}]({e['url']}) |")
     return "\n".join(lines)+"\n"
 
+def atlas_section(data,members,now,screening):
+    # A supplementary view cannot change the selection, prevent the daily report,
+    # or expose an exception originating from optional data.
+    try:
+        from scripts import atlas_research
+        return atlas_research.render(atlas_research.build(data,members,now,screening))
+    except Exception:
+        return "\n## ATLAS araştırma durumu\n\nEk rapor üretilemedi. Ön puanlar ayrı gösterildi.\n"
+
+
 def main():
     if os.getenv("GITHUB_REPOSITORY")!=REPO or os.getenv("GITHUB_REF")!="refs/heads/main":
         print("Faz R: workflow sınırı");return 1
@@ -321,6 +331,7 @@ def main():
         estimated_shariah.publish(screening,screen_session,screen_months,screen_calls,report,
                                  Path(os.environ["RUNNER_TEMP"])/"p7-participation.json")
         md+=estimated_shariah.render([x for x in screening if "top20" in x["cohorts"]],report)
+        md+=atlas_section(data,members,now,screening)
         from scripts.research_candidate_ledger import write_snapshot
         write_snapshot(report,data,ranks,scope,[{"issuer_id":x["issuer_id"],"status":"UYGUNSUZ" if x["status"]=="UYGUNSUZ" else "BELİRSİZ"} for x in screening],md,now,members)
         path=Path(os.environ["RUNNER_TEMP"])/"daily-research-r.md"
