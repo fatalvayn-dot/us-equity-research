@@ -13,6 +13,8 @@ from .filingcheck import filing_derived_liabilities
 from .market_history import parse_history,history_url
 from .models import Fact,FactRequest,aware
 from .policy import SCORE_WEIGHTS
+from .sector_model_registry import (REGISTRY_VERSION, BASELINE_WEIGHTS,
+    SectorModel, for_sic as sector_model_for_sic, rescale_component_points)
 from .prices import PRICE_TTL
 from .score_inputs import score_input_provenance
 from .reporting import build_report
@@ -33,7 +35,8 @@ ACTIVE_MODEL_VERSION='operating-sector-research-batch-v2'
 # v3 = v2 arithmetic plus declared alternates, used only when the exact required
 # concept is absent. Every use is labeled; alternates are NOT equivalent concepts.
 V3_MODEL_VERSION='operating-sector-research-batch-v3'
-BATCH_MODELS=(ACTIVE_MODEL_VERSION,V3_MODEL_VERSION,*PRELIMINARY_MODEL_VERSIONS)
+SECTOR_ADAPTIVE_MODEL_VERSION='operating-sector-research-sector-v1'
+BATCH_MODELS=(ACTIVE_MODEL_VERSION,V3_MODEL_VERSION,SECTOR_ADAPTIVE_MODEL_VERSION,*PRELIMINARY_MODEL_VERSIONS)
 ALTERNATE_DEFINITIONS=dict(revenue='revenue_total',capital_expenditure='productive_asset_cash_payments')
 V3_ALTERNATE_POLICY='v3_declared_alternate_not_equivalent_to_required_definition'
 # Batch artifacts are verified and transferred before scoring. This research
@@ -80,7 +83,7 @@ def confirm_score_field(fact, companyfacts, payload, *, annual, original, as_of)
                               'retrieved_at':original.retrieved_at, 'raw_sha256':original.sha256})
 
 
-def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_of,model_version=MODEL_VERSION):
+def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_of,model_version=MODEL_VERSION,sector_model_overrides=None):
     """Rebuild evidence and all components; incoming scores/approvals are ignored.
 
     Model coverage is restricted to explicitly reviewed SIC-exact operating routes.
@@ -88,9 +91,17 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
     verified inputs; critical review cannot be offset by any component points.
     """
     if not aware(as_of):raise ValueError('aware scoring cutoff required')
-    if model_version not in (MODEL_VERSION, OPERATING_MODEL_V1, ACTIVE_MODEL_VERSION, V3_MODEL_VERSION, *PRELIMINARY_MODEL_VERSIONS):
+    if model_version not in (MODEL_VERSION, OPERATING_MODEL_V1, ACTIVE_MODEL_VERSION, V3_MODEL_VERSION, SECTOR_ADAPTIVE_MODEL_VERSION, *PRELIMINARY_MODEL_VERSIONS):
         raise ValueError('unsupported model version')
     model_registry=LEGACY_MODELS if model_version==MODEL_VERSION else MODELS
+    if sector_model_overrides is not None:
+        if model_version != SECTOR_ADAPTIVE_MODEL_VERSION:
+            raise ValueError('sector overrides require adaptive model')
+        if not isinstance(sector_model_overrides, dict) or any(
+            not isinstance(value, SectorModel) or key != value.model_id
+            for key, value in sector_model_overrides.items()
+        ):
+            raise ValueError('invalid sector model overrides')
     sources = {}
     sources_by_proof = {}
     for response in responses:
@@ -143,6 +154,10 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 if model_version in (TWO_COMPONENT_MODEL_VERSION, PRELIMINARY_MODEL_VERSION):
                     if symbol in exclusion_snapshot.tickers and exclusion_snapshot.retrieved_at <= as_of:
                         reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
+                elif (model_version == SECTOR_ADAPTIVE_MODEL_VERSION and
+                      symbol in exclusion_snapshot.tickers and
+                      definite_primary_activity_exclusion(exclusion_snapshot.sic_label)):
+                    reason = definite_primary_activity_exclusion(exclusion_snapshot.sic_label)
                 elif excluded_banking_or_insurance(exclusion_snapshot.sic_label):
                     reason = 'banking_or_insurance_permanently_excluded'
             if reason:
@@ -190,6 +205,16 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             if snapshot.entity_type_label!='operating' or snapshot.sic_label not in model_registry:
                 row['blockers']=['specialized_or_unmodeled_sector'];continue
             row['model_id']=model_registry[snapshot.sic_label]
+            sector_spec = None
+            if model_version == SECTOR_ADAPTIVE_MODEL_VERSION:
+                sector_spec = (sector_model_overrides or {}).get(row['model_id']) or sector_model_for_sic(snapshot.sic_label)
+                if sector_spec is None or sector_spec.model_id != row['model_id']:
+                    row['blockers']=['specialized_or_unmodeled_sector'];continue
+                row.update(sector_model_version=sector_spec.version,
+                           sector_parent_version=sector_spec.parent_version,
+                           used_weights=dict(sector_spec.weights))
+                for name, weight in sector_spec.weights.items():
+                    row['components'][name]['weight'] = weight
             validation_stage='original_share_filing_legal_flags'
             legal=_legal_contraindications(sources[value['disclosed_shares']['original_filing']['url']],cik)
             row['legal_disclosure_review']=legal
@@ -252,21 +277,42 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                 precision=shares['decimals'];rounding=Decimal(0) if precision=='INF' else Decimal(10)**(-int(precision))
                 stressed_cap=price['value']*(shares['value']+rounding)*(1+SHARE_UPLIFT)
                 stressed_yield=cash/stressed_cap
-                strength=_at_most(leverage,[('.3',10),('.5',7.5),('.7',5),('1',2.5)])+_at_least(liquidity,[('2',10),('1.5',7.5),('1',5),('.75',2.5)])
-                valuation=_at_least(stressed_yield,[('.08',20),('.06',15),('.04',10),('.02',5)])
-                growth_points=_at_least(growth['value'],[('.20',20),('.10',15),('.05',10),('0',5)])
-                thresholds=PROFIT_BANDS[row['model_id']]
-                profit=_at_least(margin,thresholds)
-                cash_points=_at_least(cash_margin,[('.20',15),('.10',10),('.05',5),('0',2)])
-                vol=market['annualized_sample_volatility'];dollar_volume=market['median_63_session_close_times_volume']
-                vol_penalty=_at_least(vol,[('.60',3),('.40',2),('.25',1)])
-                liquidity_penalty=Decimal(0) if dollar_volume>=50000000 else Decimal(1) if dollar_volume>=10000000 else Decimal(2)
-                income_loss_penalty=Decimal(2) if ni<0 else Decimal(0)
-                risk=max(Decimal(0),Decimal(10)-2*len(company['financial_assessment']['watch_flags'])-income_loss_penalty-vol_penalty-liquidity_penalty)
-                points=dict(financial_strength=strength,valuation=valuation,growth=growth_points,profitability=profit,cash_flow=cash_points,risk=risk)
-                if any(not score.is_finite() or not 0<=score<=SCORE_WEIGHTS[name] for name,score in points.items()):
+                criteria = sector_spec.criteria if model_version == SECTOR_ADAPTIVE_MODEL_VERSION else None
+                if criteria is None:
+                    thresholds=PROFIT_BANDS[row['model_id']]
+                    strength=_at_most(leverage,[('.3',10),('.5',7.5),('.7',5),('1',2.5)])+_at_least(liquidity,[('2',10),('1.5',7.5),('1',5),('.75',2.5)])
+                    valuation=_at_least(stressed_yield,[('.08',20),('.06',15),('.04',10),('.02',5)])
+                    growth_points=_at_least(growth['value'],[('.20',20),('.10',15),('.05',10),('0',5)])
+                    profit=_at_least(margin,thresholds)
+                    cash_points=_at_least(cash_margin,[('.20',15),('.10',10),('.05',5),('0',2)])
+                    vol_penalty=_at_least(market['annualized_sample_volatility'],[('.60',3),('.40',2),('.25',1)])
+                    dollar_volume=market['median_63_session_close_times_volume']
+                    liquidity_penalty=Decimal(0) if dollar_volume>=50000000 else Decimal(1) if dollar_volume>=10000000 else Decimal(2)
+                    income_loss_penalty=Decimal(2) if ni<0 else Decimal(0)
+                    risk=max(Decimal(0),Decimal(10)-2*len(company['financial_assessment']['watch_flags'])-income_loss_penalty-vol_penalty-liquidity_penalty)
+                    points=dict(financial_strength=strength,valuation=valuation,growth=growth_points,profitability=profit,cash_flow=cash_points,risk=risk)
+                    component_weights=SCORE_WEIGHTS
+                else:
+                    thresholds=criteria['profitability']['operating_margin']
+                    strength=_at_most(leverage,criteria['financial_strength']['liabilities_to_assets'])+_at_least(liquidity,criteria['financial_strength']['current_ratio'])
+                    valuation=_at_least(stressed_yield,criteria['valuation']['fcf_yield'])
+                    growth_points=_at_least(growth['value'],criteria['growth']['revenue_growth'])
+                    profit=_at_least(margin,thresholds)
+                    cash_points=_at_least(cash_margin,criteria['cash_flow']['fcf_margin'])
+                    vol_penalty=_at_least(market['annualized_sample_volatility'],criteria['risk']['volatility_penalty'])
+                    dollar_volume=market['median_63_session_close_times_volume']
+                    tiers=criteria['risk']['dollar_volume_tiers']
+                    liquidity_penalty=next((Decimal(str(penalty)) for minimum,penalty in tiers
+                                            if dollar_volume>=Decimal(str(minimum))),Decimal(2))
+                    income_loss_penalty=Decimal(str(criteria['risk']['net_loss_penalty'])) if ni<0 else Decimal(0)
+                    watch_penalty=Decimal(str(criteria['risk']['watch_flag_penalty']))*len(company['financial_assessment']['watch_flags'])
+                    risk=max(Decimal(0),BASELINE_WEIGHTS['risk']-watch_penalty-income_loss_penalty-vol_penalty-liquidity_penalty)
+                    points=dict(financial_strength=strength,valuation=valuation,growth=growth_points,profitability=profit,cash_flow=cash_points,risk=risk)
+                    component_weights=sector_spec.weights
+                    points=rescale_component_points(points,BASELINE_WEIGHTS,component_weights)
+                if any(not score.is_finite() or not 0<=score<=component_weights[name] for name,score in points.items()):
                     raise ValueError('component outside its published weight')
-                row['components']={name:dict(weight=SCORE_WEIGHTS[name],score=score) for name,score in points.items()}
+                row['components']={name:dict(weight=component_weights[name],score=score) for name,score in points.items()}
                 bases=dict(
                     financial_strength=dict(formula='liabilities/assets band + current-assets/current-liabilities band',
                         liabilities_to_assets=leverage,current_ratio=liquidity),
@@ -277,6 +323,11 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
                     risk=dict(formula='max(0, 10 - 2*watch-count - net-loss penalty - observed-volatility penalty - dollar-volume penalty)',
                         watch_flags=company['financial_assessment']['watch_flags'],net_loss_penalty=income_loss_penalty,
                         volatility_penalty=vol_penalty,liquidity_penalty=liquidity_penalty))
+                if criteria is not None:
+                    bases['risk'].update(
+                        formula='max(0, 10 - watch penalty - loss - volatility - liquidity) * weight / 10',
+                        watch_flag_penalty=criteria['risk']['watch_flag_penalty'],
+                        watch_penalty=watch_penalty)
                 for name,basis in bases.items():row['components'][name]['basis']=basis
                 row['total_score']=sum(points.values())
             if alternates:
@@ -378,6 +429,9 @@ def build_score_report(batch,current_comparison,prior_comparison,responses,*,as_
             critical_review=sum(c['status']=='critical_review_required' for c in companies),
             unscored=len(companies)-len(ranking))
     return dict(**market_policy,schema_version=1,model_version=model_version,as_of=as_of,score_weights=dict(SCORE_WEIGHTS),
+        **({'sector_model_registry_version': REGISTRY_VERSION, 'score_weights_scope': 'baseline',
+            'score_weights_by_model': {r['model_id']: r['used_weights'] for r in companies if 'used_weights' in r}}
+           if model_version == SECTOR_ADAPTIVE_MODEL_VERSION else {}),
         companies=companies,ranking=ranking,input_provenance=provenance,summary=summary,
         mvp_accepted=False,hundred_active_common_shares_accepted=False,new_network_requests=0,
         limitations=[('limited_SIC_model_coverage' if model_version==MODEL_VERSION else 'provisional_SIC_sector_hypotheses'),
