@@ -34,6 +34,15 @@ class ResearchTests(unittest.TestCase):
     def build(self, **kwargs):
         return a.build(self.data, self.members, NOW, **kwargs)
 
+    def test_observer_does_not_infer_zero_screening_from_score_ledger(self):
+        view = self.build()
+        report = a.render(view, full=True, screening_attached=False)
+        self.assertIn("Katılım sonuçları bu rapora aktarılmadı", report)
+        self.assertNotIn("incelenmedi", report)
+        self.assertIn("| veri aktarılmadı |", report)
+        self.assertIn("incelenmedi", a.render(view, full=True))
+        self.assertEqual(view["rows"]["MSFT"]["participation"], "incelenmedi")
+
     def test_cohorts_overlap_without_double_counting_and_zero_is_observed(self):
         view=self.build()
         self.assertEqual([x["size"] for x in view["cohorts"]], [25,100,666])
