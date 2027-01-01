@@ -18,7 +18,7 @@ from scripts.atlas_acceptance import accept, check_time, flatten, history as aud
 from scripts.atlas_model import (HORIZONS, UP, DOWN, FLAT, challenger, direction, estimate,
                                  evaluate, indicators, portfolios, research, seal, trading, verify)
 from scripts.daily_research_r import ITEMS, latest
-from scripts.forward_alpaca import collect_bars
+from scripts.atlas_sip_guard import BLOCKED, collect_bars
 from scripts.llm_team import ask
 from scripts.rotating_preliminary_v3 import frozen_members
 from scripts.score_ledger import loads, read_batches
@@ -291,6 +291,8 @@ if __name__ == "__main__":
     cli.add_argument("--currency", default="USD")
     cli.add_argument("--symbol", type=str.upper)
     args = cli.parse_args()
+    if args.live:
+        raise SystemExit(BLOCKED)
     if args.symbol and args.out == Path("build/atlas"):
         args.out = Path("build/query")
     result = run(args.root, args.out, args.live, args.symbol, args.prior,
