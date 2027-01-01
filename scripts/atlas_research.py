@@ -195,7 +195,7 @@ def number(x):
     return f"{x:.2f}".replace(".",",")
 
 
-def render(view, full=False):
+def render(view, full=False, *, screening_attached=True):
     rows = view["rows"]
     lines = ["", "## ATLAS araştırma durumu", "",
              f"Referans seans {view['session']}. Rapor zamanı {view['generated']} (UTC).",
@@ -217,7 +217,10 @@ def render(view, full=False):
             label = f'{row["symbol"]} · {reason}'
             lines.append(f'- [{label}]({row["source"]})' if row["source"] else "- "+label)
     parts = Counter(r["participation"] for r in rows.values())
-    lines += ["", "Katılım taramasında durum dağılımı " + ", ".join(f"{key} ({n})" for key,n in sorted(parts.items())) + ".",
+    summary = "Katılım sonuçları bu rapora aktarılmadı. Aynı seansın günlük araştırma raporuna bakın."
+    if screening_attached:
+        summary = "Katılım taramasında durum dağılımı " + ", ".join(f"{key} ({n})" for key,n in sorted(parts.items())) + "."
+    lines += ["", summary,
               "Derin puan ve yatırım onayı için ek kanıt gerekiyor. Tahmini uygunluk onay sayılmaz.",
               "Sektör profili, ilgili yıllık mali alanları kontrol etmek için kullanılır. Ön puan modeli değişmedi."]
     for issue in view["issues"]:
@@ -243,7 +246,8 @@ def render(view, full=False):
         day = "—" if r["run_id"] is None else (
             f"[{r['session']}](https://github.com/{rotation.REPO}/actions/runs/{r['run_id']})")
         lines.append("| "+" | ".join((s, r["industry"] or "—", r["sector"] or r["family"] or "—", day, number(r["score"]),
-                            number(r["coverage"]), r["confidence"] or "—",r["participation"],
+                            number(r["coverage"]), r["confidence"] or "—",
+                            r["participation"] if screening_attached or r["participation"] != "incelenmedi" else "veri aktarılmadı",
                             r["decision"], ", ".join(notes)))+" |")
     return "\n".join(lines)+"\n"
 
@@ -271,7 +275,7 @@ def main():
     if journal_unavailable:
         view["issues"].append("journal")
     with args.output.open("x",encoding="utf-8") as out:
-        out.write(render(view,args.full))
+        out.write(render(view,args.full,screening_attached=False))
     print(ledger.canonical(dict(session=view["session"],cohorts=view["cohorts"],issues=view["issues"])))
 
 
